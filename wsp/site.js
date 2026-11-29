@@ -62,6 +62,60 @@ const svgElement = (type, fields = {}, text = null) => {
   return node;
 };
 
+function enableGallery() {
+  const controls = document.querySelector('#gallery-controls');
+  const cards = Array.from(document.querySelectorAll('#gallery .video-card'));
+  if (!controls || !cards.length) return;
+  const buttons = Array.from(controls.querySelectorAll('button[data-result]'));
+  const task = controls.querySelector('#gallery-task');
+  const count = controls.querySelector('#gallery-count');
+  let result = 'all';
+  const update = () => {
+    const shownTasks = new Set();
+    let shown = 0;
+    for (const card of cards) {
+      const match = (result === 'all' || card.dataset.outcome === result) &&
+        (task.value === 'all' || task.value === card.dataset.task);
+      card.hidden = !match;
+      if (match) {
+        shown++;
+        shownTasks.add(card.dataset.task);
+      } else {
+        card.querySelector('video').pause();
+        card.querySelector('details').open = false;
+      }
+    }
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.result === result));
+    count.textContent = shown === 0 ? '没有符合筛选条件的录像' :
+      '显示 ' + shown + ' / ' + cards.length + ' 段 · ' + shownTasks.size + ' 项任务';
+  };
+  for (const button of buttons) button.addEventListener('click', () => {
+    result = button.dataset.result;
+    update();
+  });
+  task.addEventListener('change', update);
+  for (const card of cards) {
+    const player = card.querySelector('video');
+    card.querySelector('details').addEventListener('toggle', event => {
+      if (!event.currentTarget.open) player.pause();
+    });
+    player.addEventListener('play', () => {
+      for (const other of cards) if (other !== card) other.querySelector('video').pause();
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    const card = cards.find(item => '#' + item.id === location.hash);
+    if (card && card.hidden) {
+      task.value = 'all';
+      result = 'all';
+      update();
+      card.scrollIntoView();
+    }
+  });
+  controls.hidden = false;
+  update();
+}
+
 async function renderHammer() {
   const root = document.querySelector('#hammer-chart');
   try {
@@ -131,3 +185,4 @@ async function renderHammer() {
 
 renderTasks();
 renderHammer();
+enableGallery();
