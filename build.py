@@ -83,7 +83,7 @@ def build_supermimic():
         "FEATURE_METRICS": f'{hero["seconds"]:.2f} 秒 · 关节 MAE {hero["mae"]:.2f}°',
         "CLIP_LINKS": "\n              ".join(cards),
     }, source="article.md", table_label="固定 200 段仿真复测结果", base=base)
-    build_pm01_notes(
+    build_technical_notes(
         "supermimic-pm01", "SuperMimic-PM01", "supermimic-notes.md",
         "世界模型的拟合、Actor 和 Critic 的更新，以及从 23 维动作到 24 维关节目标的推理。",
         (("training", "训练循环"), ("inference", "关节目标"), ("sources", "源码与参考")),
@@ -141,20 +141,33 @@ def build_sonic():
         "FEATURE_METRICS": f'{hero["seconds"]:.2f} 秒',
         "CLIP_LINKS": "\n              ".join(cards),
     }, source="sonic-article.md", table_label="SONIC-PM01 的方案对照", base=base)
-    build_pm01_notes(
+    build_technical_notes(
         "sonic-pm01", "SONIC-PM01", "sonic-notes.md",
         "从 G1 到 PM01 的坐标映射、PPO 更新和参考编码到关节目标的计算。",
         (("adaptation", "跨形态适配"), ("training", "PPO 更新"), ("inference", "关节目标"), ("sources", "源码与参考")),
     )
 
 
-def build_pm01_notes(slug, name, source, description, sections):
+def build_technical_notes(slug, name, source, description, sections, *,
+                          return_url="../", return_label="实验记录"):
     write_page(DIST / slug / "notes" / "index.html", {
         "PROJECT_NAME": escape(name),
         "DESCRIPTION": escape(description, quote=True),
+        "RETURN_URL": escape(return_url, quote=True),
+        "RETURN_LABEL": escape(return_label),
         "SECTION_LINKS": "\n          ".join(
             f'<a href="#{escape(key, quote=True)}">{escape(label)}</a>' for key, label in sections),
     }, template="pm01-notes.html", source=source, table_label=f"{name} 技术说明", base="../../")
+
+
+def build_navrl():
+    build_technical_notes(
+        "navrl", "NavRL", "navrl-notes.md",
+        "三种 LiDAR 射线配置的训练曲线、仿真录像、复评和未见地图对照。",
+        (("rollouts", "仿真录像"), ("setup", "稀疏观测"), ("results", "训练与复评"),
+         ("generalization", "未见地图"), ("migration", "Isaac Lab 迁移")),
+        return_url="../../#notes", return_label="技术笔记",
+    )
 
 
 def write_page(path, fields, *, template="page.html", source=None, table_label="", base=""):
@@ -246,6 +259,7 @@ def build():
     shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
     build_supermimic()
     build_sonic()
+    build_navrl()
     shutil.copytree(ROOT / "streamtalk", DIST / "streamtalk", dirs_exist_ok=True)
     write_page(DIST / "streamtalk" / "index.html", {}, template="streamtalk/index.html", base="../")
     build_ardy()

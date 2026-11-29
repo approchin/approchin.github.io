@@ -24,6 +24,14 @@
     "alt": "SONIC-PM01 参考编码、FSQ 与动作解码流程图"
   },
   {
+    "section": "notes",
+    "slug": "navrl/notes",
+    "title": "NavRL 技术笔记",
+    "description": "稀疏 LiDAR 避障 · 12 亿环境帧与未见地图评测",
+    "cover": "assets/navrl/navrl-lite36-poster.jpg",
+    "alt": "Lite-36 自训策略在 Isaac Sim 障碍场景中的飞行录像帧"
+  },
+  {
     "section": "experiments",
     "slug": "supermimic-pm01",
     "title": "SuperMimic-PM01",
