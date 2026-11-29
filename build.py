@@ -148,25 +148,39 @@ def build_sonic():
     )
 
 
-def build_technical_notes(slug, name, source, description, sections, *,
-                          return_url="../", return_label="实验记录"):
-    write_page(DIST / slug / "notes" / "index.html", {
-        "PROJECT_NAME": escape(name),
+def build_project_article(slug, title, source, description, sections, *,
+                          return_url, return_label, table_label):
+    base = "../" * (slug.count("/") + 1)
+    write_page(DIST / slug / "index.html", {
+        "PAGE_TITLE": escape(title),
         "DESCRIPTION": escape(description, quote=True),
+        "BASE": base,
         "RETURN_URL": escape(return_url, quote=True),
         "RETURN_LABEL": escape(return_label),
         "SECTION_LINKS": "\n          ".join(
             f'<a href="#{escape(key, quote=True)}">{escape(label)}</a>' for key, label in sections),
-    }, template="pm01-notes.html", source=source, table_label=f"{name} 技术说明", base="../../")
+    }, template="pm01-notes.html", source=source, table_label=table_label, base=base)
+
+
+def build_technical_notes(slug, name, source, description, sections):
+    build_project_article(
+        f"{slug}/notes", f"{name} 技术笔记", source, description, sections,
+        return_url="../", return_label="实验记录", table_label=f"{name} 技术说明",
+    )
 
 
 def build_navrl():
+    build_project_article(
+        "navrl", "NavRL 实验记录", "navrl-article.md",
+        "三种 LiDAR 射线配置的仿真录像、12 亿帧训练曲线、独立复评和未见地图测试。",
+        (("rollouts", "仿真录像"), ("protocol", "对照设置"), ("results", "训练与复评"),
+         ("generalization", "未见地图"), ("migration", "迁移验证")),
+        return_url="notes/", return_label="技术笔记", table_label="NavRL 实验结果",
+    )
     build_technical_notes(
         "navrl", "NavRL", "navrl-notes.md",
-        "三种 LiDAR 射线配置的训练曲线、仿真录像、复评和未见地图对照。",
-        (("rollouts", "仿真录像"), ("setup", "稀疏观测"), ("results", "训练与复评"),
-         ("generalization", "未见地图"), ("migration", "Isaac Lab 迁移")),
-        return_url="../../#notes", return_label="技术笔记",
+        "稀疏 LiDAR 观测、统一碰撞判分和 GAE 的回合边界。",
+        (("setup", "静态距离观测"), ("oracle", "环境判分"), ("migration", "回合边界")),
     )
 
 
