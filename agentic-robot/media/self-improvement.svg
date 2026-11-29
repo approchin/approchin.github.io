@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="284" viewBox="0 0 760 284" role="img" aria-labelledby="title desc">
+  <title id="title">SO-101 自主改进流程</title>
+  <desc id="desc">根据失败录像和物理轨迹定位问题，从同一状态重放检验原因。改动控制器后冻结版本，在新布局上和原版按原评分配对验证。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#526e61"/>
+    </marker>
+  </defs>
+  <rect width="760" height="284" fill="#f2f6f2"/>
+  <g fill="none" stroke="#526e61" stroke-width="2.6" marker-end="url(#arrow)">
+    <path d="M346 79 H412"/>
+    <path d="M570 119 V161"/>
+    <path d="M414 205 H348"/>
+  </g>
+  <g stroke-width="1.3">
+    <rect x="34" y="40" width="311" height="78" rx="12" fill="#fff" stroke="#b5c8bc"/>
+    <rect x="415" y="40" width="311" height="78" rx="12" fill="#fff" stroke="#b5c8bc"/>
+    <rect x="415" y="165" width="311" height="78" rx="12" fill="#fff" stroke="#b5c8bc"/>
+    <rect x="34" y="165" width="311" height="78" rx="12" fill="#e8eff6" stroke="#9ab0c3"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+    <g fill="#17241e" font-size="23" font-weight="650">
+      <text x="189" y="73">定位失败</text>
+      <text x="570" y="73">同状态重放</text>
+      <text x="570" y="198">改控制器并冻结</text>
+      <text x="189" y="198">新布局配对验证</text>
+    </g>
+    <g fill="#4f6157" font-size="17">
+      <text x="189" y="100">对齐录像、接触与角速度</text>
+      <text x="570" y="100">隔离碰撞与静置时间</text>
+      <text x="570" y="225">保留原工具和评分</text>
+      <text x="189" y="225">V0 与 R2 用同一判据</text>
+    </g>
+  </g>
+</svg>

@@ -17,7 +17,9 @@
       <a class="home-link" href="../"><img src="../assets/mark.svg" width="25" height="25" alt="">项目目录</a>
       <nav aria-label="本页目录">
         <a href="#loop">控制闭环</a>
-        <a href="#release">放置对照</a>
+        <a href="#comparison">开环与闭环</a>
+        <a href="#release">自主改进</a>
+        <a href="#trajectory">决策轨迹</a>
         <a href="#limits">复杂任务</a>
       </nav>
     </div>
@@ -41,16 +43,55 @@
     <section id="loop">
       <h2>从图像到动作</h2>
       <p>模型收到 800 × 320 的双视角 RGB 拼图、由顶视颜色像素估计的位置、机器人关节和末端位置，以及两侧的理想接触力。每轮模型调用 <code>move_tcp</code>、<code>set_gripper</code> 或 <code>finish_task</code>。本地逆运动学和关节驱动负责执行。仿真物体的精确位置只用于事后评分。</p>
+      <figure class="image diagram">
+        <a href="media/online-control.svg" aria-label="查看在线控制架构大图"><img src="media/online-control.svg" width="760" height="272" alt="在线图像、状态和任务发往 Astra，返回工具指令由本机仿真执行，再提供新观测，结束后另行评分" loading="lazy" decoding="async"></a>
+        <figcaption>在线控制架构。实线连接逐轮收发，虚线是回合结束后的评分。</figcaption>
+      </figure>
       <figure class="image">
         <img src="media/so101-camera.png" width="800" height="320" alt="输入图像左侧为俯视，右侧为斜上视，显示黄色 SO-101 机械臂和桌面的堆叠物体" loading="lazy" decoding="async">
         <figcaption>清障成功回合的实际首帧。左侧顶视用于定位，右侧斜视用于观察堆叠、夹爪高度和遮挡。</figcaption>
       </figure>
-      <p>在单次滑落实验中，方块夹起约 23 毫米后滑出，落稳时横向偏移约 33 毫米。Astra 根据新画面和双指接触消失的反馈，主动开爪并对准新位置。第二次夹起约 33 毫米，最终方块在绿区连续稳定 0.45 秒。</p>
+    </section>
+
+    <section id="comparison">
+      <h2>同布局的开环与闭环对照</h2>
+      <p>两种方法用相同的五个布局。开环只看初始画面，随后执行整份计划。闭环在每次动作后收到更新的图像和力反馈，能重选下一步。</p>
+      <div class="table-scroll" role="region" aria-label="开环和闭环的放置与扰动恢复" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">指标</th><th scope="col">开环</th><th scope="col">闭环</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">无扰动布局放置</th><td>4/5</td><td>5/5</td></tr>
+            <tr><th scope="row">有扰动布局放置</th><td>0/5</td><td>5/5</td></tr>
+            <tr><th scope="row">扰动实际生效后的恢复</th><td>0/2</td><td>5/5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="reference">场景放置数按分配回合统计。开环无扰动组有一局未收到计划，有扰动组有三局未收到计划。后者实际执行且遇到扰动的两局均未恢复。</p>
+      <div class="clip-grid">
+        <figure class="media">
+          <video controls playsinline preload="none" poster="media/open-missed-grasp.jpg" width="400" height="320" aria-label="抓空扰动下，同一布局的开环计划执行录像">
+            <source src="media/open-missed-grasp.mp4" type="video/mp4">
+            <a href="media/open-missed-grasp.mp4">打开开环录像</a>
+          </video>
+          <figcaption><strong>开环 · 抓空后未完成</strong>方块移位后，后续仍执行初始计划。</figcaption>
+        </figure>
+        <figure class="media">
+          <video controls playsinline preload="none" poster="media/closed-missed-grasp.jpg" width="400" height="320" aria-label="抓空扰动下，同一布局的闭环重新定位和放置录像">
+            <source src="media/closed-missed-grasp.mp4" type="video/mp4">
+            <a href="media/closed-missed-grasp.mp4">打开闭环录像</a>
+          </video>
+          <figcaption><strong>闭环 · 重新定位后放置</strong>Astra 看到新位置和零接触力，重抓后放稳。</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="release">
       <h2>释放为什么失败</h2>
       <p>有些球体已到达目标上方，却在开爪后滚出边界。逐步轨迹显示，原控制器夹得较紧，先把球沿指面挤高。开爪后球再次撞到固定指，角速度在落桌前明显上升。三个历史样本里，开爪时末端水平只移了 0.04–0.09 毫米，物体却移了 29–40 毫米。</p>
+      <figure class="image diagram">
+        <a href="media/self-improvement.svg" aria-label="查看自主改进流程大图"><img src="media/self-improvement.svg" width="760" height="284" alt="自主改进流程依次为失败定位、同状态重放、修改和冻结控制器、用新布局配对验证" loading="lazy" decoding="async"></a>
+        <figcaption>自主改进流程。Astra 参与诊断和改进，正式评测只运行冻结后的控制器。</figcaption>
+      </figure>
       <p>R2 继承了限力夹持和清指动作。有负载的开爪完成后，机器人保持原关节目标，再推进四秒真实仿真。开发重放中，保留 V0 的原动作并在最后一个物理动作后多等四秒，五个旧场景由 2/5 提高到 3/5。这挽回了一个入区后还在转动的椭球。已经越界的物体仍然失败。</p>
       <div class="table-scroll" role="region" aria-label="独立配对的严格单物放置结果" tabindex="0">
         <table>
@@ -62,6 +103,46 @@
         </table>
       </div>
       <p>两批都包含一例 25 毫米基础立方体，两版均通过。放置评分要求双指抬升、合格释放、整个物体入区并由桌面支撑，脱离机械臂后连续静稳至少 0.20 秒。两轮独立测试比较的是整套控制器。四秒静置的单变量证据来自同状态重放。</p>
+      <div class="clip-grid">
+        <figure class="media">
+          <video controls playsinline preload="none" poster="media/sphere-v0.jpg" width="400" height="320" aria-label="独立球体场景中 V0 未完成稳定放置的录像">
+            <source src="media/sphere-v0.mp4" type="video/mp4">
+            <a href="media/sphere-v0.mp4">打开 V0 放置录像</a>
+          </video>
+          <figcaption><strong>V0 · 未通过</strong>动作预算用完时，球体尚未合格释放并稳在区内。</figcaption>
+        </figure>
+        <figure class="media">
+          <video controls playsinline preload="none" poster="media/sphere-r2.jpg" width="400" height="320" aria-label="同一个独立球体场景中 R2 完成稳定放置的录像">
+            <source src="media/sphere-r2.mp4" type="video/mp4">
+            <a href="media/sphere-r2.mp4">打开 R2 放置录像</a>
+          </video>
+          <figcaption><strong>R2 · 同布局通过</strong>球落入目标区，经过实际仿真推进后达到了连续静稳要求。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="trajectory">
+      <h2>一次 Astra 决策轨迹</h2>
+      <p>下面取自闭环对照中的一局滑落实验。方块被抬起约 20 毫米后脱手，机械臂还保持闭爪指令。</p>
+      <div class="table-scroll" role="region" aria-label="Astra 在受控滑落后作出的关键决策" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">工具轮次</th><th scope="col">Astra 收到的反馈</th><th scope="col">下一动作</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">6</th><td>双指力归零，斜视里方块回到桌面</td><td>在当前高度开爪</td></tr>
+            <tr><th scope="row">7、9</th><td>露出的边缘指向新位置。下降时固定指约 5.7 N，动指为零</td><td>移向新位置，碰到上缘后抬起并向 −X 偏移</td></tr>
+            <tr><th scope="row">12、13</th><td>闭爪后，两指各约 21 N</td><td>直线抬升，实际再抬起约 31 毫米</td></tr>
+            <tr><th scope="row">19–21</th><td>松爪并退开后，画面显示方块仍在绿区</td><td>结束回合。独立物理评分确认连续静稳 0.442 秒</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="media case-clip">
+        <video controls playsinline preload="none" poster="media/regrasp-decision.jpg" width="400" height="320" aria-label="决策轨迹案例的完整仿真录像，展示滑落、重新定位、退让、重抓与放置">
+          <source src="media/regrasp-decision.mp4" type="video/mp4">
+          <a href="media/regrasp-decision.mp4">打开重抓案例录像</a>
+        </video>
+        <figcaption>闭环滑落案例的连续录像，展示落桌、重定位、避开单指干涉和再次放置。</figcaption>
+      </figure>
+      <p class="reference">另一次单独的受控滑落实验中，方块抬起约 23 毫米后滑出，横向偏移约 33 毫米。Astra 开爪并重新对准，第二次夹起约 33 毫米，放置后连续静稳 0.45 秒。</p>
     </section>
 
     <section id="limits">
