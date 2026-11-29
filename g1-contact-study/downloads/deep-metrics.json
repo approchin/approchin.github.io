@@ -1,0 +1,177 @@
+{
+  "hold_s": [
+    0.12,
+    0.8
+  ],
+  "candidate_sequence": "At least 0.5 mm upward in one 20 ms period with left contact force at least 1 N during that period; on the next policy tick same-state extra actuation projected downward by >1 m/s\u00b2 relative to the legal reference; at least 0.5 mm downward over the subsequent 20 ms. This is a timing screen, not a causal attribution.",
+  "physics": {
+    "free_after_reset": {
+      "initial_actual_gap_mm": [
+        -100.00000000195092,
+        9.56699087632591
+      ],
+      "initial_reference_left_gap_mm": -100.00000000195075,
+      "forward_diagnostic_left_force_N": 16332.194308751448,
+      "physics_time_end_s": 3.400000000000303,
+      "hold_left_gap_min_max_mm": [
+        -10.61582702718554,
+        652.4448873708777
+      ],
+      "hold_left_normal_force_peak_N": 1734.4546978201258,
+      "overall_left_normal_force_peak_N": 16332.194308751448,
+      "first_left_gap_at_least_minus_1_mm_s": 0.023,
+      "left_gap_at_end_mm": -0.03722878969021626,
+      "median_left_gap_immediately_after_pose_write_mm": 378.312654786562,
+      "median_left_gap_at_end_of_20ms_mm": 378.312654786562,
+      "count_hold_writes_erasing_more_than_20mm_of_escape": 0,
+      "tail_joint_rms_error_to_script_deg": 86.10235990793878,
+      "max_base_tilt_deg": 133.70189646789416,
+      "fall_threshold_time_s": 0.128,
+      "max_abs_actuator_Nm": 0.0
+    },
+    "overwrite_then_step": {
+      "initial_actual_gap_mm": [
+        -100.00000000195092,
+        9.56699087632591
+      ],
+      "initial_reference_left_gap_mm": -100.00000000195075,
+      "forward_diagnostic_left_force_N": 16332.194308751448,
+      "physics_time_end_s": 3.400000000000303,
+      "hold_left_gap_min_max_mm": [
+        -100.00000000195092,
+        -17.00970451329
+      ],
+      "hold_left_normal_force_peak_N": 16332.194308751445,
+      "overall_left_normal_force_peak_N": 16332.194308751445,
+      "first_left_gap_at_least_minus_1_mm_s": 1.1665,
+      "left_gap_at_end_mm": -0.461039349993884,
+      "median_left_gap_immediately_after_pose_write_mm": -100.00000000195092,
+      "median_left_gap_at_end_of_20ms_mm": -14.516684020948382,
+      "count_hold_writes_erasing_more_than_20mm_of_escape": 34,
+      "tail_joint_rms_error_to_script_deg": 0.4630540008155732,
+      "max_base_tilt_deg": 18.443873219035257,
+      "fall_threshold_time_s": null,
+      "max_abs_actuator_Nm": 0.0
+    },
+    "pose_playback": {
+      "initial_actual_gap_mm": [
+        -100.00000000195092,
+        9.56699087632591
+      ],
+      "initial_reference_left_gap_mm": -100.00000000195075,
+      "forward_diagnostic_left_force_N": 16332.194308751448,
+      "physics_time_end_s": 0.0,
+      "hold_left_gap_min_max_mm": [
+        -100.00000000195092,
+        -100.00000000195092
+      ],
+      "hold_left_normal_force_peak_N": null,
+      "overall_left_normal_force_peak_N": null,
+      "first_left_gap_at_least_minus_1_mm_s": 1.18,
+      "left_gap_at_end_mm": 0.9485164189040854,
+      "median_left_gap_immediately_after_pose_write_mm": -100.00000000195092,
+      "median_left_gap_at_end_of_20ms_mm": -100.00000000195092,
+      "count_hold_writes_erasing_more_than_20mm_of_escape": 0,
+      "tail_joint_rms_error_to_script_deg": 0.0,
+      "max_base_tilt_deg": 6.206112888237418,
+      "fall_threshold_time_s": null,
+      "max_abs_actuator_Nm": 0.0
+    },
+    "sonic_clear_reset": {
+      "initial_actual_gap_mm": [
+        4.99999999999999,
+        14.566990876325915
+      ],
+      "initial_reference_left_gap_mm": -100.00000000195075,
+      "forward_diagnostic_left_force_N": 0.0,
+      "physics_time_end_s": 3.400000000000303,
+      "hold_left_gap_min_max_mm": [
+        -3.03457439985758,
+        13.113005879220383
+      ],
+      "hold_left_normal_force_peak_N": 440.285308714792,
+      "overall_left_normal_force_peak_N": 617.7608877568757,
+      "first_left_gap_at_least_minus_1_mm_s": 0.0005,
+      "left_gap_at_end_mm": -0.25913648881628076,
+      "median_left_gap_immediately_after_pose_write_mm": -0.1938763252368395,
+      "median_left_gap_at_end_of_20ms_mm": -0.19130626948795942,
+      "count_hold_writes_erasing_more_than_20mm_of_escape": 0,
+      "tail_joint_rms_error_to_script_deg": 5.621277653478581,
+      "max_base_tilt_deg": 9.003222169147463,
+      "fall_threshold_time_s": null,
+      "max_abs_actuator_Nm": 81.18277313854641,
+      "seq_up_contact_then_next_down_effort_and_motion_count": 0,
+      "seq_candidate_tick_s": [],
+      "hold_control_update_left_downward_extra_effort_share": 0.058823529411764705,
+      "encoder_max_joint_position_and_velocity_delta": [
+        0.5488119721412659,
+        2.555457353591919
+      ],
+      "median_left_policy_target_gap_in_hold_mm": -68.52311313638374
+    },
+    "sonic_deep_reset": {
+      "initial_actual_gap_mm": [
+        -100.00000000195092,
+        9.56699087632591
+      ],
+      "initial_reference_left_gap_mm": -100.00000000195075,
+      "forward_diagnostic_left_force_N": 16332.194308751448,
+      "physics_time_end_s": 3.400000000000303,
+      "hold_left_gap_min_max_mm": [
+        -3.281562043722337,
+        156.57940433821844
+      ],
+      "hold_left_normal_force_peak_N": 1353.8212553899218,
+      "overall_left_normal_force_peak_N": 16283.723031092288,
+      "first_left_gap_at_least_minus_1_mm_s": 0.027,
+      "left_gap_at_end_mm": -0.3141761834943856,
+      "median_left_gap_immediately_after_pose_write_mm": 0.12184728286431304,
+      "median_left_gap_at_end_of_20ms_mm": 0.011881886652188346,
+      "count_hold_writes_erasing_more_than_20mm_of_escape": 0,
+      "tail_joint_rms_error_to_script_deg": 6.2628397135370975,
+      "max_base_tilt_deg": 24.131059569338348,
+      "fall_threshold_time_s": null,
+      "max_abs_actuator_Nm": 132.16180669796012,
+      "seq_up_contact_then_next_down_effort_and_motion_count": 0,
+      "seq_candidate_tick_s": [],
+      "hold_control_update_left_downward_extra_effort_share": 0.7941176470588235,
+      "encoder_max_joint_position_and_velocity_delta": [
+        0.5488119721412659,
+        2.555457353591919
+      ],
+      "median_left_policy_target_gap_in_hold_mm": 39.189203115248375
+    },
+    "sonic_repaired_control": {
+      "initial_actual_gap_mm": [
+        4.99999999999999,
+        14.566990876325915
+      ],
+      "initial_reference_left_gap_mm": 0.0,
+      "forward_diagnostic_left_force_N": 0.0,
+      "physics_time_end_s": 3.400000000000303,
+      "hold_left_gap_min_max_mm": [
+        -0.7439783476853694,
+        0.006609889662823748
+      ],
+      "hold_left_normal_force_peak_N": 296.8431307709438,
+      "overall_left_normal_force_peak_N": 633.5559812007539,
+      "first_left_gap_at_least_minus_1_mm_s": 0.0005,
+      "left_gap_at_end_mm": -0.4815309254953813,
+      "median_left_gap_immediately_after_pose_write_mm": -0.3993849069573712,
+      "median_left_gap_at_end_of_20ms_mm": -0.3993849069573712,
+      "count_hold_writes_erasing_more_than_20mm_of_escape": 0,
+      "tail_joint_rms_error_to_script_deg": 6.900949288483859,
+      "max_base_tilt_deg": 7.0133540783297175,
+      "fall_threshold_time_s": null,
+      "max_abs_actuator_Nm": 139.0,
+      "seq_up_contact_then_next_down_effort_and_motion_count": 0,
+      "seq_candidate_tick_s": [],
+      "hold_control_update_left_downward_extra_effort_share": 0.0,
+      "encoder_max_joint_position_and_velocity_delta": [
+        0.0,
+        0.0
+      ],
+      "median_left_policy_target_gap_in_hold_mm": -55.832111191262385
+    }
+  }
+}

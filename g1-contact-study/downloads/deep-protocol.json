@@ -1,0 +1,19 @@
+{
+  "model_sha256": "a681dcfe8ca098fc6ede77f452e23e12e6e0ef024b54156cc57dc3f5b2d82d3e",
+  "reference_sha256": "f3d78253ea0e875a9a0c457c1bdecafe744fc9c314e30cca70f12fef44736446",
+  "mujoco": "3.9.0",
+  "physics_dt_s": 0.0005,
+  "policy_hz": 50,
+  "pd_hz": 1000.0,
+  "solver_iterations": 30,
+  "line_search": 15,
+  "duration_s": 3.4,
+  "cases": [
+    "pose_playback",
+    "free_after_reset",
+    "overwrite_then_step",
+    "sonic_clear_reset",
+    "sonic_deep_reset",
+    "sonic_repaired_control"
+  ]
+}

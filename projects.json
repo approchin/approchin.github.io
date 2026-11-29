@@ -55,6 +55,14 @@
   },
   {
     "section": "experiments",
+    "slug": "g1-contact-study",
+    "title": "Unitree G1 · 足底穿透与接触振荡",
+    "description": "SONIC 闭环、100 mm 深穿释放与步长对照",
+    "cover": "g1-contact-study/media/g1-contact-poster.jpg",
+    "alt": "MuJoCo 中 Unitree G1 跟踪和足地接触的对照画面"
+  },
+  {
+    "section": "experiments",
     "slug": "streamtalk",
     "title": "StreamTalk · 语音驱动手势",
     "description": "关键姿态、静音恢复与 EMAGE 对照",

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unitree G1 在 SONIC 与 MuJoCo 中的足底穿透实验，包含 25 份执行记录、六种深穿执行方式、接触振荡根因、视频和复现资料。">
+  <title>Unitree G1 · 足底穿透与接触振荡</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-nav">
+    <a href="../#experiments"><img src="../assets/mark.svg" width="25" height="25" alt=""> 实验目录</a>
+  </header>
+  <main id="main">
+    <article>
+      <header class="intro">
+        <p class="context"><time datetime="2026-11-25">2026.11.25</time> · Unitree G1 · SONIC · MuJoCo</p>
+        <h1>足底穿透与<br>闭环接触振荡</h1>
+        <p class="english" lang="en">Contact-Induced Oscillations in Humanoid Motion Tracking: An Investigation of Ground Penetration in Retargeted Motion References</p>
+        <p class="lead">左脚参考下调 20 mm，持续振荡出现在右脚。把实际左脚放到地面下 100 mm，再让它自由运动，约 23 ms 就能出地。一次启动冲击、重复写回状态、持续跟踪坏参考，这三种现象可以用对照实验分清楚。</p>
+        <nav class="contents" aria-label="本页目录">
+          <a href="#one-reset">一次重置</a><a href="#tracking">20 mm 跟踪</a><a href="#deep">100 mm 深穿</a><a href="#mechanism">根因与推测</a><a href="#reproduce">复现与下载</a>
+        </nav>
+      </header>
+
+      <section id="one-reset" aria-labelledby="one-reset-title">
+        <h2 id="one-reset-title">只重置一次，再自由步进</h2>
+        <p>把动作文件的第一帧写入机器人的位置 <code>qpos</code>，把速度和电机指令初始化为零，然后调用一次 <code>mj_forward</code>。这时 MuJoCo 已能算出脚在哪里、哪些碰撞体有接触、位置和速度对应多大的力。仿真时间仍是零，位置仍是写进去的初始位置。</p>
+        <p>随后反复调用 <code>mj_step</code>。每一步继承上一步的仿真结果，重新求力、更新速度和位置，再把时间推进 0.5 ms。后续参考帧只用于对照显示，实测机器人随重力、接触和模型的被动力运动。这组实验测的是<strong>一次穿地初态引发的被动响应</strong>。</p>
+        <div class="formula"><code>写入初态 → mj_forward（时间 0） → mj_step → mj_step → …</code></div>
+        <p class="reference"><a href="https://mujoco.readthedocs.io/en/3.9.0/APIreference/APIfunctions.html#main-simulation">MuJoCo 的前向计算与时间积分</a></p>
+      </section>
+
+      <section id="tracking" aria-labelledby="tracking-title">
+        <h2 id="tracking-title">同一条弓步的闭环跟踪</h2>
+        <p>弓步与踢腿的正常参考都通过筛选。机器人能跟完整段，处理侧的脚在保持窗至少 75% 的时间承载超过 5 N。按预定顺序选弓步的左脚落地段。原弓步 399 帧中，左右脚的参考几何最深穿透分别为 11.48、62.82 mm。本实验用起始第 0–45 帧做共同的地面对齐，随后以左腿六关节 IK 控制左脚碰撞胶囊的深度。修正组从 20 mm 的关节参考出发，把脚底恢复到基线高度，并重算关节速度。</p>
+        <p>五个主工况共用合法初态、浮动基座（Root）轨迹、29 关节 G1 模型、SONIC Low-Latency 权重、PD 增益、力矩上限和种子 20261125。SONIC 每 20 ms 更新关节目标，PD 每 1 ms 更新力矩，MuJoCo 主步长为 1 ms。脚底深度取每侧三个碰撞胶囊到地面的最小有符号距离，负值代表穿透。</p>
+        <div class="table-frame" role="region" aria-label="弓步实验时间表" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">仿真时间</th><th scope="col">参考动作</th></tr></thead>
+            <tbody>
+              <tr><td>0–2.40 s</td><td>共同落脚轨迹，稳定后开始处理</td></tr>
+              <tr><td>2.40–3.40 s</td><td>平滑过渡到指定深度</td></tr>
+              <tr><td>3.40–7.90 s</td><td>保持参考，取 3.55–7.75 s 量化波动</td></tr>
+              <tr><td>7.90–10.50 s</td><td>一秒内退回正常参考，然后观察恢复</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="video video-lead">
+          <video controls playsinline preload="none" width="1440" height="810" poster="media/20mm-reference-comparison.jpg" aria-label="正常参考、20 毫米参考和修正参考的 MuJoCo 并排回放">
+            <source src="media/20mm-reference-comparison.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>正常、20 mm 和修正并排回放</strong><span>同一时间轴上的全身与足部视角，叠加参考和实际运动，并同步显示足底间隙、接触力和关节力矩。</span><a href="media/20mm-reference-comparison.mp4" download>下载 MP4</a></figcaption>
+        </figure>
+        <div class="video-grid">
+          <figure class="video">
+            <video controls playsinline preload="none" width="1440" height="810" poster="media/20mm-right-foot-event.jpg" aria-label="右脚通过判据的窗口，以四分之一速度播放">
+              <source src="media/20mm-right-foot-event.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>右脚振荡窗口 · ¼ 倍速</strong><span>在标出的 4.35–5.35 s 观察承载切换、再着地和机身摆动。</span><a href="media/20mm-right-foot-event.mp4" download>下载 MP4</a></figcaption>
+          </figure>
+          <figure class="video">
+            <video controls playsinline preload="none" width="900" height="1350" poster="media/20mm-right-foot-closeup-short.jpg" aria-label="20 毫米实验的右脚接触区域短片">
+              <source src="media/20mm-right-foot-closeup-short.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>右脚接触特写 · ¼ 倍速</strong><span>从已保存的状态重新渲染正常组与 20 mm 组的右脚，曲线取 1 ms 记录。毫秒级触点开合见后文时序图。</span><a href="media/20mm-right-foot-closeup-short.mp4" download>下载 MP4</a></figcaption>
+          </figure>
+        </div>
+        <h3>穿透越深，振荡越强吗</h3>
+        <div class="table-frame" role="region" aria-label="五个主工况的保持窗结果" tabindex="0">
+          <table class="measurements">
+            <thead><tr><th scope="col">参考组</th><th scope="col">左脚参考穿透</th><th scope="col">左脚实测最深</th><th scope="col">左力 RMS</th><th scope="col">右力 RMS</th><th scope="col">机身最大倾角</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">正常</th><td>0 mm</td><td>0.456 mm</td><td>1.07 N</td><td>0.81 N</td><td>2.97°</td></tr>
+              <tr><th scope="row">轻度</th><td>5 mm</td><td>0.323 mm</td><td>1.65 N</td><td>2.05 N</td><td>3.25°</td></tr>
+              <tr><th scope="row">中度</th><td>10 mm</td><td>0.300 mm</td><td>1.74 N</td><td>2.17 N</td><td>3.45°</td></tr>
+              <tr class="emphasis"><th scope="row">重度</th><td>20 mm</td><td>0.549 mm</td><td>14.56 N</td><td>32.17 N</td><td>7.93°</td></tr>
+              <tr><th scope="row">修正</th><td>&lt;0.001 mm</td><td>0.430 mm</td><td>0.98 N</td><td>1.03 N</td><td>3.00°</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">法向力 RMS 为保持段内去趋势、加 Hann 窗后的 4–40 Hz 带内量。实际足底的毫米值取碰撞几何最深点。</p>
+        <p>五组均完成全程。5 和 10 mm 组的力波动接近，20 mm 组出现一次明显跃升，IK 修正后接近正常。20 mm 组左右脚都有承载转移，右脚符合早、晚两个窗口的持续条件。最早检出的 1 秒窗口是 4.35–5.35 s，窗口内峰值频率为 5.00 Hz。右脚全保持窗内的 4–40 Hz 峰值在 5.48 Hz。</p>
+        <figure class="plot">
+          <a href="figures/reference-depth.png"><img src="figures/reference-depth.png" width="2210" height="1360" alt="五组参考深度、实测穿透和足地力波动的量化对比" loading="lazy"></a>
+          <figcaption>各组实测足底深度、接触、力矩及机身姿态的汇总。<a href="figures/tracking-timeline.png">完整时序</a> · <a href="figures/tracking-spectrum.png">完整频谱</a></figcaption>
+        </figure>
+        <details>
+          <summary>持续振荡怎么判定</summary>
+          <p>同一只脚在 3.55–5.65 s 和 5.65–7.75 s 都要满足力、力矩和频谱条件。法向力的带内 RMS 要超过 5 N 和配对正常组的两倍，腿部力矩带内合成 RMS 要超过 0.5 N·m 和配对正常组的 1.5 倍。力谱峰及其两侧相邻的带内频点合计功率至少占 20%，峰值显著度比至少为 3。两窗峰频之差的上限取 2 Hz 和较低峰频的 20% 中的较大值。</p>
+        </details>
+        <h3>另外九个工况各测了什么</h3>
+        <div class="table-frame" role="region" aria-label="九个诊断工况和它们的结果" tabindex="0">
+          <table class="explanations">
+            <thead><tr><th scope="col">工况</th><th scope="col">怎么执行</th><th scope="col">观察与用途</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">只下移正常参考 Root</th><td>参考画面穿 20 mm，关节参考保持正常。</td><td>编码输入、动作和仿真轨迹逐样本相同。用来验证这条 SONIC 输入路径是否读取参考 Root 高度。</td></tr>
+              <tr><th scope="row">只上移重度参考 Root</th><td>抬高画面中的脚底，保留 20 mm 组的关节参考。</td><td>编码和闭环行为仍与 20 mm 组相同。这个对照保留了策略看到的问题。</td></tr>
+              <tr><th scope="row">初态穿地</th><td>实际 G1 从约 −20 mm 起步，随后跟踪正常参考。</td><td>开场双足合力峰值 8,303.50 N，正常组前 250 ms 为 880.58 N。之后跟完整段，保持窗两脚均未通过持续判据。</td></tr>
+              <tr><th scope="row">中途修正</th><td>保持同一初态和反馈，在 5.60 s 分叉并切入修正参考，6.10 s 修完。</td><td>6.30–7.70 s，右脚力 RMS 从 24.30 N 降到 0.53 N。用来检验异常参考对波动延续的作用。</td></tr>
+              <tr><th scope="row">冻结 SONIC 目标</th><td>从相同状态分叉，保持上次关节目标，PD 继续更新。</td><td>同窗右脚降到 0.18 N，随后在 7.794 s 达到失稳阈值。波动和站稳是两项指标。</td></tr>
+              <tr><th scope="row">半步长正常、半步长重度</th><td>分别复跑，物理步长 0.5 ms，策略和 PD 周期保持固定。</td><td>重度的右脚 RMS 降到 1.00 N，配对正常组为 2.35 N。用来检验物理步长。</td></tr>
+              <tr><th scope="row">0.8 倍 PD 正常、0.8 倍 PD 重度</th><td>分别把比例、微分增益乘 0.8，步长仍为 1 ms。</td><td>重度的左右脚 RMS 为 7.39、18.17 N，仍通过持续判据。用于看增益会怎样改变波动幅度。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="plot">
+          <a href="figures/reference-repair.png"><img src="figures/reference-repair.png" width="1700" height="1326" alt="相同实测状态在 5.60 秒处分叉后，原参考、中途修正和目标冻结的接触力与姿态时序" loading="lazy"></a>
+          <figcaption>从同一闭环状态分叉。右脚在中途修正后继续承载，冻结目标组稍后失稳。</figcaption>
+        </figure>
+        <figure class="video video-lead">
+          <video controls playsinline preload="none" width="1440" height="810" poster="media/initial-reset-comparison.jpg" aria-label="正常初态和 20 毫米穿地初态追踪正常参考的对比">
+            <source src="media/initial-reset-comparison.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>正常开局与 20 mm 穿地开局 · ⅓ 倍速</strong><span>两边跟同一正常参考。观察一次启动冲击怎样过渡到正常跟踪。</span><a href="media/initial-reset-comparison.mp4" download>下载 MP4</a></figcaption>
+        </figure>
+      </section>
+
+      <section id="deep" aria-labelledby="deep-title">
+        <h2 id="deep-title">100 mm 深穿的六种执行方式</h2>
+        <p>用弓步落脚姿态构造左脚 −100 mm 的参考，右脚起始间隙为 +9.57 mm。左脚从 0 到 0.80 s 保持这一参考深度，再用 0.40 s 平滑修回并接上回收动作。保持段统计窗取 0.12–0.80 s，避开开场冲击。这里用 0.5 ms 物理步长和 30 次 Newton 迭代上限。三条 SONIC 路径用 50 Hz 策略和 1 kHz PD。</p>
+        <figure class="video video-lead">
+          <video controls playsinline preload="none" width="1536" height="900" poster="media/100mm-four-methods-full.jpg" aria-label="100 毫米深穿的四种执行方式同步比较">
+            <source src="media/100mm-four-methods-full.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>100 mm 深穿 · 四路完整回放</strong><span>画面 A、B、C 分别是姿势播放、自由步进、周期重写。D 第一段从合法姿态启动，第二段改为同样的深穿姿态，开头以 ⅛ 倍速回放。</span><a href="media/100mm-four-methods-full.mp4" download>下载 MP4</a></figcaption>
+        </figure>
+        <div class="video-grid">
+          <figure class="video">
+            <video controls playsinline preload="none" width="900" height="1350" poster="media/100mm-free-vs-overwrite-short.jpg" aria-label="同样从深穿初态开始，比较一次自由释放和每 20 毫秒重写">
+              <source src="media/100mm-free-vs-overwrite-short.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>自由步进与周期重写</strong><span>两边都关闭电机。观察一次释放与每 20 ms 写回怎样产生不同的足底运动。用已保存的状态重渲染，前 0.32 s 为 ⅛ 倍速。</span><a href="media/100mm-free-vs-overwrite-short.mp4" download>下载 MP4</a></figcaption>
+          </figure>
+          <figure class="video">
+            <video controls playsinline preload="none" width="900" height="1350" poster="media/100mm-free-vs-sonic-short.jpg" aria-label="同样从深穿初态开始，比较无电机控制与 SONIC 闭环">
+              <source src="media/100mm-free-vs-sonic-short.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>自由步进与 SONIC 闭环</strong><span>共用 −100 mm 初态，观察开场冲击后的姿态恢复。用已保存的状态重渲染，前 0.32 s 为 ⅛ 倍速。</span><a href="media/100mm-free-vs-sonic-short.mp4" download>下载 MP4</a></figcaption>
+          </figure>
+        </div>
+        <div class="table-frame" role="region" aria-label="100 毫米深穿实验六种执行方式" tabindex="0">
+          <table class="explanations">
+            <thead><tr><th scope="col">执行方式</th><th scope="col">谁决定下一状态</th><th scope="col">它代表什么，实际看到什么</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A · 逐帧姿势播放</th><td>每帧写入文件里的位姿和速度，零力矩，只做 <code>mj_forward</code> 瞬时求解，物理时间始终为零。</td><td>参考文件的几何效果。坏参考处持续显示 −100 mm，参考抬高时画面才随之抬高。</td></tr>
+              <tr class="emphasis"><th scope="row">B · 一次重置后自由步进</th><td>写入 −100 mm 初态一次，零执行器力矩，之后只做 <code>mj_step</code>。</td><td>一次非法初态的被动响应。左脚在约 23 ms 出地，整机约 128 ms 达到失稳阈值。</td></tr>
+              <tr><th scope="row">C · 每帧写回再步进</th><td>每 20 ms 重写参考位姿和速度，将求解器的热启动量清零，再零力矩步进。</td><td>动画状态覆盖物理结果。恒定段前 0.80 s 有 40 个相同力脉冲。其中 0.12–0.80 s 有 34 次写回抹掉超过 20 mm 的退出量。</td></tr>
+              <tr><th scope="row">D1 · 合法初态跟踪坏参考</th><td>初态左脚 +5 mm，之后 SONIC 给关节目标，PD 驱动，物理推进。</td><td>坏参考对稳定开局的影响。保持窗左脚实测最深约 3.03 mm，全程未触发跌倒判据。</td></tr>
+              <tr><th scope="row">D2 · 深穿初态跟踪坏参考</th><td>采用与 B、C 一致的 −100 mm 初态，随后执行同一 SONIC 回路。</td><td>同时有启动冲击和坏参考。27.5 ms 首次测得正间隙，机器人继续跟踪并完成后续动作。</td></tr>
+              <tr><th scope="row">D3 · 合法初态跟踪修正参考</th><td>与 D1 同一合法初态，策略改用修正动作。</td><td>配对的闭环修正组。保持窗左脚实测最深约 0.744 mm，全程未触发跌倒判据。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>一次释放的反力怎么变</h3>
+        <div class="table-frame" role="region" aria-label="一次释放的左脚时间、间隙和反力" tabindex="0">
+          <table class="measurements">
+            <thead><tr><th scope="col">重置后</th><th scope="col">左足间隙</th><th scope="col">左足法向力</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0 ms</th><td>−100.00 mm</td><td>16.332 kN</td></tr>
+              <tr><th scope="row">5 ms</th><td>−86.48 mm</td><td>3.119 kN</td></tr>
+              <tr class="emphasis"><th scope="row">8.5 ms</th><td>−70.53 mm</td><td>0 N</td></tr>
+              <tr><th scope="row">20 ms</th><td>−14.52 mm</td><td>0 N</td></tr>
+              <tr><th scope="row">23 ms</th><td>+0.52 mm</td><td>0 N</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>前 10 ms 的左脚法向冲量是 51.61 N·s。8.5 ms 后法向力已经归零，脚继续上移是因为先前获得了速度。B、C 的第一段 20 ms 力曲线相同到约 7.3×10⁻¹² N 的误差。进入下一帧，C 把即将出地的脚写回 −100 mm，再触发同一冲击。视频中反复弹动的直接来源是反复重写状态。</p>
+        <figure class="plot">
+          <a href="figures/contact-timing.png"><img src="figures/contact-timing.png" width="2080" height="1280" alt="左侧是 100 mm 自由释放和周期性重写的 60 ms 力与间隙，右侧是 20 mm 实验中两脚的承载转移和毫秒级触点切换" loading="lazy"></a>
+          <figcaption>左上看每次冲击的力峰，左下看脚是否出地。右侧是 20 mm 跟踪实验，最右下把接触变化放大到单个物理步。</figcaption>
+        </figure>
+        <p>用 0.12–0.80 s 检查同一只左脚是否反复被顶起、又被策略压下。完整序列要求前一拍有至少 1 N 接触力且脚上移至少 0.5 mm，下一拍相对修正参考的向下电机加速度增量超过 1 m/s²，随后 20 ms 脚实际下移至少 0.5 mm。三个 SONIC 工况均有 <strong>0 个</strong>完整候选。</p>
+        <p>深穿 SONIC 组的 34 拍中有 27 拍出现向下的电机加速度增量。以 0.12 s 为例，该增量是 −61.7 m/s²，左脚已离地 119.2 mm，随后 20 ms 又上升 6.20 mm。伸膝和转踝可以改变脚的加速度，实际位移取决于已有速度和整机受力。</p>
+      </section>
+
+      <section id="mechanism" aria-labelledby="mechanism-title">
+        <h2 id="mechanism-title">接触振荡的根因</h2>
+        <p>坏参考经由电机力矩改变双脚承载。右脚来到接触边缘，离地和再着地会使法向力跳变。关节和机身状态随之改变，又进入下一拍控制。下面分别核对参考输入、当步力矩、后续闭环与物理步长。</p>
+        <div class="formula"><code>参考与实测状态 → SONIC 关节目标 → PD 力矩 → 足地接触与动力学 → 新状态</code></div>
+        <div class="formula">
+          <span aria-label="质量矩阵乘广义加速度，加上速度相关项和重力项，等于驱动力矩加接触雅可比的转置乘接触力"><i>M</i>(<i>q</i>)<i>q̈</i> + <i>C</i>(<i>q</i>, <i>q̇</i>) + <i>G</i>(<i>q</i>) = <i>τ</i> + <i>J</i><sub>c</sub><sup>T</sup><i>λ</i></span>
+        </div>
+        <p>这里 <i>τ</i> 是电机作用的广义力，<i>J</i><sub>c</sub><sup>T</sup><i>λ</i> 将接触力传到关节和浮动基。MuJoCo 还计算被动力及其他约束。足地法向力随间隙、法向速度、惯量和外力每步重算。软接触的恢复项含距离和速度，脚快速退出时，几何间隙仍为负也可以出现零法向力。</p>
+        <p class="reference"><a href="https://mujoco.readthedocs.io/en/3.9.0/computation/index.html#general-framework">MuJoCo 动力学</a> · <a href="https://mujoco.readthedocs.io/en/3.9.0/modeling.html#solver-parameters">软接触与恢复项</a> · <a href="https://arxiv.org/abs/2511.07820">GEAR-SONIC 论文</a></p>
+        <h3>坏参考改变了双脚承载</h3>
+        <p>20 mm 组在同一实测状态下，编码器的关节位置、速度特征最大分别变化 0.06113 rad、0.11442 rad/s。编码器读取当前帧及后续九帧，预看 180 ms，因此 2.40 s 开始的参考改动在 2.22 s 首次进入输入。两个只改 Root 高度的工况也验证了这条策略读取的参考特征。</p>
+        <p>再取 210 个已经发生的策略时刻，固定 <i>q</i>、<i>q̇</i> 和求解初值，只把坏参考产生的力矩换成该状态下修正参考产生的力矩，调用 <code>mj_forward</code> 重算接触。相对修正参考，坏参考使左脚平均卸载 <strong>12.87 N</strong>、右脚平均增载 <strong>9.38 N</strong>。196 个状态的右脚增载超过 1 N。迭代上限改成 30，结果仍是 −12.86、+9.41 N。同状态干预定位了当步的承载改变，5.60 s 的中途修正则显示后续闭环波动可以随参考修复而减弱。</p>
+        <h3>接触开合产生毫秒级力峰</h3>
+        <p>原重度组右脚在 7.400、7.401、7.402 s 的法向力是 <strong>194 → 0 → 293 N</strong>。求解中右脚接触点数是 1、0、2，间隙为 −0.015、+0.074、−0.159 mm。7.400 s 更新了 SONIC 目标，后两步沿用同一目标，PD 仍在根据状态更新力矩。另一次承载转移发生于 5.125–5.264 s，右脚先离地，再着地接住载荷，左脚随后卸载。力的跳变发生在物理步的时间尺度，机身摆动发生在更长的承载转移时间尺度。</p>
+        <h3>步长减半后，重度组的波动明显减小</h3>
+        <p>用同一 G1 场景、初态、参考数组、权重、控制周期和线搜索上限 8，比较 1 ms 与 0.5 ms 步长，以及 5 次与 30 次 Newton 迭代上限。原有 5 次配置已有四条配对记录，新跑四条 30 次配置加一条 1 ms／5 次重度复核。复核的力、间隙、力矩和 Root 高度逐样本重现。</p>
+        <div class="table-frame" role="region" aria-label="两种步长和两种迭代上限的右足力波动" tabindex="0">
+          <table class="measurements">
+            <thead><tr><th scope="col">物理步长</th><th scope="col">迭代上限</th><th scope="col">正常右足 RMS</th><th scope="col">20 mm 右足 RMS</th><th scope="col">持续判据</th></tr></thead>
+            <tbody>
+              <tr class="emphasis"><th scope="row">1.0 ms</th><td>5</td><td>0.81 N</td><td>32.17 N</td><td>右足通过</td></tr>
+              <tr><th scope="row">1.0 ms</th><td>30</td><td>1.96 N</td><td>38.46 N</td><td>单次承载转移占主导</td></tr>
+              <tr><th scope="row">0.5 ms</th><td>5</td><td>2.35 N</td><td>1.00 N</td><td>双足持续承载，未通过</td></tr>
+              <tr><th scope="row">0.5 ms</th><td>30</td><td>2.38 N</td><td>0.46 N</td><td>双足持续承载，未通过</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>1 ms／30 次的较高全窗 RMS 集中在一次换重。右脚约在 5.622 s 卸载，5.682 s 再着地，5.746 s 法向力升到 629 N，左脚此时为 29 N。该组早、晚子窗右脚的带内 RMS 只有 0.52、3.45 N，均未达到持续阈值。两个 0.5 ms 工况的坏参考组双脚在整个保持窗都持续承载，右脚 RMS 也低于各自的正常组。</p>
+        <figure class="plot">
+          <a href="figures/solver-settings.png"><img src="figures/solver-settings.png" width="1860" height="1085" alt="使用同一纵轴比较四种步长和迭代设置的右脚法向力" loading="lazy"></a>
+          <figcaption>灰线是每格配对的正常参考，红线是 20 mm 参考。右列的半步长组维持双脚承载。</figcaption>
+        </figure>
+        <h3>已排查的替代解释</h3>
+        <ul class="reason-list">
+          <li><strong>开场反弹。</strong> 只在启动时将实际脚置于 −20 mm，冲击很强，后续跟正常参考能恢复。100 mm 的一次性释放也显示了从短促反力到惯性退出的过程。</li>
+          <li><strong>求解迭代不足。</strong> 一项独立的定状态检查把迭代与线搜索上限从 5／8 提到 30／15，两个大残差快照降到浮点舍入量级。全程复跑把线搜索固定为 8，1 ms／30 次仍有大幅承载转移。快照残差回答当步解得多精确，整条轨迹回答接触与控制状态如何随时间演变。</li>
+          <li><strong>左脚是否一直被向下压。</strong> 20 mm 保持窗中，坏参考相对修正参考给左足测点的电机加速度增量，均值向上 6.50 m/s²。左脚有承载时，向下的电机增量与向上的接触贡献同时出现的比例为 2.34%。这个对照与右脚连续两窗通过振荡判据的结果一起看。</li>
+          <li><strong>执行器限幅。</strong> 20 mm 组保持窗内，29 个关节的全部样本合计有 0.41% 触及力矩上限，全部集中在右踝俯仰电机。该关节 4200 步中有 500 步达到 25 N·m 上限，占 11.9%，包括 7.400–7.402 s 的三步。降低 PD 增益后波动减弱，重度组双脚仍达到持续判据。</li>
+          <li><strong>渲染或采样错位。</strong> 23 个已保存状态的独立前向计算复现了双脚接触力和加速度。保持窗内其余身体部位的地面法向力为零，支撑变化可以追到记录中的实际双足接触。</li>
+        </ul>
+        <h3>三项有待验证的推测</h3>
+        <ol class="reason-list">
+          <li><strong>粗步长可能放大接触边界附近的第一轮力峰。</strong> 用同一个临界接触快照和同一段已记录力矩，在 1、0.5、0.25 ms 短时推进，比较触点切换时刻和冲量。如果固定力矩下各步长得出相近结果，而重启在线反馈后才出现差异，证据会更指向控制与接触的耦合。</li>
+          <li><strong>策略反馈可能参与维持较慢的两脚换重。</strong> 从换重前的同一快照分叉，一支保持实时策略，一支短时回放已记录的关节目标，两支保留 PD，并施加相同的小扰动。若两支的载荷交换和躯干角速度仍接近，实时目标反馈对这段波动的贡献就会缩小。</li>
+          <li><strong>右踝俯仰限幅可能加重右脚再着地的力峰。</strong> 仿真中仅改变这一个电机的力矩上限，先确认原窗口里的削顶减少，再看右脚力峰、接触开合次数和持续判据。限幅减少后这些指标若仍接近，饱和更可能只是伴随现象。</li>
+        </ol>
+        <p class="takeaway"><strong>工程结论。</strong> 先用足底碰撞几何筛参考，再验证修正后的关节位置和速度确实进入策略。闭环验收同时看两脚接触、关节限幅和机身姿态。当前结果对应这条 G1 弓步和这些仿真配置，穿透干预仅在仿真中执行。</p>
+      </section>
+
+      <section id="reproduce" aria-labelledby="reproduce-title">
+        <h2 id="reproduce-title">实验记录与复现</h2>
+        <p>首轮在固定 Root 和脚部约束下准备正常参考时，两个候选都遇到 IK 不收敛。改为共同地面对齐后，两条候选正常组通过筛选；正式对照仍只改处理腿。频谱图复核时修正了时间窗索引和坐标上界。半步长数据分析从实测采样时间重算时间间隔，采用同一早、晚窗标准。原始运行的校验见复现材料。</p>
+        <p>仿真使用 MuJoCo 3.9.0、G1 的 29 关节场景和 NVIDIA SONIC Low-Latency。最初两轮在 Colab 的 T4 实例上运行，实例 CPU 执行动力学与 ONNX 策略。求解设置补测在 Colab CPU 完成。视频来自记录状态的 MuJoCo 离屏渲染。</p>
+        <p class="reference"><a href="https://github.com/GalaxyGeneralRobotics/HumanTracker/tree/492f128dc903d1c859d2ff535c549c149f9adda8">G1 场景与适配器</a> · <a href="https://github.com/NVlabs/GR00T-WholeBodyControl/tree/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic_deploy/reference/example">NVIDIA 重定向样例</a> · <a href="https://huggingface.co/nvidia/GEAR-SONIC/tree/6733128a3d8a523b1418b06bca3cdf61c8b0987f/low_latency">固定版 SONIC 权重</a></p>
+        <div class="files">
+          <a href="downloads/g1-contact-reproduction.zip" download>复现代码与配置 <span>ZIP</span></a>
+          <a href="downloads/data-guide.md">数据字典与复跑说明 <span>Markdown</span></a>
+          <a href="downloads/main-metrics.zip" download>弓步实验指标与诊断 <span>ZIP</span></a>
+          <a href="downloads/main-case-summary.csv" download>14 个弓步工况汇总 <span>CSV</span></a>
+          <a href="downloads/deep-metrics.json">六组深穿结果 <span>JSON</span></a>
+          <a href="downloads/root-cause-metrics.json">求解设置配对结果 <span>JSON</span></a>
+          <a href="downloads/contact-evidence.json">冲击时序与同状态干预 <span>JSON</span></a>
+          <a href="downloads/fixed-state-forces.npz" download>210 个接触复算快照 <span>NPZ</span></a>
+          <a href="downloads/fixed-state-inputs.npz" download>接触快照的状态与力矩输入 <span>NPZ</span></a>
+          <a href="downloads/deep-reference.npz" download>100 mm 与修正参考 <span>NPZ</span></a>
+          <a href="downloads/manifest.json">全部工况、文件与 SHA-256 <span>JSON</span></a>
+        </div>
+        <p>25 份记录覆盖 14 个弓步工况、6 个深穿执行工况和 5 次根因复跑。逐帧姿势播放使用对齐的显示时间，其余工况使用物理时间。每份下载保留关键时序通道的原生采样率，字段和精度见数据字典。复现流程可生成完整仿真日志，模型和权重从上游固定版本获取。</p>
+        <details>
+          <summary>逐个下载 25 份执行记录</summary>
+          <h3>弓步主实验及诊断</h3>
+          <div class="download-groups">
+            <a href="downloads/traces/main/baseline.npz" download>正常参考</a>
+            <a href="downloads/traces/main/mild.npz" download>轻度 5 mm</a>
+            <a href="downloads/traces/main/moderate.npz" download>中度 10 mm</a>
+            <a href="downloads/traces/main/severe.npz" download>重度 20 mm</a>
+            <a href="downloads/traces/main/corrected.npz" download>修正参考</a>
+            <a href="downloads/traces/main/root_only.npz" download>只下移正常参考 Root</a>
+            <a href="downloads/traces/main/raised_severe.npz" download>只上移重度参考 Root</a>
+            <a href="downloads/traces/main/initial_collision.npz" download>20 mm 初态穿地</a>
+            <a href="downloads/traces/main/mid_corrected.npz" download>中途修正</a>
+            <a href="downloads/traces/main/frozen_sonic.npz" download>冻结 SONIC 目标</a>
+            <a href="downloads/traces/main/baseline_dt_half.npz" download>半步长正常</a>
+            <a href="downloads/traces/main/severe_dt_half.npz" download>半步长重度</a>
+            <a href="downloads/traces/main/baseline_pd_80.npz" download>0.8 倍 PD 正常</a>
+            <a href="downloads/traces/main/severe_pd_80.npz" download>0.8 倍 PD 重度</a>
+          </div>
+          <h3>100 mm 深穿</h3>
+          <div class="download-groups">
+            <a href="downloads/traces/deep/pose_playback.npz" download>A · 逐帧姿势播放</a>
+            <a href="downloads/traces/deep/free_after_reset.npz" download>B · 一次重置后自由步进</a>
+            <a href="downloads/traces/deep/overwrite_then_step.npz" download>C · 每帧写回再步进</a>
+            <a href="downloads/traces/deep/sonic_clear_reset.npz" download>D1 · 合法初态跟踪坏参考</a>
+            <a href="downloads/traces/deep/sonic_deep_reset.npz" download>D2 · 深穿初态跟踪坏参考</a>
+            <a href="downloads/traces/deep/sonic_repaired_control.npz" download>D3 · 合法初态跟踪修正参考</a>
+          </div>
+          <h3>求解设置复跑</h3>
+          <div class="download-groups">
+            <a href="downloads/traces/root-cause/severe_1ms_5_repeat.npz" download>1 ms／5 次重度复跑</a>
+            <a href="downloads/traces/root-cause/baseline_1ms_30.npz" download>1 ms／30 次正常</a>
+            <a href="downloads/traces/root-cause/severe_1ms_30.npz" download>1 ms／30 次重度</a>
+            <a href="downloads/traces/root-cause/baseline_halfms_30.npz" download>0.5 ms／30 次正常</a>
+            <a href="downloads/traces/root-cause/severe_halfms_30.npz" download>0.5 ms／30 次重度</a>
+          </div>
+        </details>
+      </section>
+      <footer class="article-end"><a href="../#experiments">返回实验目录</a> <a href="#main">回到开头</a></footer>
+    </article>
+  </main>
+</body>
+</html>

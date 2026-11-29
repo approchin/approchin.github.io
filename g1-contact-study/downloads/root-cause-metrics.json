@@ -1,0 +1,438 @@
+{
+  "windows_s": {
+    "hold": [
+      3.55,
+      7.75
+    ],
+    "hold_early": [
+      3.55,
+      5.65
+    ],
+    "hold_late": [
+      5.65,
+      7.75
+    ]
+  },
+  "source_repeat_max_abs_delta": {
+    "normal_force": 0.0,
+    "distance": 0.0,
+    "tau": 0.0,
+    "root_height": 0.0
+  },
+  "repeat_metrics": {
+    "standing_hold_samples": 4200,
+    "fall_time_s": null,
+    "min_gap_mm": [
+      -0.548525449855155,
+      -0.8552199666873155
+    ],
+    "mean_force_N": [
+      140.75419291350738,
+      190.82532416900222
+    ],
+    "peak_force_N": [
+      244.75484213450886,
+      586.4965832010973
+    ],
+    "both_feet_loaded_fraction": 0.925952380952381,
+    "debounced_contact_switches_LR": [
+      4,
+      4
+    ],
+    "hold_force_4_40_Hz_RMS_N": [
+      14.557069074638935,
+      32.17191866518545
+    ],
+    "hold_force_peak_4_40_Hz": [
+      4.047619047619072,
+      5.47619047619051
+    ],
+    "hold_residual_p95": 1.861621967691385e-13
+  },
+  "matrix": [
+    {
+      "physics_step_ms": 1.0,
+      "iteration_cap": 5,
+      "line_search_cap": 8,
+      "baseline_case": "baseline",
+      "severe_case": "severe",
+      "baseline": {
+        "standing_hold_samples": 4200,
+        "fall_time_s": null,
+        "min_gap_mm": [
+          -0.45644595340532396,
+          -0.4351850547728905
+        ],
+        "mean_force_N": [
+          151.19040197515304,
+          179.7790438558904
+        ],
+        "peak_force_N": [
+          170.05220043878447,
+          184.73264174662395
+        ],
+        "both_feet_loaded_fraction": 1.0,
+        "debounced_contact_switches_LR": [
+          0,
+          0
+        ],
+        "hold_force_4_40_Hz_RMS_N": [
+          1.068793827889861,
+          0.8057479697614922
+        ],
+        "hold_force_peak_4_40_Hz": [
+          7.380952380952426,
+          7.380952380952426
+        ],
+        "hold_residual_p95": 1.1368683772161603e-13
+      },
+      "severe": {
+        "standing_hold_samples": 4200,
+        "fall_time_s": null,
+        "min_gap_mm": [
+          -0.548525449855155,
+          -0.8552199666873155
+        ],
+        "mean_force_N": [
+          140.75419291350738,
+          190.82532416900222
+        ],
+        "peak_force_N": [
+          244.75484213450886,
+          586.4965832010973
+        ],
+        "both_feet_loaded_fraction": 0.925952380952381,
+        "debounced_contact_switches_LR": [
+          4,
+          4
+        ],
+        "hold_force_4_40_Hz_RMS_N": [
+          14.557069074638935,
+          32.17191866518545
+        ],
+        "hold_force_peak_4_40_Hz": [
+          4.047619047619072,
+          5.47619047619051
+        ],
+        "hold_residual_p95": 1.861621967691385e-13
+      },
+      "passes_by_foot": {
+        "left": false,
+        "right": true
+      },
+      "gate_status": "passes",
+      "right_gate_windows": {
+        "hold_early": {
+          "passes": true,
+          "checks": {
+            "force_rms_above_gate": true,
+            "torque_rms_above_gate": true,
+            "force_peak_power_share": true,
+            "force_peak_prominence": true
+          },
+          "force_RMS_N": 18.005457688862567,
+          "force_peak_Hz": 4.285714285714312
+        },
+        "hold_late": {
+          "passes": true,
+          "checks": {
+            "force_rms_above_gate": true,
+            "torque_rms_above_gate": true,
+            "force_peak_power_share": true,
+            "force_peak_prominence": true
+          },
+          "force_RMS_N": 12.134934955352705,
+          "force_peak_Hz": 4.285714285714312
+        }
+      }
+    },
+    {
+      "physics_step_ms": 0.5,
+      "iteration_cap": 5,
+      "line_search_cap": 8,
+      "baseline_case": "baseline_dt_half",
+      "severe_case": "severe_dt_half",
+      "baseline": {
+        "standing_hold_samples": 8400,
+        "fall_time_s": null,
+        "min_gap_mm": [
+          -0.27441244286915395,
+          -0.48594579829835777
+        ],
+        "mean_force_N": [
+          145.38739505322224,
+          185.61075406480703
+        ],
+        "peak_force_N": [
+          149.01985920467484,
+          190.35570011851954
+        ],
+        "both_feet_loaded_fraction": 1.0,
+        "debounced_contact_switches_LR": [
+          0,
+          0
+        ],
+        "hold_force_4_40_Hz_RMS_N": [
+          1.8239254334285278,
+          2.3540775710035278
+        ],
+        "hold_force_peak_4_40_Hz": [
+          6.904761904762665,
+          6.904761904762665
+        ],
+        "hold_residual_p95": 1.1368683772161603e-13
+      },
+      "severe": {
+        "standing_hold_samples": 8400,
+        "fall_time_s": null,
+        "min_gap_mm": [
+          -0.25341624755790915,
+          -0.496575030760834
+        ],
+        "mean_force_N": [
+          145.91491433712616,
+          185.0909487220513
+        ],
+        "peak_force_N": [
+          153.6976822847081,
+          192.3811873021996
+        ],
+        "both_feet_loaded_fraction": 1.0,
+        "debounced_contact_switches_LR": [
+          0,
+          0
+        ],
+        "hold_force_4_40_Hz_RMS_N": [
+          0.8790587263331495,
+          1.0011749445509932
+        ],
+        "hold_force_peak_4_40_Hz": [
+          8.095238095238987,
+          8.095238095238987
+        ],
+        "hold_residual_p95": 1.1368683772161603e-13
+      },
+      "passes_by_foot": {
+        "left": false,
+        "right": false
+      },
+      "gate_status": "below_gate",
+      "right_gate_windows": {
+        "hold_early": {
+          "passes": false,
+          "checks": {
+            "force_rms_above_gate": false,
+            "torque_rms_above_gate": false,
+            "force_peak_power_share": true,
+            "force_peak_prominence": true
+          },
+          "force_RMS_N": 1.4993933821998997,
+          "force_peak_Hz": 9.047619047620044
+        },
+        "hold_late": {
+          "passes": false,
+          "checks": {
+            "force_rms_above_gate": false,
+            "torque_rms_above_gate": false,
+            "force_peak_power_share": false,
+            "force_peak_prominence": true
+          },
+          "force_RMS_N": 0.6262007844077004,
+          "force_peak_Hz": 11.904761904763216
+        }
+      }
+    },
+    {
+      "physics_step_ms": 1.0,
+      "iteration_cap": 30,
+      "line_search_cap": 8,
+      "baseline_case": "baseline_1ms_30",
+      "severe_case": "severe_1ms_30",
+      "baseline": {
+        "standing_hold_samples": 4200,
+        "fall_time_s": null,
+        "min_gap_mm": [
+          -0.43745425793604803,
+          -0.44273675242833926
+        ],
+        "mean_force_N": [
+          149.14078122847295,
+          181.86448380724724
+        ],
+        "peak_force_N": [
+          235.34747629175104,
+          229.7684694851103
+        ],
+        "both_feet_loaded_fraction": 1.0,
+        "debounced_contact_switches_LR": [
+          0,
+          0
+        ],
+        "hold_force_4_40_Hz_RMS_N": [
+          1.7191906814161926,
+          1.9606085023082938
+        ],
+        "hold_force_peak_4_40_Hz": [
+          8.571428571428624,
+          5.23809523809527
+        ],
+        "hold_residual_p95": 1.1368683772161603e-13
+      },
+      "severe": {
+        "standing_hold_samples": 4200,
+        "fall_time_s": null,
+        "min_gap_mm": [
+          -0.556266099495779,
+          -0.8561421395365848
+        ],
+        "mean_force_N": [
+          142.2099597448424,
+          188.6403642782775
+        ],
+        "peak_force_N": [
+          248.5328555812166,
+          629.1654883278247
+        ],
+        "both_feet_loaded_fraction": 0.9585714285714285,
+        "debounced_contact_switches_LR": [
+          2,
+          2
+        ],
+        "hold_force_4_40_Hz_RMS_N": [
+          16.391237232198016,
+          38.455038064334
+        ],
+        "hold_force_peak_4_40_Hz": [
+          4.047619047619072,
+          5.23809523809527
+        ],
+        "hold_residual_p95": 1.1368683772161603e-13
+      },
+      "passes_by_foot": {
+        "left": false,
+        "right": false
+      },
+      "gate_status": "below_gate",
+      "right_gate_windows": {
+        "hold_early": {
+          "passes": false,
+          "checks": {
+            "force_rms_above_gate": false,
+            "torque_rms_above_gate": false,
+            "force_peak_power_share": true,
+            "force_peak_prominence": true
+          },
+          "force_RMS_N": 0.5181945375202881,
+          "force_peak_Hz": 5.714285714285749
+        },
+        "hold_late": {
+          "passes": false,
+          "checks": {
+            "force_rms_above_gate": false,
+            "torque_rms_above_gate": false,
+            "force_peak_power_share": true,
+            "force_peak_prominence": true
+          },
+          "force_RMS_N": 3.4490306741531307,
+          "force_peak_Hz": 4.285714285714312
+        }
+      }
+    },
+    {
+      "physics_step_ms": 0.5,
+      "iteration_cap": 30,
+      "line_search_cap": 8,
+      "baseline_case": "baseline_halfms_30",
+      "severe_case": "severe_halfms_30",
+      "baseline": {
+        "standing_hold_samples": 8400,
+        "fall_time_s": null,
+        "min_gap_mm": [
+          -0.2807510978135275,
+          -0.4801786151611229
+        ],
+        "mean_force_N": [
+          145.65278136395298,
+          185.34114888604847
+        ],
+        "peak_force_N": [
+          149.09153470540065,
+          190.07936653031686
+        ],
+        "both_feet_loaded_fraction": 1.0,
+        "debounced_contact_switches_LR": [
+          0,
+          0
+        ],
+        "hold_force_4_40_Hz_RMS_N": [
+          1.8562803186250694,
+          2.384250449034985
+        ],
+        "hold_force_peak_4_40_Hz": [
+          6.666666666667401,
+          6.666666666667401
+        ],
+        "hold_residual_p95": 1.1368683772161603e-13
+      },
+      "severe": {
+        "standing_hold_samples": 8400,
+        "fall_time_s": null,
+        "min_gap_mm": [
+          -0.24388498115674503,
+          -0.49667978329188955
+        ],
+        "mean_force_N": [
+          144.88929435032742,
+          186.1129033623422
+        ],
+        "peak_force_N": [
+          151.57296505303043,
+          191.30252740622186
+        ],
+        "both_feet_loaded_fraction": 1.0,
+        "debounced_contact_switches_LR": [
+          0,
+          0
+        ],
+        "hold_force_4_40_Hz_RMS_N": [
+          0.797381666529333,
+          0.4586374405649657
+        ],
+        "hold_force_peak_4_40_Hz": [
+          13.80952380952533,
+          9.523809523810572
+        ],
+        "hold_residual_p95": 1.1368683772161603e-13
+      },
+      "passes_by_foot": {
+        "left": false,
+        "right": false
+      },
+      "gate_status": "below_gate",
+      "right_gate_windows": {
+        "hold_early": {
+          "passes": false,
+          "checks": {
+            "force_rms_above_gate": false,
+            "torque_rms_above_gate": false,
+            "force_peak_power_share": true,
+            "force_peak_prominence": true
+          },
+          "force_RMS_N": 0.5844999284192904,
+          "force_peak_Hz": 4.285714285714757
+        },
+        "hold_late": {
+          "passes": false,
+          "checks": {
+            "force_rms_above_gate": false,
+            "torque_rms_above_gate": false,
+            "force_peak_power_share": true,
+            "force_peak_prominence": true
+          },
+          "force_RMS_N": 0.6217939581128551,
+          "force_peak_Hz": 13.80952380952533
+        }
+      }
+    }
+  ]
+}

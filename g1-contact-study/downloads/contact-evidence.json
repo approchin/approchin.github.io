@@ -1,0 +1,372 @@
+{
+  "100mm": {
+    "free": [
+      {
+        "time_s": 0.0,
+        "gap_mm": [
+          -100.00000000195092,
+          9.56699087632591
+        ],
+        "foot_normal_force_N": [
+          16332.194308751448,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.005,
+        "gap_mm": [
+          -86.47838406480128,
+          9.0513706449415
+        ],
+        "foot_normal_force_N": [
+          3119.496880163896,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.0085,
+        "gap_mm": [
+          -70.53199250708755,
+          8.530056195455163
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.01,
+        "gap_mm": [
+          -63.41831073569013,
+          8.322802507449577
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.02,
+        "gap_mm": [
+          -14.516684020948388,
+          7.277906659240475
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.023,
+        "gap_mm": [
+          0.5169077127791574,
+          7.0916813596196295
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "overwrite": [
+      {
+        "time_s": 0.0,
+        "gap_mm": [
+          -100.00000000195092,
+          9.56699087632591
+        ],
+        "foot_normal_force_N": [
+          16332.194308751445,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.0195,
+        "gap_mm": [
+          -17.00970451329,
+          7.315022621548491
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.02,
+        "gap_mm": [
+          -100.00000000195092,
+          9.56699087632591
+        ],
+        "foot_normal_force_N": [
+          16332.194308751445,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.025,
+        "gap_mm": [
+          -86.47838406480128,
+          9.0513706449415
+        ],
+        "foot_normal_force_N": [
+          3119.496880163894,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.0285,
+        "gap_mm": [
+          -70.53199250708755,
+          8.530056195455185
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.04,
+        "gap_mm": [
+          -100.00000000195092,
+          9.56699087632591
+        ],
+        "foot_normal_force_N": [
+          16332.194308751445,
+          0.0
+        ]
+      }
+    ],
+    "sonic": [
+      {
+        "time_s": 0.0,
+        "gap_mm": [
+          -100.00000000195092,
+          9.56699087632591
+        ],
+        "foot_normal_force_N": [
+          16283.723031092288,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.014,
+        "gap_mm": [
+          -46.351886026077636,
+          1.0699272007440377
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 0.02,
+        "gap_mm": [
+          -23.283553219814706,
+          -0.5519533735167982
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          393.3819241674978
+        ]
+      },
+      {
+        "time_s": 0.027,
+        "gap_mm": [
+          -0.2584604247237495,
+          -0.004009224965809133
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          329.9720139815753
+        ]
+      },
+      {
+        "time_s": 0.0275,
+        "gap_mm": [
+          1.2606906703387932,
+          0.0826857745731234
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "first_20_ms_free_vs_overwrite_max_N": 7.275957614183426e-12,
+    "all_40_overwrite_periods_equal": true,
+    "free_left_impulse_0_10_ms_Ns": 51.61073186501414
+  },
+  "20mm": {
+    "raw_contact_events": [
+      {
+        "time_s": 5.124,
+        "gap_mm": [
+          -0.5056455562748103,
+          -0.054854728603424135
+        ],
+        "foot_normal_force_N": [
+          220.91239703127712,
+          21.485260091930616
+        ],
+        "SONIC_update": false,
+        "solved_contact_count": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "time_s": 5.125,
+        "gap_mm": [
+          -0.5075963394965531,
+          0.04525308041403164
+        ],
+        "foot_normal_force_N": [
+          221.36421473900927,
+          0.0
+        ],
+        "SONIC_update": false,
+        "solved_contact_count": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 5.182,
+        "gap_mm": [
+          -0.5365926607285567,
+          0.24564609113615285
+        ],
+        "foot_normal_force_N": [
+          187.40307103161263,
+          0.0
+        ],
+        "SONIC_update": false,
+        "solved_contact_count": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 5.183,
+        "gap_mm": [
+          -0.5332341585266223,
+          -0.08012645402556348
+        ],
+        "foot_normal_force_N": [
+          187.11733013467574,
+          206.36907215971124
+        ],
+        "SONIC_update": false,
+        "solved_contact_count": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "time_s": 5.256,
+        "gap_mm": [
+          -0.16449615414214858,
+          -0.8247948233893643
+        ],
+        "foot_normal_force_N": [
+          36.73622709109968,
+          586.4965832010973
+        ],
+        "SONIC_update": false,
+        "solved_contact_count": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "time_s": 5.264,
+        "gap_mm": [
+          0.03265601938976784,
+          -0.8528546395567616
+        ],
+        "foot_normal_force_N": [
+          0.0,
+          514.7331661657174
+        ],
+        "SONIC_update": false,
+        "solved_contact_count": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "time_s": 7.4,
+        "gap_mm": [
+          -0.4941850263056148,
+          -0.015105182161027214
+        ],
+        "foot_normal_force_N": [
+          132.87082214018977,
+          194.35794648389907
+        ],
+        "SONIC_update": true,
+        "solved_contact_count": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "time_s": 7.401,
+        "gap_mm": [
+          -0.49072060175376686,
+          0.07380610691935449
+        ],
+        "foot_normal_force_N": [
+          131.65724182067692,
+          0.0
+        ],
+        "SONIC_update": false,
+        "solved_contact_count": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "time_s": 7.402,
+        "gap_mm": [
+          -0.48559231777075595,
+          -0.1591968857922836
+        ],
+        "foot_normal_force_N": [
+          131.44105373186167,
+          292.9794042912779
+        ],
+        "SONIC_update": false,
+        "solved_contact_count": [
+          1.0,
+          2.0
+        ]
+      }
+    ],
+    "same_state_torque_intervention": {
+      "5": {
+        "states": 210,
+        "line_search_limit": 8,
+        "mean_original_minus_repaired_force_N": [
+          -12.86628485325384,
+          9.377122787285789
+        ],
+        "right_increase_over_1N_count": 196,
+        "left_decrease_over_1N_count": 158,
+        "max_raw_force_disagreement_N": 1.5401724340335932e-10
+      },
+      "30": {
+        "states": 210,
+        "line_search_limit": 8,
+        "mean_original_minus_repaired_force_N": [
+          -12.857194742002536,
+          9.409671724068124
+        ],
+        "right_increase_over_1N_count": 196,
+        "left_decrease_over_1N_count": 157,
+        "max_raw_force_disagreement_N": 0.4413754169779054
+      }
+    }
+  }
+}

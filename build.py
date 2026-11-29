@@ -277,6 +277,7 @@ def build():
     build_navrl()
     shutil.copytree(ROOT / "streamtalk", DIST / "streamtalk", dirs_exist_ok=True)
     write_page(DIST / "streamtalk" / "index.html", {}, template="streamtalk/index.html", base="../")
+    shutil.copytree(ROOT / "g1-contact-study", DIST / "g1-contact-study", dirs_exist_ok=True)
     build_ardy()
     write_page(DIST / "essays" / "index.html", {}, template="essays.html", source="essays.md", base="../")
     shutil.copytree(ROOT / "wsp", DIST / "wsp", dirs_exist_ok=True)
