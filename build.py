@@ -1,5 +1,6 @@
 """Build the research catalogue and editable articles for GitHub Pages."""
 
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 import json
@@ -11,6 +12,8 @@ from ardy_note_editor import attach_editor, html_editor, markdown_editor
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
+EDITOR_REVISION = sha256(b''.join((ROOT / 'ardy-assets' / file).read_bytes()
+                                  for file in ('note-editor.css', 'note-editor.js'))).hexdigest()[:12]
 
 
 def render_markdown(content, table_label, base=""):
@@ -149,7 +152,7 @@ def write_page(path, fields, *, template="page.html", source=None, table_label="
         page, editor = html_editor(raw_template, template)
     page = re.sub(r"\{\{([A-Z_]+)\}\}", lambda marker: fields[marker[1]], page)
     panel = (ROOT / 'site-editor-panel.html').read_text(encoding='utf-8')
-    page = attach_editor(page, editor, base, panel)
+    page = attach_editor(page, editor, base, panel, EDITOR_REVISION)
     path.parent.mkdir(exist_ok=True, parents=True)
     path.write_text(page, encoding="utf-8")
     print(f"Built {path.relative_to(ROOT)}")

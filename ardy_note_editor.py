@@ -131,7 +131,7 @@ def html_editor(raw, path):
     return mark_text(source, marks), editor_data(raw, path, parts, html_parts, 'html')
 
 
-def attach_editor(page, data, base, panel):
+def attach_editor(page, data, base, panel, revision):
     source_url = 'https://github.com/approchin/approchin.github.io/edit/main/' + quote(data['path'])
     control = (
         '<span class="site-edit-entry">'
@@ -145,8 +145,8 @@ def attach_editor(page, data, base, panel):
               "object-src 'none'; base-uri 'none'; form-action 'none'")
     head = (
         f'  <meta http-equiv="Content-Security-Policy" content="{policy}">\n'
-        f'  <link rel="stylesheet" href="{base}assets/ardy/note-editor.css">\n'
-        f'  <script defer src="{base}assets/ardy/note-editor.js"></script>\n'
+        f'  <link rel="stylesheet" href="{base}assets/ardy/note-editor.css?v={revision}">\n'
+        f'  <script defer src="{base}assets/ardy/note-editor.js?v={revision}"></script>\n'
     )
     payload = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     panel = panel.replace('{{SOURCE_URL}}', escape(source_url, quote=True))
