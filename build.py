@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 from html import escape
+import csv
 from pathlib import Path
 import json
 import re
@@ -181,6 +182,32 @@ def build_ardy():
                source="ardy-notes.md", table_label="ARDY 动作特征与模型输入", base="../../")
 
 
+def build_lingbot_wsp():
+    destination = DIST / "lingbot-wsp"
+    source = ROOT / "experiments" / "lingbot-wsp"
+    shutil.copytree(ROOT / "lingbot-wsp", destination, dirs_exist_ok=True)
+    shutil.copytree(source / "figures" / "output", destination / "figures", dirs_exist_ok=True)
+    data = destination / "data"
+    data.mkdir(exist_ok=True)
+    evidence = source / "evidence"
+    shutil.copyfile(evidence / "bell" / "independent_aggregate.json", data / "bell-independent.json")
+    shutil.copyfile(evidence / "bell" / "pairing_audit.json", data / "bell-pairing-audit.json")
+    atlas = evidence / "atlas" / "task_summary.csv"
+    shutil.copyfile(atlas, data / "atlas-tasks.csv")
+    with atlas.open(encoding="utf-8-sig", newline="") as handle:
+        rows = [
+            {
+                "task": row["task"],
+                "episodes": int(row["episodes"]),
+                "successes": int(row["successes"]),
+                "failures": int(row["failures"]),
+                "success_rate": float(row["success_rate"]),
+            }
+            for row in csv.DictReader(handle)
+        ]
+    (data / "atlas-tasks.json").write_text(json.dumps(rows, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def build_catalog():
     projects = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
     rows = {"notes": [], "experiments": [], "essays": []}
@@ -224,6 +251,7 @@ def build():
     build_ardy()
     write_page(DIST / "essays" / "index.html", {}, template="essays.html", source="essays.md", base="../")
     shutil.copytree(ROOT / "wsp", DIST / "wsp", dirs_exist_ok=True)
+    build_lingbot_wsp()
     build_catalog()
     (DIST / ".nojekyll").touch()
 

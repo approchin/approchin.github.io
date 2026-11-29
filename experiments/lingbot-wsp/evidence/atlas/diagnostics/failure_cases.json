@@ -1,0 +1,3542 @@
+{
+  "schema": "wsp-observed-original-failure-atlas-v1",
+  "original_model": "Official LingBot-VLA RoboTwin post-train checkpoint",
+  "scope": "Original randomized Atlas at the recorded checkpoint. Wilson intervals describe the currently recorded cases per task.",
+  "interpretation": "Physical observations use action ends, with mug geometry sampled at first full opening. The official scorer can observe intermediate simulation states. Pattern shares use each task's official failures as denominator. The observed conditions support diagnosis of behavior and hypothesis selection.",
+  "committed_manifest_sha256": "a0b368225f5b7480eaee99df6632516ff81fad98c1cda906df9509432e0ac8b0",
+  "source_sha256": {
+    "recovery_index": "cb443e4f762301f1059d483ec9a2bef9874b84a909c1decfd1ee387cca0276fe",
+    "statistics": "523a0f9419e468517c18bcb721cb337d542b242340ae5c02fc4d9e5af818c674",
+    "physical_diagnostics": "b586cb6e8ef1388712985b9a822e7d0811749fc244d4d79cdd21533cf063c14f",
+    "mug_release_phases": "ec7b81133020e9cea03847143baed889f3a04e4a7af400a060c07c262a53d5bc"
+  },
+  "official_episodes": 1050,
+  "official_successes": 893,
+  "official_failures": 157,
+  "observed_tasks": 50,
+  "original_recorded_unclassified_behavior": 116,
+  "physical_observations_by_sample_window": {
+    "all_action_ends": 142,
+    "first_sampled_full_open": 15
+  },
+  "failure_cases": [
+    {
+      "trial_id": "adjust_bottle/011",
+      "task": "adjust_bottle",
+      "seed": 3200020,
+      "pattern": "bottle_height_and_target_side_never_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_height_action": null,
+        "first_side_action": null,
+        "required_z_mm": 900.0,
+        "peak_z_mm": 752.24,
+        "best_action": 0,
+        "best_margin_mm": -178.33
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "episode_member": "runs/adjust_bottle/adjust_bottle/rollouts/011_seed3200020_7ee8b1f3aa8b/episode.json",
+      "official_episode_sha256": "78c4f709e849d293c12dc96c24f24cb32acb6d9edcf214b6d41f2b48ece7f3bb",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_object_below_required_height",
+      "archived_atlas_sha256": "a17460fc765b3a1f140426529437cb109fcd3137187b3f8adf2a4c8593a058a1",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "beat_block_hammer/000",
+      "task": "beat_block_hammer",
+      "seed": 3200000,
+      "pattern": "off_target_hammer_block_contact",
+      "source_pattern": "off_target_hammer_block_contact",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_01.tgz",
+      "episode_member": "runs/beat_block_hammer/beat_block_hammer/rollouts/000_seed3200000_147345144643/episode.json",
+      "official_episode_sha256": "47acf65dfeae7f86d6e1501bc83f390be617babebd190d29351fc90fafc36474",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "8ce9e0e807b5aaafbd96b717b8331d198f98ae7bdc13824a903ed8557e9f62e8",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "beat_block_hammer/001",
+      "task": "beat_block_hammer",
+      "seed": 3200001,
+      "pattern": "no_xy_alignment_or_hammer_block_contact",
+      "source_pattern": "no_xy_alignment_or_hammer_block_contact",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_01.tgz",
+      "episode_member": "runs/beat_block_hammer/beat_block_hammer/rollouts/001_seed3200001_147345144643/episode.json",
+      "official_episode_sha256": "175331c959110286a44ea4335afbe59e092a73d4f9806ce9b8d13595c9add0a6",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "89d87a122a88fa16230cde263a2c1a9e9d043a2bccd9b35265238233c92f0cd3",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "beat_block_hammer/007",
+      "task": "beat_block_hammer",
+      "seed": 3200007,
+      "pattern": "off_target_hammer_block_contact",
+      "source_pattern": "off_target_hammer_block_contact",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/beat_block_hammer/beat_block_hammer/rollouts/007_seed3200007_ac06224f4d36/episode.json",
+      "official_episode_sha256": "dd159b54b7f1ed214700ecdec62f8addac572a3eb278aaacdc4122cbe3644744",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "634485f0f5e73b3578ad8787360a36ff8aa2de460d1c8fec9efb2234704b74ba",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "beat_block_hammer/008",
+      "task": "beat_block_hammer",
+      "seed": 3200010,
+      "pattern": "off_target_hammer_block_contact",
+      "source_pattern": "off_target_hammer_block_contact",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "episode_member": "runs/beat_block_hammer/beat_block_hammer/rollouts/008_seed3200010_e7f6297e0274/episode.json",
+      "official_episode_sha256": "44ddcb186373729fdd2a8b01bb72107cf5d393d84842b9ba7eb9fabc25e7b987",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "5114de7d7cd5ffaca4f5461313fb593a9d6857da67735b4aa434e04f57e6cf4e",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "beat_block_hammer/009",
+      "task": "beat_block_hammer",
+      "seed": 3200011,
+      "pattern": "off_target_hammer_block_contact",
+      "source_pattern": "off_target_hammer_block_contact",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "episode_member": "runs/beat_block_hammer/beat_block_hammer/rollouts/009_seed3200011_e7f6297e0274/episode.json",
+      "official_episode_sha256": "5be04878b7e8bd4f77bb8e6f738d7f01a72572d5ed96f6fcbe6191e64ccd92a8",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "de41962469f28766ecd2860d533ee41256eb6e8810a36ba3fef89a29992a9c21",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "beat_block_hammer/019",
+      "task": "beat_block_hammer",
+      "seed": 3200025,
+      "pattern": "off_target_hammer_block_contact",
+      "source_pattern": "off_target_hammer_block_contact",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T112633Z.tgz",
+      "episode_member": "runs/beat_block_hammer/beat_block_hammer/rollouts/019_seed3200025_7d0fd259e360/episode.json",
+      "official_episode_sha256": "50f31d272d90e028fdb39efc77bd184103008677a340f50e9f26de9e1752dd61",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "2d4b1eb24c234f209c7233d3b305d70169fc9e6550aa487adedec7cae5b6d740",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "beat_block_hammer/022",
+      "task": "beat_block_hammer",
+      "seed": 3200028,
+      "pattern": "off_target_hammer_block_contact",
+      "source_pattern": "off_target_hammer_block_contact",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T112633Z.tgz",
+      "episode_member": "runs/beat_block_hammer/beat_block_hammer/rollouts/022_seed3200028_7d0fd259e360/episode.json",
+      "official_episode_sha256": "eccca6753a128666679481374444afe5ceb3f24dc2ade314a0532dadc1d8554c",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "b6567b6ecaf02dbd3db392b53ff5fa7cec45cfb942f84844f1180bc4a4caa9fd",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_rgb/000",
+      "task": "blocks_ranking_rgb",
+      "seed": 3200000,
+      "pattern": "correct_block_x_order_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": null,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 639,
+          "offset_mm": [
+            96.03,
+            -8.05,
+            -42.7,
+            -0.22
+          ],
+          "margin_mm": -42.7
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_01.tgz",
+      "episode_member": "runs/blocks_ranking_rgb/blocks_ranking_rgb/rollouts/000_seed3200000_b54a0fbd0c77/episode.json",
+      "official_episode_sha256": "af82e8ba45c309978cadd6e64ddce0147bcab80ec06019ad7869f79c402c3e82",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "91c206936a8f5639cbcd4341af29204cba5672fffa69c82b7fa1042b9ee47816",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_rgb/020",
+      "task": "blocks_ranking_rgb",
+      "seed": 3200022,
+      "pattern": "correct_block_x_order_sampled_without_joint_spacing",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": 1135,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 1146,
+          "offset_mm": [
+            82.9,
+            16.04,
+            200.48,
+            99.86
+          ],
+          "margin_mm": -70.48
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T120821Z.tgz",
+      "episode_member": "runs/blocks_ranking_rgb/blocks_ranking_rgb/rollouts/020_seed3200022_0663a9cda1b2/episode.json",
+      "official_episode_sha256": "4a34466112515cc1308352d0120c18cdd54a05d13fc2766028fbf5aca8fdb53d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "c3264a808de72fa0e9d2c6c3f66803cfd7e357df6ebe45019bcf0a9de661ad63",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_rgb/023",
+      "task": "blocks_ranking_rgb",
+      "seed": 3200026,
+      "pattern": "correct_block_x_order_sampled_without_joint_spacing",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": 259,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 262,
+          "offset_mm": [
+            187.96,
+            72.16,
+            72.55,
+            96.16
+          ],
+          "margin_mm": -66.16
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T120821Z.tgz",
+      "episode_member": "runs/blocks_ranking_rgb/blocks_ranking_rgb/rollouts/023_seed3200026_0663a9cda1b2/episode.json",
+      "official_episode_sha256": "eb717fb02fb0e4dc511113eac5fac07434a4f91e76c854f6682c682c56af1750",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "ca440743d8bc403b92cacede9df466218d1a3de68415a354d6d30be6c4cb38b1",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_size/000",
+      "task": "blocks_ranking_size",
+      "seed": 3200000,
+      "pattern": "correct_block_x_order_sampled_without_joint_spacing",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": 0,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 1194,
+          "offset_mm": [
+            -33.73,
+            54.93,
+            128.42,
+            -54.74
+          ],
+          "margin_mm": -33.73
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_01.tgz",
+      "episode_member": "runs/blocks_ranking_size/blocks_ranking_size/rollouts/000_seed3200000_39b3e6fb43a9/episode.json",
+      "official_episode_sha256": "3c5b39a91ad7e96cf57f26e65ef537a81df5a297263978ebd9a24befc874d015",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "23d9d9a44bdd6125dbe779cc441d2c0b2380f9bbb2143319fbce044ef15d1d01",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_size/003",
+      "task": "blocks_ranking_size",
+      "seed": 3200003,
+      "pattern": "correct_block_x_order_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": null,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 198,
+          "offset_mm": [
+            -166.44,
+            32.51,
+            -32.8,
+            -200.53
+          ],
+          "margin_mm": -170.53
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_01.tgz",
+      "episode_member": "runs/blocks_ranking_size/blocks_ranking_size/rollouts/003_seed3200003_39b3e6fb43a9/episode.json",
+      "official_episode_sha256": "8503af87fb2b6ac08a431b9ebb81bea20bbd6f768e477be111930194283dd812",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "4dea8e0c02e9f4054d5b78decdbed93d79cbf318df0226664cd5a15653835df9",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_size/008",
+      "task": "blocks_ranking_size",
+      "seed": 3200008,
+      "pattern": "correct_block_x_order_sampled_without_joint_spacing",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": 514,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 545,
+          "offset_mm": [
+            116.06,
+            -30.91,
+            65.47,
+            16.4
+          ],
+          "margin_mm": -0.91
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T234838Z.tgz",
+      "episode_member": "runs/blocks_ranking_size/blocks_ranking_size/rollouts/008_seed3200008_66d33734ca0d/episode.json",
+      "official_episode_sha256": "3dd3bcfcf500c2bbfc3077d8a793d67b15f9a650b0b21bb7bd4aee9dcc3f360f",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "1f6e8bd1fc960bcc6dc5cea3f6217740d9de0ecf4ad4036492f2ec19e135f0f4",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_size/013",
+      "task": "blocks_ranking_size",
+      "seed": 3200014,
+      "pattern": "correct_block_x_order_sampled_without_joint_spacing",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": 0,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 1019,
+          "offset_mm": [
+            46.82,
+            128.52,
+            27.0,
+            -165.86
+          ],
+          "margin_mm": -135.86
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T234838Z.tgz",
+      "episode_member": "runs/blocks_ranking_size/blocks_ranking_size/rollouts/013_seed3200014_66d33734ca0d/episode.json",
+      "official_episode_sha256": "ed439162cc36991f6c107622098cfacc1085145e75bc073963376a3e7124cbc2",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "2194636eb1af7f4ecdf707774b470d0de79ca6367e0a49b586e0f021b716a7f5",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_size/016",
+      "task": "blocks_ranking_size",
+      "seed": 3200017,
+      "pattern": "correct_block_x_order_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": null,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 178,
+          "offset_mm": [
+            -280.98,
+            60.27,
+            99.63,
+            -204.68
+          ],
+          "margin_mm": -280.98
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T062800Z.tgz",
+      "episode_member": "runs/blocks_ranking_size/blocks_ranking_size/rollouts/016_seed3200017_9604928a251b/episode.json",
+      "official_episode_sha256": "2b57aa07160b306884cbbb55b42fc59c26488206cd81ba1801eb1306e2248b5b",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "ab101acc1bf8f0533fec1d60ec6b8fa5a640bbb618b245c696ac214323a56c06",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_size/019",
+      "task": "blocks_ranking_size",
+      "seed": 3200021,
+      "pattern": "correct_block_x_order_sampled_without_joint_spacing",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": 0,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 197,
+          "offset_mm": [
+            264.34,
+            27.83,
+            28.32,
+            -162.89
+          ],
+          "margin_mm": -134.34
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T062800Z.tgz",
+      "episode_member": "runs/blocks_ranking_size/blocks_ranking_size/rollouts/019_seed3200021_9604928a251b/episode.json",
+      "official_episode_sha256": "46dc5b2ede536a9e8a37c89c4bf0551260cf7a49e23970a543ad51db6bdb6779",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "7fa500563a51b33ed6abe6c251d29f40ef03c96e3dc9414acaedfc3e57a92418",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_size/021",
+      "task": "blocks_ranking_size",
+      "seed": 3200023,
+      "pattern": "correct_block_x_order_sampled_without_joint_spacing",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": 0,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 674,
+          "offset_mm": [
+            -66.68,
+            82.1,
+            149.47,
+            -84.87
+          ],
+          "margin_mm": -66.68
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T125742Z.tgz",
+      "episode_member": "runs/blocks_ranking_size/blocks_ranking_size/rollouts/021_seed3200023_0c635d41c26b/episode.json",
+      "official_episode_sha256": "3b30f0214242e11238f3c9c54c65e5a83a158061e953aa5727444875d00bd0d8",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "5806da6bfd096c1cd28d51a4fbc17350ae9bde2dbef6068451a14a2f479f03dc",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "blocks_ranking_size/023",
+      "task": "blocks_ranking_size",
+      "seed": 3200025,
+      "pattern": "correct_block_x_order_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "first_correct_x_order": null,
+        "required_adjacent_xy_mm": "0 < dx < 130 and abs(dy) < 30",
+        "best_order_and_spacing": {
+          "action": 413,
+          "offset_mm": [
+            -113.43,
+            11.86,
+            183.47,
+            -4.88
+          ],
+          "margin_mm": -113.43
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T125742Z.tgz",
+      "episode_member": "runs/blocks_ranking_size/blocks_ranking_size/rollouts/023_seed3200025_0c635d41c26b/episode.json",
+      "official_episode_sha256": "f407a3b808d77bcd4a8014556d231a78edc81c81194bcbb578d2c037b6ea8b16",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "fd3439990ca18d68c0838d05ec9fe2fab9ba6d923d1a36ef7865332db626ef65",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/001",
+      "task": "click_alarmclock",
+      "seed": 3200001,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/001_seed3200001_0ad090544a80/episode.json",
+      "official_episode_sha256": "984d598bb133a7bb7b3e98be8c5e69c9c8e0ce8bd684217de7252d4eafbd2780",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "e27fc61d81fc327cf62b42eb1135d7f18bac837f3ef98c2aa153420751b8ba4d",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/002",
+      "task": "click_alarmclock",
+      "seed": 3200003,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/002_seed3200003_0ad090544a80/episode.json",
+      "official_episode_sha256": "2f035e0fca086073f31f66fd5430af1d6e6aef045a7287944b188dcb51fa0a9c",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "d2134e021db62afbd48b15d52ec7d602d11f4d8d5c7b74215d1a2b83aa358fdd",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/003",
+      "task": "click_alarmclock",
+      "seed": 3200004,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/003_seed3200004_0ad090544a80/episode.json",
+      "official_episode_sha256": "538e27b4f6ed15d9a027a386097b9e5ac0efa27036179912e73952d1cd787b2e",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "f0d838fdb774633683f24c341f7de6d24225f7069b02d064bd3175a25f20c73e",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/004",
+      "task": "click_alarmclock",
+      "seed": 3200005,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/004_seed3200005_b9856e8bb3e5/episode.json",
+      "official_episode_sha256": "253bc4a4ded2993c1b209f464aff56868072521e71a8058d244d92971f772445",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "e0430a7a284936cb0afeade6d9aa6b49cafcc51f7057c41ace1a34ebce7f9486",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/007",
+      "task": "click_alarmclock",
+      "seed": 3200011,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T225715Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/007_seed3200011_d9b3b783bf5a/episode.json",
+      "official_episode_sha256": "e7f94f30b9521352c7a4de6ce73172ec94a1b4fbcfebf1d5b46c3c2c34d5a911",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "c1ff351fbf161ba42e043276545a5402842555279768ed1b13a0c6f7cbedff7c",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/008",
+      "task": "click_alarmclock",
+      "seed": 3200013,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T225715Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/008_seed3200013_d9b3b783bf5a/episode.json",
+      "official_episode_sha256": "e91f79cb9e451dd27e927313a10ed198dd5ef4ecb5b29c8c2f64ec4f0ae877ac",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "98d3d96d3dd0d6c78790e4c3002a7f64231c848e3d3757e18264a2d578765123",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/009",
+      "task": "click_alarmclock",
+      "seed": 3200014,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/009_seed3200014_d9b3b783bf5a/episode.json",
+      "official_episode_sha256": "d752d2c0519c11ccdff070d46f4056d5c47a252a4103cdd8b563b221fdf6951a",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "21ba75d470d9a5c369b652533fd43fd142fba3a8212ccd22a92edff62c84293b",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/011",
+      "task": "click_alarmclock",
+      "seed": 3200016,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/011_seed3200016_d9b3b783bf5a/episode.json",
+      "official_episode_sha256": "f2d7c84ba0bc7be29872af725945070bc880117c5f0fab9035f691bde3854853",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "b543e141fce30c3ef6db5adea4c4f1f92deaba90a5240dcd46805ab786cf023c",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/014",
+      "task": "click_alarmclock",
+      "seed": 3200019,
+      "pattern": "button_contact_without_required_close",
+      "source_pattern": "button_contact_without_required_close",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T033242Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/014_seed3200019_2daafb071d1c/episode.json",
+      "official_episode_sha256": "85089277b1c2cd17d9dcf6137911afe09126915e0a78f4f0f546a9d047258919",
+      "original_failure_stage": "press_actuation",
+      "original_failure_mode": "sampled_in_region_without_required_close_command",
+      "archived_atlas_sha256": "6734b3faa6a0bd70debd8c88d18b74f592f15dbd4d79d315aae6467fb878b7bc",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/015",
+      "task": "click_alarmclock",
+      "seed": 3200020,
+      "pattern": "all_sampled_contacts_outside_button",
+      "source_pattern": "all_sampled_contacts_outside_button",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T033242Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/015_seed3200020_2daafb071d1c/episode.json",
+      "official_episode_sha256": "73869206f357123aa8ce0e465ee39d6782c0ce9f6e27ad70740ab9bf356b84fa",
+      "original_failure_stage": "press_alignment",
+      "original_failure_mode": "sampled_contacts_outside_press_region",
+      "archived_atlas_sha256": "bd658b2646fde8fe8141a4338ee9159a8967b70ac351d819c201e3f39d9b5d33",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/017",
+      "task": "click_alarmclock",
+      "seed": 3200022,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/017_seed3200022_09fad6869d10/episode.json",
+      "official_episode_sha256": "7e8dbfd223537b72044ae8f90bad42abbd665502df344bc3df3b29f11005d765",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "e7d9922d962f36d94dafbedad0c3dd3d3e97d713584aea29c3d9ad9ebf6b3a59",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/018",
+      "task": "click_alarmclock",
+      "seed": 3200023,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/018_seed3200023_09fad6869d10/episode.json",
+      "official_episode_sha256": "2930334740c8bb3c6490d297c270be107d58a47c99db1aaa0a15b181a461bbb3",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "fe79fdac38d2990181ba99d5eb200de73ddba0d32c517d885af5cd8beb15db73",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_alarmclock/019",
+      "task": "click_alarmclock",
+      "seed": 3200025,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "episode_member": "runs/click_alarmclock/click_alarmclock/rollouts/019_seed3200025_09fad6869d10/episode.json",
+      "official_episode_sha256": "c4525b239ac3daf9351628f6d93110ede136f3a7ca1e18d750eabcc7db732b9f",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "78e324cb3abe5d2d23ce1256f0dde172bd9b0b210d2075daa545ba537430bb9b",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_bell/006",
+      "task": "click_bell",
+      "seed": 3200007,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T225715Z.tgz",
+      "episode_member": "runs/click_bell/click_bell/rollouts/006_seed3200007_fc30423fd9de/episode.json",
+      "official_episode_sha256": "682af0b901b954f88361847ecda4835cfa858c5a0200c20d7fa7b4426d096df8",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "537949d5ca8b48a3ab587e2e9370cdfed4b987a82ee67e23502f345bf74c9468",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_bell/015",
+      "task": "click_bell",
+      "seed": 3200016,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T033242Z.tgz",
+      "episode_member": "runs/click_bell/click_bell/rollouts/015_seed3200016_a1b44ee74801/episode.json",
+      "official_episode_sha256": "2b9abe37207590d8645d72ae9d87557e8356ead1f8cf2992207c733d76ce9dc3",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "b0720546664eba8b978c932b65da384906a54ce34c72be23a694038d7a9b8107",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "click_bell/020",
+      "task": "click_bell",
+      "seed": 3200021,
+      "pattern": "no_sampled_finger_contact_with_device",
+      "source_pattern": "no_sampled_finger_contact_with_device",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103853Z.tgz",
+      "episode_member": "runs/click_bell/click_bell/rollouts/020_seed3200021_7cb7ff28d503/episode.json",
+      "official_episode_sha256": "2decbf8adc96373e2372c6dcaba92a8a434bda209628575937aa2a06dc2e44af",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_press_object",
+      "archived_atlas_sha256": "dec8c0a7512ad23e07deaa40e56a78ac6aae85116a1ea60678c5689ea36f9d83",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "dump_bin_bigbin/006",
+      "task": "dump_bin_bigbin",
+      "seed": 3200020,
+      "pattern": "at_least_one_sphere_never_sampled_in_height_band",
+      "source_pattern": "at_least_one_sphere_never_sampled_in_height_band",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/dump_bin_bigbin/dump_bin_bigbin/rollouts/006_seed3200020_0087da92c54d/episode.json",
+      "official_episode_sha256": "f67df8edb4c7565129114a84fa898093eb43d2c94a075d674b9bedd386e74cf3",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "0bec90d93f07485756ab6a9a477e68a2edc41b7ebb5c0b20c823bba4737fa1d2",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "handover_block/005",
+      "task": "handover_block",
+      "seed": 3200011,
+      "pattern": "placement_xy_window_never_sampled",
+      "source_pattern": "placement_xy_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/handover_block/handover_block/rollouts/005_seed3200011_c0cbe1fd2844/episode.json",
+      "official_episode_sha256": "74a341fbda4ab8a4f38be90dc19bce1976d954a4af050be884b4f9a6b5320c85",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "5a560eb1a004054847ea504b6bd75108c1ff42a45f297f0f6a8777fb7d6aaab4",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "handover_block/006",
+      "task": "handover_block",
+      "seed": 3200012,
+      "pattern": "placement_xy_window_never_sampled",
+      "source_pattern": "placement_xy_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/handover_block/handover_block/rollouts/006_seed3200012_c0cbe1fd2844/episode.json",
+      "official_episode_sha256": "5adc126ffb1c35ec797e0004c5e90b4eaf7546105c1e07c89466e11ada9f8364",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "5be16f9927623ab9a5943928c6711c1cf8a86370cb7d5d54efcf41ffda343bb1",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "handover_block/023",
+      "task": "handover_block",
+      "seed": 3200034,
+      "pattern": "placement_xy_window_never_sampled",
+      "source_pattern": "placement_xy_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T125742Z.tgz",
+      "episode_member": "runs/handover_block/handover_block/rollouts/023_seed3200034_63a161c5bba6/episode.json",
+      "official_episode_sha256": "fdcdb4c46c659432d77f087526ced4081ef876a4cecbf6723a42dd6c2f31662f",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "15085885cd9438c390658511bd3d8b565a8f599d2ce2886662dbb4dd367e8960",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "handover_mic/004",
+      "task": "handover_mic",
+      "seed": 3200004,
+      "pattern": "donor_open_not_sampled_during_geometry_and_contact",
+      "source_pattern": "donor_open_not_sampled_during_geometry_and_contact",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/handover_mic/handover_mic/rollouts/004_seed3200004_92d50a37007c/episode.json",
+      "official_episode_sha256": "9ec228e37597bea26646dbde89fd6c298819ed3743cb27a96fb9b92c376cd31f",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "13f0a15fd7e2f554e1e8ad08c5d9289d1a03264e473ee232fd2ee0a50c89d2aa",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "handover_mic/018",
+      "task": "handover_mic",
+      "seed": 3200026,
+      "pattern": "receiver_side_and_height_not_sampled_together",
+      "source_pattern": "receiver_side_and_height_not_sampled_together",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T065504Z.tgz",
+      "episode_member": "runs/handover_mic/handover_mic/rollouts/018_seed3200026_635bbf78bb0f/episode.json",
+      "official_episode_sha256": "772c2448e6d99efba5ea53c1804e58cc94f04726b9afc5806481e8ddc3e8c5f7",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "5f8613f89cf00c4cc6179d3280eecd64058adea80175f0af9079dba67ee88dd8",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "hanging_mug/000",
+      "task": "hanging_mug",
+      "seed": 3200003,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 306,
+        "mug_xy_offset_mm": [
+          -82.013,
+          44.4628
+        ],
+        "mug_function_z_mm": 798.6707,
+        "margins_x_y_z_mm": [
+          -62.013,
+          -24.4628,
+          -61.3293
+        ],
+        "right_gripper_command": 0.8514,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": true,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/000_seed3200003_508aff1a9b33/episode.json",
+      "official_episode_sha256": "c53b80c0aba4c81f856bc4fb124a2d8997ee3c49508cf491211b6bd8090f184a",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "c3f4adb9def567df8d052d9a60e612fe3e0198fcfee0bed160aecd83c0e4ff7c",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/001",
+      "task": "hanging_mug",
+      "seed": 3200005,
+      "pattern": "mug_first_full_open_outside_x",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 311,
+        "mug_xy_offset_mm": [
+          -135.7472,
+          -15.5404
+        ],
+        "mug_function_z_mm": 869.0971,
+        "margins_x_y_z_mm": [
+          -115.7472,
+          4.4596,
+          9.0971
+        ],
+        "right_gripper_command": 0.8397,
+        "failed_components": [
+          "x"
+        ],
+        "right_finger_touch": true,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/001_seed3200005_508aff1a9b33/episode.json",
+      "official_episode_sha256": "9704a9d3bd561a3bd9b3d9722612ba9e2fe259611d0e4c420378dc358531a971",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "2ad67c985c2e45128a30f3b93494ec9f37c5a066dc069041fd55bf8fdcda7495",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/003",
+      "task": "hanging_mug",
+      "seed": 3200011,
+      "pattern": "mug_first_full_open_outside_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 306,
+        "mug_xy_offset_mm": [
+          -8.6227,
+          10.5599
+        ],
+        "mug_function_z_mm": 820.8028,
+        "margins_x_y_z_mm": [
+          11.3773,
+          9.4401,
+          -39.1972
+        ],
+        "right_gripper_command": 0.8748,
+        "failed_components": [
+          "z"
+        ],
+        "right_finger_touch": true,
+        "right_multifinger_hold": false,
+        "rack_touch": true,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/003_seed3200011_508aff1a9b33/episode.json",
+      "official_episode_sha256": "76dca6c7e489c3250f6aadc4e1a4d545e22a914c3ecdfa337cc54003432ed3a3",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "1ec4c7e5029dc1921a95c03156dafcf888da20e86a0a5f3db1f38ae2178004f4",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/005",
+      "task": "hanging_mug",
+      "seed": 3200016,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 308,
+        "mug_xy_offset_mm": [
+          -145.8322,
+          49.1702
+        ],
+        "mug_function_z_mm": 768.8473,
+        "margins_x_y_z_mm": [
+          -125.8322,
+          -29.1702,
+          -91.1527
+        ],
+        "right_gripper_command": 0.8631,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/005_seed3200016_ebacbc472709/episode.json",
+      "official_episode_sha256": "29828bc0389bcc2927d3ee013eb90bc1bf98cb16630c7cd30816c1c7aaeb0dd6",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "bb95fdc9fe603c9e6f2327d09488eb428d98ccfdb3362efd0e1033a3fe7642e3",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/006",
+      "task": "hanging_mug",
+      "seed": 3200019,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_only_when_other_condition_absent",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 304,
+        "mug_xy_offset_mm": [
+          -164.0539,
+          74.5912
+        ],
+        "mug_function_z_mm": 772.8417,
+        "margins_x_y_z_mm": [
+          -144.0539,
+          -54.5912,
+          -87.1583
+        ],
+        "right_gripper_command": 0.8377,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/006_seed3200019_ebacbc472709/episode.json",
+      "official_episode_sha256": "13adfdce0eb999ff85d264c314253cba435c23cf87bf946b947bdbde9a2df78f",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "60f4c52acf6ff9d5daab254a921f5a30017564813148bfba9a91a5a1a02bf9e3",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/007",
+      "task": "hanging_mug",
+      "seed": 3200021,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 312,
+        "mug_xy_offset_mm": [
+          -135.1677,
+          49.2394
+        ],
+        "mug_function_z_mm": 796.2331,
+        "margins_x_y_z_mm": [
+          -115.1677,
+          -29.2394,
+          -63.7669
+        ],
+        "right_gripper_command": 0.826,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/007_seed3200021_ebacbc472709/episode.json",
+      "official_episode_sha256": "d211af4bee50249c5ce9bd45015fc2e3462042790d807dce45e10b8f89d0d287",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "af09ac905b61a6b88a184a12ab4fd96a937b53e02f61c3ddc5ac767693cb51be",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/008",
+      "task": "hanging_mug",
+      "seed": 3200024,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 311,
+        "mug_xy_offset_mm": [
+          -117.7952,
+          86.9973
+        ],
+        "mug_function_z_mm": 765.7756,
+        "margins_x_y_z_mm": [
+          -97.7952,
+          -66.9973,
+          -94.2244
+        ],
+        "right_gripper_command": 0.8436,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T002440Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/008_seed3200024_43095a4aa047/episode.json",
+      "official_episode_sha256": "6ffd7b9ab8069e9bc7c1a2de92a8f6436676d1435498eee61c2b41e1334234ba",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "a32cb5f326f3412f8313f7a501d182d2bfc37628c85d162eba3360d2cd11f193",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/009",
+      "task": "hanging_mug",
+      "seed": 3200027,
+      "pattern": "mug_first_full_open_outside_x_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 312,
+        "mug_xy_offset_mm": [
+          -41.4062,
+          18.1356
+        ],
+        "mug_function_z_mm": 810.5673,
+        "margins_x_y_z_mm": [
+          -21.4062,
+          1.8644,
+          -49.4327
+        ],
+        "right_gripper_command": 0.8377,
+        "failed_components": [
+          "x",
+          "z"
+        ],
+        "right_finger_touch": true,
+        "right_multifinger_hold": false,
+        "rack_touch": true,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T002440Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/009_seed3200027_43095a4aa047/episode.json",
+      "official_episode_sha256": "2fe1539208c05f4ccee124a1f61a4b45d11d82f35fc24c36fd3507eb3c18071e",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "eab72b2fa06327e3e5e3759e902e7f88f1c6b0336faeadde2150d42403ae93e6",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/012",
+      "task": "hanging_mug",
+      "seed": 3200042,
+      "pattern": "mug_first_full_open_outside_x_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 311,
+        "mug_xy_offset_mm": [
+          27.7093,
+          -12.7771
+        ],
+        "mug_function_z_mm": 811.1263,
+        "margins_x_y_z_mm": [
+          -7.7093,
+          7.2229,
+          -48.8737
+        ],
+        "right_gripper_command": 0.8416,
+        "failed_components": [
+          "x",
+          "z"
+        ],
+        "right_finger_touch": true,
+        "right_multifinger_hold": false,
+        "rack_touch": true,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T002440Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/012_seed3200042_43095a4aa047/episode.json",
+      "official_episode_sha256": "c009e6da01a409007d36d62a12c6191bc504f42099c82546cb52e1414741d927",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "770951cc9bfb7ea82a19a10716556813fde2295572859f3e90a66ba91afed9fb",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/015",
+      "task": "hanging_mug",
+      "seed": 3200050,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 302,
+        "mug_xy_offset_mm": [
+          -264.7155,
+          50.4073
+        ],
+        "mug_function_z_mm": 755.1748,
+        "margins_x_y_z_mm": [
+          -244.7155,
+          -30.4073,
+          -104.8252
+        ],
+        "right_gripper_command": 0.8162,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T002440Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/015_seed3200050_43095a4aa047/episode.json",
+      "official_episode_sha256": "bece73c9b85d34d47a0f36b0aa76eee3ae508ad0ef1bd79bc969d1971e89e53d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "ad8f4355fe7dcab7e0b24778c6826d8734a723e7f94dea0f69cac2793f0094b6",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/016",
+      "task": "hanging_mug",
+      "seed": 3200051,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 313,
+        "mug_xy_offset_mm": [
+          -32.389,
+          22.2205
+        ],
+        "mug_function_z_mm": 788.8023,
+        "margins_x_y_z_mm": [
+          -12.389,
+          -2.2205,
+          -71.1977
+        ],
+        "right_gripper_command": 0.8573,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": true,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T065504Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/016_seed3200051_4ae9a8948fc8/episode.json",
+      "official_episode_sha256": "f118503ae4053c20cb92cd5e8c296cbd07721842fa15d99a469ff968efc6b88d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "b10b855ee9d156443ed68da7a06c2335482f2578ad527be7e75bf7caad37502d",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/017",
+      "task": "hanging_mug",
+      "seed": 3200053,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 302,
+        "mug_xy_offset_mm": [
+          -151.0644,
+          -73.8066
+        ],
+        "mug_function_z_mm": 779.652,
+        "margins_x_y_z_mm": [
+          -131.0644,
+          -53.8066,
+          -80.348
+        ],
+        "right_gripper_command": 0.8436,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T065504Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/017_seed3200053_4ae9a8948fc8/episode.json",
+      "official_episode_sha256": "bacf38bf09735ff66d1e9e8676bcae2e923cdcb4edd9d35e877a332e131f9dfe",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "d2a6b280d60e93f4db51c908b059ab49d03af383da90af7bcc4e4825f2eead1c",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/020",
+      "task": "hanging_mug",
+      "seed": 3200063,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 312,
+        "mug_xy_offset_mm": [
+          -116.1946,
+          89.9297
+        ],
+        "mug_function_z_mm": 795.648,
+        "margins_x_y_z_mm": [
+          -96.1946,
+          -69.9297,
+          -64.352
+        ],
+        "right_gripper_command": 0.867,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T130938Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/020_seed3200063_1ff57710e2d4/episode.json",
+      "official_episode_sha256": "476e5b712024183d9ccf8bbbded4b831a10be944e983f6d21dbda7abf642b197",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "97b3a8d8a7efba238e36cf8f292d6d2a9ea943c3bbe539378a559149cc66316b",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/021",
+      "task": "hanging_mug",
+      "seed": 3200064,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 309,
+        "mug_xy_offset_mm": [
+          -137.9563,
+          35.1882
+        ],
+        "mug_function_z_mm": 770.6268,
+        "margins_x_y_z_mm": [
+          -117.9563,
+          -15.1882,
+          -89.3732
+        ],
+        "right_gripper_command": 0.8241,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T130938Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/021_seed3200064_1ff57710e2d4/episode.json",
+      "official_episode_sha256": "8993fe7a041e9420cf6778a497f99a2c707bf137551cec12ff933f1d204295f4",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "968470ff37bb1da070102ca0ac6b841f446137114c0823a710d8792780453822",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "hanging_mug/023",
+      "task": "hanging_mug",
+      "seed": 3200072,
+      "pattern": "mug_first_full_open_outside_x_y_z",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "first_sampled_full_open",
+      "physical_evidence": {
+        "action": 298,
+        "mug_xy_offset_mm": [
+          -327.896,
+          -231.3211
+        ],
+        "mug_function_z_mm": 797.4038,
+        "margins_x_y_z_mm": [
+          -307.896,
+          -211.3211,
+          -62.5962
+        ],
+        "right_gripper_command": 0.8241,
+        "failed_components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "right_finger_touch": false,
+        "right_multifinger_hold": false,
+        "rack_touch": false,
+        "table_touch": true
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T130938Z.tgz",
+      "episode_member": "runs/hanging_mug/hanging_mug/rollouts/023_seed3200072_1ff57710e2d4/episode.json",
+      "official_episode_sha256": "b207770c6451767341e2bc294b0afc7b675b5dc7aed1e0a33518751f587037a4",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "b348ea8e3b05882292ce8626732bb928d7aaaef8220843c502b88b97e1a54639",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "lift_pot/011",
+      "task": "lift_pot",
+      "seed": 3200038,
+      "pattern": "pot_height_threshold_never_sampled",
+      "source_pattern": "pot_height_threshold_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/lift_pot/lift_pot/rollouts/011_seed3200038_ef9e9d78daf0/episode.json",
+      "official_episode_sha256": "f54f38648d1ba1c2a63d3e494c65ffa24ff0e55c00948c480c8e0fa4c032fd88",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_object_below_required_height",
+      "archived_atlas_sha256": "c92a1edc17b170e7308c53a9770a31e6a6a5d9a120329dc64359ad52c438482b",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "move_can_pot/000",
+      "task": "move_can_pot",
+      "seed": 3200000,
+      "pattern": "signed_x_seen_but_y_window_never_sampled",
+      "source_pattern": "signed_x_seen_but_y_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/move_can_pot/move_can_pot/rollouts/000_seed3200000_b21edadf3ec3/episode.json",
+      "official_episode_sha256": "2c14c0aceba2fb0dc6ae5f432aab33a9ef11cb8b47e1c678591c67427ae5c378",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "28612bf89d294bfc48197949c3a550c4a83c61e43642d75e724bc8edfe960980",
+      "missing_observations": {
+        "pot_load_time_z": "orig_z and the per-asset articulated model transform_matrix are absent from this telemetry."
+      }
+    },
+    {
+      "trial_id": "move_can_pot/003",
+      "task": "move_can_pot",
+      "seed": 3200003,
+      "pattern": "neither_signed_x_nor_y_window_sampled",
+      "source_pattern": "neither_signed_x_nor_y_window_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/move_can_pot/move_can_pot/rollouts/003_seed3200003_b21edadf3ec3/episode.json",
+      "official_episode_sha256": "e2c60bec09c79c741e382abb5ecff0afa433ef16aab20f20c4671d051044bdb7",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "7a19bf6420c6aa5a9a0431e733203dc4f9696744e8322b1c2d9953f681ccfb80",
+      "missing_observations": {
+        "pot_load_time_z": "orig_z and the per-asset articulated model transform_matrix are absent from this telemetry."
+      }
+    },
+    {
+      "trial_id": "move_can_pot/004",
+      "task": "move_can_pot",
+      "seed": 3200004,
+      "pattern": "neither_signed_x_nor_y_window_sampled",
+      "source_pattern": "neither_signed_x_nor_y_window_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/move_can_pot/move_can_pot/rollouts/004_seed3200004_48a6030250da/episode.json",
+      "official_episode_sha256": "7ce1d772dbd8be05965de251947c4b24a0ed4984b3f101b22d1eb0f6c468d4e3",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "e6d92e6a21570cbd8c89d99407d682fff361df7572439430e0734659125bd57d",
+      "missing_observations": {
+        "pot_load_time_z": "orig_z and the per-asset articulated model transform_matrix are absent from this telemetry."
+      }
+    },
+    {
+      "trial_id": "move_can_pot/005",
+      "task": "move_can_pot",
+      "seed": 3200005,
+      "pattern": "placement_pose_seen_without_simultaneous_both_open",
+      "source_pattern": "placement_pose_seen_without_simultaneous_both_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/move_can_pot/move_can_pot/rollouts/005_seed3200005_48a6030250da/episode.json",
+      "official_episode_sha256": "a4d0cddf5b99d69b2bf4a36121ffe21f4a8ebc58d4f7b91482179c76556a2e00",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "192a09512e4babc1bed193f9fc22332da84cc8dafd8112def27dc67e83fceafd",
+      "missing_observations": {
+        "pot_load_time_z": "orig_z and the per-asset articulated model transform_matrix are absent from this telemetry."
+      }
+    },
+    {
+      "trial_id": "move_can_pot/006",
+      "task": "move_can_pot",
+      "seed": 3200006,
+      "pattern": "neither_signed_x_nor_y_window_sampled",
+      "source_pattern": "neither_signed_x_nor_y_window_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/move_can_pot/move_can_pot/rollouts/006_seed3200006_48a6030250da/episode.json",
+      "official_episode_sha256": "9ac52c32b2cda05d59d88256771e60092045538fe0083571a8636cd439cd2ce1",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "af13e0f6c6647a51f75b5af45a3228bec21e24f4c1f7eb7e3ec6dee0968d6437",
+      "missing_observations": {
+        "pot_load_time_z": "orig_z and the per-asset articulated model transform_matrix are absent from this telemetry."
+      }
+    },
+    {
+      "trial_id": "move_can_pot/010",
+      "task": "move_can_pot",
+      "seed": 3200011,
+      "pattern": "neither_signed_x_nor_y_window_sampled",
+      "source_pattern": "neither_signed_x_nor_y_window_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/move_can_pot/move_can_pot/rollouts/010_seed3200011_14533d43fb05/episode.json",
+      "official_episode_sha256": "4d39f10c2c428bf89f5efbb394eee0faae97b06f2d7eacadcbc8c4c57bdfa546",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "a7c4d18e14c3439fa2c6d334e16bdab74c16882bb7964de169cc93ffed0cf934",
+      "missing_observations": {
+        "pot_load_time_z": "orig_z and the per-asset articulated model transform_matrix are absent from this telemetry."
+      }
+    },
+    {
+      "trial_id": "move_can_pot/011",
+      "task": "move_can_pot",
+      "seed": 3200012,
+      "pattern": "signed_x_seen_but_y_window_never_sampled",
+      "source_pattern": "signed_x_seen_but_y_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/move_can_pot/move_can_pot/rollouts/011_seed3200012_14533d43fb05/episode.json",
+      "official_episode_sha256": "8c9068c671f14a432684d363f6cb734240450a315b1a3feeeae28c1ebb572e23",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "1dced1f2ba518236df48d2887df57592a1e9c2f4c8ef71b082bb80de28fa7a7d",
+      "missing_observations": {
+        "pot_load_time_z": "orig_z and the per-asset articulated model transform_matrix are absent from this telemetry."
+      }
+    },
+    {
+      "trial_id": "move_can_pot/012",
+      "task": "move_can_pot",
+      "seed": 3200013,
+      "pattern": "no_sampled_active_finger_can_contact_or_xy_match",
+      "source_pattern": "no_sampled_active_finger_can_contact_or_xy_match",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/move_can_pot/move_can_pot/rollouts/012_seed3200013_14533d43fb05/episode.json",
+      "official_episode_sha256": "c39d4851f99b6db102a0f8d9bfccd2d5ee7864536a00c1fa6657b8b7eea2095d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_any_task_actor",
+      "archived_atlas_sha256": "41811af08478202d32085e6b5be4635aa67df791246faa303a0b6eb75fcbeeb8",
+      "missing_observations": {
+        "pot_load_time_z": "orig_z and the per-asset articulated model transform_matrix are absent from this telemetry."
+      }
+    },
+    {
+      "trial_id": "move_pillbottle_pad/008",
+      "task": "move_pillbottle_pad",
+      "seed": 3200009,
+      "pattern": "placement_xy_window_never_sampled",
+      "source_pattern": "placement_xy_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/move_pillbottle_pad/move_pillbottle_pad/rollouts/008_seed3200009_8b4b6090295a/episode.json",
+      "official_episode_sha256": "6fb9d1ad8a56171b7cfa025979cce6a735a6ff279553d0fb2693f26505be2d44",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_any_task_actor",
+      "archived_atlas_sha256": "9c11d0479c82a1e552b68360be71e28135a6651a2a347199655a9f0b98350c27",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "move_pillbottle_pad/010",
+      "task": "move_pillbottle_pad",
+      "seed": 3200012,
+      "pattern": "placement_xy_window_never_sampled",
+      "source_pattern": "placement_xy_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/move_pillbottle_pad/move_pillbottle_pad/rollouts/010_seed3200012_8b4b6090295a/episode.json",
+      "official_episode_sha256": "e59c62938bf0908ef527be0bbd787653c33322cacdcc3ee2da85abb89c53598d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "2944e2296789a396a3b105b362e5dc03466832c8b056ad825229b7f86402dd5b",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "move_stapler_pad/001",
+      "task": "move_stapler_pad",
+      "seed": 3200001,
+      "pattern": "neither_position_nor_orientation_passed_while_open",
+      "source_pattern": "neither_position_nor_orientation_passed_while_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/001_seed3200001_0e2d553e66a5/episode.json",
+      "official_episode_sha256": "f8de4883ef3d371c27c1acdcfc8ff2290c5c42075f41052865db7981702213e1",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "42a55feecad396dee10931cb137e8b80a5705ee4134167aa18d43d4750577bb6",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "move_stapler_pad/002",
+      "task": "move_stapler_pad",
+      "seed": 3200003,
+      "pattern": "open_position_passed_but_no_open_orientation_pass",
+      "source_pattern": "open_position_passed_but_no_open_orientation_pass",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/002_seed3200003_0e2d553e66a5/episode.json",
+      "official_episode_sha256": "9f124a648f2ee05190557b8230005edcf8f1a32d8c846d7a8075e3453b7d4f29",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "85e9ca8273ce056f55553ef8204f9a4a757784eb45c78b8831923782efef4304",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "move_stapler_pad/005",
+      "task": "move_stapler_pad",
+      "seed": 3200009,
+      "pattern": "open_orientation_passed_but_no_open_position_pass",
+      "source_pattern": "open_orientation_passed_but_no_open_position_pass",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T204156Z.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/005_seed3200009_098134ed200e/episode.json",
+      "official_episode_sha256": "eb140aa1bad4f0f48f2b19ac3dc054f37fddc2c0610e8c9ea3ed609a123373bf",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "a16eee75a028668ce05b06295260ae1a16293117259f75fd7eac9702409d17ed",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "move_stapler_pad/008",
+      "task": "move_stapler_pad",
+      "seed": 3200012,
+      "pattern": "open_position_passed_but_no_open_orientation_pass",
+      "source_pattern": "open_position_passed_but_no_open_orientation_pass",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/008_seed3200012_c402c411c805/episode.json",
+      "official_episode_sha256": "421a6d4d1b95063219284a2d837670e4926304773d0e96e0221a3c3cae1658cc",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "99a13a46136e5a5e9a60ffebaf2d9353326d62d2338b76dd1832fd93d61bca7b",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "move_stapler_pad/009",
+      "task": "move_stapler_pad",
+      "seed": 3200013,
+      "pattern": "neither_position_nor_orientation_passed_while_open",
+      "source_pattern": "neither_position_nor_orientation_passed_while_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/009_seed3200013_c402c411c805/episode.json",
+      "official_episode_sha256": "abe3e9666cabb77fb4cc7612562e8fa762b8b21c92b0e6a1d2e9b73ba8b0570d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "3b28317edc9759ef0c90ca02a4b1f5a82f0a895b5a524b7c2e33690ae9818f93",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "move_stapler_pad/014",
+      "task": "move_stapler_pad",
+      "seed": 3200018,
+      "pattern": "open_position_passed_but_no_open_orientation_pass",
+      "source_pattern": "open_position_passed_but_no_open_orientation_pass",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T015832Z.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/014_seed3200018_1bfacc30b94b/episode.json",
+      "official_episode_sha256": "0fb08e6fbbcb9b5dfd613c8999916fcb97a66fbddd630b68976f6fe77f99fae2",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "b56d0d84e33fa8b59082c54eec39f84a2cc6d6c4e48952945fbc4e821eab2178",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "move_stapler_pad/016",
+      "task": "move_stapler_pad",
+      "seed": 3200020,
+      "pattern": "open_position_passed_but_no_open_orientation_pass",
+      "source_pattern": "open_position_passed_but_no_open_orientation_pass",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T072202Z.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/016_seed3200020_39c3d448bbba/episode.json",
+      "official_episode_sha256": "e9fdb4964294781f67f6d3422b40765602a3a2479bb6a0f5d79254ec66d4ff58",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "b4a6dfc09b1c75850bf4df4f105032e54991a189989cbf5fb43f4ecbf3236fd5",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "move_stapler_pad/018",
+      "task": "move_stapler_pad",
+      "seed": 3200022,
+      "pattern": "open_position_passed_but_no_open_orientation_pass",
+      "source_pattern": "open_position_passed_but_no_open_orientation_pass",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T072202Z.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/018_seed3200022_39c3d448bbba/episode.json",
+      "official_episode_sha256": "56c03425751b6d8390b940dabedbb2344fdc27e54e0adf80bc2c0ef25c3b2a7e",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "4b8dc650f6970b1da18e1dcc6a0f0d1218e31ba199e1a825f51bbf20213b4482",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "move_stapler_pad/019",
+      "task": "move_stapler_pad",
+      "seed": 3200023,
+      "pattern": "open_position_passed_but_no_open_orientation_pass",
+      "source_pattern": "open_position_passed_but_no_open_orientation_pass",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T072202Z.tgz",
+      "episode_member": "runs/move_stapler_pad/move_stapler_pad/rollouts/019_seed3200023_39c3d448bbba/episode.json",
+      "official_episode_sha256": "02051bdf14656161567e59cf3f177e1b502e748c34931482a35aacdf2f167f93",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "72213b3d23de35ef2ed0e6656d71264be770964c8fc98fbdf872976d02f6843c",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_laptop/022",
+      "task": "open_laptop",
+      "seed": 3200032,
+      "pattern": "official_hinge_threshold_never_sampled",
+      "source_pattern": "official_hinge_threshold_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T112633Z.tgz",
+      "episode_member": "runs/open_laptop/open_laptop/rollouts/022_seed3200032_d901621e59d3/episode.json",
+      "official_episode_sha256": "de24e0c83ebb5e29ea7c766996d244a85efcfedd382ddd94c164d15c9941afde",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "ed6d61af8ae041f741efa309fa5e9c6b21f2eae9a65a620585eef9ce0bd5ca26",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "open_microwave/001",
+      "task": "open_microwave",
+      "seed": 3200006,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_pilot_0006.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/001_seed3200006_19019aff945d/episode.json",
+      "official_episode_sha256": "a16e23993aa0ee9c4e68a17cc8892871af4042d1a3520cc3a06f1df320735143",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "d27a225adb1c63ca3b135ecd714df8df3f4b70d8378757c2c8cae29506a5d223",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/003",
+      "task": "open_microwave",
+      "seed": 3200008,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/003_seed3200008_5cb81a3ae834/episode.json",
+      "official_episode_sha256": "0a4d3b4fde03d8745334743e3730c8e4a78c17c1ce3117d28de336f1e51c81cd",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "b0e1129b666dfeb6a03e2cdb009e047801963b7f051319d342248737ac18f785",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/005",
+      "task": "open_microwave",
+      "seed": 3200014,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/005_seed3200014_8f9d8df770d7/episode.json",
+      "official_episode_sha256": "f292f52e17298b3f48218e352dbbbb219ab8853f8aae4f3d006f380289f9a410",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "f3ff4a5da0221609c0c0467e6b8c3a4aaf93b051fecc27798fcc8ce9abd55e3c",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/008",
+      "task": "open_microwave",
+      "seed": 3200020,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/008_seed3200020_ca318f980838/episode.json",
+      "official_episode_sha256": "907dc9074b4c0c6ac3cb27482c8d5bb7ae4450f53ca3cb93c2554cd4acdd946a",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "0e3b619f74e399702c1abf1c8ab28d60f5c6cf9a0b66bd5fa4fd7f2558a67a5e",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/009",
+      "task": "open_microwave",
+      "seed": 3200022,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/009_seed3200022_ca318f980838/episode.json",
+      "official_episode_sha256": "02e5fcd395c9d30b62b7fc0b32610f31a5ba2c001d5ec475bfa9f3c40d889888",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "4b04206d57ec7f9a03d4290d2ebc1f63df935bf39540068916534d3d3afe3419",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/010",
+      "task": "open_microwave",
+      "seed": 3200023,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/010_seed3200023_bfdbc2f65b8c/episode.json",
+      "official_episode_sha256": "b6bf321532a6c8557d877df2e84e033847af0dd2c51c3d795afa946dc3228158",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "f7d5aa80debee1d95fd825ee16f863143d1a7230eb7dc0a3983f1ee74a2f1b26",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/011",
+      "task": "open_microwave",
+      "seed": 3200025,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/011_seed3200025_bfdbc2f65b8c/episode.json",
+      "official_episode_sha256": "de3ec59b07549653a4b8b353efde6e120bfbe4f5ad88d832abc1c25606897c6c",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "c186da49ff17229e7ec5673097e759dc62ccf9a4e6b9df1ecf1be4d8c038e471",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/013",
+      "task": "open_microwave",
+      "seed": 3200029,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/013_seed3200029_98145bd850ce/episode.json",
+      "official_episode_sha256": "85c8d243b59bfa24b5e5bb1e57fd4baef301c2b1134c0822b59cdbafa8a7b067",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "af14ae451dabb4075df22cf66674cf5d957a21569d8bb8478b19623ef4863ad6",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/014",
+      "task": "open_microwave",
+      "seed": 3200030,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T041525Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/014_seed3200030_3835655c5cbd/episode.json",
+      "official_episode_sha256": "e3d6eaae537fa6ad2a76aa63a32bd9fe11c5b413321690bad4a20e8001a78fa8",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "9919849724b00923a5d23969f852b2062d34a0eb21f1136b7d96d897d49a07a3",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/015",
+      "task": "open_microwave",
+      "seed": 3200031,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T041525Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/015_seed3200031_39e8ee51a503/episode.json",
+      "official_episode_sha256": "dd229ccaca88405a71dde1a45cbf0819df44563abce73ae4e10c755b97405cfd",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "922f2696e920ca15b2ab9740e87dd5e625249a942c0e48535008a0148abfb64b",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "open_microwave/020",
+      "task": "open_microwave",
+      "seed": 3200037,
+      "pattern": "door_threshold_not_sampled",
+      "source_pattern": "door_threshold_not_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T104945Z.tgz",
+      "episode_member": "runs/open_microwave/open_microwave/rollouts/020_seed3200037_c590eff3abd4/episode.json",
+      "official_episode_sha256": "1a519f1c04c3dbe054c8ece86df2110dbfc4cdcca0898313c660efa3c3c41689",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "c836d56836e9f658ec92638055f276e63a539b9edf12a0fa284e2ec8c9ac9a60",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_diverse_bottles/002",
+      "task": "pick_diverse_bottles",
+      "seed": 3200011,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/pick_diverse_bottles/pick_diverse_bottles/rollouts/002_seed3200011_4cd93d828820/episode.json",
+      "official_episode_sha256": "eb287d44046843bf02797f792231e99447f66ba50635cd858b9c7a945288915d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "d97bbac251b1418d51b37fe2061249b0ffce214aee8e7473705b11a03da89cd1",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_diverse_bottles/003",
+      "task": "pick_diverse_bottles",
+      "seed": 3200013,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/pick_diverse_bottles/pick_diverse_bottles/rollouts/003_seed3200013_4cd93d828820/episode.json",
+      "official_episode_sha256": "681d15bc9937fc407fd7a68ce628cc4f14671ee9a467d5a5040362c16cbdb03d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "f79635d6b91446ea3fffc1b6929c35853991af50b0632bceef647f7ee7e9a0ac",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_diverse_bottles/004",
+      "task": "pick_diverse_bottles",
+      "seed": 3200015,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T204156Z.tgz",
+      "episode_member": "runs/pick_diverse_bottles/pick_diverse_bottles/rollouts/004_seed3200015_e7094bfee0f6/episode.json",
+      "official_episode_sha256": "48a28dce3a4861c60c046ca3eeefa38f998d0a9cfdd98dd9bfb7ba9e6c69cac4",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "375f9397222ba90cc362eee364890d597c19a66dfab689f015e9e8f27ca1c1eb",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_diverse_bottles/008",
+      "task": "pick_diverse_bottles",
+      "seed": 3200030,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/pick_diverse_bottles/pick_diverse_bottles/rollouts/008_seed3200030_96c376d7d9d3/episode.json",
+      "official_episode_sha256": "9cbdf23a57e503fd08cdbaf0269e81b7cbe546aab7860b7316874c6504c31d08",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "ea2d4d8b75e2ffc2096d8dcc237b94d66a7f9ea572760c0dd67d1bbd082463a7",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_dual_bottles/004",
+      "task": "pick_dual_bottles",
+      "seed": 3200006,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T204156Z.tgz",
+      "episode_member": "runs/pick_dual_bottles/pick_dual_bottles/rollouts/004_seed3200006_e94680359acb/episode.json",
+      "official_episode_sha256": "e2a4e37b5a645c0bb35cb9391947400afc1f483c7fabdd94bd1fbe736adcbe91",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "7ec2761f300c335369f812bacf1803277362755cfd00e5c6eac229987531f76a",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_dual_bottles/009",
+      "task": "pick_dual_bottles",
+      "seed": 3200015,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/pick_dual_bottles/pick_dual_bottles/rollouts/009_seed3200015_3ca234acbcdd/episode.json",
+      "official_episode_sha256": "faa821845bf06aac01325d12ff4f31513ef76b9f438583c7eb170dd7acf2518f",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "90586aada4ca5156a4ddc874318d4dbe0120152ea06279280d05d212e3cac68a",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_dual_bottles/012",
+      "task": "pick_dual_bottles",
+      "seed": 3200018,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T015832Z.tgz",
+      "episode_member": "runs/pick_dual_bottles/pick_dual_bottles/rollouts/012_seed3200018_959ee86d4c44/episode.json",
+      "official_episode_sha256": "c8fd88e60eaf71aa87468d2ca5c5a4b7f54978c1cee30fcd8908771a84c14802",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "6e739cad63ffb7666be80bcd3d7599e900eea8912dca24d163ea0b6aaff776e1",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_dual_bottles/013",
+      "task": "pick_dual_bottles",
+      "seed": 3200019,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T015832Z.tgz",
+      "episode_member": "runs/pick_dual_bottles/pick_dual_bottles/rollouts/013_seed3200019_959ee86d4c44/episode.json",
+      "official_episode_sha256": "906509ca2bf15b32e48136019223f9df07e4e910bd873e2682dccc7ca97bb6ae",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "15ed3287a71c96495844de73705b2adeeef0be3bdbf3ee8a0c8d83249f75b1d6",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_dual_bottles/016",
+      "task": "pick_dual_bottles",
+      "seed": 3200024,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T072202Z.tgz",
+      "episode_member": "runs/pick_dual_bottles/pick_dual_bottles/rollouts/016_seed3200024_17b3da25ce8f/episode.json",
+      "official_episode_sha256": "3f39386b115dac365ba950ca8b3d47471eebe4394820010a57c3f96b1abd7370",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "92774d1503970ba934be2f5e15f16ee8b05a4097b518d6911dbbb728a1d89b59",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "pick_dual_bottles/017",
+      "task": "pick_dual_bottles",
+      "seed": 3200025,
+      "pattern": "height_not_sampled_left",
+      "source_pattern": "height_not_sampled_left",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T072202Z.tgz",
+      "episode_member": "runs/pick_dual_bottles/pick_dual_bottles/rollouts/017_seed3200025_17b3da25ce8f/episode.json",
+      "official_episode_sha256": "3501dc6b5e6e569612ee8893637bc6b362649f2310ff7bd38d20ccc1de2fead1",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "5cdfd0a6bdb5347cbf239b49ab52d4be75a18f04bc4eb43ec54b7f55f5605dfe",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "place_a2b_left/011",
+      "task": "place_a2b_left",
+      "seed": 3200015,
+      "pattern": "relative_geometry_without_both_grippers_open",
+      "source_pattern": "relative_geometry_without_both_grippers_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "episode_member": "runs/place_a2b_left/place_a2b_left/rollouts/011_seed3200015_d393350fc6ca/episode.json",
+      "official_episode_sha256": "87faa2bb634c324a46f52da7d99bd1bb18c9751ece02673e08989ffd93b8085b",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "89e9af44ebe1fe2568b33c3a26752c5de1d9fa44695ddc511e35303d16c429c8",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_a2b_left/014",
+      "task": "place_a2b_left",
+      "seed": 3200020,
+      "pattern": "y_alignment_window_never_sampled",
+      "source_pattern": "y_alignment_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T015832Z.tgz",
+      "episode_member": "runs/place_a2b_left/place_a2b_left/rollouts/014_seed3200020_1cb05477add8/episode.json",
+      "official_episode_sha256": "4130fa6c5eab9eb2c20bd611cba13e3d2a7cbd4032873d9e46b6fb1f022c331a",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "6bec41d322578176d501df5bddf9f6c8587fb87e9666d53f6d415fed56cbc13f",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_a2b_left/017",
+      "task": "place_a2b_left",
+      "seed": 3200023,
+      "pattern": "relative_position_conditions_sampled_only_at_different_actions",
+      "source_pattern": "relative_position_conditions_sampled_only_at_different_actions",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T072202Z.tgz",
+      "episode_member": "runs/place_a2b_left/place_a2b_left/rollouts/017_seed3200023_780bf3f69b5d/episode.json",
+      "official_episode_sha256": "abf10048952cf28c080b91ed368b087b33082ee916fca572e52f348dc2b38963",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "8abd99b1b067f53c870ace21c84de367910ca0147c7e2947856740f69024270d",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_a2b_right/004",
+      "task": "place_a2b_right",
+      "seed": 3200005,
+      "pattern": "object_never_sampled_right_of_target",
+      "source_pattern": "object_never_sampled_right_of_target",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T204156Z.tgz",
+      "episode_member": "runs/place_a2b_right/place_a2b_right/rollouts/004_seed3200005_17f15eb94678/episode.json",
+      "official_episode_sha256": "07ebcfbb2bf4e79ea5b1e574236d3570123ff39d6f0a98411b46f6039c81fce5",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "ad75a2648d93ed6bf090f184f52e95e29fad6193e942ef6e6ffbb3c9cee7be6b",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_a2b_right/019",
+      "task": "place_a2b_right",
+      "seed": 3200024,
+      "pattern": "object_never_sampled_right_of_target",
+      "source_pattern": "object_never_sampled_right_of_target",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T075359Z.tgz",
+      "episode_member": "runs/place_a2b_right/place_a2b_right/rollouts/019_seed3200024_6d163b7ae8fe/episode.json",
+      "official_episode_sha256": "a1b778396afe7123b2dff138adfb0c2743d3539902dcfbe6e81afea1f57d4887",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "69bfa848c06771dfeffdfdcbf60946e64f099361a81d0fa6c25d183d0dc4c2f1",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_bread_basket/010",
+      "task": "place_bread_basket",
+      "seed": 3200012,
+      "pattern": "simultaneous_bread_geometry_without_both_grippers_open",
+      "source_pattern": "simultaneous_bread_geometry_without_both_grippers_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "episode_member": "runs/place_bread_basket/place_bread_basket/rollouts/010_seed3200012_98c67d6a64c5/episode.json",
+      "official_episode_sha256": "df554211884abf77cde83a96b327607fa0eaf1125bb5d5bf3a067dbeeb93171d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "dec8d27adae48f1a2a86cd9ab6496656a518c66c00b0b5d98c7bbbb23b90c2d8",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_bread_basket/017",
+      "task": "place_bread_basket",
+      "seed": 3200021,
+      "pattern": "at_least_one_bread_never_sampled_in_scoring_geometry",
+      "source_pattern": "at_least_one_bread_never_sampled_in_scoring_geometry",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T075359Z.tgz",
+      "episode_member": "runs/place_bread_basket/place_bread_basket/rollouts/017_seed3200021_f829075ca219/episode.json",
+      "official_episode_sha256": "ccdb88fc762e5e17d16b9d8af3f4e2f6777d9d74b85d1071185970fc20aec89c",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "c9d5083a5fb1afb1ae0d19f8e2934a0cb2b1547bca985b0f9f13d2b96066fe5d",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_can_basket/008",
+      "task": "place_can_basket",
+      "seed": 3200014,
+      "pattern": "individual_rises_seen_but_never_at_same_action",
+      "source_pattern": "individual_rises_seen_but_never_at_same_action",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "episode_member": "runs/place_can_basket/place_can_basket/rollouts/008_seed3200014_be5380e0f6e5/episode.json",
+      "official_episode_sha256": "9fead5ea9b16dd1b2554c4041abdcd07659e3af584f1d8ddb562e3098a3a38a0",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "670f4d7e0b3af87e62f198c5c406a6ba39ea55f558206e178a20d6db7f855fa3",
+      "missing_observations": {
+        "zero_point_contact_manifolds": "The official actor-name contact test accepts any manifold; the archive stores only manifolds with positive point counts."
+      }
+    },
+    {
+      "trial_id": "place_can_basket/009",
+      "task": "place_can_basket",
+      "seed": 3200015,
+      "pattern": "no_sampled_assigned_finger_can_contact_or_can_rise",
+      "source_pattern": "no_sampled_assigned_finger_can_contact_or_can_rise",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "episode_member": "runs/place_can_basket/place_can_basket/rollouts/009_seed3200015_be5380e0f6e5/episode.json",
+      "official_episode_sha256": "508e8fd1c3c5888751f282f5e1b3cfa9e73b711ea6a85fe3b8730da70728aab9",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "0f93b7e47c7b1679d26276516e0857731cfaf0f54ef3f7acc8fda6fc762a2df6",
+      "missing_observations": {
+        "zero_point_contact_manifolds": "The official actor-name contact test accepts any manifold; the archive stores only manifolds with positive point counts."
+      }
+    },
+    {
+      "trial_id": "place_can_basket/011",
+      "task": "place_can_basket",
+      "seed": 3200018,
+      "pattern": "co_lift_seen_but_center_L1_never_under_150mm",
+      "source_pattern": "co_lift_seen_but_center_L1_never_under_150mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "episode_member": "runs/place_can_basket/place_can_basket/rollouts/011_seed3200018_be5380e0f6e5/episode.json",
+      "official_episode_sha256": "b867a70a92d17d4c82d24f8055a8ccd45f8b4c2f4e87479047a423750fb3b273",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "d58177d6444b634562a4349d5734bcf5991c7f0aceede7b487a24b0a9144e1af",
+      "missing_observations": {
+        "zero_point_contact_manifolds": "The official actor-name contact test accepts any manifold; the archive stores only manifolds with positive point counts."
+      }
+    },
+    {
+      "trial_id": "place_can_basket/012",
+      "task": "place_can_basket",
+      "seed": 3200022,
+      "pattern": "co_lift_seen_but_center_L1_never_under_150mm",
+      "source_pattern": "co_lift_seen_but_center_L1_never_under_150mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T022658Z.tgz",
+      "episode_member": "runs/place_can_basket/place_can_basket/rollouts/012_seed3200022_bba7cf7a2fcb/episode.json",
+      "official_episode_sha256": "4e7ec233d7dd8b0d87579ca6a1909c80e7bd5be74d43a3f061e140cfe28375a5",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "523ddacf79ab6025de3e6f278b5b575a5abefb748173e92598f7412f6523a29a",
+      "missing_observations": {
+        "zero_point_contact_manifolds": "The official actor-name contact test accepts any manifold; the archive stores only manifolds with positive point counts."
+      }
+    },
+    {
+      "trial_id": "place_can_basket/017",
+      "task": "place_can_basket",
+      "seed": 3200027,
+      "pattern": "co_lift_seen_but_center_L1_never_under_150mm",
+      "source_pattern": "co_lift_seen_but_center_L1_never_under_150mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T075359Z.tgz",
+      "episode_member": "runs/place_can_basket/place_can_basket/rollouts/017_seed3200027_9d9530885984/episode.json",
+      "official_episode_sha256": "37d23de7162b5a485f68d89b340382211d2d49b27b0d87e3315ab0a00d70c7d2",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "d480fbeb0aaea5853793e6219cbaf2073669db004ff84e84d1756704c5f41b5e",
+      "missing_observations": {
+        "zero_point_contact_manifolds": "The official actor-name contact test accepts any manifold; the archive stores only manifolds with positive point counts."
+      }
+    },
+    {
+      "trial_id": "place_can_basket/018",
+      "task": "place_can_basket",
+      "seed": 3200029,
+      "pattern": "co_lift_seen_but_center_L1_never_under_150mm",
+      "source_pattern": "co_lift_seen_but_center_L1_never_under_150mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T075359Z.tgz",
+      "episode_member": "runs/place_can_basket/place_can_basket/rollouts/018_seed3200029_9d9530885984/episode.json",
+      "official_episode_sha256": "831f6b64bf2255097924c1c41134ffbc6c6b29f748ee8035f7e2c7bbd26f320a",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "985ba61250581e9e58918ed0c22bc39d577c0b514251ed81f2da4db8c141d9ce",
+      "missing_observations": {
+        "zero_point_contact_manifolds": "The official actor-name contact test accepts any manifold; the archive stores only manifolds with positive point counts."
+      }
+    },
+    {
+      "trial_id": "place_can_basket/019",
+      "task": "place_can_basket",
+      "seed": 3200030,
+      "pattern": "individual_rises_seen_but_never_at_same_action",
+      "source_pattern": "individual_rises_seen_but_never_at_same_action",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T075359Z.tgz",
+      "episode_member": "runs/place_can_basket/place_can_basket/rollouts/019_seed3200030_9d9530885984/episode.json",
+      "official_episode_sha256": "f4c83cf57ea8b378d1362fc3a2e44c45a91448d81a3dbc7cd04d2808da3eec23",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "9321d55bd4ae1737a221a076f9cd4c2030bca821ceb892ab12f140282f283744",
+      "missing_observations": {
+        "zero_point_contact_manifolds": "The official actor-name contact test accepts any manifold; the archive stores only manifolds with positive point counts."
+      }
+    },
+    {
+      "trial_id": "place_cans_plasticbox/015",
+      "task": "place_cans_plasticbox",
+      "seed": 3200015,
+      "pattern": "at_least_one_can_never_sampled_within_40mm_of_either_target",
+      "source_pattern": "at_least_one_can_never_sampled_within_40mm_of_either_target",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T022658Z.tgz",
+      "episode_member": "runs/place_cans_plasticbox/place_cans_plasticbox/rollouts/015_seed3200015_605044ffc820/episode.json",
+      "official_episode_sha256": "4bee7061d20d0ff8c52f3094df00ef27792164882210456942f2a465f1e7623b",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "cc4d88d0012ecac2f4c39137a96861ab88ae211c89d58ee876c2148a9a62b406",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_container_plate/020",
+      "task": "place_container_plate",
+      "seed": 3200031,
+      "pattern": "placement_geometry_without_required_gripper_open",
+      "source_pattern": "placement_geometry_without_required_gripper_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "episode_member": "runs/place_container_plate/place_container_plate/rollouts/020_seed3200031_66120cb690c0/episode.json",
+      "official_episode_sha256": "a8496993b24fbf61a353aa94c1943d88e0b37180dca682157281c32fbc0d5844",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "946a5a93ddcd976ed4650121887f73e252801f7359626396016a738226acaddf",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_dual_shoes/011",
+      "task": "place_dual_shoes",
+      "seed": 3200019,
+      "pattern": "at_least_one_shoe_never_sampled_in_scoring_geometry",
+      "source_pattern": "at_least_one_shoe_never_sampled_in_scoring_geometry",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "episode_member": "runs/place_dual_shoes/place_dual_shoes/rollouts/011_seed3200019_979d96aaf162/episode.json",
+      "official_episode_sha256": "b641f449a973a2409af33f9d269ba290fec330483abdf1c006f383e46b6d8463",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "56101a86f09836f3c42c9256d03fbc99e4a6d5c48528faaa0b33de39394c82d5",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_dual_shoes/014",
+      "task": "place_dual_shoes",
+      "seed": 3200024,
+      "pattern": "at_least_one_shoe_never_sampled_in_scoring_geometry",
+      "source_pattern": "at_least_one_shoe_never_sampled_in_scoring_geometry",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T022658Z.tgz",
+      "episode_member": "runs/place_dual_shoes/place_dual_shoes/rollouts/014_seed3200024_c252b8ac67e4/episode.json",
+      "official_episode_sha256": "536c2e8bc763e6ba87509c2de5d61cab2c40b16e39bc504dfc28588d377cbbb3",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "5f66abc0467989c30528efdb7afe71a165e2b545a93ff2d85fc5d07907eda7b3",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_fan/000",
+      "task": "place_fan",
+      "seed": 3200000,
+      "pattern": "official_fan_orientation_never_sampled",
+      "source_pattern": "official_fan_orientation_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/place_fan/place_fan/rollouts/000_seed3200000_7bab2697afd9/episode.json",
+      "official_episode_sha256": "f2a86433a912b405a5f07c15ed305f8f0cabde67f322599994176835e3572cd5",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "eb0ec7df4ab2fef012c793afe6d1cb79c52ed62c05284f2e3d6734c318357b5c",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer.",
+        "cached_load_time_pad_target": "The scorer caches the pad position at actor creation. The archive stores the later reset and action-end pad poses, without the cached target vector."
+      }
+    },
+    {
+      "trial_id": "place_fan/010",
+      "task": "place_fan",
+      "seed": 3200015,
+      "pattern": "fan_orientation_sampled_without_both_grippers_open",
+      "source_pattern": "fan_orientation_sampled_without_both_grippers_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "episode_member": "runs/place_fan/place_fan/rollouts/010_seed3200015_0b2ce4d18cf0/episode.json",
+      "official_episode_sha256": "61b05dd4bb78502e6d0df392c8c7e1d154d0c1e954077084c9e25ab95f41e88a",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "71774acd646b3a84eb1788dbdaae0da27aa6a6f112274e36e7bf7e1a4efb06bc",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer.",
+        "cached_load_time_pad_target": "The scorer caches the pad position at actor creation. The archive stores the later reset and action-end pad poses, without the cached target vector."
+      }
+    },
+    {
+      "trial_id": "place_fan/013",
+      "task": "place_fan",
+      "seed": 3200018,
+      "pattern": "fan_orientation_sampled_without_both_grippers_open",
+      "source_pattern": "fan_orientation_sampled_without_both_grippers_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "episode_member": "runs/place_fan/place_fan/rollouts/013_seed3200018_1a63901b3b39/episode.json",
+      "official_episode_sha256": "0594b95331c135aeea5ab0b4f57fc3032da0e38ceff6f1578c4a08f2def39794",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "a8a66f33656c922d44a1717322ad1323b8c08e4fb7440d5b394eb9b27b307e65",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer.",
+        "cached_load_time_pad_target": "The scorer caches the pad position at actor creation. The archive stores the later reset and action-end pad poses, without the cached target vector."
+      }
+    },
+    {
+      "trial_id": "place_mouse_pad/005",
+      "task": "place_mouse_pad",
+      "seed": 3200005,
+      "pattern": "mouse_pad_xy_window_never_sampled",
+      "source_pattern": "mouse_pad_xy_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "episode_member": "runs/place_mouse_pad/place_mouse_pad/rollouts/005_seed3200005_f1c917f159e8/episode.json",
+      "official_episode_sha256": "d583cfc8a5bbacd3b7349cc339f48b1f55ad4dfcda830822372b3f090e5ebfcf",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "8c516581a188a0a6b5dea744315340f3f5715f3f11aac85541a1c97d606e2cd5",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_mouse_pad/018",
+      "task": "place_mouse_pad",
+      "seed": 3200019,
+      "pattern": "mouse_pad_geometry_without_both_grippers_open",
+      "source_pattern": "mouse_pad_geometry_without_both_grippers_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T082017Z.tgz",
+      "episode_member": "runs/place_mouse_pad/place_mouse_pad/rollouts/018_seed3200019_75cb5612b4ee/episode.json",
+      "official_episode_sha256": "4aa8b083c263014965b6ac9f1f7a0d07e526341bca7ac154946a3621b6e9c1e0",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "7509bd3b0dd3ef08e6b4eb5b342bd4148ba165893bf139faa64b6b7a3349503d",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_object_basket/002",
+      "task": "place_object_basket",
+      "seed": 3200004,
+      "pattern": "other_five_conditions_after_reopen_but_no_L1_below_150mm",
+      "source_pattern": "other_five_conditions_after_reopen_but_no_L1_below_150mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/place_object_basket/place_object_basket/rollouts/002_seed3200004_a5a554b29b54/episode.json",
+      "official_episode_sha256": "0ee20d713c7266db8e20a80ee35855177a29981148b2aa0be003beec9013847b",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "c575f8f90e301d1cb564cf91d7fdbf0c11a0e3a14c6a1ef6c3e7febe0c91b9fc",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "place_object_basket/004",
+      "task": "place_object_basket",
+      "seed": 3200006,
+      "pattern": "no_sampled_payload_basket_contact_after_reopen",
+      "source_pattern": "no_sampled_payload_basket_contact_after_reopen",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "episode_member": "runs/place_object_basket/place_object_basket/rollouts/004_seed3200006_3b39d1e3b8d3/episode.json",
+      "official_episode_sha256": "8cfb48a6e4b59ea02e7a556acc8f04c8033edce144c7c1acd9dd15aef253d1da",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "aa7f96c5d24ebd5b1530c9cdd8ba6416b27ffc8f1d29c41f467b1937741414a0",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "place_object_basket/008",
+      "task": "place_object_basket",
+      "seed": 3200017,
+      "pattern": "post_reopen_contact_without_simultaneous_lift_upright_and_table_clearance",
+      "source_pattern": "post_reopen_contact_without_simultaneous_lift_upright_and_table_clearance",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "episode_member": "runs/place_object_basket/place_object_basket/rollouts/008_seed3200017_3b39d1e3b8d3/episode.json",
+      "official_episode_sha256": "838f614274529f41540260d62eb176e7cbaded7411a04fe40ec2139c159b9725",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "fbb9bd991b5eebe4f55e7ac2a90d320cd471686476e912f77ed49f84cce856e0",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "place_object_scale/005",
+      "task": "place_object_scale",
+      "seed": 3200011,
+      "pattern": "object_xy_distance_never_sampled_below_35mm",
+      "source_pattern": "object_xy_distance_never_sampled_below_35mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "episode_member": "runs/place_object_scale/place_object_scale/rollouts/005_seed3200011_0ebd6834da9a/episode.json",
+      "official_episode_sha256": "02a4fe46e6cd6fa5bc34a9b17d484756190523a90dc8c905b93f2440f49adbfe",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "0bb8e1ae0ed1b9e893444c6dcdb58a12d79cd35a0dda8138b8d8e897f4602db3",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_object_scale/007",
+      "task": "place_object_scale",
+      "seed": 3200017,
+      "pattern": "object_xy_distance_never_sampled_below_35mm",
+      "source_pattern": "object_xy_distance_never_sampled_below_35mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "episode_member": "runs/place_object_scale/place_object_scale/rollouts/007_seed3200017_0ebd6834da9a/episode.json",
+      "official_episode_sha256": "d5a0b987a8007fdfbedf8b68a88a76859024b11d72d2ab2ba7e30679926d7685",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "no_sampled_finger_contact_with_any_task_actor",
+      "archived_atlas_sha256": "beaf19193f2e2af0c8bbbf2f3c0cee39a19d56a490f0546d44eba24e08a5243b",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_object_scale/012",
+      "task": "place_object_scale",
+      "seed": 3200023,
+      "pattern": "object_xy_distance_never_sampled_below_35mm",
+      "source_pattern": "object_xy_distance_never_sampled_below_35mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "episode_member": "runs/place_object_scale/place_object_scale/rollouts/012_seed3200023_6b8604b99d81/episode.json",
+      "official_episode_sha256": "cbbbae9a9b9ffb06a86bba31c5414bc70c3a29d417a121a2daf1147c34c90c9d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "464d1edc84eec66a8b013f8ad017c9d92fb53de36efa375206b4cc83071f7bf6",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_object_scale/013",
+      "task": "place_object_scale",
+      "seed": 3200024,
+      "pattern": "object_xy_distance_never_sampled_below_35mm",
+      "source_pattern": "object_xy_distance_never_sampled_below_35mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "episode_member": "runs/place_object_scale/place_object_scale/rollouts/013_seed3200024_6b8604b99d81/episode.json",
+      "official_episode_sha256": "31bdee4d03030521c51fa8c07be361e76c8f5171ead9da40f39b728eb36d4fb5",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "bf18b89acbdbe1682f00b7e4a833d96add15631c0d27313d2214451d94cc5a3d",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_object_scale/015",
+      "task": "place_object_scale",
+      "seed": 3200026,
+      "pattern": "object_xy_distance_never_sampled_below_35mm",
+      "source_pattern": "object_xy_distance_never_sampled_below_35mm",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "episode_member": "runs/place_object_scale/place_object_scale/rollouts/015_seed3200026_ddb9fab36de0/episode.json",
+      "official_episode_sha256": "413fc76f76319410fc9fe1081c7f496d90b4f5c74ab4211b186cbfb15d55a60b",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "64e58b57a7c3067477e6e4c3ec490c7f7b1027f9385a2009a0cc7dd8cc436956",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "place_phone_stand/002",
+      "task": "place_phone_stand",
+      "seed": 3200007,
+      "pattern": "phone_placement_box_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "halfwidths_mm": [
+          45.0,
+          40.0,
+          40.0
+        ],
+        "best_geometry": {
+          "action": 107,
+          "offset_mm": [
+            -3.99,
+            -41.29,
+            1.43
+          ],
+          "margin_mm": -1.29
+        },
+        "best_with_both_open": {
+          "action": 113,
+          "offset_mm": [
+            -4.44,
+            -42.52,
+            -40.16
+          ],
+          "margin_mm": -2.52
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/place_phone_stand/place_phone_stand/rollouts/002_seed3200007_b5f0689d6365/episode.json",
+      "official_episode_sha256": "c397086903f693a6a2cfe674118893ebc58f7a25b0d87b62bb8ee706d73dd59d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "8974551259be1ebb9e1b3c9ea38fc7ce151f78488a74cc2c63b402af6f9b6747",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "place_phone_stand/003",
+      "task": "place_phone_stand",
+      "seed": 3200008,
+      "pattern": "phone_placement_box_sampled_without_both_grippers_open",
+      "source_pattern": "geometry_only_when_other_condition_absent",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "halfwidths_mm": [
+          45.0,
+          40.0,
+          40.0
+        ],
+        "best_geometry": {
+          "action": 108,
+          "offset_mm": [
+            -9.51,
+            -28.01,
+            -8.98
+          ],
+          "margin_mm": 11.99
+        },
+        "best_with_both_open": {
+          "action": 111,
+          "offset_mm": [
+            -6.2,
+            -91.92,
+            -100.66
+          ],
+          "margin_mm": -60.66
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "episode_member": "runs/place_phone_stand/place_phone_stand/rollouts/003_seed3200008_b5f0689d6365/episode.json",
+      "official_episode_sha256": "1082badac25abe7262dbc4113c4d059389e0ce5ddb92ceaffbb873f87fd876bd",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "8c84d2b05462799965d235c3f74fc39d344b1e6dcad908303e80c0155e2517c9",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "press_stapler/010",
+      "task": "press_stapler",
+      "seed": 3200012,
+      "pattern": "sampled_stapler_contacts_outside_press_box",
+      "source_pattern": "sampled_stapler_contacts_outside_press_box",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T212557Z.tgz",
+      "episode_member": "runs/press_stapler/press_stapler/rollouts/010_seed3200012_a80b4781f30a/episode.json",
+      "official_episode_sha256": "8b82b93a10998d90215a7734e02ba476adeedcacc652837f996497316416605f",
+      "original_failure_stage": "press_alignment",
+      "original_failure_mode": "sampled_contacts_outside_press_region",
+      "archived_atlas_sha256": "94f2e7964ddcf5d21444a4273477d90fee991d7f07973fe78b5d66a0204eb08e",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "put_bottles_dustbin/007",
+      "task": "put_bottles_dustbin",
+      "seed": 3200012,
+      "pattern": "scoring_region_never_sampled_for_1_bottles",
+      "source_pattern": "scoring_region_never_sampled_for_1_bottles",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T033242Z.tgz",
+      "episode_member": "runs/put_bottles_dustbin/put_bottles_dustbin/rollouts/007_seed3200012_da5038363ce4/episode.json",
+      "official_episode_sha256": "881b732f3259bcb57a05d61bf90e5a85b443c3858f75f1e8770301ff1ea768cc",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "dc863067e74dbe63ff65c463534168f77f8b5c7b44966dd8739d7d674bc088d6",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "put_bottles_dustbin/012",
+      "task": "put_bottles_dustbin",
+      "seed": 3200018,
+      "pattern": "scoring_region_never_sampled_for_1_bottles",
+      "source_pattern": "scoring_region_never_sampled_for_1_bottles",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T033242Z.tgz",
+      "episode_member": "runs/put_bottles_dustbin/put_bottles_dustbin/rollouts/012_seed3200018_c117a64fac62/episode.json",
+      "official_episode_sha256": "6bd6303f7f7582be8905980e122cce837e464fb99cd9ab43faafe99f97cbf710",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "f984811dafae8fdb8d0228b018be4924b7e1bcc219b622c11e225438e523c350",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "put_bottles_dustbin/017",
+      "task": "put_bottles_dustbin",
+      "seed": 3200024,
+      "pattern": "scoring_region_never_sampled_for_1_bottles",
+      "source_pattern": "scoring_region_never_sampled_for_1_bottles",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "episode_member": "runs/put_bottles_dustbin/put_bottles_dustbin/rollouts/017_seed3200024_6ce4f4672465/episode.json",
+      "official_episode_sha256": "48b17a9b92d8797842b090ba99e193272a61c5824bb1d84f1109e6f9b33a720d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "f1ba9e00b84fbaa2b472c582f915baa2f5414a59883e8ca1889e6aafd9c79720",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "put_bottles_dustbin/020",
+      "task": "put_bottles_dustbin",
+      "seed": 3200029,
+      "pattern": "scoring_region_never_sampled_for_2_bottles",
+      "source_pattern": "scoring_region_never_sampled_for_2_bottles",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "episode_member": "runs/put_bottles_dustbin/put_bottles_dustbin/rollouts/020_seed3200029_bb5a971f0ade/episode.json",
+      "official_episode_sha256": "b3474aacd09cd7e70a709a360f6fc494e844672e67b097e743831c71d5795882",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "8aa2a00d1d45c96c776eb4c21f3220b6726ad076bc6d45ae54f6d45bb48a44a7",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "put_object_cabinet/018",
+      "task": "put_object_cabinet",
+      "seed": 3200366,
+      "pattern": "cabinet_drawer_xy_window_never_sampled",
+      "source_pattern": "cabinet_drawer_xy_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T041525Z.tgz",
+      "episode_member": "runs/put_object_cabinet/put_object_cabinet/rollouts/018_seed3200366_74e0fb777571/episode.json",
+      "official_episode_sha256": "3fd20f1942806c9ac2efc878666a753082d60566042304650b6ab7babd216d0d",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "2b7f37d4a1ef3a76f0d9b68c1a5390093002d8d61f675985264e4e18edd9f0a8",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer.",
+        "expert_origin_z": "The scorer uses the value cached in expert play_once before the measured reset. The archive records only the measured object root, not this expert value."
+      }
+    },
+    {
+      "trial_id": "rotate_qrcode/001",
+      "task": "rotate_qrcode",
+      "seed": 3200001,
+      "pattern": "qrcode_orientation_window_never_sampled",
+      "source_pattern": "qrcode_orientation_window_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T191908Z.tgz",
+      "episode_member": "runs/rotate_qrcode/rotate_qrcode/rollouts/001_seed3200001_436488d24433/episode.json",
+      "official_episode_sha256": "67f6e5c373b43163967758257c31e817e3633b65e45a790eb07f69eecebfc672",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "0b2bf5e76499a2f53500b57491ca69be26dfd38c2bbcc4fd086cf64ff0185fd5",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "scan_object/012",
+      "task": "scan_object",
+      "seed": 3200043,
+      "pattern": "scanner_projection_and_axial_windows_sampled_only_at_different_actions",
+      "source_pattern": "scanner_projection_and_axial_windows_sampled_only_at_different_actions",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T024554Z.tgz",
+      "episode_member": "runs/scan_object/scan_object/rollouts/012_seed3200043_5386f24a40a3/episode.json",
+      "official_episode_sha256": "c31c7f9df88574b1d5ac7737b6096e8433edc4223bfff32048574b688ee7ddfb",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "a631c7378d7711d337a837c3c6c0d857a594e19742c7abbbaeebb7eb7d7705b1",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "scan_object/016",
+      "task": "scan_object",
+      "seed": 3200062,
+      "pattern": "scanner_projection_residual_never_within_xyz_tolerance",
+      "source_pattern": "scanner_projection_residual_never_within_xyz_tolerance",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T092805Z.tgz",
+      "episode_member": "runs/scan_object/scan_object/rollouts/016_seed3200062_579046072b02/episode.json",
+      "official_episode_sha256": "06a12b7fd4e333805b61df9e617bb2afb51a86c783d5193e468b28f6cd4839ec",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "a3ce73d7e41574236262ef37175d66910b932d12b341937e404356a5bd65aebe",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "stack_blocks_three/001",
+      "task": "stack_blocks_three",
+      "seed": 3200001,
+      "pattern": "upper_block2_block3_geometry_never_sampled",
+      "source_pattern": "upper_block2_block3_geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T191908Z.tgz",
+      "episode_member": "runs/stack_blocks_three/stack_blocks_three/rollouts/001_seed3200001_724d3c640e35/episode.json",
+      "official_episode_sha256": "b576a3901b5f7095b2a7162f089545d67c9164e8141f61a6d1e160241a272bb5",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "8209e5cc1a355e0dc92d1e6f8e2e8a5d0c69bc8cc159e6e2dfebcda9f61a486f",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "stack_blocks_three/009",
+      "task": "stack_blocks_three",
+      "seed": 3200012,
+      "pattern": "upper_block2_block3_geometry_never_sampled",
+      "source_pattern": "upper_block2_block3_geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T215447Z.tgz",
+      "episode_member": "runs/stack_blocks_three/stack_blocks_three/rollouts/009_seed3200012_cf18ff0f1bea/episode.json",
+      "official_episode_sha256": "8309485218d59c975272e27871cef3bc73c048b4d4eadb76d622da209cd697b9",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "27e56d1c750c98c670f3470f5817728a1fd34279acfa88e34f671ff37363605e",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "stack_blocks_three/012",
+      "task": "stack_blocks_three",
+      "seed": 3200016,
+      "pattern": "upper_block2_block3_geometry_never_sampled",
+      "source_pattern": "upper_block2_block3_geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "episode_member": "runs/stack_blocks_three/stack_blocks_three/rollouts/012_seed3200016_6a3b163aaf1e/episode.json",
+      "official_episode_sha256": "3ea6590016066346dfa2dc72b223e3beef1634ba85aa8a44cd5e9c279202d6e5",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "f439950ebfb878327c4bc308e0e93197e80da1d69ca3a7241fc628a1399872ef",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "stack_blocks_three/014",
+      "task": "stack_blocks_three",
+      "seed": 3200018,
+      "pattern": "pair_geometries_sampled_only_at_different_actions",
+      "source_pattern": "pair_geometries_sampled_only_at_different_actions",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "episode_member": "runs/stack_blocks_three/stack_blocks_three/rollouts/014_seed3200018_80f22156edab/episode.json",
+      "official_episode_sha256": "b77552cf9bf72c3b831f8e3dcb1342efbae98203c89d3f7c32822f3bb79309de",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "8155689c253ececdcd2175d09038829987058104e288da865a0c0cc21ec6bfcb",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "stack_bowls_three/008",
+      "task": "stack_bowls_three",
+      "seed": 3200014,
+      "pattern": "ranked_bowl_geometry_without_both_grippers_open",
+      "source_pattern": "ranked_bowl_geometry_without_both_grippers_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T225715Z.tgz",
+      "episode_member": "runs/stack_bowls_three/stack_bowls_three/rollouts/008_seed3200014_93749de0ef13/episode.json",
+      "official_episode_sha256": "ed07371270f1e0b0d8a0b3a69133f2a9b54fe485b721740f04b22988e6d0769e",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "fb6803c159657e13490014e6a3e316319335807807330e06805e094aa2c32d69",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "stack_bowls_three/010",
+      "task": "stack_bowls_three",
+      "seed": 3200019,
+      "pattern": "lower_rank_pair_xy_alignment_never_sampled",
+      "source_pattern": "lower_rank_pair_xy_alignment_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T225715Z.tgz",
+      "episode_member": "runs/stack_bowls_three/stack_bowls_three/rollouts/010_seed3200019_93749de0ef13/episode.json",
+      "official_episode_sha256": "803b0ad9e32953c1ea68ef531ef729f5419312ac648407b9c19f3b247d5273ca",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "2bab58ff565375de7d448962c5cfb368668a7d98cd4d3caadd5c0e263a20107b",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "stack_bowls_three/017",
+      "task": "stack_bowls_three",
+      "seed": 3200031,
+      "pattern": "lower_rank_pair_xy_alignment_never_sampled",
+      "source_pattern": "lower_rank_pair_xy_alignment_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T041525Z.tgz",
+      "episode_member": "runs/stack_bowls_three/stack_bowls_three/rollouts/017_seed3200031_467c9228c905/episode.json",
+      "official_episode_sha256": "792d13374be3c1318d9eb54be2620b3852ee0450b9a0020ebe46df214e3dab5c",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "6940447d3914dc3d14088162677a1c3c5be27c4edf2e68d4bb8f44e98cfaa4f0",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer."
+      }
+    },
+    {
+      "trial_id": "stamp_seal/009",
+      "task": "stamp_seal",
+      "seed": 3200012,
+      "pattern": "target_xy_sampled_without_both_grippers_open",
+      "source_pattern": "target_xy_sampled_without_both_grippers_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T215447Z.tgz",
+      "episode_member": "runs/stamp_seal/stamp_seal/rollouts/009_seed3200012_8515b96147d5/episode.json",
+      "official_episode_sha256": "2a638872bf1562e26fdd68ef0777971e5ee151efb89249767e4e41d58a9d84ff",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "05e6d9e7c9c40eb5b254ef532f9a8689dcd42d034d0874806be306104c6004c7",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer.",
+        "physical_stamp_imprint": "The target is a visual-only box. The scorer and archive contain no imprint measurement."
+      }
+    },
+    {
+      "trial_id": "stamp_seal/016",
+      "task": "stamp_seal",
+      "seed": 3200030,
+      "pattern": "seal_root_never_sampled_within_target_xy_window",
+      "source_pattern": "seal_root_never_sampled_within_target_xy_window",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "episode_member": "runs/stamp_seal/stamp_seal/rollouts/016_seed3200030_768fdbd0cb6a/episode.json",
+      "official_episode_sha256": "c25d3fe5a9e825979fedc0d57661798e577ba3237f81b39ae3ab08ff86a59980",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "e5f6ff0b3faf64035abffe5bbebc7c6f1d739b1f4cdac052ff2f4ff2b5be5add",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer.",
+        "physical_stamp_imprint": "The target is a visual-only box. The scorer and archive contain no imprint measurement."
+      }
+    },
+    {
+      "trial_id": "stamp_seal/019",
+      "task": "stamp_seal",
+      "seed": 3200034,
+      "pattern": "target_xy_sampled_without_both_grippers_open",
+      "source_pattern": "target_xy_sampled_without_both_grippers_open",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {},
+      "basis": "task_specific_manipulation_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "episode_member": "runs/stamp_seal/stamp_seal/rollouts/019_seed3200034_768fdbd0cb6a/episode.json",
+      "official_episode_sha256": "3b97c9e17f4c99c84eeed3cb0e1918bd75b71c3c8cdd33f20f718918e84a2e51",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "unclassified",
+      "archived_atlas_sha256": "7b65b2c5169518057e8966df6ed3d56eee10124e68806735a3fb9c8076c9552a",
+      "missing_observations": {
+        "load_bearing_support_force": "Action-end contact rows contain positive point counts without force or impulse measurements.",
+        "intermediate_scorer_states": "The archive samples completed actions. It lacks the intermediate physics states examined by the official scorer.",
+        "physical_stamp_imprint": "The target is a visual-only box. The scorer and archive contain no imprint measurement."
+      }
+    },
+    {
+      "trial_id": "turn_switch/002",
+      "task": "turn_switch",
+      "seed": 3200002,
+      "pattern": "switch_joint_threshold_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "peak_action": 399,
+        "peak_joint0_rad": 2.41e-05,
+        "required_joint0_rad": 0.1768928,
+        "contacts": {
+          "left": {
+            "first_finger_contact": null,
+            "finger_contact_actions": 0,
+            "first_closed_multifinger": null,
+            "closed_multifinger_actions": 0,
+            "closed_multifinger_available_samples": 400
+          },
+          "right": {
+            "first_finger_contact": 48,
+            "finger_contact_actions": 352,
+            "first_closed_multifinger": 48,
+            "closed_multifinger_actions": 352,
+            "closed_multifinger_available_samples": 400
+          }
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/turn_switch/turn_switch/rollouts/002_seed3200002_567648e88e56/episode.json",
+      "official_episode_sha256": "413eca05889a7fecd9d906d44622eb5f32c23aa9c1d7fc88873e2d6258ea78cf",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "8d6f27fd151c55f5e065263ace3f3fc5f0b7bef7a01364770a01261d846ec1cc",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "turn_switch/003",
+      "task": "turn_switch",
+      "seed": 3200003,
+      "pattern": "switch_joint_threshold_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "peak_action": 399,
+        "peak_joint0_rad": 0.0597457,
+        "required_joint0_rad": 0.5259587,
+        "contacts": {
+          "left": {
+            "first_finger_contact": 50,
+            "finger_contact_actions": 350,
+            "first_closed_multifinger": 50,
+            "closed_multifinger_actions": 350,
+            "closed_multifinger_available_samples": 400
+          },
+          "right": {
+            "first_finger_contact": null,
+            "finger_contact_actions": 0,
+            "first_closed_multifinger": null,
+            "closed_multifinger_actions": 0,
+            "closed_multifinger_available_samples": 400
+          }
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "episode_member": "runs/turn_switch/turn_switch/rollouts/003_seed3200003_567648e88e56/episode.json",
+      "official_episode_sha256": "7a23bf10bcea60f834be124d7cc86c77b6ffdcb016339523412c952141860b2b",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "71edcdd910dd36738719a2aa503537ed3eba5d46035e38ed51757bfd00fa29b9",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "turn_switch/008",
+      "task": "turn_switch",
+      "seed": 3200008,
+      "pattern": "switch_joint_threshold_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "peak_action": 63,
+        "peak_joint0_rad": 0.444953,
+        "required_joint0_rad": 0.5259587,
+        "contacts": {
+          "left": {
+            "first_finger_contact": 50,
+            "finger_contact_actions": 350,
+            "first_closed_multifinger": 50,
+            "closed_multifinger_actions": 350,
+            "closed_multifinger_available_samples": 400
+          },
+          "right": {
+            "first_finger_contact": null,
+            "finger_contact_actions": 0,
+            "first_closed_multifinger": null,
+            "closed_multifinger_actions": 0,
+            "closed_multifinger_available_samples": 400
+          }
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T215447Z.tgz",
+      "episode_member": "runs/turn_switch/turn_switch/rollouts/008_seed3200008_d9d9b33a29f3/episode.json",
+      "official_episode_sha256": "4b8842e58cfc3dbd021490c0f7affe0e929942d0e89fad6af13328d9d8e3ac14",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "c1564a67a9b575df4ceced15e8f78a785f540220c101a5739ca8ef95e807d10f",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "turn_switch/010",
+      "task": "turn_switch",
+      "seed": 3200011,
+      "pattern": "switch_joint_threshold_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "peak_action": 52,
+        "peak_joint0_rad": 0.058097,
+        "required_joint0_rad": 0.3646902,
+        "contacts": {
+          "left": {
+            "first_finger_contact": 50,
+            "finger_contact_actions": 350,
+            "first_closed_multifinger": 50,
+            "closed_multifinger_actions": 350,
+            "closed_multifinger_available_samples": 400
+          },
+          "right": {
+            "first_finger_contact": null,
+            "finger_contact_actions": 0,
+            "first_closed_multifinger": null,
+            "closed_multifinger_actions": 0,
+            "closed_multifinger_available_samples": 400
+          }
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T215447Z.tgz",
+      "episode_member": "runs/turn_switch/turn_switch/rollouts/010_seed3200011_d9d9b33a29f3/episode.json",
+      "official_episode_sha256": "ec98eb43d62a1fa4b9e4893eb473e3397f95f6bc892d4bde6888263dfe979bed",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "81c2356ed4cf39f307e4c1787991a9d9854d60064c0cfc61b505a8217c4afbeb",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "turn_switch/014",
+      "task": "turn_switch",
+      "seed": 3200020,
+      "pattern": "switch_joint_threshold_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "peak_action": 0,
+        "peak_joint0_rad": 0.0,
+        "required_joint0_rad": 0.072173,
+        "contacts": {
+          "left": {
+            "first_finger_contact": 50,
+            "finger_contact_actions": 350,
+            "first_closed_multifinger": 51,
+            "closed_multifinger_actions": 349,
+            "closed_multifinger_available_samples": 400
+          },
+          "right": {
+            "first_finger_contact": null,
+            "finger_contact_actions": 0,
+            "first_closed_multifinger": null,
+            "closed_multifinger_actions": 0,
+            "closed_multifinger_available_samples": 400
+          }
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "episode_member": "runs/turn_switch/turn_switch/rollouts/014_seed3200020_3a6c67444c9f/episode.json",
+      "official_episode_sha256": "93d36d8749885353bde09c396be0fe16d5ce415249c4b10f8b52f92eecb595de",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "71d4efc5f96c4c1a7b36613dcda2ae49cdf002d7c63da60133a7f0913c2bb227",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "turn_switch/021",
+      "task": "turn_switch",
+      "seed": 3200027,
+      "pattern": "switch_joint_threshold_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "peak_action": 54,
+        "peak_joint0_rad": 0.2459798,
+        "required_joint0_rad": 0.3339724,
+        "contacts": {
+          "left": {
+            "first_finger_contact": null,
+            "finger_contact_actions": 0,
+            "first_closed_multifinger": null,
+            "closed_multifinger_actions": 0,
+            "closed_multifinger_available_samples": 400
+          },
+          "right": {
+            "first_finger_contact": 49,
+            "finger_contact_actions": 351,
+            "first_closed_multifinger": 49,
+            "closed_multifinger_actions": 351,
+            "closed_multifinger_available_samples": 400
+          }
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T120821Z.tgz",
+      "episode_member": "runs/turn_switch/turn_switch/rollouts/021_seed3200027_4996c69427c1/episode.json",
+      "official_episode_sha256": "508462df333e54a57691c0f4e5020247b561eefd2524b90a1ec4aa9f7970e888",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "a6d8070654b5e7bc118799948ef3d12c55dba862f18eb428cd0596a42cd9946e",
+      "missing_observations": {}
+    },
+    {
+      "trial_id": "turn_switch/022",
+      "task": "turn_switch",
+      "seed": 3200028,
+      "pattern": "switch_joint_threshold_not_sampled",
+      "source_pattern": "geometry_never_sampled",
+      "sample_window": "all_action_ends",
+      "physical_evidence": {
+        "peak_action": 69,
+        "peak_joint0_rad": 0.0689672,
+        "required_joint0_rad": 0.1419862,
+        "contacts": {
+          "left": {
+            "first_finger_contact": 54,
+            "finger_contact_actions": 344,
+            "first_closed_multifinger": 55,
+            "closed_multifinger_actions": 342,
+            "closed_multifinger_available_samples": 400
+          },
+          "right": {
+            "first_finger_contact": null,
+            "finger_contact_actions": 0,
+            "first_closed_multifinger": null,
+            "closed_multifinger_actions": 0,
+            "closed_multifinger_available_samples": 400
+          }
+        }
+      },
+      "basis": "direct_task_predicates",
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T120821Z.tgz",
+      "episode_member": "runs/turn_switch/turn_switch/rollouts/022_seed3200028_4996c69427c1/episode.json",
+      "official_episode_sha256": "87af20557b4cb1e4930573dad8c5611876f5f2e52042afc50533815c898f46e6",
+      "original_failure_stage": "unclassified",
+      "original_failure_mode": "sampled_joint_below_required_threshold",
+      "archived_atlas_sha256": "c425aebe1e5e790b8342eb6ff61dcfd85494c7052514d459f8194a2b86786483",
+      "missing_observations": {}
+    }
+  ]
+}

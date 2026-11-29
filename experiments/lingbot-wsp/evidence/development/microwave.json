@@ -1,0 +1,1252 @@
+{
+  "observed_atlas_diagnosis": {
+    "schema": "lingbot-microwave-closure-screen-v1",
+    "episodes": [
+      {
+        "seed": 3200001,
+        "official_success": true,
+        "steps": 414,
+        "asset": "044_microwave/base0",
+        "arm": "left",
+        "source": "[local path removed]",
+        "episode_directory": "runs/open_microwave/open_microwave/rollouts/000_seed3200001_3207e512050b",
+        "artifact_sha256": {
+          "atlas.json": "53026d8687677e3a94a5c2263091e46b7381905c6c8ce19bb34d896f2cb5e9aa",
+          "episode.json": "fa5c99f7c54617e57a5d24e37523d9ff5f41706d393508d5a2a20a3cfa645b9f",
+          "physics.jsonl.gz": "597ff60e67336dc25e174cab833ec33803124700835ff3cf75e776e72855050a",
+          "trajectory.jsonl": "4090d3c615fbc0394f08d914f8b63fe6c5e2dbfe9b398886884796c423ef8c9b"
+        },
+        "run_seed": 31,
+        "cohort": "original_baseline_screening",
+        "termination_reason": "official_success",
+        "prospective_response": null,
+        "status": "measured",
+        "handle_reference_link": "object/microwave/link_0",
+        "joint_threshold_rad": 0.9424778,
+        "joint_peak_rad": 0.9432512,
+        "joint_peak_action": 413,
+        "joint_terminal_rad": 0.9432512,
+        "first_two_fingers_on_reference_link": 55,
+        "first_applied_close_command": 63,
+        "max_fk_error_mm": 0.000626,
+        "closure": null,
+        "raw_policy_tcp_delta_49_to_99_mm": [
+          0.959346,
+          -18.35968,
+          -17.847579
+        ],
+        "response_eligibility": "no_qualifying_closure_before_episode_end"
+      },
+      {
+        "seed": 3200006,
+        "official_success": false,
+        "steps": 1500,
+        "asset": "044_microwave/base1",
+        "arm": "left",
+        "source": "[local path removed]",
+        "episode_directory": "runs/open_microwave/open_microwave/rollouts/001_seed3200006_19019aff945d",
+        "artifact_sha256": {
+          "atlas.json": "d27a225adb1c63ca3b135ecd714df8df3f4b70d8378757c2c8cae29506a5d223",
+          "episode.json": "a16e23993aa0ee9c4e68a17cc8892871af4042d1a3520cc3a06f1df320735143",
+          "physics.jsonl.gz": "0f63e50b92779999a6227e8399899a5fa2bf0691a5e38979bdcc1c24a5ecad1c",
+          "trajectory.jsonl": "f546ce4591ef458a3a38eff5d606415f1be00f4148f6c663e011cea180402213"
+        },
+        "run_seed": 31,
+        "cohort": "original_baseline_screening",
+        "termination_reason": "official_step_limit",
+        "prospective_response": {
+          "angle_band": "low_lt_0p10",
+          "queries": [
+            {
+              "index": 3,
+              "start": 150,
+              "last_executed_action": 199,
+              "executed_actions": 50,
+              "maximum_raw_opening_command": 0.0,
+              "first_raw_open_command": null
+            },
+            {
+              "index": 4,
+              "start": 200,
+              "last_executed_action": 249,
+              "executed_actions": 50,
+              "maximum_raw_opening_command": 0.0,
+              "first_raw_open_command": null
+            }
+          ],
+          "query_window_status": "complete",
+          "observed_query_actions": 100,
+          "first_open_command_in_window": null,
+          "open_command_in_two_queries": false,
+          "first_open_after_anchor": null,
+          "within_window_recontact_with_close": false,
+          "contact_followup_status": "no_open_observed_before_episode_end",
+          "contact_break_action": null,
+          "recontact_action": null,
+          "recontact_with_close_action": null,
+          "contact_progress_50": null
+        },
+        "status": "measured",
+        "handle_reference_link": "object/microwave/link_0",
+        "joint_threshold_rad": 0.9424778,
+        "joint_peak_rad": 0.0470071,
+        "joint_peak_action": 78,
+        "joint_terminal_rad": 0.0,
+        "first_two_fingers_on_reference_link": 62,
+        "first_applied_close_command": 57,
+        "max_fk_error_mm": 0.000567,
+        "closure": {
+          "action": 126,
+          "measured_finger_qpos_mm": [
+            0.0,
+            0.0
+          ],
+          "driven_fingers_on_handle_link": 2,
+          "joint0_rad": 0.0,
+          "prior_max_joint0_rad": 0.0470071,
+          "continuous_closed_samples": 1374,
+          "tcp_minus_reference0_world_mm": [
+            -3.082002,
+            -28.411898,
+            -10.678607
+          ],
+          "max_subsequent_raw_gripper_command": 0.0019527362892404199,
+          "first_raw_command_over_0p2": null,
+          "first_raw_command_over_0p8": null,
+          "first_bilateral_recontact_after_open": null,
+          "first_bilateral_recontact_with_close_command": null,
+          "joint0_at_recontact_with_close_rad": null,
+          "after_50_actions": {
+            "action": 176,
+            "joint0_rad": 0.0,
+            "measured_tcp_minus_handle_delta_world_mm": [
+              -4.2821,
+              -5.7514,
+              4.2669
+            ],
+            "raw_policy_tcp_delta_world_mm": [
+              -2.62105,
+              -6.063183,
+              5.132611
+            ]
+          },
+          "next_query": {
+            "index": 3,
+            "starts_at_action": 150,
+            "executed_tokens": 50,
+            "raw_gripper_commands": [
+              -0.0078109451569616795,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              0.0,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0078109451569616795,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0078109451569616795,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              -0.0078109451569616795,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0078109451569616795,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397
+            ],
+            "first_input_hashes": {
+              "observation.images.cam_high": "7c7ca60d1c3a9ea4a2d0840e53484f9ee1a73085b241141e3d1439d740c9dc75",
+              "observation.images.cam_left_wrist": "23e4ebf553d2b4f6a29a0907032a5aac50047330eb59e5e50f99c05de718f702",
+              "observation.images.cam_right_wrist": "1c2a678880670ce79a5b3ffc1fc904d728a99977cf9575f09c99de64781cea6d",
+              "observation.state": "3c3effe91e7b2fef3d6b67b682d1cdb3e54e575412a855b694bd66dea0062708"
+            },
+            "noise_seed": 4514333761463454799,
+            "noise_sha256": "63d75191d46684ac8c1b8da06ad070495a5b4aa8e84eca60f1e6a4150ab07d1c"
+          }
+        },
+        "raw_policy_tcp_delta_49_to_99_mm": [
+          5.375807,
+          -28.766701,
+          2.279684
+        ],
+        "response_eligibility": "qualifying_closure"
+      },
+      {
+        "seed": 3200007,
+        "official_success": true,
+        "steps": 738,
+        "asset": "044_microwave/base1",
+        "arm": "left",
+        "source": "[local path removed]",
+        "episode_directory": "runs/open_microwave/open_microwave/rollouts/002_seed3200007_5cb81a3ae834",
+        "artifact_sha256": {
+          "atlas.json": "9ff98f8e41f3de0677dc88ba58bab765e6f708276e7778c9cbc577a6111f1f83",
+          "episode.json": "e00768a3b6be7f570ddd0687119269c2d82781e9b198fa1046a04c6c9f3141b5",
+          "physics.jsonl.gz": "071c1256c025bb43eb6ddb469021dd579009fcb0580365c02fd248b9fe0368a8",
+          "trajectory.jsonl": "d97268fa65637f9a84a9292db9fdb7363fa68b1cd1b39ba460c4d7e2ec2fd891"
+        },
+        "run_seed": 31,
+        "cohort": "original_baseline_screening",
+        "termination_reason": "official_success",
+        "prospective_response": {
+          "angle_band": "high_gt_0p70",
+          "queries": [
+            {
+              "index": 11,
+              "start": 550,
+              "last_executed_action": 599,
+              "executed_actions": 50,
+              "maximum_raw_opening_command": 1.0076119899749756,
+              "first_raw_open_command": 570
+            },
+            {
+              "index": 12,
+              "start": 600,
+              "last_executed_action": 649,
+              "executed_actions": 50,
+              "maximum_raw_opening_command": 1.0076119899749756,
+              "first_raw_open_command": 600
+            }
+          ],
+          "query_window_status": "complete",
+          "observed_query_actions": 100,
+          "first_open_command_in_window": 570,
+          "open_command_in_two_queries": true,
+          "first_open_after_anchor": 570,
+          "within_window_recontact_with_close": false,
+          "contact_followup_status": "recontact_with_close_observed",
+          "contact_break_action": 570,
+          "recontact_action": 658,
+          "recontact_with_close_action": 660,
+          "contact_progress_50": {
+            "status": "complete_50",
+            "start": 660,
+            "last_action_with_contact": 710,
+            "observed_transitions": 50,
+            "first_contact_or_close_loss": null,
+            "joint0_at_start_rad": 0.8554652,
+            "joint0_at_last_action_rad": 0.921749,
+            "net_joint0_change_rad": 0.0662838,
+            "peak_joint0_change_rad": 0.0664015,
+            "peak_action": 707,
+            "first_action_up_0p05_rad": 695,
+            "up_0p05_rad_during_bout": true
+          }
+        },
+        "status": "measured",
+        "handle_reference_link": "object/microwave/link_0",
+        "joint_threshold_rad": 0.9424778,
+        "joint_peak_rad": 0.9424825,
+        "joint_peak_action": 737,
+        "joint_terminal_rad": 0.9424825,
+        "first_two_fingers_on_reference_link": 60,
+        "first_applied_close_command": 57,
+        "max_fk_error_mm": 0.000598,
+        "closure": {
+          "action": 519,
+          "measured_finger_qpos_mm": [
+            0.0,
+            0.0
+          ],
+          "driven_fingers_on_handle_link": 2,
+          "joint0_rad": 0.7757115,
+          "prior_max_joint0_rad": 0.8733876,
+          "continuous_closed_samples": 44,
+          "tcp_minus_reference0_world_mm": [
+            -19.032607,
+            -20.742761,
+            -0.314308
+          ],
+          "max_subsequent_raw_gripper_command": 1.0076119899749756,
+          "first_raw_command_over_0p2": 562,
+          "first_raw_command_over_0p8": 570,
+          "first_bilateral_recontact_after_open": 658,
+          "first_bilateral_recontact_with_close_command": 660,
+          "joint0_at_recontact_with_close_rad": 0.8554652,
+          "after_50_actions": {
+            "action": 569,
+            "joint0_rad": 0.7757115,
+            "measured_tcp_minus_handle_delta_world_mm": [
+              -11.8243,
+              -10.6406,
+              -0.2393
+            ],
+            "raw_policy_tcp_delta_world_mm": [
+              -11.588228,
+              -12.295237,
+              -2.586157
+            ]
+          },
+          "tcp_distances_to_grasp_references_mm": {
+            "first_open": [
+              45.841111,
+              89.949065
+            ],
+            "bilateral_recontact_with_close": [
+              70.000533,
+              9.078253
+            ]
+          },
+          "next_query": {
+            "index": 11,
+            "starts_at_action": 550,
+            "executed_tokens": 50,
+            "raw_gripper_commands": [
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0078109451569616795,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              0.13669154047966003,
+              0.2167537361383438,
+              0.30853232741355896,
+              0.36906716227531433,
+              0.4418065845966339,
+              0.5130814909934998,
+              0.5882618427276611,
+              0.6610012650489807,
+              0.7312997579574585,
+              0.8142910599708557,
+              0.8943532109260559,
+              0.9509825706481934,
+              0.999800980091095,
+              0.999800980091095,
+              1.003706455230713,
+              1.003706455230713,
+              0.999800980091095,
+              1.003706455230713,
+              1.003706455230713,
+              1.003706455230713,
+              1.003706455230713,
+              0.999800980091095,
+              1.003706455230713,
+              1.003706455230713,
+              1.003706455230713,
+              1.0076119899749756,
+              1.003706455230713,
+              1.003706455230713,
+              1.003706455230713,
+              0.999800980091095,
+              1.003706455230713,
+              1.003706455230713,
+              1.003706455230713,
+              0.999800980091095,
+              1.003706455230713,
+              1.0076119899749756,
+              1.003706455230713,
+              1.003706455230713,
+              0.999800980091095
+            ],
+            "first_input_hashes": {
+              "observation.images.cam_high": "3b7c5b4d3d6e829172783a5042e95b31022de96d30bd81833a5e1961a91ab9b9",
+              "observation.images.cam_left_wrist": "5b226f1cab43994e12ec6de9e49fdfd352f7d9319065c0772c4c7883155e66b3",
+              "observation.images.cam_right_wrist": "63b020df99d0c78ac1ff4486630ce8716e717f9f8116aa08a64ee96be1531830",
+              "observation.state": "b3979e0e938373cc18dc30efbb5de2395578f12be7947731c6abedb3c17ad8a2"
+            },
+            "noise_seed": 6587267905674761003,
+            "noise_sha256": "068abbfa85f36e569487b3328ad300e80a10932ae7543a876f88625da954860f"
+          }
+        },
+        "raw_policy_tcp_delta_49_to_99_mm": [
+          1.096462,
+          -29.257724,
+          -4.514527
+        ],
+        "response_eligibility": "qualifying_closure"
+      },
+      {
+        "seed": 3200008,
+        "official_success": false,
+        "steps": 1500,
+        "asset": "044_microwave/base1",
+        "arm": "left",
+        "source": "[local path removed]",
+        "episode_directory": "runs/open_microwave/open_microwave/rollouts/003_seed3200008_5cb81a3ae834",
+        "artifact_sha256": {
+          "atlas.json": "b0e1129b666dfeb6a03e2cdb009e047801963b7f051319d342248737ac18f785",
+          "episode.json": "0a4d3b4fde03d8745334743e3730c8e4a78c17c1ce3117d28de336f1e51c81cd",
+          "physics.jsonl.gz": "da5677843fb45f636196597554813644299664097e40c698af525b504361365c",
+          "trajectory.jsonl": "d7847e4e02822ba6ff43b15cffec65c87948dc32cf9aa8136e7fa8edc307e4bc"
+        },
+        "run_seed": 31,
+        "cohort": "original_baseline_screening",
+        "termination_reason": "official_step_limit",
+        "prospective_response": {
+          "angle_band": "low_lt_0p10",
+          "queries": [
+            {
+              "index": 3,
+              "start": 150,
+              "last_executed_action": 199,
+              "executed_actions": 50,
+              "maximum_raw_opening_command": 0.0,
+              "first_raw_open_command": null
+            },
+            {
+              "index": 4,
+              "start": 200,
+              "last_executed_action": 249,
+              "executed_actions": 50,
+              "maximum_raw_opening_command": 0.0,
+              "first_raw_open_command": null
+            }
+          ],
+          "query_window_status": "complete",
+          "observed_query_actions": 100,
+          "first_open_command_in_window": null,
+          "open_command_in_two_queries": false,
+          "first_open_after_anchor": null,
+          "within_window_recontact_with_close": false,
+          "contact_followup_status": "no_open_observed_before_episode_end",
+          "contact_break_action": null,
+          "recontact_action": null,
+          "recontact_with_close_action": null,
+          "contact_progress_50": null
+        },
+        "status": "measured",
+        "handle_reference_link": "object/microwave/link_0",
+        "joint_threshold_rad": 0.9424778,
+        "joint_peak_rad": 0.0783699,
+        "joint_peak_action": 139,
+        "joint_terminal_rad": 0.007976,
+        "first_two_fingers_on_reference_link": 62,
+        "first_applied_close_command": 57,
+        "max_fk_error_mm": 0.000616,
+        "closure": {
+          "action": 145,
+          "measured_finger_qpos_mm": [
+            0.0,
+            0.0
+          ],
+          "driven_fingers_on_handle_link": 2,
+          "joint0_rad": 0.0395764,
+          "prior_max_joint0_rad": 0.0783699,
+          "continuous_closed_samples": 1355,
+          "tcp_minus_reference0_world_mm": [
+            -3.438728,
+            -28.833627,
+            -2.158553
+          ],
+          "max_subsequent_raw_gripper_command": 0.0039054725784808397,
+          "first_raw_command_over_0p2": null,
+          "first_raw_command_over_0p8": null,
+          "first_bilateral_recontact_after_open": null,
+          "first_bilateral_recontact_with_close_command": null,
+          "joint0_at_recontact_with_close_rad": null,
+          "after_50_actions": {
+            "action": 195,
+            "joint0_rad": 0.007976,
+            "measured_tcp_minus_handle_delta_world_mm": [
+              -7.442792,
+              -9.09116,
+              -0.558955
+            ],
+            "raw_policy_tcp_delta_world_mm": [
+              -7.887137,
+              -3.850881,
+              0.040092
+            ]
+          },
+          "next_query": {
+            "index": 3,
+            "starts_at_action": 150,
+            "executed_tokens": 50,
+            "raw_gripper_commands": [
+              -0.0078109451569616795,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0078109451569616795,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0078109451569616795,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0078109451569616795,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              0.0,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0039054725784808397,
+              -0.0078109451569616795
+            ],
+            "first_input_hashes": {
+              "observation.images.cam_high": "b323f9fd57022873e7d1e88698181d14ae7dd71009dc8f139ace0a998777a5da",
+              "observation.images.cam_left_wrist": "80110156f2942e922cb83069db1701e0f0dffb81d706b4a5a414e44fda118d7e",
+              "observation.images.cam_right_wrist": "f944e0091368fd7054ff06021b05c346d9a026c51f6dbbfcb4b9af079a73c54d",
+              "observation.state": "e26e87c305244363abb06daf7a2edcfd8290b942281b0cc1884e0e3564caf9ff"
+            },
+            "noise_seed": 2103268303200268207,
+            "noise_sha256": "77b651fb5f16544bdfaffeae2a520894d741b3a78a9c348c0c1a6bb126498101"
+          }
+        },
+        "raw_policy_tcp_delta_49_to_99_mm": [
+          0.695532,
+          -29.149001,
+          -2.255408
+        ],
+        "response_eligibility": "qualifying_closure"
+      },
+      {
+        "seed": 3200010,
+        "official_success": true,
+        "steps": 382,
+        "asset": "044_microwave/base0",
+        "arm": "left",
+        "source": "[local path removed]",
+        "episode_directory": "runs/open_microwave/open_microwave/rollouts/004_seed3200010_de33fa8cf424",
+        "artifact_sha256": {
+          "atlas.json": "dca3e41cfb1bd3a1e8fd733f3af6e3f2c68c2a88e9158adc08e4c8c5e3e5680e",
+          "episode.json": "2ed3bd514c854b1106fae940d5fa578d9ef5a93d3f7b9c928916bfdc52c9999f",
+          "physics.jsonl.gz": "5219495b68c89124c21d986571f5bb1c254dba96b7529a03159ac5281dab46c3",
+          "trajectory.jsonl": "f35ab1c7d944dbb4398264fcbe0c7a16a36c12a0ec97226a65f75c4fcc3f0ea2"
+        },
+        "run_seed": 31,
+        "cohort": "original_baseline_screening",
+        "termination_reason": "official_success",
+        "prospective_response": null,
+        "status": "measured",
+        "handle_reference_link": "object/microwave/link_0",
+        "joint_threshold_rad": 0.9424778,
+        "joint_peak_rad": 0.9426035,
+        "joint_peak_action": 381,
+        "joint_terminal_rad": 0.9426035,
+        "first_two_fingers_on_reference_link": 73,
+        "first_applied_close_command": 61,
+        "max_fk_error_mm": 0.000636,
+        "closure": null,
+        "raw_policy_tcp_delta_49_to_99_mm": [
+          0.886796,
+          -26.773819,
+          -5.998366
+        ],
+        "response_eligibility": "no_qualifying_closure_before_episode_end"
+      }
+    ],
+    "groups": [
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "044_microwave/base0",
+          "high_gt_0p70"
+        ],
+        "stratum_status": "no_episode_in_stratum",
+        "episodes": 0,
+        "official_successes": 0,
+        "qualifying_closures": 0,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "044_microwave/base0",
+          "low_lt_0p10"
+        ],
+        "stratum_status": "no_episode_in_stratum",
+        "episodes": 0,
+        "official_successes": 0,
+        "qualifying_closures": 0,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "044_microwave/base0",
+          "middle_0p10_to_0p70_inclusive"
+        ],
+        "stratum_status": "no_episode_in_stratum",
+        "episodes": 0,
+        "official_successes": 0,
+        "qualifying_closures": 0,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "044_microwave/base0",
+          "no_qualifying_closure_before_episode_end"
+        ],
+        "stratum_status": "observed",
+        "episodes": 2,
+        "official_successes": 2,
+        "qualifying_closures": 0,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "044_microwave/base1",
+          "high_gt_0p70"
+        ],
+        "stratum_status": "observed",
+        "episodes": 1,
+        "official_successes": 1,
+        "qualifying_closures": 1,
+        "open_command_two_queries": {
+          "yes": 1,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 1,
+        "recontact_progress_0p05_rad": {
+          "yes": 1,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "044_microwave/base1",
+          "low_lt_0p10"
+        ],
+        "stratum_status": "observed",
+        "episodes": 2,
+        "official_successes": 0,
+        "qualifying_closures": 2,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 2,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "044_microwave/base1",
+          "middle_0p10_to_0p70_inclusive"
+        ],
+        "stratum_status": "no_episode_in_stratum",
+        "episodes": 0,
+        "official_successes": 0,
+        "qualifying_closures": 0,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "all"
+        ],
+        "stratum_status": "observed",
+        "episodes": 5,
+        "official_successes": 3,
+        "qualifying_closures": 3,
+        "open_command_two_queries": {
+          "yes": 1,
+          "no": 2,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 1,
+        "recontact_progress_0p05_rad": {
+          "yes": 1,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "high_gt_0p70"
+        ],
+        "stratum_status": "observed",
+        "episodes": 1,
+        "official_successes": 1,
+        "qualifying_closures": 1,
+        "open_command_two_queries": {
+          "yes": 1,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 1,
+        "recontact_progress_0p05_rad": {
+          "yes": 1,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "low_lt_0p10"
+        ],
+        "stratum_status": "observed",
+        "episodes": 2,
+        "official_successes": 0,
+        "qualifying_closures": 2,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 2,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "middle_0p10_to_0p70_inclusive"
+        ],
+        "stratum_status": "no_episode_in_stratum",
+        "episodes": 0,
+        "official_successes": 0,
+        "qualifying_closures": 0,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      },
+      {
+        "stratum": [
+          "original_baseline_screening",
+          "no_qualifying_closure_before_episode_end"
+        ],
+        "stratum_status": "observed",
+        "episodes": 2,
+        "official_successes": 2,
+        "qualifying_closures": 0,
+        "open_command_two_queries": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        },
+        "post_open_recontact_with_close_by_episode_end": 0,
+        "recontact_progress_0p05_rad": {
+          "yes": 0,
+          "no": 0,
+          "censored": 0
+        }
+      }
+    ],
+    "response_schema": "lingbot-microwave-development-response-v1",
+    "response_definition": {
+      "bands_rad": "<0.10, [0.10,0.70], >0.70 at the first qualifying finger closure.",
+      "opening": "Any executed token with raw left-gripper opening command >0.8 in the next two newly issued queries. A truncated window with no observation of opening is censored.",
+      "contact": "After the first post-anchor open command, observe a contact-free sample on reference 0's link, then contact from both driven fingers with applied command <0.2. The follow-up can extend beyond the two-query opening window.",
+      "joint": "Check for joint 0 increasing by >=0.05 rad from recontact during the first continuous bilateral/close bout, for up to 50 executed transitions. Preserve continuous angle change and early termination."
+    },
+    "units": "Zero-based completed actions, metres converted to mm for Cartesian and physical finger coordinates.",
+    "anchor": "First applied close command <0.2 with both measured fingers within 1 mm of zero after an earlier report of both fingers on the articulation link carrying expert reference 0.",
+    "limits": "The contact geometry is the entire link. A point manifold or a zero-aperture reading cannot identify load-bearing handle purchase. Positive opening evidence is the original policy command >0.8."
+  },
+  "historical_clean_v2": {
+    "split": "dev",
+    "evaluation_purpose": "pilot",
+    "episodes_per_task": 3,
+    "original_sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+    "edited_sha256": "ef0dd7490c5af70d633cee418fd6df96d80f00e2cab9fb64a949e6bc184d7f74",
+    "matched_exactly": true,
+    "mismatches": [],
+    "paired_scene_count": 3,
+    "runner_files_identical": true,
+    "pairs_on_different_physical_gpu": 0,
+    "coverage": {
+      "official_task_count": 50,
+      "original_planned_tasks": 1,
+      "edited_planned_tasks": 1,
+      "completely_paired_tasks": 1,
+      "official_50_complete_and_paired": false
+    },
+    "original_successes": 2,
+    "original_total": 3,
+    "edited_successes": 2,
+    "edited_total": 3,
+    "delta_successes": 0,
+    "micro": {
+      "original_rate": 0.6666666666666666,
+      "edited_rate": 0.6666666666666666,
+      "delta_percentage_points": 0.0
+    },
+    "macro": {
+      "original_rate": 0.6666666666666666,
+      "edited_rate": 0.6666666666666666,
+      "delta_percentage_points": 0.0
+    },
+    "paired_counts": {
+      "both_fail": 1,
+      "repaired": 0,
+      "regressed": 0,
+      "both_succeed": 2
+    },
+    "exact_two_sided_mcnemar_p": 1.0,
+    "per_task": {
+      "open_microwave": {
+        "target_per_arm": 3,
+        "paired_scene_count": 3,
+        "complete_and_matched": true,
+        "mismatches": [],
+        "original_successes": 2,
+        "original_total": 3,
+        "edited_successes": 2,
+        "edited_total": 3,
+        "original_success_rate": 0.6666666666666666,
+        "edited_success_rate": 0.6666666666666666,
+        "original_only_seeds": [],
+        "edited_only_seeds": [],
+        "delta_successes": 0,
+        "delta_percentage_points": 0.0,
+        "paired_counts": {
+          "both_fail": 1,
+          "repaired": 0,
+          "regressed": 0,
+          "both_succeed": 2
+        },
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "scenes": [
+      {
+        "task": "open_microwave",
+        "seed": 100000,
+        "original": true,
+        "edited": true,
+        "paired_outcome": "both_succeed",
+        "original_steps": 421,
+        "edited_steps": 361
+      },
+      {
+        "task": "open_microwave",
+        "seed": 100001,
+        "original": false,
+        "edited": false,
+        "paired_outcome": "both_fail",
+        "original_steps": 1500,
+        "edited_steps": 1500
+      },
+      {
+        "task": "open_microwave",
+        "seed": 100002,
+        "original": true,
+        "edited": true,
+        "paired_outcome": "both_succeed",
+        "original_steps": 384,
+        "edited_steps": 351
+      }
+    ]
+  },
+  "completed_development": {
+    "schema": "lingbot-microwave-low-stall-preregistration-v2",
+    "source_sha256": "d98251d508a53a03dff4cf2f709bcd24f502f467b03aa9ee3cdb57958f385c28",
+    "archive_reader_sha256": "3b55aa3ad0db6f9852d9c94557d6b0b988deb548993026ef9a7d7efd75f94104",
+    "registration": {
+      "decision": {
+        "model": "gpt-6.2-astra",
+        "archived_response_sha256": "dc1826dd47b30bbe13bf50b44bbb35b80996a329382196824d6ee26dbe57e748"
+      },
+      "clock": "Zero-based actual action ends, including the final executed action of a successful episode.",
+      "anchor": "Use only the first prior-reader closure after an earlier observation of two distinct left driven fingers on the link containing expert handle reference 0. Both measured finger coordinates have absolute value <=1 mm and applied opening command <0.2.",
+      "detection": "Use the first 20 action ends beginning at that anchor. Require EVERY sample to have joint 0 <0.10 rad, physical finger closure and applied close. Peak-to-peak angle <=1 degree. Detect at anchor+19. A short window is unobserved. Do not search for a later, more favorable window.",
+      "followup": "Actual actions detection+1 through detection+200 inclusive. The same upper time limit applies to recovery and controls. Record truncation and official termination separately.",
+      "recovery": "First raw opening command >0.8 must strictly precede the first joint 0 increase >=1 degree relative to detection. Following earlier bilateral contact, require an interruption with fewer than two left driven fingers on the handle-bearing link. The interruption may start before, at, or after the opening command. The transition back to both fingers must occur strictly AFTER opening. In that new bilateral bout require applied close <0.2, then >=5 degrees further joint 0 increase from this closed recontact sample, within the same horizon.",
+      "contact_evidence": "Separate single-finger from contact-free interruptions and report their timing relative to opening. An uninterrupted bilateral manifold cannot count as reacquisition. Report if bilateral contact persisted during the subsequent angle increase. Link contact and finger readings are sampled evidence, without a direct grasp or force sensor.",
+      "control": "All 200 follow-up actions must be observed. Raw and applied left gripper commands must remain <0.2 and both physical finger positions within 1 mm of zero. The maximum forward joint 0 excursion relative to detection must be strictly <5 degrees.",
+      "censoring": "An observed recovery before termination is a witnessed event, even if the rest of its horizon is censored. Uncompleted windows cannot be closed controls. No missing observation is coded as a negative completed horizon.",
+      "behavior_gate": "In new Development only, match distinct recoveries to distinct closed controls of the same asset at <=2 degrees difference in detection angle. Require at least two disjoint pairs on ONE asset. Keep unmatched and historical cases visible. Never use official success to choose a role.",
+      "allocation": "Within each asset, sort by (detection angle, seed). Choose a noncrossing one-to-one matching of maximum size, then minimum total absolute angle gap, then lexicographically smallest seed pairs. At qualification select the asset with the most pairs, then smallest total angle gap, then asset name. Sort the selected pairs by recovery seed and control seed. The first is discovery and the others are held Development pairs, not an independent final test.",
+      "direct_preview": {
+        "status": "registered_only_no_weights_or_activations",
+        "construction": "One candidate output-weight direction from one matched discovery pair using native pre-opening activations, only if the behavior gate passes.",
+        "requirements": "Require a nonzero discovery opening-command contrast D, a held recovery with the correct sign and |predicted opening shift| >=0.25*|D|. Require |shift| <0.10*|D| separately on held early-pull and matched closed-stall rows. Missing controls, zero contrast or a failed gate require no write. Passing allows only a CPU candidate preview."
+      }
+    },
+    "episodes": [
+      {
+        "cohort": "independent_development",
+        "asset": "044_microwave/base0",
+        "seed": 3400001,
+        "run_seed": 33,
+        "steps": 405,
+        "official_success": true,
+        "termination_reason": "official_success",
+        "source": "[local path removed]",
+        "episode_directory": "open_microwave/open_microwave/rollouts/000_seed3400001_97bce457dd02",
+        "artifact_sha256": {
+          "atlas.json": "4f55681f94a3b97af5345748cdc8410cd3ae46aa9e8156839be943a31c11a36c",
+          "episode.json": "6f57e37524c5d6ee05223f13d53397df93627e44cdc3e3ce58baf8d1e3d73e58",
+          "physics.jsonl.gz": "7c39645f076152d2e3943851fc801d44161c07d40f6335728f328259dfad6ba7",
+          "trajectory.jsonl": "feba65984611ccffcf068b843380f3df02bd421c3eefed221cd5492075d5beec"
+        },
+        "status": "no_qualifying_closure",
+        "anchor": null,
+        "role": null,
+        "stall": null,
+        "followup": null
+      },
+      {
+        "cohort": "independent_development",
+        "asset": "044_microwave/base1",
+        "seed": 3400002,
+        "run_seed": 33,
+        "steps": 1500,
+        "official_success": false,
+        "termination_reason": "official_step_limit",
+        "source": "[local path removed]",
+        "episode_directory": "open_microwave/open_microwave/rollouts/001_seed3400002_e86933a2f104",
+        "artifact_sha256": {
+          "atlas.json": "a9181502dc9ea47bd5c20557de93acc311f99658da7bcc3bf7ce9af9a7a84cb3",
+          "episode.json": "6b2015cd412e4f3d4fe2152a1e6cef8271e34ecdc85d195a7351c1c49fb5d453",
+          "physics.jsonl.gz": "ed40f98597ea33fdaa85c468e721fc5ee9e0d1f5fd12a569abb8fb2b09a2a285",
+          "trajectory.jsonl": "5a58f9265095d7a7aadfea3eee6fc983dbaa6d96c3755784b868fd26b97eb691"
+        },
+        "status": "anchor_not_low_angle",
+        "anchor": 328,
+        "role": null,
+        "stall": null,
+        "followup": null,
+        "anchor_joint0_rad": 0.1986919
+      },
+      {
+        "cohort": "independent_development",
+        "asset": "044_microwave/base0",
+        "seed": 3400003,
+        "run_seed": 33,
+        "steps": 297,
+        "official_success": true,
+        "termination_reason": "official_success",
+        "source": "[local path removed]",
+        "episode_directory": "open_microwave/open_microwave/rollouts/002_seed3400003_e86933a2f104",
+        "artifact_sha256": {
+          "atlas.json": "f600ae83515e77c606e148eb1f93b04dadc02521711681429d886d4141aba8a2",
+          "episode.json": "641c60ec35e4bb78a0bde5188dd4ef162148c28a031d80669c0987dd8761a728",
+          "physics.jsonl.gz": "8635fb91ebe06c58df1dad8669818cad4ae01a8b9631107ffd31e9e808676b25",
+          "trajectory.jsonl": "932d8187cfd212f2cb32a4fb515d5e3584b4fcb3599006106032e316e385f9b1"
+        },
+        "status": "no_qualifying_closure",
+        "anchor": null,
+        "role": null,
+        "stall": null,
+        "followup": null
+      },
+      {
+        "cohort": "independent_development",
+        "asset": "044_microwave/base0",
+        "seed": 3400004,
+        "run_seed": 33,
+        "steps": 376,
+        "official_success": true,
+        "termination_reason": "official_success",
+        "source": "[local path removed]",
+        "episode_directory": "open_microwave/open_microwave/rollouts/003_seed3400004_e86933a2f104",
+        "artifact_sha256": {
+          "atlas.json": "5a732e716d13048c64b9a5d578796ae666c25a55d50a53805b7e5fec5e612c0c",
+          "episode.json": "44d4876d05b227eadedfbf531f8ba79721189eb1aa3f513a5670e68f333fa58f",
+          "physics.jsonl.gz": "524238e5cb908b0de2a1006f6f78c9967da3feb4d1a29415f162dea44d23bb36",
+          "trajectory.jsonl": "b4879094e863f160e780addf8f395a890895b6d2b93624d281e6b97c909750f4"
+        },
+        "status": "no_qualifying_closure",
+        "anchor": null,
+        "role": null,
+        "stall": null,
+        "followup": null
+      },
+      {
+        "cohort": "independent_development",
+        "asset": "044_microwave/base0",
+        "seed": 3400005,
+        "run_seed": 33,
+        "steps": 510,
+        "official_success": true,
+        "termination_reason": "official_success",
+        "source": "[local path removed]",
+        "episode_directory": "open_microwave/open_microwave/rollouts/004_seed3400005_28ff559377dc",
+        "artifact_sha256": {
+          "atlas.json": "6cc3a2c65baeef59b676c27471c82adf7e20f73d2190dafd9f84ccf9353f7685",
+          "episode.json": "2c3f49b85b52610d2538223406b405ebe6ce2c6ec8d0324530f295cccd74438f",
+          "physics.jsonl.gz": "88fa27577021842654c6c968c54cedca6f03b4dbd96b0951a61e6a0dfdf0e67c",
+          "trajectory.jsonl": "ed5a2e3f3545476fc3e3c2616f186571c61141c0bb0221f413a2854cf0ec5e85"
+        },
+        "status": "anchor_not_low_angle",
+        "anchor": 358,
+        "role": null,
+        "stall": null,
+        "followup": null,
+        "anchor_joint0_rad": 0.8680156
+      },
+      {
+        "cohort": "independent_development",
+        "asset": "044_microwave/base1",
+        "seed": 3400006,
+        "run_seed": 33,
+        "steps": 1500,
+        "official_success": false,
+        "termination_reason": "official_step_limit",
+        "source": "[local path removed]",
+        "episode_directory": "open_microwave/open_microwave/rollouts/005_seed3400006_2350146b4f05",
+        "artifact_sha256": {
+          "atlas.json": "6775d2daae1db4dedd51d7af0762e393ef55fc1c1108ae02a7745d84745e6d49",
+          "episode.json": "36e2e61f7da8b3f13064fa58b87bf664a0d5f8fd2a9cae4cd5584725e023cdb1",
+          "physics.jsonl.gz": "54fe8e30bd5bbd523459929bcd8d2a8d8b31898481a221accbfc986363732f50",
+          "trajectory.jsonl": "e48bd51fe07e423ce6b3e1af226a93b78b548ce8997761adc1962bc506f74fc2"
+        },
+        "status": "complete_closed_control",
+        "anchor": 133,
+        "role": "control",
+        "stall": {
+          "start": 133,
+          "last_observed": 152,
+          "observed": 20,
+          "required": 20,
+          "max_angle_rad": 0.0,
+          "angle_range_deg": 0.0,
+          "all_low": true,
+          "all_closed": true,
+          "within_one_degree_range": true,
+          "detection_action": 152,
+          "detection_angle_rad": 0.0
+        },
+        "followup": {
+          "first_action": 153,
+          "last_observed": 352,
+          "observed": 200,
+          "required": 200,
+          "complete": true,
+          "censored": false,
+          "opening_action": null,
+          "first_one_degree_advance": null,
+          "open_precedes_advance": null,
+          "interruption_action": null,
+          "bilateral_contact_with_close": null,
+          "first_five_degree_advance_after_recontact": null,
+          "detection_to_peak_deg": 0.0,
+          "detection_to_terminal_deg": 0.0,
+          "maximum_raw_opening": 0.0019527362892404199,
+          "all_observed_raw_applied_and_physical_closed": true
+        },
+        "anchor_joint0_rad": 0.0
+      },
+      {
+        "cohort": "independent_development",
+        "asset": "044_microwave/base0",
+        "seed": 3400007,
+        "run_seed": 33,
+        "steps": 435,
+        "official_success": true,
+        "termination_reason": "official_success",
+        "source": "[local path removed]",
+        "episode_directory": "open_microwave/open_microwave/rollouts/006_seed3400007_4c43f5159c57",
+        "artifact_sha256": {
+          "atlas.json": "b5d6071c990a729f2f93cf7d21de9f69d089bd747ff1c16d2d11f16ae2ddbca9",
+          "episode.json": "3d0b3ea1ba868ef93ae553c48e396505b2ae87934e20648d506ca966190b687c",
+          "physics.jsonl.gz": "94cea1f3055f8647ce23ad08b9f6de60315f4b5405d05775d19c716303a37fde",
+          "trajectory.jsonl": "b6206f5dfa3093067e995bd806dfba301d2614d8db8e476b664978ab5a59964e"
+        },
+        "status": "no_qualifying_closure",
+        "anchor": null,
+        "role": null,
+        "stall": null,
+        "followup": null
+      },
+      {
+        "cohort": "independent_development",
+        "asset": "044_microwave/base0",
+        "seed": 3400009,
+        "run_seed": 33,
+        "steps": 382,
+        "official_success": true,
+        "termination_reason": "official_success",
+        "source": "[local path removed]",
+        "episode_directory": "open_microwave/open_microwave/rollouts/007_seed3400009_4f3bab2bcb80",
+        "artifact_sha256": {
+          "atlas.json": "cc04ff73adbca8fed08968e43db93bb33babb98db0177d0485c1e8f99f258f3d",
+          "episode.json": "2116db9260a6bd9cbbff0c1f7d718da40263feca48f8ffee9db8ab548d2a0927",
+          "physics.jsonl.gz": "fee5edcae2bda3c59093deb93fc05dfd05da7583dd8a472c0c1ab3a52dcb3ff5",
+          "trajectory.jsonl": "4d85bce8bac64ce5210356a9a973652bf89b042beb50b9219a8d2a1353f60445"
+        },
+        "status": "no_qualifying_closure",
+        "anchor": null,
+        "role": null,
+        "stall": null,
+        "followup": null
+      }
+    ],
+    "prospective_behavior_gate": {
+      "status": "insufficient_disjoint_same_asset_development_pairs",
+      "asset_results": [
+        {
+          "asset": "044_microwave/base0",
+          "recovery_count": 0,
+          "closed_control_count": 0,
+          "pairs": [],
+          "unmatched_seeds": [
+            3400001,
+            3400003,
+            3400004,
+            3400005,
+            3400007,
+            3400009
+          ]
+        },
+        {
+          "asset": "044_microwave/base1",
+          "recovery_count": 0,
+          "closed_control_count": 1,
+          "pairs": [],
+          "unmatched_seeds": [
+            3400002,
+            3400006
+          ]
+        }
+      ],
+      "discovery": null,
+      "held_development": [],
+      "direct_preview_status": "unmeasured_no_write"
+    },
+    "denominators": {
+      "independent_development": {
+        "committed_cases": 8,
+        "official_successes": 6,
+        "official_failures": 2,
+        "status_counts": {
+          "no_qualifying_closure": 5,
+          "anchor_not_low_angle": 2,
+          "complete_closed_control": 1
+        }
+      }
+    }
+  },
+  "activation_alignment": {
+    "schema": "wsp-microwave-native-opening-pairs-v1",
+    "behavior_gate_status": "insufficient_disjoint_same_asset_development_pairs",
+    "model_velocity_axis_left_gripper_zero_based": 14,
+    "robot_opening_command_axis_zero_based": 6,
+    "pairs": []
+  },
+  "scope": "Historical and prospective development behavior measurements for microwave opening."
+}

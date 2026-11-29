@@ -1,0 +1,2569 @@
+{
+  "schema": "wsp-bell-public-observed-contact-transitions-v1",
+  "source_archive_sha256": [
+    "7757e93d5423d0eac7590e33b06b5a451a7ab49ec2912f38afde54e89014daf2",
+    "d58e3325896eeb60cc0874a87c430e77ce8babdf9aa399aa73e933555cdaa759"
+  ],
+  "candidate_sha256": "3486b93bac37a735ed809cd3632202a7318a48ff54166b11d1eaae0c6a6bbd5b",
+  "official_scorer_file_sha256": {
+    "envs/click_bell.py": "a0b7673e6ef842738999acbccaaa3d01f86d62a147bb8387cb92163218db48ac",
+    "envs/_base_task.py": "448f7152b65cb9102217cf5463aa821d72810ca56f63d5a797ec7bd43e23e101",
+    "envs/robot/robot.py": "3dcd80acc8cab489a4c5edb507cc460dab1724be0226b8d5c4c1b218dee605cb"
+  },
+  "scope": "48 observed public validation pairs. Contact points are recorded at action ends, with the prescribed hand's command below 0.2 and a configured finger of either hand inside the official XY±25 mm/Z±30 mm box. The official success latch can occur during an internal physics step.",
+  "grouped": [
+    {
+      "arm": "left",
+      "transition": "both_fail",
+      "scenes": 2,
+      "original": {
+        "official_passes": 0,
+        "either_hand_contacts": 0,
+        "inside_scoring_box_contacts": 0,
+        "sampled_press_condition": 0,
+        "first_press_condition_by_query": {},
+        "median_first_press_condition_action": null,
+        "sampled_press_condition_at_first_scored_success": 0,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "candidate": {
+        "official_passes": 0,
+        "either_hand_contacts": 0,
+        "inside_scoring_box_contacts": 0,
+        "sampled_press_condition": 0,
+        "first_press_condition_by_query": {},
+        "median_first_press_condition_action": null,
+        "sampled_press_condition_at_first_scored_success": 0,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "both_commands_closed_at_candidate_first_sampled_press_action": 0,
+      "pairs_with_sampled_press_reference_on_both_commands": 0
+    },
+    {
+      "arm": "left",
+      "transition": "both_succeed",
+      "scenes": 26,
+      "original": {
+        "official_passes": 26,
+        "either_hand_contacts": 26,
+        "inside_scoring_box_contacts": 26,
+        "sampled_press_condition": 26,
+        "first_press_condition_by_query": {
+          "1": 26
+        },
+        "median_first_press_condition_action": 54.0,
+        "sampled_press_condition_at_first_scored_success": 26,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "candidate": {
+        "official_passes": 26,
+        "either_hand_contacts": 26,
+        "inside_scoring_box_contacts": 26,
+        "sampled_press_condition": 26,
+        "first_press_condition_by_query": {
+          "1": 26
+        },
+        "median_first_press_condition_action": 54.0,
+        "sampled_press_condition_at_first_scored_success": 26,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "both_commands_closed_at_candidate_first_sampled_press_action": 23,
+      "pairs_with_sampled_press_reference_on_both_commands": 23
+    },
+    {
+      "arm": "right",
+      "transition": "both_fail",
+      "scenes": 1,
+      "original": {
+        "official_passes": 0,
+        "either_hand_contacts": 0,
+        "inside_scoring_box_contacts": 0,
+        "sampled_press_condition": 0,
+        "first_press_condition_by_query": {},
+        "median_first_press_condition_action": null,
+        "sampled_press_condition_at_first_scored_success": 0,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "candidate": {
+        "official_passes": 0,
+        "either_hand_contacts": 0,
+        "inside_scoring_box_contacts": 0,
+        "sampled_press_condition": 0,
+        "first_press_condition_by_query": {},
+        "median_first_press_condition_action": null,
+        "sampled_press_condition_at_first_scored_success": 0,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "both_commands_closed_at_candidate_first_sampled_press_action": 0,
+      "pairs_with_sampled_press_reference_on_both_commands": 0
+    },
+    {
+      "arm": "right",
+      "transition": "both_succeed",
+      "scenes": 7,
+      "original": {
+        "official_passes": 7,
+        "either_hand_contacts": 7,
+        "inside_scoring_box_contacts": 7,
+        "sampled_press_condition": 7,
+        "first_press_condition_by_query": {
+          "1": 7
+        },
+        "median_first_press_condition_action": 56,
+        "sampled_press_condition_at_first_scored_success": 7,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "candidate": {
+        "official_passes": 7,
+        "either_hand_contacts": 7,
+        "inside_scoring_box_contacts": 7,
+        "sampled_press_condition": 7,
+        "first_press_condition_by_query": {
+          "1": 7
+        },
+        "median_first_press_condition_action": 55,
+        "sampled_press_condition_at_first_scored_success": 7,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "both_commands_closed_at_candidate_first_sampled_press_action": 7,
+      "pairs_with_sampled_press_reference_on_both_commands": 7
+    },
+    {
+      "arm": "right",
+      "transition": "repaired",
+      "scenes": 12,
+      "original": {
+        "official_passes": 0,
+        "either_hand_contacts": 0,
+        "inside_scoring_box_contacts": 0,
+        "sampled_press_condition": 0,
+        "first_press_condition_by_query": {},
+        "median_first_press_condition_action": null,
+        "sampled_press_condition_at_first_scored_success": 0,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "candidate": {
+        "official_passes": 12,
+        "either_hand_contacts": 12,
+        "inside_scoring_box_contacts": 12,
+        "sampled_press_condition": 12,
+        "first_press_condition_by_query": {
+          "3": 1,
+          "2": 6,
+          "1": 5
+        },
+        "median_first_press_condition_action": 110.0,
+        "sampled_press_condition_at_first_scored_success": 12,
+        "boundary_samples": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0
+      },
+      "both_commands_closed_at_candidate_first_sampled_press_action": 12,
+      "pairs_with_sampled_press_reference_on_both_commands": 12
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 73300001,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "16d46b7ab35b611f9a887056c840f6cc4531ced372f25e06ada8916090d811c9",
+        "physics_sha256": "30e24893b1f4a6cde87adf9b71c3b36e3da5ac57d1dd595e66702ee06e3aebf6"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "e9a654048ed9a9443f58ab9e9121f68613502473f15edaa8c5505002a4fc9ec0",
+        "physics_sha256": "ceae9d81b0333776226cc3a1be7514e42380f3340e77a9e955054c7e49df2abd"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 42,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300002,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "86285f58a18eebc01c703deceae03b646daf05f817ca3cafe3b3554d3b3f781c",
+        "physics_sha256": "f12e81a3c2a141a731f5693fa2b1e4e3d12acbe532f39c333173185be5f9e287"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "cf6bf18c22d906c30aa57d0b5af5f8a4b11b56e734ab2537d055d8c894561d86",
+        "physics_sha256": "aff7105008f14e15378d6a397a532601ba748f5aaf46a0f36680dd2c68587e9c"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 30,
+      "matched_q1_input_and_noise": false,
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300003,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "f3548048af3766ef3293d9398137a9043a7be3049a04b4a07588a30dd1a2c385",
+        "physics_sha256": "b272936b2960820d5bc90b0f2184a579918673e79c4205305e63fdd7b6f2af1c"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 162,
+        "first_active_hand_contact_action": 162,
+        "first_contact_inside_scoring_box_action": 162,
+        "first_sampled_press_condition_action": 162,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 162,
+        "executed_actions": 163,
+        "episode_sha256": "91728d032b1e5c20fe5f03756aa5b2cdbab0e63705c4da4648f853c70cae9648",
+        "physics_sha256": "840a225038681b255e8f33c4bb1e89ac0cc50a29b9f6c89a76f109bab39f2f58"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300004,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "3a2daea74ade83a2bbff43834f8780e98a33d1d28b67ce7db04ef508e68c9a8f",
+        "physics_sha256": "6f56e91ca86871a3123567bdc320d7bbfbc49bd79f91cc545ef4841d557997ad"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 107,
+        "first_active_hand_contact_action": 107,
+        "first_contact_inside_scoring_box_action": 107,
+        "first_sampled_press_condition_action": 107,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 107,
+        "executed_actions": 108,
+        "episode_sha256": "bbafbc9a601e0c0a76d32133cde8ef4d3972e3d6c7bb4a61793367881dc076f1",
+        "physics_sha256": "5b2ad80d6a21d819f26c4a4525a4883e59d1b3b79764bdbf215789123f8c5d29"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300005,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "147ebfe67709391a5eab3cbe95f8fd3888dba67955ddcd206d53d5d0f9ea1757",
+        "physics_sha256": "536c22a23c3c6a3f59040527cf172016552e2dffc01b84f832f944e6ad677e51"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 58,
+        "first_active_hand_contact_action": 58,
+        "first_contact_inside_scoring_box_action": 58,
+        "first_sampled_press_condition_action": 58,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 58,
+        "executed_actions": 59,
+        "episode_sha256": "835558dfc9766f541f83072d3c6fd3f2eef10c1ad9cee44b339d7294befdc0a7",
+        "physics_sha256": "7c2437f0f91a19062404908680db5bdc93d3f6c986f59bec8eedc01deb432c90"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300006,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 57,
+        "first_active_hand_contact_action": 57,
+        "first_contact_inside_scoring_box_action": 57,
+        "first_sampled_press_condition_action": 57,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 57,
+        "executed_actions": 58,
+        "episode_sha256": "495d9329bc43a23cf102b2d5cef5710bef038cf99275117d2cb5f50df6f782b0",
+        "physics_sha256": "165d85ee7e0f49bd184db2a9fc549d86e5ceb81d0064a380f8ea7633d9b6e645"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 59,
+        "first_active_hand_contact_action": 59,
+        "first_contact_inside_scoring_box_action": 59,
+        "first_sampled_press_condition_action": 59,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 59,
+        "executed_actions": 60,
+        "episode_sha256": "f5403c42d7c96260ecc8a5859574acaa7e69e5ffee1337c58a0d030613cf198e",
+        "physics_sha256": "61c36c91fe944587b5c57ae7abee6124b5261e83798c6b2a50d29a48e53dd187"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300008,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "478e1513800d1e7fc5651e73934839ecad6e75599b19544c912fec6a16e3f730",
+        "physics_sha256": "2984aee8dbf0c310224e3945fd22fd082c67b898cb682a38d5ece64e55ce2bb9"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "5e3fad54524f458f2efba49816a14f5fc1ca2f6f3bed6a0f669dce5b6cd9df3c",
+        "physics_sha256": "d48fe6c6e388636f61d9e1069977dabe3f1f58f26153f161cad522e452143f82"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300009,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "2682a8cc7e28ff86f3de513f573874287a4f2e39d13bb031e9fcd71f2c797058",
+        "physics_sha256": "a8c6dbeb5a5b8f3f080ea65f14de09da455913677637dc4df157c46c5ff46536"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "f13116ad7dbdb812edb879af2dfd1908553ba37c9feeda4a83e90a9b02bdf3f6",
+        "physics_sha256": "916e4b7faff74d4c0e1ccf7dc0a0e8c4a839e142ed7a85abbd058abd07564584"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300010,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "94d537ef0124a3b89a311da660c98933d3da6a1e7215f043e8a2383c3c280791",
+        "physics_sha256": "38c94354d2976bc1f49e8917fe422d930d512df3ee6d7b8b253c1a5e18939389"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "970de0bc7975420ff26b9bfab17e21d239386f9600f813c68e5f9ee9a30e8837",
+        "physics_sha256": "6c11ce41edc4817841da7986ac8b8432c89505cac0a3889b22e4871c9bb108e1"
+      },
+      "transition": "both_fail",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false
+    },
+    {
+      "seed": 73300013,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "d68b53385d299ce3f16131978ff0b25c070bc252284715a58457a1e0b90a3e40",
+        "physics_sha256": "e3724ced9e39e1edd57830b9a06ef5a6527ac4e7ff0fa351ab30265cdd9379ab"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "b70a4f2801df0f14d2814ff74e0ccbee3acdde4148f7dcd6f0e3a4e4d6079b83",
+        "physics_sha256": "65ef740c0a7eec6143766cd378cace90b39510c69e0f158e307c8ae1a4e66a2e"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300014,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "9d73b575c021f9e5967c2ff26affbff418e2910a5d59b1e8a6d776a2288283ef",
+        "physics_sha256": "a7ac466c46f95d9038a84f07ddc52e5650d6faed7b7d24b4e9d6dc515cd17c58"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "40c33c2c6b17ec56f396598cd1fcaeb58e7aaedba34a4dcbb03ee7c4d508cee1",
+        "physics_sha256": "85606a3681833678989d057ad2a1770eef07bd0eced5b628b9b1f0b1d35bfbb6"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300015,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "e2261615f49f83b5c95bc477bd903b942733f39d3f42bad82acab67aa8fbbd8c",
+        "physics_sha256": "fadc7c32400bdeee3230edea00ec5e06231deb3396a99671c6d536d950c9e987"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 116,
+        "first_active_hand_contact_action": 116,
+        "first_contact_inside_scoring_box_action": 116,
+        "first_sampled_press_condition_action": 116,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 116,
+        "executed_actions": 117,
+        "episode_sha256": "a64eade975df838a4cb025074f9962e234297e3190b0a174b322fd3d86c3f0ef",
+        "physics_sha256": "4e1476db6b98fb132c69b48b8902637ac6d7868fa59d56517ae1c4d0d54ad968"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300017,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "d66f6852ad8426b95094f262b0bfa6bb2e406022f167163dc5d6ce28759552a1",
+        "physics_sha256": "5dde99db293f74e0f7195cb07a9a574bb1f7a129a6b6be6b0d049109791b6978"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "573af3f29bd4bc9b68e994412fde4a3a3142cf5562d8e4d7ce937ada6253de5e",
+        "physics_sha256": "db176910d46f9da647fe0632573309075074231305569044d20721e97878396e"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300018,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "79014c8543d4fed963fcced7471d4e054821d943cb4d2db3c2c36f58be127b13",
+        "physics_sha256": "56b9c06cb3067d86dc5570386d9951957c368bc7eb09294e6127b18471f8ea56"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 52,
+        "first_active_hand_contact_action": 52,
+        "first_contact_inside_scoring_box_action": 52,
+        "first_sampled_press_condition_action": 52,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 52,
+        "executed_actions": 53,
+        "episode_sha256": "0c31a70144a763b3914c9b176379a5bfc980974628f9ab93e3a587f7a81b4a07",
+        "physics_sha256": "b63afd4b1006bde5bbed889b4e987a08eb849459c09f3498addd01fff22098ac"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300020,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "6c824ef7b7141b92db7bd18c77eb21bca163648b108775f682bc868cd39de363",
+        "physics_sha256": "74c88da69221b72deae03055c613493f90c1b7bcbe8cb9fa51d8c609928aceb6"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "341a99d62e4aca5688a15d8e3b22bab3cfafcfba8fc8ac9309f1dfbd9f4ee825",
+        "physics_sha256": "5d84c508ca54e53a65c8fe479bc0a32178d890de1b9f2d360ec79a25584e7bbb"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": null,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "seed": 73300021,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 57,
+        "first_active_hand_contact_action": 57,
+        "first_contact_inside_scoring_box_action": 57,
+        "first_sampled_press_condition_action": 57,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 57,
+        "executed_actions": 58,
+        "episode_sha256": "c8f2224389b70750e1d0193f0931683fa2b2dc57289d0fa926242c000063b40d",
+        "physics_sha256": "3e72cb33573646494d7313cd4640a0ec7b848745853c954d8970e68ab902216d"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "62e99ecaaeb9a652ca0f06d969c072873a19627dca3c0ea188fcae129133489e",
+        "physics_sha256": "40f368bbb8a8f746f8233b9c14c1bf01c31cbbf11e39f54c4dac8858a840d251"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300022,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "a351a843eb7df3befcb6a69aa170529c683da56dabd0744d519a8471ba4a9ff3",
+        "physics_sha256": "466c548adc3fdf9388ff3b5a545b78d27ffd8ba4f7973584e561339aa8d8ddd9"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 113,
+        "first_active_hand_contact_action": 113,
+        "first_contact_inside_scoring_box_action": 113,
+        "first_sampled_press_condition_action": 113,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 113,
+        "executed_actions": 114,
+        "episode_sha256": "59bda8fe0ecb006c32a75dc56b41526e236d0689d31292b0c85b5f9fa99c9557",
+        "physics_sha256": "81683f6c54b196c2a1989271c6a4bc661d8bdaea3389f85701f96fc8903d71c0"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300023,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "dd6e0b41a9023efb6f5f1abc014ad3e5db4cacc1886ea3f42ca436b274859afe",
+        "physics_sha256": "ca0e72773ac239b9ef26418bfd118a3c9389004b6818c6f406fb9fc789ef2375"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 113,
+        "first_active_hand_contact_action": 113,
+        "first_contact_inside_scoring_box_action": 113,
+        "first_sampled_press_condition_action": 113,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 113,
+        "executed_actions": 114,
+        "episode_sha256": "ae42dec1372df698cef05b3a78408dbcb9d249d27e0b67716c2c9ce048de4507",
+        "physics_sha256": "ae52fd687e92abf5126b8500f02bc06a10d11722aa046fe86e241e23bcf11d2e"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300024,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "e29c5ac90da3498df5d7414daa5060565c8f4cdf97400afe675e96e9dd56fcea",
+        "physics_sha256": "a8c12ffea07fd1e5a2ad2a10b07e537f3586977158b2ec36a2fd066052f1b8ad"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "7ad0e59ca0be796d871ea4b5a3f04a4bb4fd93bfe0fb2d499fe3c5ee733f6061",
+        "physics_sha256": "ba0ece4e8655008539caa75fa5b91eb6f280288f9999c1a65d7b565269c8f611"
+      },
+      "transition": "both_fail",
+      "first_changed_active_command_on_identical_input": 19,
+      "matched_q1_input_and_noise": false
+    },
+    {
+      "seed": 73300025,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "09f1eedfe78334fe38ab64fc7b309c7cead82644985b74e319857cac7661885a",
+        "physics_sha256": "679677ed18ec9b69a8386e45a547deee84e6479fd1d5f623f3762c9cd8a6d6bc"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "df65eb3b045a01bb47f777f4053d2be0969232d72d6ba13fc6f8e2e4da017953",
+        "physics_sha256": "03291b4459dfe5f09a5d30f182bb60d5faf783bc5159604e56f59e3b1ef8172b"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 40,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300026,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "be4e8ff415be6c2499cca42977905fa74248a9d3f4902b0671cdad2a36f3f1a7",
+        "physics_sha256": "3f0547e2713c95f1934836114a94a8eca8a648b94ec23ae3a4d93c588174942b"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "90656b2d318b4a83963ebb97eb40a07206c3c6e3dc8ac1957fa9cd7cfed79d54",
+        "physics_sha256": "525b920cabca5a6d589236fcc7cc4f4769c3592f3bb7f4fcaddd80ae1bed055b"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300027,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "d37292822db54bd3a6b5fe710b353fd4fea683d45dd21c9835f48df109e51025",
+        "physics_sha256": "aa700f0aa3a00687b68ff0f54b2d1943b5e00f668e210a551a31570f7c42ceb2"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "fb5914841f29d942971c59074f3e54ab512973c410d43a05e645d0d9e030865a",
+        "physics_sha256": "b1edfd877d8bf201905dd12f1fc6cd902215fc4e1b3e7517fb5689cd4663b1f1"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300028,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "6e67c0d864db08c78f86028615713c706dfb6a380b6e10c66f0045999a0143fc",
+        "physics_sha256": "fe328528458860821f595438a442e4050fef51a60aafbb8adcc2e48e9c33db45"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 137,
+        "first_active_hand_contact_action": 137,
+        "first_contact_inside_scoring_box_action": 137,
+        "first_sampled_press_condition_action": 137,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 137,
+        "executed_actions": 138,
+        "episode_sha256": "1394d7c3b7ce8f05fb9a832ff8ded675f1d97439de028de27b9feeba6b0ad432",
+        "physics_sha256": "415058e6d048b30d381f208d5f3c36ecc74642de6cd565478f95e5244a8cb29d"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300030,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "bc7166f4f9be8ecdf552d1376a1d5bb7bf67e7113e1aa951585b815cdfe8deef",
+        "physics_sha256": "a7d30471795a5f82c3f66d2d791aa0738c155a7c7023f0d33ac47223a257bd25"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "07c51682d9ccf872e434e8351eb14280d38e8399df833b3edcb004012a3c8ed8",
+        "physics_sha256": "01d1bd35b6849b98d654aba275e7972e36187956dd81b6dba9aa98b545684c64"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300032,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "31a70686a821b774e6ad3730d2bbdb5e993342b0c649f93d530eb6c668309b13",
+        "physics_sha256": "c3037866f53fc7882a1456590e7cfd99d2885a2e9f96eeceec4be66bcb42b9d1"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 59,
+        "first_active_hand_contact_action": 59,
+        "first_contact_inside_scoring_box_action": 59,
+        "first_sampled_press_condition_action": 59,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 59,
+        "executed_actions": 60,
+        "episode_sha256": "93d8a7c84b21cce20adcd512b8cf4ca01a1090739e0dcdb192d328d5dbcacd16",
+        "physics_sha256": "90e5850b42cad7aa794d2cfcd2d9b838411281cfb909b1dc7097f158783fc189"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 1,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300033,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 57,
+        "first_active_hand_contact_action": 57,
+        "first_contact_inside_scoring_box_action": 57,
+        "first_sampled_press_condition_action": 57,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 57,
+        "executed_actions": 58,
+        "episode_sha256": "c3cc3566c3699d9a748b0147b5a7d5c5db726898aaa9e78cbd7d075c0723824a",
+        "physics_sha256": "699c62464e32a6f4c71c8b3f21fe9324a99405f3e25064ea6db99d6974a4db54"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 57,
+        "first_active_hand_contact_action": 57,
+        "first_contact_inside_scoring_box_action": 57,
+        "first_sampled_press_condition_action": 57,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 57,
+        "executed_actions": 58,
+        "episode_sha256": "3a6efda3785c20ded3097d7960c6d56d770503de75169b54a65d707229860491",
+        "physics_sha256": "51315c2ce58f8865a63656807cc48864db48e511145de4cf761697071821dfa6"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300035,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "e4f06327c1e13e8f28aa662cf7dd2333634da043a8cd366392d3e324645d2d9c",
+        "physics_sha256": "7fbcc050189397cf142104b046a721973d208a8c1173ac1abf6e797881d911a6"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "9bc3a31116f49c9a1375982d3f01a3a33ad657aac001166364bd8218bdac2b06",
+        "physics_sha256": "60c7c25a33d71efb2d0c2522608bb38f66a0a2127d8e8e7b79fbcb8bcfa54b48"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 51,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300036,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "7d7bc22d03e1fb4e39ae48b0fff37f79e9f41c06fff4563971f6b7184b10cd12",
+        "physics_sha256": "9fa2457712ca1539d23a7c6f883312e3fbe0ee2080ea5bc4d8d11fbe4a870328"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "849bbae47ce9513c7c94a380e5657b9f94724f205dfacbbc04860aa9d2fd8de0",
+        "physics_sha256": "907b4aa23a0ed1942e22894dadf384fbaa3e3a7e0486fcbad5fb96c08d1aa96a"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300038,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 52,
+        "first_active_hand_contact_action": 52,
+        "first_contact_inside_scoring_box_action": 52,
+        "first_sampled_press_condition_action": 52,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 52,
+        "executed_actions": 53,
+        "episode_sha256": "5e778fd9af689d66d3efb2bfaf4f39fcdd12643e4817f991a1e47596748365cb",
+        "physics_sha256": "c6f1f9e1d6c5835a027e1567124a4c73dc7bfff06833d33c5a7b9f392085ae0e"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 52,
+        "first_active_hand_contact_action": 52,
+        "first_contact_inside_scoring_box_action": 52,
+        "first_sampled_press_condition_action": 52,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 52,
+        "executed_actions": 53,
+        "episode_sha256": "5b9b6c457f805143be6b646ed12073696731ac22b8feb3a6a5080be5a4dc5505",
+        "physics_sha256": "ca651a2a8626b8b6ca4dd17a256667807bb953006d39af5943be2ddd23080a97"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300039,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "cf15e66ed3f4b3f363092552f4e464cbededcc48d924c5ea95b4e7a364c1332c",
+        "physics_sha256": "4ee42c82140b42d5e58ae60c2834c1be8b29789ea6b775c517bfa93acb2ee42e"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "b778bd06e8db1c5e47e3a4d4e9ec2d8b7a92bd8ca26a91d9e67fc0aedff57f90",
+        "physics_sha256": "cdf16c254736a1d45cd5b8017c2d03769abe913ead91e43039440092f2712ded"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300041,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "31b801fb0b25d1c4bf62f1304bc7cdbfbaafafabd0effb0d360ea283948570c6",
+        "physics_sha256": "d7f8daa97d24f9c33515e0146b5d1f6e18f17e0d18e399dffe9005ab8887510c"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "734618dc02b7e0dfed4db6fd9488b1efa75673c6e94d0ec69d0dd3347780e764",
+        "physics_sha256": "722245ec77a31c57ce016185556919c54eebfc847dc9130e2f45a7b6554ca2c1"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300042,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "98bda5bddb390d9fae2d3b3640f9b53949364aedd0ad8753af33119a95a996c2",
+        "physics_sha256": "0203b1d40c8435c67f7278b95b8a6e6d260ed1ada24f4ee60285515ba4baf006"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "a81ecf9ca9a58ba5e89ae50c8ca9bfd703272a2a5eb543358b982c193b6006ba",
+        "physics_sha256": "e1cc17b534147b72d29cabb99004ca0813497f5c9d52d668cedf8b1401804ea4"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 14,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300043,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "1374f3bc1191c8bb89eb2be6b87d54d7d76e7c8c55dc715df8b5c317c1a3731e",
+        "physics_sha256": "43a3c76b14a467bd528d9bb060d7802aac101e8bb0d973d369bf7e22929360c1"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "c4b000eaa402ff829c0e0bdd33eb213443c78d4e6bb905f7b085ef08e5c0e56d",
+        "physics_sha256": "5474d5f61700203229187b56899ddadcc653e2fd9ef67a97261aad442f7d2409"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300044,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "95c4e95b224f2a406fb7ca4f502739b512d07bab9721a9c29d907f610fd9cc7b",
+        "physics_sha256": "f0f1f884ad549a31cab2103f67b13e4d472136852ce8c8b227ae38c9ed9f02d0"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 63,
+        "first_active_hand_contact_action": 63,
+        "first_contact_inside_scoring_box_action": 63,
+        "first_sampled_press_condition_action": 63,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 63,
+        "executed_actions": 64,
+        "episode_sha256": "497e63ac678cdd12760c9efc41e43735b10f07b394971a3792eb381a5955ef53",
+        "physics_sha256": "72adb6382ea6dc98a10fbd53dc3fee6930bffcac03256d850a656926d574ad3f"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300045,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "a30c2f4abb50dfa14c6bcc7a97ecff39f737b01a4323c8dd9df93329f8af16a5",
+        "physics_sha256": "31ce8695d403d0d854c04ff832297b63799895f860901d86f3ca3b3da0cb77ed"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "685e306cc0c2de2dd03e1a2737d942aaa8b34f8f38c8fa63471da7455a3bdff0",
+        "physics_sha256": "86c7897f42dfa85d827f9187b118ee799ff6251e4835f687c3abe1618a1a8e34"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300046,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "da3656af4767e1a05ef48d834773e6ab6b8b2972af08143af3185c05920cc263",
+        "physics_sha256": "6f1d6b8da78379fca8cf213966337857642778118d87726cc7569ae091697377"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "19b4c8fce36457f3e0f4dcf524d0d5a9df9849da4e373f2446a4e88e7fe81657",
+        "physics_sha256": "17a41aaa93b77f1a4ee1376d719c22b2a74177dfad182d7b03bd76fcd31cdb38"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 51,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300047,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "aa5a7e31d3ec046219f97b296575ede2f6558f1740cc74216addc43e87c4fa2f",
+        "physics_sha256": "feb2f935fab8ec80d93aa6f2f5e24dd5dc7d21bab88b7d818a07a80b0b47ba1c"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "aef56fc4fdb2f423cd44ac4f314c8bf04c0a8d20f17f2111cc6bc64203eda88d",
+        "physics_sha256": "bd86e134013874d5f63294e4e744b39356c528004f78953c11dcc212d4faa434"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300048,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "e28d810fa0fb65e9e3e710666d9b35f113a62494ca80f898aaae2a267362d4f6",
+        "physics_sha256": "2052a0adfa9bb3fc8708d3c00f518076b6e98ce3300f13ffbd0a9cc7e27c764c"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "3998ae31d941f722e1584519a997ed1d3b5f1b521d882651323bf2a9670bdff7",
+        "physics_sha256": "4636a139864587a94c6b43676168f66c10c21b369ebcfee46ddaccc7133a0eb1"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 29,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300049,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "d9a1330716910bddbcf32a92a9ce74b463c6c86d82c1e45a3f15830020b53af9",
+        "physics_sha256": "03696d37708be3282aa18f1b7e6f4b9f2074e8807a9c4a4d43e2579c5a595e3c"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "c548fa7b99a83700d430a1060a1c9da86e2ec84dbd8fbeb4a4bcf79e69fbdcea",
+        "physics_sha256": "e148358f2dc3ec54ea433cda2f15e55a7dc50236c099d9f54ab1e8d35ff4d2da"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300050,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 53,
+        "first_active_hand_contact_action": 53,
+        "first_contact_inside_scoring_box_action": 53,
+        "first_sampled_press_condition_action": 53,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 53,
+        "executed_actions": 54,
+        "episode_sha256": "b41b6fe5d5eb6a2880718c9d0aff4bb72419c957e970414c4185fa4c263d382c",
+        "physics_sha256": "33314f65483dcf32a36343aece473d920a625235ebcf3303268088798bd51c23"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "356313fb70514aecea235f7c0d60d541f3de028588ad320895a668e71a536de0",
+        "physics_sha256": "dfd4225a2e345a9f065369f7340be48ddd9039eb078382c5f153d8d21fe87013"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300051,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "5868b2572f31560022ef9561f54578e9f4944dcbe52e8854bcca662a6519f674",
+        "physics_sha256": "1424509bc2c01af5d479227d0676e981c5a543359be246424c411766380dbfcf"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "92fc1c8b3c49af862c218d8c82a74483d8e22fd8baa13d2577cf121e604eb372",
+        "physics_sha256": "28f496893739b94dd26173affd49f49bdcca60efdb8d80b43d10596f5679e736"
+      },
+      "transition": "both_fail",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true
+    },
+    {
+      "seed": 73300052,
+      "arm": "right",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": null,
+        "first_active_hand_contact_action": null,
+        "first_contact_inside_scoring_box_action": null,
+        "first_sampled_press_condition_action": null,
+        "first_press_condition_finger_sides": null,
+        "sampled_contact_actions": 0,
+        "sampled_press_condition_actions": 0,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": false,
+        "first_official_success_action": null,
+        "executed_actions": 400,
+        "episode_sha256": "a4bea6e5b52e368b8e6a26b0dde957f152aaecc87d2b9f444ec8b6c7826a7e3e",
+        "physics_sha256": "6272343652a269b0e49b7a9ed4c57e7aa890a2576bd1def513b9c4c85a57907a"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 149,
+        "first_active_hand_contact_action": 149,
+        "first_contact_inside_scoring_box_action": 149,
+        "first_sampled_press_condition_action": 149,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 149,
+        "executed_actions": 150,
+        "episode_sha256": "4fda685ceb9a36f404be200452ace435de36960c40d8c00502cb9600bb2ded13",
+        "physics_sha256": "169837bed099d99e8d680582bbda54cc6c15ac086c89ddbfd2954cb25886e5e6"
+      },
+      "transition": "repaired",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300053,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "a3016475119777e0a7f75d0ba2783bf733d057ba30310eed1b810c39ef96e78c",
+        "physics_sha256": "689a5fb6f7deb4ab2e825e308d9a77b0d2f09cfcddbdc09140a1dd55fdc411f9"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "c8e3cfae881d28f595c0a965790c9b658b26305a8944cbabd09550c9790937fe",
+        "physics_sha256": "e83107cb4c16fcf8e8a83b99aa6985a4345d175e27edea06e65065f4e3bd4fb0"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300054,
+      "arm": "right",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "6f1a798f0286d7dd37d1ca43e3efc547c0cda50469358b6f1803aee1e1700cb8",
+        "physics_sha256": "d33b60f6db8b2dda234888c66a16f23628d34bb23724b11cfe62ddbbc4735296"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "right"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "d872adf978adb095ce53d353f6fe4d8a23779813e95a02a707c9e3f888fe88a1",
+        "physics_sha256": "063927149da6b01527086c257ae27df31c1bb9f5aa131eba608032b82c4b16c4"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 1,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300055,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "5e785a8cf3d1a1de069aae4ab63a98c36581ea0f0a8910f397fd800c40f37ad0",
+        "physics_sha256": "8ff75c0c3d64cf60eed0a609a5b1f7052aa8002c26757ea36dcbec89013b5b2b"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "2db8bc88070940c74a152cc2bb50df0537e400c91cc89262a5eb401f6749a312",
+        "physics_sha256": "d9eb769ea237f93c97c10d78458db4973fd6cdac6446f48668f043c7aa020bfb"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300056,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "0337d387dd0294a2838b1797401af1ab3b43faffc8a71f56e563408041fe67fa",
+        "physics_sha256": "5243c0eacd5824140930878017caf3e5a695ca21fb06bee51532faa1ce9c2089"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 56,
+        "first_active_hand_contact_action": 56,
+        "first_contact_inside_scoring_box_action": 56,
+        "first_sampled_press_condition_action": 56,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 56,
+        "executed_actions": 57,
+        "episode_sha256": "f4bc24cb1743a0b9b5fcfd440e2b5fd8b9607915a268a89ce1dbefee59b9409c",
+        "physics_sha256": "0e1af0dbe2c8469c7b2b179647ad7d3219234f50a707802377f5c9db77744cf6"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300057,
+      "arm": "left",
+      "asset": "050_bell/base1",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "ef40d2eb883c4e804c8d4541a6e95a6b990147ddebf768ac29e6e6039139c3af",
+        "physics_sha256": "fe85976db0fb6bae23d806ee0b5683144733d8e7595add371872d08df7210b17"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 54,
+        "first_active_hand_contact_action": 54,
+        "first_contact_inside_scoring_box_action": 54,
+        "first_sampled_press_condition_action": 54,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 54,
+        "executed_actions": 55,
+        "episode_sha256": "298f9902e26b72e54975b67be98d216977062d330a220ffcc7e3246a6a0142d0",
+        "physics_sha256": "532d49ba0a03bf9a4bcc1b4166ae0ed37f12adc0cd258bd7fc5c4d8fa1555287"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 0,
+      "matched_q1_input_and_noise": false,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    },
+    {
+      "seed": 73300058,
+      "arm": "left",
+      "asset": "050_bell/base0",
+      "original": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "1309d0f69a8cba476d57bd9fe450a8fc18a44c7081b42ee1edb5090093461acf",
+        "physics_sha256": "15252cb44a760038a0cc67059ed9f96364ddd71748ed49bc4bc7d392cee539cb"
+      },
+      "candidate": {
+        "first_either_hand_contact_action": 55,
+        "first_active_hand_contact_action": 55,
+        "first_contact_inside_scoring_box_action": 55,
+        "first_sampled_press_condition_action": 55,
+        "first_press_condition_finger_sides": [
+          "left"
+        ],
+        "sampled_contact_actions": 1,
+        "sampled_press_condition_actions": 1,
+        "boundary_sample_actions": 0,
+        "contact_count_trace_disagreements": 0,
+        "box_membership_trace_disagreements_outside_boundary": 0,
+        "official_score": true,
+        "first_official_success_action": 55,
+        "executed_actions": 56,
+        "episode_sha256": "568bdd25d8ee8d0607527d093f436642799bd5a1b4844590a47ec2ddce02b48e",
+        "physics_sha256": "83e838ea36e2599ab7ec9d0ea73911fcc3886d0d84c623800f033a501ae50305"
+      },
+      "transition": "both_succeed",
+      "first_changed_active_command_on_identical_input": 50,
+      "matched_q1_input_and_noise": true,
+      "gripper_commands_at_candidate_first_sampled_press_action": [
+        0.0,
+        0.0
+      ],
+      "observed_identical_input_command_change_preceded_either_hand_touch": true
+    }
+  ]
+}

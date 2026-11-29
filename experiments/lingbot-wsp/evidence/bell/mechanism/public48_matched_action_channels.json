@@ -1,0 +1,3057 @@
+{
+  "schema": "wsp-public-bell-matched-action-channels-v1",
+  "source_archive_sha256": [
+    "7757e93d5423d0eac7590e33b06b5a451a7ab49ec2912f38afde54e89014daf2",
+    "d58e3325896eeb60cc0874a87c430e77ce8babdf9aa399aa73e933555cdaa759"
+  ],
+  "candidate_sha256": "3486b93bac37a735ed809cd3632202a7318a48ff54166b11d1eaae0c6a6bbd5b",
+  "public_paired_scenes": 48,
+  "scope": "All recorded requests in the observed Bell validation archive with identical text, camera and state inputs and matching BF16 noise. Statistics use case-level maxima on each shared executed action prefix.",
+  "closure_threshold": "Applied normalized gripper state_after value strictly below 0.2.",
+  "measurement": "Recorded output differences are exact numerical comparisons of the archived values. Physical joint differences use actual_joint_state_after.",
+  "grouped": [
+    {
+      "active_hand": "left",
+      "official_paired_transition": "both_fail",
+      "query": 0,
+      "matched_cases": 2,
+      "paired_actions": 100,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 2,
+          "median_of_case_max_absolute_command_delta": 0.005032062530517578,
+          "largest_absolute_command_delta": 0.005032062530517578,
+          "median_of_case_max_measured_joint_delta_rad": 0.003833327442407608
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.0019527673721313477,
+          "largest_absolute_command_delta": 0.0039055347442626953,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.005088689387775958,
+          "largest_absolute_command_delta": 0.010177378775551915,
+          "median_of_case_max_measured_joint_delta_rad": 0.006801491079386324
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.00195273756980896,
+          "largest_absolute_command_delta": 0.00390547513961792,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    },
+    {
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "query": 0,
+      "matched_cases": 26,
+      "paired_actions": 1300,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 20,
+          "median_of_case_max_absolute_command_delta": 0.005577802658081055,
+          "largest_absolute_command_delta": 0.010064113710541278,
+          "median_of_case_max_measured_joint_delta_rad": 0.005067110061645508
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 15,
+          "median_of_case_max_absolute_command_delta": 0.00390547513961792,
+          "largest_absolute_command_delta": 0.0039055347442626953,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 17,
+          "median_of_case_max_absolute_command_delta": 0.010177378775551915,
+          "largest_absolute_command_delta": 0.010177379474043846,
+          "median_of_case_max_measured_joint_delta_rad": 0.011381014424841851
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 16,
+          "median_of_case_max_absolute_command_delta": 0.00390547513961792,
+          "largest_absolute_command_delta": 0.0039055347442626953,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    },
+    {
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "query": 1,
+      "matched_cases": 5,
+      "paired_actions": 29,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 5,
+          "median_of_case_max_absolute_command_delta": 0.005577802658081055,
+          "largest_absolute_command_delta": 0.01115560531616211,
+          "median_of_case_max_measured_joint_delta_rad": 0.004804015159606934
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.0039054725784808397,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 5,
+          "median_of_case_max_absolute_command_delta": 0.010177378775551915,
+          "largest_absolute_command_delta": 0.010177378775551915,
+          "median_of_case_max_measured_joint_delta_rad": 0.009734040941111743
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 2,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.00390547513961792,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    },
+    {
+      "active_hand": "right",
+      "official_paired_transition": "both_fail",
+      "query": 0,
+      "matched_cases": 1,
+      "paired_actions": 50,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 0,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.0,
+          "median_of_case_max_measured_joint_delta_rad": 0.0
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 0,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.0,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 0,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.0,
+          "median_of_case_max_measured_joint_delta_rad": 0.0
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 0,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.0,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    },
+    {
+      "active_hand": "right",
+      "official_paired_transition": "both_fail",
+      "query": 1,
+      "matched_cases": 1,
+      "paired_actions": 50,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.010064113710541278,
+          "largest_absolute_command_delta": 0.010064113710541278,
+          "median_of_case_max_measured_joint_delta_rad": 0.009203793422784656
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.00390547513961792,
+          "largest_absolute_command_delta": 0.00390547513961792,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.06476283073425293,
+          "largest_absolute_command_delta": 0.06476283073425293,
+          "median_of_case_max_measured_joint_delta_rad": 0.06254881620407104
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.0039054725784808397,
+          "largest_absolute_command_delta": 0.0039054725784808397,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    },
+    {
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "query": 0,
+      "matched_cases": 7,
+      "paired_actions": 350,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.010064113710541278,
+          "median_of_case_max_measured_joint_delta_rad": 0.0
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.00390547513961792,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.005887508392333984,
+          "median_of_case_max_measured_joint_delta_rad": 0.0
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 1,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.0039055347442626953,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    },
+    {
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "query": 1,
+      "matched_cases": 6,
+      "paired_actions": 34,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 6,
+          "median_of_case_max_absolute_command_delta": 0.007252107607200742,
+          "largest_absolute_command_delta": 0.010064113710541278,
+          "median_of_case_max_measured_joint_delta_rad": 0.005772541975602508
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 3,
+          "median_of_case_max_absolute_command_delta": 0.00195273756980896,
+          "largest_absolute_command_delta": 0.00390547513961792,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 6,
+          "median_of_case_max_absolute_command_delta": 0.03532516956329346,
+          "largest_absolute_command_delta": 0.07653790712356567,
+          "median_of_case_max_measured_joint_delta_rad": 0.03263533115386963
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 3,
+          "median_of_case_max_absolute_command_delta": 0.0019527362892404199,
+          "largest_absolute_command_delta": 0.0039054725784808397,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    },
+    {
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "query": 0,
+      "matched_cases": 12,
+      "paired_actions": 600,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 4,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.010064113710541278,
+          "median_of_case_max_measured_joint_delta_rad": 0.0
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 4,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.00390547513961792,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 4,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.010177379474043846,
+          "median_of_case_max_measured_joint_delta_rad": 0.0
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 4,
+          "median_of_case_max_absolute_command_delta": 0.0,
+          "largest_absolute_command_delta": 0.0039055347442626953,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    },
+    {
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "query": 1,
+      "matched_cases": 8,
+      "paired_actions": 319,
+      "channels": {
+        "left_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 8,
+          "median_of_case_max_absolute_command_delta": 0.010064113710541278,
+          "largest_absolute_command_delta": 0.01006411388516426,
+          "median_of_case_max_measured_joint_delta_rad": 0.009551561874104664
+        },
+        "left_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 7,
+          "median_of_case_max_absolute_command_delta": 0.0039055049419403076,
+          "largest_absolute_command_delta": 0.0039055347442626953,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        },
+        "right_joints_rad": {
+          "cases_with_exact_recorded_command_difference": 8,
+          "median_of_case_max_absolute_command_delta": 0.06181907653808594,
+          "largest_absolute_command_delta": 0.09420043230056763,
+          "median_of_case_max_measured_joint_delta_rad": 0.06077617406845093
+        },
+        "right_gripper_normalized": {
+          "cases_with_exact_recorded_command_difference": 8,
+          "median_of_case_max_absolute_command_delta": 0.0039054725784808397,
+          "largest_absolute_command_delta": 0.0039054725784808397,
+          "cases_with_applied_closure_threshold_disagreement": 0
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "public_seed": 73300001,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "16d46b7ab35b611f9a887056c840f6cc4531ced372f25e06ada8916090d811c9",
+      "candidate_episode_sha256": "e9a654048ed9a9443f58ab9e9121f68613502473f15edaa8c5505002a4fc9ec0",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 42,
+              "max_absolute_command_delta": 0.0004457831382751465,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "max_absolute_measured_joint_delta_rad": 0.0004939138889312744
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300002,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "86285f58a18eebc01c703deceae03b646daf05f817ca3cafe3b3554d3b3f781c",
+      "candidate_episode_sha256": "cf6bf18c22d906c30aa57d0b5af5f8a4b11b56e734ab2537d055d8c894561d86",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 30,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 2,
+              "actions_with_exact_recorded_difference": 1,
+              "max_absolute_measured_joint_delta_rad": 0.004761219024658203
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300003,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "f3548048af3766ef3293d9398137a9043a7be3049a04b4a07588a30dd1a2c385",
+      "candidate_episode_sha256": "91728d032b1e5c20fe5f03756aa5b2cdbab0e63705c4da4648f853c70cae9648",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.01006411388516426,
+              "scalars_with_exact_recorded_difference": 120,
+              "actions_with_exact_recorded_difference": 49,
+              "max_absolute_measured_joint_delta_rad": 0.011778365005739033
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 59,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 20,
+              "actions_with_exact_recorded_difference": 20,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.09420043230056763,
+              "scalars_with_exact_recorded_difference": 257,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.09094816446304321
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 51,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300004,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "3a2daea74ade83a2bbff43834f8780e98a33d1d28b67ce7db04ef508e68c9a8f",
+      "candidate_episode_sha256": "bbafbc9a601e0c0a76d32133cde8ef4d3972e3d6c7bb4a61793367881dc076f1",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 51,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 116,
+              "actions_with_exact_recorded_difference": 49,
+              "max_absolute_measured_joint_delta_rad": 0.008812507498078048
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 53,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 18,
+              "actions_with_exact_recorded_difference": 18,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.07065033912658691,
+              "scalars_with_exact_recorded_difference": 214,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.06934940814971924
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 64,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 10,
+              "actions_with_exact_recorded_difference": 10,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300005,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "147ebfe67709391a5eab3cbe95f8fd3888dba67955ddcd206d53d5d0f9ea1757",
+      "candidate_episode_sha256": "835558dfc9766f541f83072d3c6fd3f2eef10c1ad9cee44b339d7294befdc0a7",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 1,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 88,
+              "actions_with_exact_recorded_difference": 46,
+              "max_absolute_measured_joint_delta_rad": 0.012137969140894711
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 8,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177379474043846,
+              "scalars_with_exact_recorded_difference": 128,
+              "actions_with_exact_recorded_difference": 49,
+              "max_absolute_measured_joint_delta_rad": 0.009538854472339153
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 6,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300006,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "495d9329bc43a23cf102b2d5cef5710bef038cf99275117d2cb5f50df6f782b0",
+      "candidate_episode_sha256": "f5403c42d7c96260ecc8a5859574acaa7e69e5ffee1337c58a0d030613cf198e",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 108,
+              "actions_with_exact_recorded_difference": 48,
+              "max_absolute_measured_joint_delta_rad": 0.005116462707519531
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 2,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 10,
+              "actions_with_exact_recorded_difference": 10,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 109,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.013664612080901861
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300008,
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "478e1513800d1e7fc5651e73934839ecad6e75599b19544c912fec6a16e3f730",
+      "candidate_episode_sha256": "5e3fad54524f458f2efba49816a14f5fc1ca2f6f3bed6a0f669dce5b6cd9df3c",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 5,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.009669476887211204,
+              "scalars_with_exact_recorded_difference": 10,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.008418282843194902
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.03532516956329346,
+              "scalars_with_exact_recorded_difference": 15,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.03279614448547363
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 52,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 2,
+              "actions_with_exact_recorded_difference": 2,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300009,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "2682a8cc7e28ff86f3de513f573874287a4f2e39d13bb031e9fcd71f2c797058",
+      "candidate_episode_sha256": "f13116ad7dbdb812edb879af2dfd1908553ba37c9feeda4a83e90a9b02bdf3f6",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 5,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 12,
+              "actions_with_exact_recorded_difference": 4,
+              "max_absolute_measured_joint_delta_rad": 0.0054302215576171875
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 52,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.011136081302538514
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300010,
+      "active_hand": "left",
+      "official_paired_transition": "both_fail",
+      "source_episode_sha256": "94d537ef0124a3b89a311da660c98933d3da6a1e7215f043e8a2383c3c280791",
+      "candidate_episode_sha256": "970de0bc7975420ff26b9bfab17e21d239386f9600f813c68e5f9ee9a30e8837",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005032062530517578,
+              "scalars_with_exact_recorded_difference": 106,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.005097813904285431
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 3,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 10,
+              "actions_with_exact_recorded_difference": 10,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 104,
+              "actions_with_exact_recorded_difference": 46,
+              "max_absolute_measured_joint_delta_rad": 0.013602982158772647
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 3,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 3,
+              "actions_with_exact_recorded_difference": 3,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300013,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "d68b53385d299ce3f16131978ff0b25c070bc252284715a58457a1e0b90a3e40",
+      "candidate_episode_sha256": "b70a4f2801df0f14d2814ff74e0ccbee3acdde4148f7dcd6f0e3a4e4d6079b83",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 58,
+              "actions_with_exact_recorded_difference": 37,
+              "max_absolute_measured_joint_delta_rad": 0.007963570184074342
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 30,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 6,
+              "actions_with_exact_recorded_difference": 6,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 1,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 60,
+              "actions_with_exact_recorded_difference": 36,
+              "max_absolute_measured_joint_delta_rad": 0.013128292979672551
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 31,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 3,
+              "actions_with_exact_recorded_difference": 3,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300014,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "9d73b575c021f9e5967c2ff26affbff418e2910a5d59b1e8a6d776a2288283ef",
+      "candidate_episode_sha256": "40c33c2c6b17ec56f396598cd1fcaeb58e7aaedba34a4dcbb03ee7c4d508cee1",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 50,
+              "actions_with_exact_recorded_difference": 33,
+              "max_absolute_measured_joint_delta_rad": 0.005449235439300537
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 17,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 4,
+              "actions_with_exact_recorded_difference": 4,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177379474043846,
+              "scalars_with_exact_recorded_difference": 68,
+              "actions_with_exact_recorded_difference": 45,
+              "max_absolute_measured_joint_delta_rad": 0.013889712397940457
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 6,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300015,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "e2261615f49f83b5c95bc477bd903b942733f39d3f42bad82acab67aa8fbbd8c",
+      "candidate_episode_sha256": "a64eade975df838a4cb025074f9962e234297e3190b0a174b322fd3d86c3f0ef",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.01006411388516426,
+              "scalars_with_exact_recorded_difference": 104,
+              "actions_with_exact_recorded_difference": 48,
+              "max_absolute_measured_joint_delta_rad": 0.010557035100646317
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 56,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 18,
+              "actions_with_exact_recorded_difference": 18,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.058875203132629395,
+              "scalars_with_exact_recorded_difference": 251,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.05818760395050049
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 54,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 10,
+              "actions_with_exact_recorded_difference": 10,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300017,
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "d66f6852ad8426b95094f262b0bfa6bb2e406022f167163dc5d6ce28759552a1",
+      "candidate_episode_sha256": "573af3f29bd4bc9b68e994412fde4a3a3142cf5562d8e4d7ce937ada6253de5e",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 6,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.003566281870007515,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.004301806911826134
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 2,
+              "actions_with_exact_recorded_difference": 2,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.047100186347961426,
+              "scalars_with_exact_recorded_difference": 23,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.044415831565856934
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 51,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300018,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "79014c8543d4fed963fcced7471d4e054821d943cb4d2db3c2c36f58be127b13",
+      "candidate_episode_sha256": "0c31a70144a763b3914c9b176379a5bfc980974628f9ab93e3a587f7a81b4a07",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 87,
+              "actions_with_exact_recorded_difference": 44,
+              "max_absolute_measured_joint_delta_rad": 0.011508893687278032
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 5,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 6,
+              "actions_with_exact_recorded_difference": 6,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005887508392333984,
+              "scalars_with_exact_recorded_difference": 124,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.006325483322143555
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 1,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 11,
+              "actions_with_exact_recorded_difference": 11,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300020,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "6c824ef7b7141b92db7bd18c77eb21bca163648b108775f682bc868cd39de363",
+      "candidate_episode_sha256": "341a99d62e4aca5688a15d8e3b22bab3cfafcfba8fc8ac9309f1dfbd9f4ee825",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 44,
+              "max_absolute_command_delta": 0.0002558180131018162,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "max_absolute_measured_joint_delta_rad": 0.0002313761506229639
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300021,
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "c8f2224389b70750e1d0193f0931683fa2b2dc57289d0fa926242c000063b40d",
+      "candidate_episode_sha256": "62e99ecaaeb9a652ca0f06d969c072873a19627dca3c0ea188fcae129133489e",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 7,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 18,
+              "actions_with_exact_recorded_difference": 7,
+              "max_absolute_measured_joint_delta_rad": 0.008233228232711554
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 53,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.03532516956329346,
+              "scalars_with_exact_recorded_difference": 30,
+              "actions_with_exact_recorded_difference": 7,
+              "max_absolute_measured_joint_delta_rad": 0.03397262096405029
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300022,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "a351a843eb7df3befcb6a69aa170529c683da56dabd0744d519a8471ba4a9ff3",
+      "candidate_episode_sha256": "59bda8fe0ecb006c32a75dc56b41526e236d0689d31292b0c85b5f9fa99c9557",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.00483473832719028,
+              "scalars_with_exact_recorded_difference": 37,
+              "actions_with_exact_recorded_difference": 31,
+              "max_absolute_measured_joint_delta_rad": 0.00520462985150516
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 49,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005887508392333984,
+              "scalars_with_exact_recorded_difference": 74,
+              "actions_with_exact_recorded_difference": 41,
+              "max_absolute_measured_joint_delta_rad": 0.005511879920959473
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 9,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 6,
+              "actions_with_exact_recorded_difference": 6,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300023,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "dd6e0b41a9023efb6f5f1abc014ad3e5db4cacc1886ea3f42ca436b274859afe",
+      "candidate_episode_sha256": "ae42dec1372df698cef05b3a78408dbcb9d249d27e0b67716c2c9ce048de4507",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 127,
+              "actions_with_exact_recorded_difference": 49,
+              "max_absolute_measured_joint_delta_rad": 0.010624863381963223
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 56,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 22,
+              "actions_with_exact_recorded_difference": 22,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.08831286430358887,
+              "scalars_with_exact_recorded_difference": 246,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.08613133430480957
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 54,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 4,
+              "actions_with_exact_recorded_difference": 4,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300024,
+      "active_hand": "left",
+      "official_paired_transition": "both_fail",
+      "source_episode_sha256": "e29c5ac90da3498df5d7414daa5060565c8f4cdf97400afe675e96e9dd56fcea",
+      "candidate_episode_sha256": "7ad0e59ca0be796d871ea4b5a3f04a4bb4fd93bfe0fb2d499fe3c5ee733f6061",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 19,
+              "max_absolute_command_delta": 0.005032062530517578,
+              "scalars_with_exact_recorded_difference": 2,
+              "actions_with_exact_recorded_difference": 2,
+              "max_absolute_measured_joint_delta_rad": 0.002568840980529785
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300025,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "09f1eedfe78334fe38ab64fc7b309c7cead82644985b74e319857cac7661885a",
+      "candidate_episode_sha256": "df65eb3b045a01bb47f777f4053d2be0969232d72d6ba13fc6f8e2e4da017953",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 40,
+              "max_absolute_command_delta": 0.00030219554901123047,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "max_absolute_measured_joint_delta_rad": 0.0002040863037109375
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300026,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "be4e8ff415be6c2499cca42977905fa74248a9d3f4902b0671cdad2a36f3f1a7",
+      "candidate_episode_sha256": "90656b2d318b4a83963ebb97eb40a07206c3c6e3dc8ac1957fa9cd7cfed79d54",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 31,
+              "max_absolute_command_delta": 0.0014718822203576565,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "max_absolute_measured_joint_delta_rad": 0.0013555032201111317
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 6,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.005032062530517578,
+              "scalars_with_exact_recorded_difference": 14,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.003288745880126953
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 18,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.00998816976789385
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300027,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "d37292822db54bd3a6b5fe710b353fd4fea683d45dd21c9835f48df109e51025",
+      "candidate_episode_sha256": "fb5914841f29d942971c59074f3e54ab512973c410d43a05e645d0d9e030865a",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 126,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.006116986274719238
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 3,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 104,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.013335275696590543
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 6,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 4,
+              "actions_with_exact_recorded_difference": 4,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300028,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "6e67c0d864db08c78f86028615713c706dfb6a380b6e10c66f0045999a0143fc",
+      "candidate_episode_sha256": "1394d7c3b7ce8f05fb9a832ff8ded675f1d97439de028de27b9feeba6b0ad432",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 122,
+              "actions_with_exact_recorded_difference": 46,
+              "max_absolute_measured_joint_delta_rad": 0.009056299182702787
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 56,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 16,
+              "actions_with_exact_recorded_difference": 16,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.06476283073425293,
+              "scalars_with_exact_recorded_difference": 250,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.06336474418640137
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 57,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 7,
+              "actions_with_exact_recorded_difference": 7,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300030,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "bc7166f4f9be8ecdf552d1376a1d5bb7bf67e7113e1aa951585b815cdfe8deef",
+      "candidate_episode_sha256": "07c51682d9ccf872e434e8351eb14280d38e8399df833b3edcb004012a3c8ed8",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 105,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.006468534469604492
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 7,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 119,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.011969546554610133
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 5,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 11,
+              "actions_with_exact_recorded_difference": 11,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300032,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "31a70686a821b774e6ad3730d2bbdb5e993342b0c649f93d530eb6c668309b13",
+      "candidate_episode_sha256": "93d8a7c84b21cce20adcd512b8cf4ca01a1090739e0dcdb192d328d5dbcacd16",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005032057117205113,
+              "scalars_with_exact_recorded_difference": 47,
+              "actions_with_exact_recorded_difference": 32,
+              "max_absolute_measured_joint_delta_rad": 0.007073144195601344
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 18,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 2,
+              "actions_with_exact_recorded_difference": 2,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 1,
+              "max_absolute_command_delta": 0.005887508392333984,
+              "scalars_with_exact_recorded_difference": 62,
+              "actions_with_exact_recorded_difference": 39,
+              "max_absolute_measured_joint_delta_rad": 0.005177974700927734
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 5,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 7,
+              "actions_with_exact_recorded_difference": 7,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300033,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "c3cc3566c3699d9a748b0147b5a7d5c5db726898aaa9e78cbd7d075c0723824a",
+      "candidate_episode_sha256": "3a6efda3785c20ded3097d7960c6d56d770503de75169b54a65d707229860491",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005032062530517578,
+              "scalars_with_exact_recorded_difference": 59,
+              "actions_with_exact_recorded_difference": 38,
+              "max_absolute_measured_joint_delta_rad": 0.005017757415771484
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 2,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 8,
+              "actions_with_exact_recorded_difference": 8,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 49,
+              "actions_with_exact_recorded_difference": 39,
+              "max_absolute_measured_joint_delta_rad": 0.010792482295073569
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 10,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300035,
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "e4f06327c1e13e8f28aa662cf7dd2333634da043a8cd366392d3e324645d2d9c",
+      "candidate_episode_sha256": "9bc3a31116f49c9a1375982d3f01a3a33ad657aac001166364bd8218bdac2b06",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 5,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 10,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.007185302674770355
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 51,
+              "max_absolute_command_delta": 0.012212634086608887,
+              "scalars_with_exact_recorded_difference": 12,
+              "actions_with_exact_recorded_difference": 4,
+              "max_absolute_measured_joint_delta_rad": 0.005779147148132324
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 54,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300036,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "7d7bc22d03e1fb4e39ae48b0fff37f79e9f41c06fff4563971f6b7184b10cd12",
+      "candidate_episode_sha256": "849bbae47ce9513c7c94a380e5657b9f94724f205dfacbbc04860aa9d2fd8de0",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 106,
+              "actions_with_exact_recorded_difference": 44,
+              "max_absolute_measured_joint_delta_rad": 0.0057173967361450195
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 10,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 6,
+              "actions_with_exact_recorded_difference": 6,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177379474043846,
+              "scalars_with_exact_recorded_difference": 93,
+              "actions_with_exact_recorded_difference": 46,
+              "max_absolute_measured_joint_delta_rad": 0.01441381883341819
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 3,
+              "actions_with_exact_recorded_difference": 3,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300038,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "5e778fd9af689d66d3efb2bfaf4f39fcdd12643e4817f991a1e47596748365cb",
+      "candidate_episode_sha256": "5b9b6c457f805143be6b646ed12073696731ac22b8feb3a6a5080be5a4dc5505",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 110,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.006750226020812988
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 8,
+              "actions_with_exact_recorded_difference": 8,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177379474043846,
+              "scalars_with_exact_recorded_difference": 102,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.014051458449102938
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 23,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 3,
+              "actions_with_exact_recorded_difference": 3,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300039,
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "cf15e66ed3f4b3f363092552f4e464cbededcc48d924c5ea95b4e7a364c1332c",
+      "candidate_episode_sha256": "b778bd06e8db1c5e47e3a4d4e9ec2d8b7a92bd8ca26a91d9e67fc0aedff57f90",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 5,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.0035662814043462276,
+              "scalars_with_exact_recorded_difference": 12,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.00435978127643466
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.029437661170959473,
+              "scalars_with_exact_recorded_difference": 19,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.013696670532226562
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300041,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "31b801fb0b25d1c4bf62f1304bc7cdbfbaafafabd0effb0d360ea283948570c6",
+      "candidate_episode_sha256": "734618dc02b7e0dfed4db6fd9488b1efa75673c6e94d0ec69d0dd3347780e764",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.0035662800073623657,
+              "scalars_with_exact_recorded_difference": 66,
+              "actions_with_exact_recorded_difference": 41,
+              "max_absolute_measured_joint_delta_rad": 0.003278404474258423
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 14,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 6,
+              "actions_with_exact_recorded_difference": 6,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.00977016193792224,
+              "scalars_with_exact_recorded_difference": 48,
+              "actions_with_exact_recorded_difference": 33,
+              "max_absolute_measured_joint_delta_rad": 0.007265179418027401
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 3,
+              "actions_with_exact_recorded_difference": 3,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300042,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "98bda5bddb390d9fae2d3b3640f9b53949364aedd0ad8753af33119a95a996c2",
+      "candidate_episode_sha256": "a81ecf9ca9a58ba5e89ae50c8ca9bfd703272a2a5eb543358b982c193b6006ba",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 14,
+              "max_absolute_command_delta": 0.0027889013290405273,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "max_absolute_measured_joint_delta_rad": 0.002747476100921631
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 6.228219717741013e-08
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 26,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300043,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "1374f3bc1191c8bb89eb2be6b87d54d7d76e7c8c55dc715df8b5c317c1a3731e",
+      "candidate_episode_sha256": "c4b000eaa402ff829c0e0bdd33eb213443c78d4e6bb905f7b085ef08e5c0e56d",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 6,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 14,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.004804015159606934
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 14,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.009734040941111743
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 54,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300044,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "95c4e95b224f2a406fb7ca4f502739b512d07bab9721a9c29d907f610fd9cc7b",
+      "candidate_episode_sha256": "497e63ac678cdd12760c9efc41e43735b10f07b394971a3792eb381a5955ef53",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 14,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 29,
+              "actions_with_exact_recorded_difference": 14,
+              "max_absolute_measured_joint_delta_rad": 0.006226822035387158
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 54,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 3,
+              "actions_with_exact_recorded_difference": 3,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.058875322341918945,
+              "scalars_with_exact_recorded_difference": 61,
+              "actions_with_exact_recorded_difference": 14,
+              "max_absolute_measured_joint_delta_rad": 0.055345892906188965
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 53,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 2,
+              "actions_with_exact_recorded_difference": 2,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300045,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "a30c2f4abb50dfa14c6bcc7a97ecff39f737b01a4323c8dd9df93329f8af16a5",
+      "candidate_episode_sha256": "685e306cc0c2de2dd03e1a2737d942aaa8b34f8f38c8fa63471da7455a3bdff0",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 5,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.009669476887211204,
+              "scalars_with_exact_recorded_difference": 10,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.007249670103192329
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.04121267795562744,
+              "scalars_with_exact_recorded_difference": 18,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.030224204063415527
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 52,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300046,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "da3656af4767e1a05ef48d834773e6ab6b8b2972af08143af3185c05920cc263",
+      "candidate_episode_sha256": "19b4c8fce36457f3e0f4dcf524d0d5a9df9849da4e373f2446a4e88e7fe81657",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 6,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 51,
+              "max_absolute_command_delta": 0.01115560531616211,
+              "scalars_with_exact_recorded_difference": 14,
+              "actions_with_exact_recorded_difference": 5,
+              "max_absolute_measured_joint_delta_rad": 0.010962367057800293
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 15,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.008294259198009968
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300047,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "aa5a7e31d3ec046219f97b296575ede2f6558f1740cc74216addc43e87c4fa2f",
+      "candidate_episode_sha256": "aef56fc4fdb2f423cd44ac4f314c8bf04c0a8d20f17f2111cc6bc64203eda88d",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 109,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.0058345794677734375
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 3,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 6,
+              "actions_with_exact_recorded_difference": 6,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 106,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.012279409798793495
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 6,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300048,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "e28d810fa0fb65e9e3e710666d9b35f113a62494ca80f898aaae2a267362d4f6",
+      "candidate_episode_sha256": "3998ae31d941f722e1584519a997ed1d3b5f1b521d882651323bf2a9670bdff7",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 29,
+              "max_absolute_command_delta": 0.0002778768539428711,
+              "scalars_with_exact_recorded_difference": 1,
+              "actions_with_exact_recorded_difference": 1,
+              "max_absolute_measured_joint_delta_rad": 6.186962127685547e-05
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300049,
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "d9a1330716910bddbcf32a92a9ce74b463c6c86d82c1e45a3f15830020b53af9",
+      "candidate_episode_sha256": "c548fa7b99a83700d430a1060a1c9da86e2ec84dbd8fbeb4a4bcf79e69fbdcea",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 6,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.00483473832719028,
+              "scalars_with_exact_recorded_difference": 12,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.0035381147754378617
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.07653790712356567,
+              "scalars_with_exact_recorded_difference": 27,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.032474517822265625
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300050,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "b41b6fe5d5eb6a2880718c9d0aff4bb72419c957e970414c4185fa4c263d382c",
+      "candidate_episode_sha256": "356313fb70514aecea235f7c0d60d541f3de028588ad320895a668e71a536de0",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 108,
+              "actions_with_exact_recorded_difference": 46,
+              "max_absolute_measured_joint_delta_rad": 0.0054596662521362305
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 28,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 5,
+              "actions_with_exact_recorded_difference": 5,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 95,
+              "actions_with_exact_recorded_difference": 49,
+              "max_absolute_measured_joint_delta_rad": 0.013375233858823776
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 7,
+              "actions_with_exact_recorded_difference": 7,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300051,
+      "active_hand": "right",
+      "official_paired_transition": "both_fail",
+      "source_episode_sha256": "5868b2572f31560022ef9561f54578e9f4944dcbe52e8854bcca662a6519f674",
+      "candidate_episode_sha256": "92fc1c8b3c49af862c218d8c82a74483d8e22fd8baa13d2577cf121e604eb372",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 120,
+              "actions_with_exact_recorded_difference": 48,
+              "max_absolute_measured_joint_delta_rad": 0.009203793422784656
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 53,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 15,
+              "actions_with_exact_recorded_difference": 15,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.06476283073425293,
+              "scalars_with_exact_recorded_difference": 210,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.06254881620407104
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 51,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300052,
+      "active_hand": "right",
+      "official_paired_transition": "repaired",
+      "source_episode_sha256": "a4bea6e5b52e368b8e6a26b0dde957f152aaecc87d2b9f444ec8b6c7826a7e3e",
+      "candidate_episode_sha256": "4fda685ceb9a36f404be200452ace435de36960c40d8c00502cb9600bb2ded13",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 115,
+              "actions_with_exact_recorded_difference": 46,
+              "max_absolute_measured_joint_delta_rad": 0.01004682456550654
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 55,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 14,
+              "actions_with_exact_recorded_difference": 14,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.058875322341918945,
+              "scalars_with_exact_recorded_difference": 228,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.056910037994384766
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 52,
+              "max_absolute_command_delta": 0.0039054725784808397,
+              "scalars_with_exact_recorded_difference": 13,
+              "actions_with_exact_recorded_difference": 13,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300053,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "a3016475119777e0a7f75d0ba2783bf733d057ba30310eed1b810c39ef96e78c",
+      "candidate_episode_sha256": "c8e3cfae881d28f595c0a965790c9b658b26305a8944cbabd09550c9790937fe",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 49,
+              "actions_with_exact_recorded_difference": 36,
+              "max_absolute_measured_joint_delta_rad": 0.005248665809631348
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 5,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 52,
+              "actions_with_exact_recorded_difference": 34,
+              "max_absolute_measured_joint_delta_rad": 0.014225628110580146
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 8,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 2,
+              "actions_with_exact_recorded_difference": 2,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300054,
+      "active_hand": "right",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "6f1a798f0286d7dd37d1ca43e3efc547c0cda50469358b6f1803aee1e1700cb8",
+      "candidate_episode_sha256": "d872adf978adb095ce53d353f6fe4d8a23779813e95a02a707c9e3f888fe88a1",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010064113710541278,
+              "scalars_with_exact_recorded_difference": 83,
+              "actions_with_exact_recorded_difference": 44,
+              "max_absolute_measured_joint_delta_rad": 0.01005714587518014
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 3,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 5,
+              "actions_with_exact_recorded_difference": 5,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 1,
+              "max_absolute_command_delta": 0.005887508392333984,
+              "scalars_with_exact_recorded_difference": 128,
+              "actions_with_exact_recorded_difference": 48,
+              "max_absolute_measured_joint_delta_rad": 0.005530238151550293
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 14,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 12,
+              "actions_with_exact_recorded_difference": 12,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300055,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "5e785a8cf3d1a1de069aae4ab63a98c36581ea0f0a8910f397fd800c40f37ad0",
+      "candidate_episode_sha256": "2db8bc88070940c74a152cc2bb50df0537e400c91cc89262a5eb401f6749a312",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 109,
+              "actions_with_exact_recorded_difference": 46,
+              "max_absolute_measured_joint_delta_rad": 0.005617856979370117
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 13,
+              "actions_with_exact_recorded_difference": 13,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 120,
+              "actions_with_exact_recorded_difference": 50,
+              "max_absolute_measured_joint_delta_rad": 0.014027552679181099
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 5,
+              "max_absolute_command_delta": 0.0039055347442626953,
+              "scalars_with_exact_recorded_difference": 9,
+              "actions_with_exact_recorded_difference": 9,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300056,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "0337d387dd0294a2838b1797401af1ab3b43faffc8a71f56e563408041fe67fa",
+      "candidate_episode_sha256": "f4bc24cb1743a0b9b5fcfd440e2b5fd8b9607915a268a89ce1dbefee59b9409c",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 126,
+              "actions_with_exact_recorded_difference": 48,
+              "max_absolute_measured_joint_delta_rad": 0.005173802375793457
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 11,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 5,
+              "actions_with_exact_recorded_difference": 5,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177379474043846,
+              "scalars_with_exact_recorded_difference": 114,
+              "actions_with_exact_recorded_difference": 48,
+              "max_absolute_measured_joint_delta_rad": 0.012958262581378222
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 1,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 8,
+              "actions_with_exact_recorded_difference": 8,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300057,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "ef40d2eb883c4e804c8d4541a6e95a6b990147ddebf768ac29e6e6039139c3af",
+      "candidate_episode_sha256": "298f9902e26b72e54975b67be98d216977062d330a220ffcc7e3246a6a0142d0",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.005577802658081055,
+              "scalars_with_exact_recorded_difference": 102,
+              "actions_with_exact_recorded_difference": 45,
+              "max_absolute_measured_joint_delta_rad": 0.005361795425415039
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 11,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 8,
+              "actions_with_exact_recorded_difference": 8,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 0,
+              "max_absolute_command_delta": 0.010177379474043846,
+              "scalars_with_exact_recorded_difference": 104,
+              "actions_with_exact_recorded_difference": 47,
+              "max_absolute_measured_joint_delta_rad": 0.01323942095041275
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": 1,
+              "max_absolute_command_delta": 0.00390547513961792,
+              "scalars_with_exact_recorded_difference": 6,
+              "actions_with_exact_recorded_difference": 6,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "public_seed": 73300058,
+      "active_hand": "left",
+      "official_paired_transition": "both_succeed",
+      "source_episode_sha256": "1309d0f69a8cba476d57bd9fe450a8fc18a44c7081b42ee1edb5090093461acf",
+      "candidate_episode_sha256": "568bdd25d8ee8d0607527d093f436642799bd5a1b4844590a47ec2ddce02b48e",
+      "matched_queries": [
+        {
+          "query": 0,
+          "executed_steps_in_both": 50,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "max_absolute_measured_joint_delta_rad": 0.0
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        },
+        {
+          "query": 1,
+          "executed_steps_in_both": 6,
+          "channels": {
+            "left_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.00222894549369812,
+              "scalars_with_exact_recorded_difference": 13,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.0022749602794647217
+            },
+            "left_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            },
+            "right_joints_rad": {
+              "first_action_with_exact_recorded_difference": 50,
+              "max_absolute_command_delta": 0.010177378775551915,
+              "scalars_with_exact_recorded_difference": 14,
+              "actions_with_exact_recorded_difference": 6,
+              "max_absolute_measured_joint_delta_rad": 0.00880773295648396
+            },
+            "right_gripper_normalized": {
+              "first_action_with_exact_recorded_difference": null,
+              "max_absolute_command_delta": 0.0,
+              "scalars_with_exact_recorded_difference": 0,
+              "actions_with_exact_recorded_difference": 0,
+              "applied_closure_threshold_disagreement_actions": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

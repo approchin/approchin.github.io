@@ -1,0 +1,4008 @@
+{
+  "schema": "wsp-bell-contact-progression-v1",
+  "sampling": "Action-end contact samples. The official latch can occur between samples.",
+  "timing_scope": "Comparison minus reference action index, conditional on both reaching the milestone.",
+  "official_outcomes_recomputed": false,
+  "scope": "custodian_completed_native_bell",
+  "native_verified_aggregate_sha256": "7a4aef0a975a9b51bdc06f186cd73f293bee668989f0c6587a4ba6f1435cb6b6",
+  "candidate_lock_sha256": "91f898499dac66b30de19c54675f30c2537d4d4760f528bd03c86ee1d9395e08",
+  "allocation_seal_sha256": "f663203682f3cf1c6f53fb4ce502b6c7b62e233147fdefc3d691d15c2e3855ed",
+  "effects": {
+    "left_only": {
+      "vs_original": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 32,
+              "gain": 2,
+              "loss": 0,
+              "reached_both": 30,
+              "reached_neither": 8,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 32,
+              "gain": 2,
+              "loss": 0,
+              "reached_both": 30,
+              "reached_neither": 8,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 30,
+              "reached_comparison": 32,
+              "gain": 2,
+              "loss": 0,
+              "reached_both": 30,
+              "reached_neither": 8,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 30,
+              "reached_comparison": 32,
+              "gain": 2,
+              "loss": 0,
+              "reached_both": 30,
+              "reached_neither": 8,
+              "median_first_action_delta_if_both_reached": 0.0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 3,
+            "pairs_with_complete_action_end_evidence": 3,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 16,
+            "pairs_with_complete_action_end_evidence": 16,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "repaired",
+            "total_pairs": 2,
+            "pairs_with_complete_action_end_evidence": 2,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_fail",
+            "total_pairs": 5,
+            "pairs_with_complete_action_end_evidence": 5,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 14,
+            "pairs_with_complete_action_end_evidence": 14,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "vs_proposed_on_same_subset": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 32,
+              "gain": 0,
+              "loss": 7,
+              "reached_both": 32,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 32,
+              "gain": 0,
+              "loss": 7,
+              "reached_both": 32,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 39,
+              "reached_comparison": 32,
+              "gain": 0,
+              "loss": 7,
+              "reached_both": 32,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 39,
+              "reached_comparison": 32,
+              "gain": 0,
+              "loss": 7,
+              "reached_both": 32,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0.0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 18,
+            "pairs_with_complete_action_end_evidence": 18,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 18,
+                "reached_comparison": 18,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 18,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 18,
+                "reached_comparison": 18,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 18,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 18,
+                "reached_comparison": 18,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 18,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 18,
+                "reached_comparison": 18,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 18,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 2,
+            "pairs_with_complete_action_end_evidence": 2,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 14,
+            "pairs_with_complete_action_end_evidence": 14,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.0
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 5,
+            "pairs_with_complete_action_end_evidence": 5,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 5,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 5,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 5,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 5,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 5,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 5,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 5,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 5,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "proposed": {
+      "vs_original": {
+        "all_pairs": {
+          "total_pairs": 150,
+          "pairs_with_complete_action_end_evidence": 150,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 120,
+              "reached_comparison": 144,
+              "gain": 24,
+              "loss": 0,
+              "reached_both": 120,
+              "reached_neither": 6,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 120,
+              "reached_comparison": 144,
+              "gain": 24,
+              "loss": 0,
+              "reached_both": 120,
+              "reached_neither": 6,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 120,
+              "reached_comparison": 144,
+              "gain": 24,
+              "loss": 0,
+              "reached_both": 120,
+              "reached_neither": 6,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 120,
+              "reached_comparison": 144,
+              "gain": 24,
+              "loss": 0,
+              "reached_both": 120,
+              "reached_neither": 6,
+              "median_first_action_delta_if_both_reached": 0.0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 6,
+            "pairs_with_complete_action_end_evidence": 6,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 6,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 6,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 6,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 6,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 66,
+            "pairs_with_complete_action_end_evidence": 66,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 66,
+                "reached_comparison": 66,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 66,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 66,
+                "reached_comparison": 66,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 66,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 66,
+                "reached_comparison": 66,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 66,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 66,
+                "reached_comparison": 66,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 66,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "repaired",
+            "total_pairs": 5,
+            "pairs_with_complete_action_end_evidence": 5,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 5,
+                "gain": 5,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 5,
+                "gain": 5,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 5,
+                "gain": 5,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 5,
+                "gain": 5,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 54,
+            "pairs_with_complete_action_end_evidence": 54,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 54,
+                "reached_comparison": 54,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 54,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 54,
+                "reached_comparison": 54,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 54,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 54,
+                "reached_comparison": 54,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 54,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 54,
+                "reached_comparison": 54,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 54,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.0
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "repaired",
+            "total_pairs": 19,
+            "pairs_with_complete_action_end_evidence": 19,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 19,
+                "gain": 19,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 19,
+                "gain": 19,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 19,
+                "gain": 19,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 19,
+                "gain": 19,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "random_13": {
+      "vs_original": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 27,
+              "gain": 3,
+              "loss": 6,
+              "reached_both": 24,
+              "reached_neither": 7,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 27,
+              "gain": 3,
+              "loss": 6,
+              "reached_both": 24,
+              "reached_neither": 7,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 30,
+              "reached_comparison": 27,
+              "gain": 3,
+              "loss": 6,
+              "reached_both": 24,
+              "reached_neither": 7,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 30,
+              "reached_comparison": 27,
+              "gain": 3,
+              "loss": 6,
+              "reached_both": 24,
+              "reached_neither": 7,
+              "median_first_action_delta_if_both_reached": 0.0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 3,
+            "pairs_with_complete_action_end_evidence": 3,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 14,
+            "pairs_with_complete_action_end_evidence": 14,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 2,
+            "pairs_with_complete_action_end_evidence": 2,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "repaired",
+            "total_pairs": 2,
+            "pairs_with_complete_action_end_evidence": 2,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_fail",
+            "total_pairs": 4,
+            "pairs_with_complete_action_end_evidence": 4,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 10,
+            "pairs_with_complete_action_end_evidence": 10,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 10,
+                "reached_comparison": 10,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 10,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -0.5
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 10,
+                "reached_comparison": 10,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 10,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -0.5
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 10,
+                "reached_comparison": 10,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 10,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -0.5
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 10,
+                "reached_comparison": 10,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 10,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -0.5
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 4,
+            "pairs_with_complete_action_end_evidence": 4,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "repaired",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      },
+      "vs_proposed_on_same_subset": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 27,
+              "gain": 0,
+              "loss": 12,
+              "reached_both": 27,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 27,
+              "gain": 0,
+              "loss": 12,
+              "reached_both": 27,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 39,
+              "reached_comparison": 27,
+              "gain": 0,
+              "loss": 12,
+              "reached_both": 27,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 39,
+              "reached_comparison": 27,
+              "gain": 0,
+              "loss": 12,
+              "reached_both": 27,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 16,
+            "pairs_with_complete_action_end_evidence": 16,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 4,
+            "pairs_with_complete_action_end_evidence": 4,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 11,
+            "pairs_with_complete_action_end_evidence": 11,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 2
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 2
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 2
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 2
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 8,
+            "pairs_with_complete_action_end_evidence": 8,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "random_29": {
+      "vs_original": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 29,
+              "gain": 4,
+              "loss": 5,
+              "reached_both": 25,
+              "reached_neither": 6,
+              "median_first_action_delta_if_both_reached": 1
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 29,
+              "gain": 4,
+              "loss": 5,
+              "reached_both": 25,
+              "reached_neither": 6,
+              "median_first_action_delta_if_both_reached": 1
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 30,
+              "reached_comparison": 29,
+              "gain": 4,
+              "loss": 5,
+              "reached_both": 25,
+              "reached_neither": 6,
+              "median_first_action_delta_if_both_reached": 1
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 30,
+              "reached_comparison": 29,
+              "gain": 4,
+              "loss": 5,
+              "reached_both": 25,
+              "reached_neither": 6,
+              "median_first_action_delta_if_both_reached": 1
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 3,
+            "pairs_with_complete_action_end_evidence": 3,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 15,
+            "pairs_with_complete_action_end_evidence": 15,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 15,
+                "reached_comparison": 15,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 15,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 15,
+                "reached_comparison": 15,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 15,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 15,
+                "reached_comparison": 15,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 15,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 15,
+                "reached_comparison": 15,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 15,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 1,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 1,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 1,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 1,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 1,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 1,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 1,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 1,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "repaired",
+            "total_pairs": 2,
+            "pairs_with_complete_action_end_evidence": 2,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_fail",
+            "total_pairs": 3,
+            "pairs_with_complete_action_end_evidence": 3,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 3,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 10,
+            "pairs_with_complete_action_end_evidence": 10,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 10,
+                "reached_comparison": 10,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 10,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -0.5
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 10,
+                "reached_comparison": 10,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 10,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -0.5
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 10,
+                "reached_comparison": 10,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 10,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -0.5
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 10,
+                "reached_comparison": 10,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 10,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -0.5
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 4,
+            "pairs_with_complete_action_end_evidence": 4,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "repaired",
+            "total_pairs": 2,
+            "pairs_with_complete_action_end_evidence": 2,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 2,
+                "gain": 2,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      },
+      "vs_proposed_on_same_subset": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 29,
+              "gain": 0,
+              "loss": 10,
+              "reached_both": 29,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 29,
+              "gain": 0,
+              "loss": 10,
+              "reached_both": 29,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 39,
+              "reached_comparison": 29,
+              "gain": 0,
+              "loss": 10,
+              "reached_both": 29,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 39,
+              "reached_comparison": 29,
+              "gain": 0,
+              "loss": 10,
+              "reached_both": 29,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 17,
+            "pairs_with_complete_action_end_evidence": 17,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 17,
+                "reached_comparison": 17,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 17,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 17,
+                "reached_comparison": 17,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 17,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 17,
+                "reached_comparison": 17,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 17,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 17,
+                "reached_comparison": 17,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 17,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 3,
+            "pairs_with_complete_action_end_evidence": 3,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 12,
+            "pairs_with_complete_action_end_evidence": 12,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 12,
+                "reached_comparison": 12,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 12,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.5
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 12,
+                "reached_comparison": 12,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 12,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.5
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 12,
+                "reached_comparison": 12,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 12,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.5
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 12,
+                "reached_comparison": 12,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 12,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.5
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 7,
+            "pairs_with_complete_action_end_evidence": 7,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 7,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 7,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 7,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 7,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 7,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 7,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 7,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 7,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "random_47": {
+      "vs_original": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 25,
+              "gain": 3,
+              "loss": 8,
+              "reached_both": 22,
+              "reached_neither": 7,
+              "median_first_action_delta_if_both_reached": 2.0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 25,
+              "gain": 3,
+              "loss": 8,
+              "reached_both": 22,
+              "reached_neither": 7,
+              "median_first_action_delta_if_both_reached": 2.0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 30,
+              "reached_comparison": 25,
+              "gain": 3,
+              "loss": 8,
+              "reached_both": 22,
+              "reached_neither": 7,
+              "median_first_action_delta_if_both_reached": 2.0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 30,
+              "reached_comparison": 25,
+              "gain": 3,
+              "loss": 8,
+              "reached_both": 22,
+              "reached_neither": 7,
+              "median_first_action_delta_if_both_reached": 2.0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 5,
+            "pairs_with_complete_action_end_evidence": 5,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 14,
+            "pairs_with_complete_action_end_evidence": 14,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.5
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.5
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.5
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.5
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 2,
+            "pairs_with_complete_action_end_evidence": 2,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 2,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 2,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_fail",
+            "total_pairs": 2,
+            "pairs_with_complete_action_end_evidence": 2,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 2,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 2,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 2,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 2,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 8,
+            "pairs_with_complete_action_end_evidence": 8,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 8,
+                "reached_comparison": 8,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 8,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 53.5
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 8,
+                "reached_comparison": 8,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 8,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 53.5
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 8,
+                "reached_comparison": 8,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 8,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 53.5
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 8,
+                "reached_comparison": 8,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 8,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 53.5
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 6,
+            "pairs_with_complete_action_end_evidence": 6,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 6,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 6,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 6,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 6,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 6,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 6,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 6,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 6,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "repaired",
+            "total_pairs": 3,
+            "pairs_with_complete_action_end_evidence": 3,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 3,
+                "gain": 3,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 3,
+                "gain": 3,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 3,
+                "gain": 3,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 3,
+                "gain": 3,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      },
+      "vs_proposed_on_same_subset": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 25,
+              "gain": 0,
+              "loss": 14,
+              "reached_both": 25,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 2
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 25,
+              "gain": 0,
+              "loss": 14,
+              "reached_both": 25,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 2
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 39,
+              "reached_comparison": 25,
+              "gain": 0,
+              "loss": 14,
+              "reached_both": 25,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 2
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 39,
+              "reached_comparison": 25,
+              "gain": 0,
+              "loss": 14,
+              "reached_both": 25,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 2
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 14,
+            "pairs_with_complete_action_end_evidence": 14,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 6,
+            "pairs_with_complete_action_end_evidence": 6,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 6,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 6,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 6,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 6,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 6,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 6,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 6,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 6,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 11,
+            "pairs_with_complete_action_end_evidence": 11,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 55
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 55
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 55
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 55
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 8,
+            "pairs_with_complete_action_end_evidence": 8,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "reverse_readout": {
+      "vs_original": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 28,
+              "gain": 1,
+              "loss": 3,
+              "reached_both": 27,
+              "reached_neither": 9,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 28,
+              "gain": 1,
+              "loss": 3,
+              "reached_both": 27,
+              "reached_neither": 9,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 30,
+              "reached_comparison": 28,
+              "gain": 1,
+              "loss": 3,
+              "reached_both": 27,
+              "reached_neither": 9,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 30,
+              "reached_comparison": 28,
+              "gain": 1,
+              "loss": 3,
+              "reached_both": 27,
+              "reached_neither": 9,
+              "median_first_action_delta_if_both_reached": 0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 4,
+            "pairs_with_complete_action_end_evidence": 4,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 16,
+            "pairs_with_complete_action_end_evidence": 16,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "repaired",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_fail",
+            "total_pairs": 5,
+            "pairs_with_complete_action_end_evidence": 5,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 5,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 11,
+            "pairs_with_complete_action_end_evidence": 11,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 1
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 3,
+            "pairs_with_complete_action_end_evidence": 3,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      },
+      "vs_proposed_on_same_subset": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 28,
+              "gain": 1,
+              "loss": 12,
+              "reached_both": 27,
+              "reached_neither": 0,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 28,
+              "gain": 1,
+              "loss": 12,
+              "reached_both": 27,
+              "reached_neither": 0,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 39,
+              "reached_comparison": 28,
+              "gain": 1,
+              "loss": 12,
+              "reached_both": 27,
+              "reached_neither": 0,
+              "median_first_action_delta_if_both_reached": 0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 39,
+              "reached_comparison": 28,
+              "gain": 1,
+              "loss": 12,
+              "reached_both": 27,
+              "reached_neither": 0,
+              "median_first_action_delta_if_both_reached": 0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 16,
+            "pairs_with_complete_action_end_evidence": 16,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 4,
+            "pairs_with_complete_action_end_evidence": 4,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 4,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 4,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "repaired",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 11,
+            "pairs_with_complete_action_end_evidence": 11,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 2
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 2
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 2
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 11,
+                "reached_comparison": 11,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 11,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 2
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "regressed",
+            "total_pairs": 8,
+            "pairs_with_complete_action_end_evidence": 8,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 8,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 8,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "right_only": {
+      "vs_original": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 36,
+              "gain": 6,
+              "loss": 0,
+              "reached_both": 30,
+              "reached_neither": 4,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 30,
+              "reached_comparison": 36,
+              "gain": 6,
+              "loss": 0,
+              "reached_both": 30,
+              "reached_neither": 4,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 30,
+              "reached_comparison": 36,
+              "gain": 6,
+              "loss": 0,
+              "reached_both": 30,
+              "reached_neither": 4,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 30,
+              "reached_comparison": 36,
+              "gain": 6,
+              "loss": 0,
+              "reached_both": 30,
+              "reached_neither": 4,
+              "median_first_action_delta_if_both_reached": 0.0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 4,
+            "pairs_with_complete_action_end_evidence": 4,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 4,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 16,
+            "pairs_with_complete_action_end_evidence": 16,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 16,
+                "reached_comparison": 16,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 16,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0.0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "repaired",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 1,
+                "gain": 1,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 14,
+            "pairs_with_complete_action_end_evidence": 14,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 14,
+                "reached_comparison": 14,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 14,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": -1.0
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "repaired",
+            "total_pairs": 5,
+            "pairs_with_complete_action_end_evidence": 5,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 5,
+                "gain": 5,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 5,
+                "gain": 5,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 5,
+                "gain": 5,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 5,
+                "gain": 5,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          }
+        ]
+      },
+      "vs_proposed_on_same_subset": {
+        "all_pairs": {
+          "total_pairs": 40,
+          "pairs_with_complete_action_end_evidence": 40,
+          "reference_missing_or_incomplete": 0,
+          "comparison_missing_or_incomplete": 0,
+          "milestones": {
+            "first_either_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 36,
+              "gain": 0,
+              "loss": 3,
+              "reached_both": 36,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_active_hand_contact_action": {
+              "reached_reference": 39,
+              "reached_comparison": 36,
+              "gain": 0,
+              "loss": 3,
+              "reached_both": 36,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_contact_inside_scoring_box_action": {
+              "reached_reference": 39,
+              "reached_comparison": 36,
+              "gain": 0,
+              "loss": 3,
+              "reached_both": 36,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0.0
+            },
+            "first_sampled_press_condition_action": {
+              "reached_reference": 39,
+              "reached_comparison": 36,
+              "gain": 0,
+              "loss": 3,
+              "reached_both": 36,
+              "reached_neither": 1,
+              "median_first_action_delta_if_both_reached": 0.0
+            }
+          }
+        },
+        "by_active_arm_and_outcome": [
+          {
+            "active_arm": "left",
+            "official_outcome": "both_fail",
+            "total_pairs": 1,
+            "pairs_with_complete_action_end_evidence": 1,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 0,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 0,
+                "reached_neither": 1,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "both_succeed",
+            "total_pairs": 17,
+            "pairs_with_complete_action_end_evidence": 17,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 17,
+                "reached_comparison": 17,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 17,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 17,
+                "reached_comparison": 17,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 17,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 17,
+                "reached_comparison": 17,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 17,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 17,
+                "reached_comparison": 17,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 17,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              }
+            }
+          },
+          {
+            "active_arm": "left",
+            "official_outcome": "regressed",
+            "total_pairs": 3,
+            "pairs_with_complete_action_end_evidence": 3,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 3,
+                "reached_comparison": 0,
+                "gain": 0,
+                "loss": 3,
+                "reached_both": 0,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": null
+              }
+            }
+          },
+          {
+            "active_arm": "right",
+            "official_outcome": "both_succeed",
+            "total_pairs": 19,
+            "pairs_with_complete_action_end_evidence": 19,
+            "reference_missing_or_incomplete": 0,
+            "comparison_missing_or_incomplete": 0,
+            "milestones": {
+              "first_either_hand_contact_action": {
+                "reached_reference": 19,
+                "reached_comparison": 19,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 19,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_active_hand_contact_action": {
+                "reached_reference": 19,
+                "reached_comparison": 19,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 19,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_contact_inside_scoring_box_action": {
+                "reached_reference": 19,
+                "reached_comparison": 19,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 19,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              },
+              "first_sampled_press_condition_action": {
+                "reached_reference": 19,
+                "reached_comparison": 19,
+                "gain": 0,
+                "loss": 0,
+                "reached_both": 19,
+                "reached_neither": 0,
+                "median_first_action_delta_if_both_reached": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

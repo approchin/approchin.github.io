@@ -1,0 +1,1551 @@
+{
+  "schema": "wsp-public-atlas-archived-source-manifest-v1",
+  "coverage": {
+    "task_target": 50,
+    "episodes_per_task_target": 100,
+    "episode_target": 5000,
+    "tasks_with_official_results": 50,
+    "tasks_complete": 0,
+    "official_scored_episodes": 1050,
+    "successes": 893,
+    "policy_failures": 157,
+    "atlas_valid_episodes": 1050,
+    "provisional_atlas_valid_episodes": null,
+    "missing_atlas_episodes": 3950,
+    "extra_scored_episodes": 0,
+    "target_coverage": 0.21
+  },
+  "archives": [
+    {
+      "name": "lingbot_atlas_pilot_0006.tgz",
+      "bytes": 3979484,
+      "sha256": "db95e1dc093cbe8b4ea99d647219acbc6baa4f1284b312cf31800cc6c46c32d0",
+      "new_episodes": 6,
+      "cumulative_episodes": 6
+    },
+    {
+      "name": "lingbot_atlas_observational_tranche_01.tgz",
+      "bytes": 10842210,
+      "sha256": "6b8efd4ae70fe520a177caba88126519158819b961362e662471b492f9464ad9",
+      "new_episodes": 16,
+      "cumulative_episodes": 22
+    },
+    {
+      "name": "lingbot_atlas_observational_tranche_02.tgz",
+      "bytes": 63202075,
+      "sha256": "6f1d4c7a07c5ab1c494f40ca9869d6c2abbe4716c08c87efd0258df15610add4",
+      "new_episodes": 120,
+      "cumulative_episodes": 142
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T191908Z.tgz",
+      "bytes": 25774317,
+      "sha256": "193f89d8828fa7ce9a49f39b5b02843b355d8eb388eae1dfb06723f15165c4b4",
+      "new_episodes": 48,
+      "cumulative_episodes": 190
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "bytes": 36601794,
+      "sha256": "8749319685ccee6977387d01187797c159263a472c830c36c796816a707567da",
+      "new_episodes": 69,
+      "cumulative_episodes": 259
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T204156Z.tgz",
+      "bytes": 31130629,
+      "sha256": "74d2535ab10cd923077582418e72b7e1b986185056e9f0efdaca5489824fff90",
+      "new_episodes": 53,
+      "cumulative_episodes": 312
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "bytes": 27336384,
+      "sha256": "7fed8b973d4ffba96bb5cb06b659237391a649415688672f71474aff0221c5d1",
+      "new_episodes": 51,
+      "cumulative_episodes": 363
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T212557Z.tgz",
+      "bytes": 16010621,
+      "sha256": "463d583bbf8e097bef439bcdc7f481e4bbed4b6022a0ae345ed0074e6ae782db",
+      "new_episodes": 38,
+      "cumulative_episodes": 401
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T215447Z.tgz",
+      "bytes": 29322292,
+      "sha256": "89373d31da281b82b0db3c40c955e0a79e82dc5acb13732d7bf43b880b65bed4",
+      "new_episodes": 61,
+      "cumulative_episodes": 462
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "bytes": 18410375,
+      "sha256": "cfdfb873a387aea66b2aa52aff26588724a4c9d0600d6b64c16e29fe5d43220f",
+      "new_episodes": 28,
+      "cumulative_episodes": 490
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T225715Z.tgz",
+      "bytes": 15915867,
+      "sha256": "d35331dd071d91def007348d2ef92874754e9305b125c04b4cbe5233bf1311d2",
+      "new_episodes": 29,
+      "cumulative_episodes": 519
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "bytes": 13831086,
+      "sha256": "1bff563c3b676dc0be0e31ea8d28ba28d40adbdd8b47732759d1f143963975b3",
+      "new_episodes": 25,
+      "cumulative_episodes": 544
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261127T234838Z.tgz",
+      "bytes": 17478566,
+      "sha256": "59609e95fc496d5165055b2083c561dc130b1e8cffe9e1e19e87b7c387d0137d",
+      "new_episodes": 30,
+      "cumulative_episodes": 574
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T002440Z.tgz",
+      "bytes": 14021710,
+      "sha256": "67ccfe42bec9934ecf144dc74de6b95a08b1599b2eb90ca08a5c18bd175540f4",
+      "new_episodes": 24,
+      "cumulative_episodes": 598
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "bytes": 19704987,
+      "sha256": "b17000428d474ec3daa5c910f6dd4aef5ce9c0c7ecaa60f116efd19a7bf0368c",
+      "new_episodes": 41,
+      "cumulative_episodes": 639
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "bytes": 19662657,
+      "sha256": "1c5ee0082d8827a150b2817b66e66bb4cc3ad342f9646031b89f26831d276f0d",
+      "new_episodes": 31,
+      "cumulative_episodes": 670
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T015832Z.tgz",
+      "bytes": 12451695,
+      "sha256": "89c152eb725ad76c353071790004319fda271f0f143b0147543441b9b5bc38a2",
+      "new_episodes": 28,
+      "cumulative_episodes": 698
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T022658Z.tgz",
+      "bytes": 22039766,
+      "sha256": "b39675f1f870813adf88dc334fa031532b4d3837fa3bd501ca572c3ecd20ab25",
+      "new_episodes": 32,
+      "cumulative_episodes": 730
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T024554Z.tgz",
+      "bytes": 15308853,
+      "sha256": "4e5b16f49d7b574c5da0bfb46d4f4e39309c5a10dc2d3b4c1d898a36b06a0ab6",
+      "new_episodes": 29,
+      "cumulative_episodes": 759
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T033242Z.tgz",
+      "bytes": 22116324,
+      "sha256": "bfaeefe95417bba8d2212467427d6bc6addb08f0090bbc3110a5af908dbf1661",
+      "new_episodes": 39,
+      "cumulative_episodes": 798
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T041525Z.tgz",
+      "bytes": 16080763,
+      "sha256": "ee4861525ff6eee7e593bd092de9b6a7187f918ff1888cebcc7daff00a9a2e7b",
+      "new_episodes": 27,
+      "cumulative_episodes": 825
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T062800Z.tgz",
+      "bytes": 6093085,
+      "sha256": "e47b00761274f7a201cf20361fbe121830ffd6f78b112cc488cfdf36a45e468a",
+      "new_episodes": 8,
+      "cumulative_episodes": 833
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T065504Z.tgz",
+      "bytes": 12846275,
+      "sha256": "978082145d2faacaf2cc38ffc4f8fa4e452a0507539b92c4c381440dbfcea600",
+      "new_episodes": 24,
+      "cumulative_episodes": 857
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T070246Z.tgz",
+      "bytes": 3521706,
+      "sha256": "7843160060ee584e6dfb40b78250dcaa42c63161c97bb8871f2fb8238c446a81",
+      "new_episodes": 8,
+      "cumulative_episodes": 865
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T072202Z.tgz",
+      "bytes": 9640007,
+      "sha256": "2db4f73a1c6793b1724141ea43cc78e7daef8c301d72552997781a72cfe269cf",
+      "new_episodes": 20,
+      "cumulative_episodes": 885
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T075359Z.tgz",
+      "bytes": 14749850,
+      "sha256": "4145730589dc5cc6500d4558598bf494bdd8bd5fb947d6cb4d53ce102a195423",
+      "new_episodes": 20,
+      "cumulative_episodes": 905
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T081453Z.tgz",
+      "bytes": 10315330,
+      "sha256": "db62c58b342a289b5d8d5cea52db3370bb2ce0ab559d4cc1f921ad4458770b30",
+      "new_episodes": 16,
+      "cumulative_episodes": 921
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T082017Z.tgz",
+      "bytes": 2263586,
+      "sha256": "66e16b3bcd5b3022d1f1b8dba0833a98745f4eec20033bb8723408bffdb8c3ec",
+      "new_episodes": 4,
+      "cumulative_episodes": 925
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T083950Z.tgz",
+      "bytes": 6168614,
+      "sha256": "37210e159104f82a08f1029e9b26389ca2e5338a1341447a77fa8d01fe3693d1",
+      "new_episodes": 12,
+      "cumulative_episodes": 937
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T085933Z.tgz",
+      "bytes": 3715554,
+      "sha256": "3e3638b103f9f6500f0760ecb7ac40a59494b6df280cb9730617246e39eb339f",
+      "new_episodes": 8,
+      "cumulative_episodes": 945
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T092805Z.tgz",
+      "bytes": 11317753,
+      "sha256": "78c2cfc813f0eb1722b0ef0808481429cd16bde10205d95b2ba9870e7e178ca1",
+      "new_episodes": 24,
+      "cumulative_episodes": 969
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T094638Z.tgz",
+      "bytes": 2583207,
+      "sha256": "f19df1e656a17f81baab7d52424be8528451049529409d38cbad4643e95f1347",
+      "new_episodes": 4,
+      "cumulative_episodes": 973
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "bytes": 12740029,
+      "sha256": "1ebe6a680c92fa1092267d96073c645c57374ad021040aff0c4b94d7f57d6224",
+      "new_episodes": 20,
+      "cumulative_episodes": 993
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T103853Z.tgz",
+      "bytes": 1892243,
+      "sha256": "361e09c45aba66473c8c0cc2c57e7a9081442a158697f4cac84745d63bca7fd8",
+      "new_episodes": 4,
+      "cumulative_episodes": 997
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T104945Z.tgz",
+      "bytes": 3762573,
+      "sha256": "c16a768f027786db4c40f26607b144d680b5d09dfacb289c8601f38e57ebdc53",
+      "new_episodes": 4,
+      "cumulative_episodes": 1001
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T112633Z.tgz",
+      "bytes": 8206979,
+      "sha256": "4d51324cdf20fa1b7c89e2dacc38ffee7ff0fb82c97f79115efac5f12e4e32a7",
+      "new_episodes": 13,
+      "cumulative_episodes": 1014
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T120821Z.tgz",
+      "bytes": 7174585,
+      "sha256": "ae617115d9007829750b9d11ba059603cb23dd2bb007c77a5ab7bcf88712f132",
+      "new_episodes": 12,
+      "cumulative_episodes": 1026
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T125742Z.tgz",
+      "bytes": 12048218,
+      "sha256": "11b7450dcfe7ff4186da4be90b5bef5341deed3210b764fd723bfa81847bf5d1",
+      "new_episodes": 20,
+      "cumulative_episodes": 1046
+    },
+    {
+      "name": "lingbot_atlas_observed_checkpoint_20261128T130938Z.tgz",
+      "bytes": 4006379,
+      "sha256": "2193c27ecca4eea9496746a7d726369bba2ceef6a20cef16db5412b4b6216145",
+      "new_episodes": 4,
+      "cumulative_episodes": 1050
+    }
+  ],
+  "frozen_source_receipts": [
+    {
+      "archive": "lingbot_atlas_pilot_0006.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observational_tranche_01.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observational_tranche_02.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T191908Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T200829Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T204156Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T210932Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T212557Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T215447Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T222727Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T225715Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T231648Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261127T234838Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T002440Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T010006Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T013540Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T015832Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T022658Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T024554Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T033242Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T041525Z.tgz",
+      "member_sha256": "a3608cfd6b3abd06a5701278c0f3229677818c14df80d4de775391410a26b804",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-27T16:47:06.272244+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "A100"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T062800Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T065504Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T070246Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T072202Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T075359Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T081453Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T082017Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T083950Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T085933Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T092805Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T094638Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103619Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T103853Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T104945Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T112633Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T120821Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T125742Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    },
+    {
+      "archive": "lingbot_atlas_observed_checkpoint_20261128T130938Z.tgz",
+      "member_sha256": "88d1c597a2c38b7788ccc844cc1be8c755afd5ce6a202a86c29b84d2da768739",
+      "schema": "lingbot-atlas-frozen-source-v1",
+      "time_utc": "2026-11-28T05:24:02.725177+00:00",
+      "source": "robbyant/lingbot-vla-4b-posttrain-robotwin",
+      "revision": "3e0c7c476bde3daaac00f79f3741a292a299f60a",
+      "depth": false,
+      "source_revisions": {
+        "lingbot-vla": "fbf10a91df806cb8a5807f8fe1052dc7c6d1d3ef",
+        "RoboTwin": "13c3c47ff4312dd62484bcd51be034af55c062d1"
+      },
+      "files": {
+        "model.safetensors": {
+          "sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+          "bytes": 16789932052,
+          "permissions": "0o444"
+        },
+        "config.json": {
+          "sha256": "49eb50c482ef102ef39a524556414c7aedb4fb791a443b3b3280049882522437",
+          "bytes": 1026,
+          "permissions": "0o444"
+        },
+        "lingbotvla_cli.yaml": {
+          "sha256": "ac7afeb1c71e31d5b5ba92fa600d783ea7eb339783d66d09ed1b12892645fb4c",
+          "bytes": 3394,
+          "permissions": "0o444"
+        }
+      },
+      "randomized_yaml_sha256": "a5a371f17188f602ff611154efce5299836a01a5e16d4b0f9b4bdbf6c714eb89",
+      "gpu_family": "L4"
+    }
+  ],
+  "official_randomized_textures": {
+    "revision": "981caecb31217ba118ceecacf6862efba036dc6c",
+    "archive_bytes": 10970687027,
+    "verification": "Pinned ZIP64 directory SHA-256 and all unseen member CRCs",
+    "central_sha256": "3eee3b52cddf6af519562b39de86de70d4d9f6378ceb607eba682082a989cc87",
+    "manifest_sha256": "d0cb9a288805bc35346d00ca8425020a8689c6d6df7e235d843ba167e499519b",
+    "count": 1000
+  }
+}

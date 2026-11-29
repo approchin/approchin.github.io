@@ -1,0 +1,83 @@
+{
+  "schema": "wsp-public-bell-pairing-audit-v1",
+  "scope": "Completed native held-out study; seed-free release.",
+  "locked_study": {
+    "study_commitment_sha256": "dfc81e09c4bf4fea7098b0547d565e69b7ed7245a9119d2ebec3ee2e9fdf1a02",
+    "candidate_lock_sha256": "91f898499dac66b30de19c54675f30c2537d4d4760f528bd03c86ee1d9395e08",
+    "allocation_seal_sha256": "f663203682f3cf1c6f53fb4ce502b6c7b62e233147fdefc3d691d15c2e3855ed"
+  },
+  "analysis_sha256": "9bef377d1b98cbb429b34020801fa2a5cad83efadc18b9ca379562326ba61033",
+  "native_aggregate_sha256": "7a4aef0a975a9b51bdc06f186cd73f293bee668989f0c6587a4ba6f1435cb6b6",
+  "native_verified_complete_utc": "2026-11-29T04:42:31Z",
+  "completed_rollouts": 540,
+  "completed_by_arm": {
+    "original": 150,
+    "proposed": 150,
+    "reverse_readout": 40,
+    "random_13": 40,
+    "random_29": 40,
+    "random_47": 40,
+    "left_only": 40,
+    "right_only": 40
+  },
+  "public_role_counts": {
+    "development": 1,
+    "held_out": 150,
+    "regression": 1,
+    "validation": 1
+  },
+  "public_role_counts_definition": "Seal inventory role counts. Official scored study rollouts come from the held-out cohort.",
+  "primary_audit": {
+    "verified": true,
+    "split": "held_out",
+    "scenes_per_arm": 150,
+    "arm_count": 2,
+    "noise_audit": {
+      "all_arm_common_prefix_queries": 351,
+      "shared_scene_queries_compared": 351,
+      "unmatched_scene_queries": 138,
+      "queries_by_arm": {
+        "original": 487,
+        "proposed": 353
+      },
+      "extra_queries_beyond_all_arm_prefix_by_arm": {
+        "original": 136,
+        "proposed": 2
+      }
+    }
+  },
+  "secondary_bf16_audit": {
+    "all_arm_common_prefix_queries": 82,
+    "shared_scene_queries_compared": 181,
+    "unmatched_scene_queries": 36,
+    "queries_by_arm": {
+      "original": 144,
+      "proposed": 93,
+      "left_only": 133,
+      "random_13": 160,
+      "random_29": 146,
+      "random_47": 183,
+      "reverse_readout": 152,
+      "right_only": 110
+    },
+    "extra_queries_beyond_all_arm_prefix_by_arm": {
+      "original": 62,
+      "proposed": 11,
+      "left_only": 51,
+      "random_13": 78,
+      "random_29": 64,
+      "random_47": 101,
+      "reverse_readout": 70,
+      "right_only": 28
+    }
+  },
+  "grouping": {
+    "unique_held_out_scenes": 150,
+    "control_scenes_shared_across_every_arm": 40,
+    "control_assignment": "A common subset of the 150 scenes fixed in the pre-outcome allocation seal.",
+    "pairing": "Native verifier matched the frozen scene receipts, scene setup fingerprints and shared BF16 initial draws.",
+    "inputs": "Closed-loop camera and state inputs may diverge after the common starting observation. Mechanism estimates additionally require identical Q1 inputs and shared BF16 draws.",
+    "roster_exclusions": "Previously observed and public validation scenes were excluded. Published cohort counts show assigned roles.",
+    "source_custody": "The authenticated run archive holds detailed records. The approved standalone release contains paired aggregate counts and audits."
+  }
+}

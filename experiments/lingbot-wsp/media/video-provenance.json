@@ -1,0 +1,523 @@
+{
+  "schema": "lingbot-wsp-rollout-media-v1",
+  "robotwin_git_revision": "13c3c47ff4312dd62484bcd51be034af55c062d1",
+  "recording": {
+    "source": "RoboTwin 2.0 benchmark simulator head-camera rollout recordings",
+    "camera_frame_timing": "Frames before actions reuse the latest policy observation, refreshed every 50 actions. An extra fresh head-camera frame is recorded after an official success.",
+    "action_timing": "Numbers in the overlay show zero-based action indices. Telemetry is sampled after that action. Official scores count actions with one-based totals.",
+    "presentation": "Every recorded source frame appears in order at 4× playback with initial and ending pauses. The complete camera field is scaled evenly. When a policy succeeds early its terminal frame is frozen. The marked Mug and Alarm Clock comparisons also pause at the evidence frame.",
+    "source_videos": "Byte-identical original compressed recordings extracted from the source archives."
+  },
+  "source_archive_sha256": {
+    "lingbot_bell_independent_validation_additional24_paired.tgz": "d58e3325896eeb60cc0874a87c430e77ce8babdf9aa399aa73e933555cdaa759",
+    "hanging_mug_v3_pair.tgz": "fb71013e5fbfb84898d802183b34c1dccf69c030382f8862fd00eb18fe0440c8",
+    "lingbot_alarmclock_l4_official_original_development.tgz": "100c3cc4b8cb97ceb45858188ca7c681c1c9ed1d9b49a0b282e3cfd184b24663",
+    "lingbot_alarmclock_v6_l4_closed_loop.tgz": "820a966858a3ffc2ce95f0f6cf8d1ac5e6d91fa2e0533991328347ef71e3ed64",
+    "lingbot_alarmclock_v6_l4_expansion_originals.tgz": "2052a172451edc70f5e8aa50a98c550fa7bc5414d996a8f9cfe28ce84bddd8c9",
+    "lingbot_alarmclock_v6_l4_expanded_closed_loop.tgz": "356fc80260f3d0f44d571506c1cb494bfea33f50b86d942db2dc9ffa5e70fe5c"
+  },
+  "videos": [
+    {
+      "task": "click_bell",
+      "title": "按铃闭环对照",
+      "scope": "公开 48 局验证中的两例右手闭环对照",
+      "video": {
+        "filename": "bell-paired.mp4",
+        "bytes": 679187,
+        "sha256": "c811716ffd0dd36881b847b8df3d15551c4fd5833e31f5b57158178556ecd5f3",
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "width": 1024,
+        "height": 588,
+        "fps": 40,
+        "decoded_frames": 944,
+        "duration_seconds": 23.6,
+        "faststart": true
+      },
+      "poster": {
+        "filename": "bell-paired.webp",
+        "bytes": 77242,
+        "sha256": "580ab782e6458f7977a5d6525da59fd4c71bb23ec7fe097cfa21afe2a043cfdb",
+        "time_seconds": 4.6
+      },
+      "source_composition_sha256": "a33d12e60de08c80d2c39e0ce030a1a6af1084cadaa92ac534c5ae1279fb8499",
+      "cases": [
+        {
+          "seed": 73300052,
+          "setting": "demo_randomized",
+          "instruction_type": "unseen",
+          "scene_parameters": {
+            "{A}": "050_bell/base1",
+            "{a}": "right"
+          },
+          "start_seconds": 0.0,
+          "end_seconds_exclusive": 11.8,
+          "match": {
+            "same_initial_scene_instruction_and_first_model_input": true,
+            "same_physical_gpu": true,
+            "gpu_type": "NVIDIA L4",
+            "matched_common_bf16_noise_queries": 3,
+            "identical_model_input_query_indices_zero_based": [
+              0,
+              1
+            ],
+            "first_model_input_sha256": {
+              "observation.images.cam_high": "a2ea38d459af74ffa9f43324ec284481f99d4663f44f5f53bf01a585fe2f7b43",
+              "observation.images.cam_left_wrist": "4837bc08e1697b853fa9cedd7849eb6aef146ea544d54682eb4d5d7390db7cd4",
+              "observation.images.cam_right_wrist": "5e38a566feae40e0ae0e2859e2ad635345eed4f80b5304ff77af08444ab3fef4",
+              "observation.state": "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214"
+            }
+          },
+          "original": {
+            "variant": "original",
+            "checkpoint_sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+            "official_success": false,
+            "executed_actions": 400,
+            "source_archive": "lingbot_bell_independent_validation_additional24_paired.tgz",
+            "source_episode_sha256": "a4bea6e5b52e368b8e6a26b0dde957f152aaecc87d2b9f444ec8b6c7826a7e3e",
+            "action_trace_sha256": "4ae674bb3d814768857dbae8cb8c29a889e258c181a6bfbae06a7de6d6280a6d",
+            "raw_video": {
+              "filename": "source/bell-73300052-original.mp4",
+              "bytes": 92517,
+              "sha256": "06b74b8c597b237d282ce9aacdc305c34fbd4431c96639fde40b908c6009a493",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 400,
+              "duration_seconds": 40.0,
+              "faststart": false
+            },
+            "physics_trace_sha256": "6272343652a269b0e49b7a9ed4c57e7aa890a2576bd1def513b9c4c85a57907a",
+            "first_sampled_right_fingertip_contact_action_zero_based": null
+          },
+          "edited": {
+            "variant": "bell_bilateral_validation",
+            "checkpoint_sha256": "3486b93bac37a735ed809cd3632202a7318a48ff54166b11d1eaae0c6a6bbd5b",
+            "official_success": true,
+            "executed_actions": 150,
+            "source_archive": "lingbot_bell_independent_validation_additional24_paired.tgz",
+            "source_episode_sha256": "4fda685ceb9a36f404be200452ace435de36960c40d8c00502cb9600bb2ded13",
+            "action_trace_sha256": "3d4db61befeba133c4810241634b9006f84a4aacb262dd318391cdd67e7df712",
+            "raw_video": {
+              "filename": "source/bell-73300052-frozen.mp4",
+              "bytes": 43383,
+              "sha256": "91d156ae23b916d3dc2203ae00435061aa9ef46f8c42ed89160d202e3f059afe",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 151,
+              "duration_seconds": 15.1,
+              "faststart": false
+            },
+            "physics_trace_sha256": "169837bed099d99e8d680582bbda54cc6c15ac086c89ddbfd2954cb25886e5e6",
+            "first_sampled_right_fingertip_contact_action_zero_based": 149
+          },
+          "source_pair_summary_sha256": "1df8e003c30c96f2833b6ca0229ab3ba59b72e359d2bace60e7be5e3565793ed"
+        },
+        {
+          "seed": 73300051,
+          "setting": "demo_randomized",
+          "instruction_type": "unseen",
+          "scene_parameters": {
+            "{A}": "050_bell/base1",
+            "{a}": "right"
+          },
+          "start_seconds": 11.8,
+          "end_seconds_exclusive": 23.6,
+          "match": {
+            "same_initial_scene_instruction_and_first_model_input": true,
+            "same_physical_gpu": true,
+            "gpu_type": "NVIDIA L4",
+            "matched_common_bf16_noise_queries": 8,
+            "identical_model_input_query_indices_zero_based": [
+              0,
+              1
+            ],
+            "first_model_input_sha256": {
+              "observation.images.cam_high": "b782389675859297808af62f524e4c4b3467f40e66df5d842dd24403ad91238f",
+              "observation.images.cam_left_wrist": "51dfef62abfe176f8201b697b162d606edc828d24dd37df51bf5f9e6f61059a0",
+              "observation.images.cam_right_wrist": "6db761cfe97cc6673a7044008e9c3054111276bed3f692d4fea5c7200ea8be8a",
+              "observation.state": "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214"
+            }
+          },
+          "original": {
+            "variant": "original",
+            "checkpoint_sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+            "official_success": false,
+            "executed_actions": 400,
+            "source_archive": "lingbot_bell_independent_validation_additional24_paired.tgz",
+            "source_episode_sha256": "5868b2572f31560022ef9561f54578e9f4944dcbe52e8854bcca662a6519f674",
+            "action_trace_sha256": "3556f8283024e2834a14f00d1be4f37f0fe73e35cd0f9d2505b903a5e3901fb1",
+            "raw_video": {
+              "filename": "source/bell-73300051-original.mp4",
+              "bytes": 93449,
+              "sha256": "3212d6711b730e983dba51aab8af1dde7c66162ab11f4cea4d6136f451c8fc08",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 400,
+              "duration_seconds": 40.0,
+              "faststart": false
+            },
+            "physics_trace_sha256": "1424509bc2c01af5d479227d0676e981c5a543359be246424c411766380dbfcf",
+            "first_sampled_right_fingertip_contact_action_zero_based": null
+          },
+          "edited": {
+            "variant": "bell_bilateral_validation",
+            "checkpoint_sha256": "3486b93bac37a735ed809cd3632202a7318a48ff54166b11d1eaae0c6a6bbd5b",
+            "official_success": false,
+            "executed_actions": 400,
+            "source_archive": "lingbot_bell_independent_validation_additional24_paired.tgz",
+            "source_episode_sha256": "92fc1c8b3c49af862c218d8c82a74483d8e22fd8baa13d2577cf121e604eb372",
+            "action_trace_sha256": "b8c0f948586e4b0b9d268150954d3da1066b6ffd201ad54a5315fceaccff8404",
+            "raw_video": {
+              "filename": "source/bell-73300051-frozen.mp4",
+              "bytes": 95864,
+              "sha256": "f2c6f014bbd490a7cb597da9e19da0060706220fe48fc713ca1c1175de54d514",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 400,
+              "duration_seconds": 40.0,
+              "faststart": false
+            },
+            "physics_trace_sha256": "28f496893739b94dd26173affd49f49bdcca60efdb8d80b43d10596f5679e736",
+            "first_sampled_right_fingertip_contact_action_zero_based": null
+          },
+          "source_pair_summary_sha256": "1df8e003c30c96f2833b6ca0229ab3ba59b72e359d2bace60e7be5e3565793ed"
+        }
+      ]
+    },
+    {
+      "task": "hanging_mug",
+      "title": "挂杯闭环对照",
+      "scope": "三局同场开发试验中的修复例（完整 V3）",
+      "video": {
+        "filename": "mug-v3-paired.mp4",
+        "bytes": 915659,
+        "sha256": "78f722a10690a46c93e386891feeb61c6bede630c39d1755e1aef9ae196cc7d1",
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "width": 1024,
+        "height": 588,
+        "fps": 40,
+        "decoded_frames": 1044,
+        "duration_seconds": 26.1,
+        "faststart": true
+      },
+      "poster": {
+        "filename": "mug-v3-paired.webp",
+        "bytes": 43428,
+        "sha256": "92a8d413dd6864f69ea6d8f25a05929516f7bc607ce3f0445506279b4268eb42",
+        "time_seconds": 8.75
+      },
+      "cases": [
+        {
+          "seed": 100001,
+          "setting": "demo_clean",
+          "instruction_type": "unseen",
+          "scene_parameters": {
+            "{A}": "039_mug/base1",
+            "{B}": "040_rack/base0"
+          },
+          "start_seconds": 0.0,
+          "end_seconds_exclusive": 26.1,
+          "match": {
+            "same_initial_scene_instruction_and_first_model_input": true,
+            "same_physical_gpu": true,
+            "gpu_type": "NVIDIA A100-SXM4-40GB",
+            "matched_common_bf16_noise_queries": 7,
+            "identical_model_input_query_indices_zero_based": [
+              0
+            ],
+            "first_model_input_sha256": {
+              "observation.images.cam_high": "1293601b6789febe131f196a0a82a955114569aa5e903d5d2e75609307647687",
+              "observation.images.cam_left_wrist": "5b1f8c2461f102b93c8981b393be5959aa65f13ece0c953d228379a9ee431183",
+              "observation.images.cam_right_wrist": "336bd26a8c6135760bff7d61bffb837dcbefd370c5af660293e8563eba9b117d",
+              "observation.state": "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214"
+            }
+          },
+          "original": {
+            "variant": "original",
+            "checkpoint_sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+            "official_success": false,
+            "executed_actions": 900,
+            "source_archive": "hanging_mug_v3_pair.tgz",
+            "source_episode_sha256": "a3c65796184957a7b80537580b65205d56e9b13cb4dcd438ebc8ff8b4cda3fd3",
+            "action_trace_sha256": "63f5df61c5d6e16936e9763413a4ccf3cf89f5f7132416a03049492953d73fa1",
+            "raw_video": {
+              "filename": "source/mug-100001-original.mp4",
+              "bytes": 143620,
+              "sha256": "cf77626c68d6a22b06414bdb96230b2bb2386f178d45ccda09f864b3e8de905e",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 900,
+              "duration_seconds": 90.0,
+              "faststart": false
+            },
+            "release": {
+              "action_index_zero_based": 305,
+              "abs_mug_function_point_minus_rack_midpoint_xy_cm": [
+                17.6816,
+                3.9388
+              ],
+              "sampled_contact_with_rack": false,
+              "sampled_contact_with_table": true
+            }
+          },
+          "edited": {
+            "variant": "astra_v3",
+            "checkpoint_sha256": "3f0b5cb2a816f09d1f6ed007f3af45c92eb839ae167f917103e4bfe64464148b",
+            "official_success": true,
+            "executed_actions": 305,
+            "source_archive": "hanging_mug_v3_pair.tgz",
+            "source_episode_sha256": "404aa0a5e4edea55756f069f336ab8a9b5af6d32fbcf98bb516c0c8853ebeb5e",
+            "action_trace_sha256": "f19b9f65741880131a0785ad5a21b08a1e8b5c321416b6b35b254820e2071ee4",
+            "raw_video": {
+              "filename": "source/mug-100001-full-v3.mp4",
+              "bytes": 70815,
+              "sha256": "47724392c090d9e2bf9875af0f691e10803df4905d59d57e7752750e29807289",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 306,
+              "duration_seconds": 30.6,
+              "faststart": false
+            },
+            "release": {
+              "action_index_zero_based": 304,
+              "abs_mug_function_point_minus_rack_midpoint_xy_cm": [
+                0.4329,
+                0.6501
+              ],
+              "sampled_contact_with_rack": true,
+              "sampled_contact_with_table": false
+            }
+          },
+          "evidence_frame_hold": {
+            "source_frame_zero_based": 305,
+            "start_seconds": 8.225,
+            "added_duration_seconds": 1.8
+          },
+          "source_pair_summary_sha256": "1e26d509ffb36048bd32a3e74086300df8daf020d2516fa6cab6051619546dc7"
+        }
+      ]
+    },
+    {
+      "task": "click_alarmclock",
+      "title": "按闹钟闭环对照",
+      "scope": "L4 初始开发组与扩展开发组各一例（同一 V6）",
+      "video": {
+        "filename": "alarmclock-v6-paired.mp4",
+        "bytes": 1153287,
+        "sha256": "ba31cc304e3bb835bfec8113d9f93c96a50fcd6d5a0abf57df4fb5747b10ab89",
+        "codec": "h264",
+        "pixel_format": "yuv420p",
+        "width": 1024,
+        "height": 588,
+        "fps": 40,
+        "decoded_frames": 1016,
+        "duration_seconds": 25.4,
+        "faststart": true
+      },
+      "poster": {
+        "filename": "alarmclock-v6-paired.webp",
+        "bytes": 64314,
+        "sha256": "76f55c6cd56a29e635ccd7f219ccfe936380727f69927981917df0f443e84027",
+        "time_seconds": 2.9
+      },
+      "cases": [
+        {
+          "seed": 3300014,
+          "setting": "demo_randomized",
+          "instruction_type": "unseen",
+          "scene_parameters": {
+            "{A}": "046_alarm-clock/base3",
+            "{a}": "left"
+          },
+          "start_seconds": 0.0,
+          "end_seconds_exclusive": 13.6,
+          "match": {
+            "same_initial_scene_instruction_and_first_model_input": true,
+            "same_physical_gpu": true,
+            "gpu_type": "NVIDIA L4",
+            "matched_common_bf16_noise_queries": 2,
+            "identical_model_input_query_indices_zero_based": [
+              0
+            ],
+            "first_model_input_sha256": {
+              "observation.images.cam_high": "45c2eb15431639201338b1a5d0aa81269db01d9395b4507005b4914dbce74870",
+              "observation.images.cam_left_wrist": "8f8824bf193523a8e17fb9000b48bc21948ec689c66e4857ce4b758ec0bfa52e",
+              "observation.images.cam_right_wrist": "15004890a251d66234d944e0030fb45d4f60a99a97a2862584349f0b0926db88",
+              "observation.state": "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214"
+            }
+          },
+          "original": {
+            "variant": "original",
+            "checkpoint_sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+            "official_success": false,
+            "executed_actions": 400,
+            "source_archive": "lingbot_alarmclock_l4_official_original_development.tgz",
+            "source_episode_sha256": "798913370a858c7363255aaf6ac28cbd502744906800fd33de3143849dae52be",
+            "action_trace_sha256": "e4cf80a4cb83fbe75c9e7d9401959ab3d9f37a98f91bb6c8add00247874e9b12",
+            "raw_video": {
+              "filename": "source/alarmclock-3300014-original.mp4",
+              "bytes": 74162,
+              "sha256": "6728d3e508ae882b30bcd69e50b6994b963c7620a08f9535e74d71338ace65b8",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 400,
+              "duration_seconds": 40.0,
+              "faststart": false
+            },
+            "physics_trace_sha256": "779e78c7ee75dea41b9d938025a8c1f5099013dff10253386b644c2907f470d4",
+            "first_sampled_left_fingertip_contact_action_zero_based": null,
+            "measured_left_wrist_z_change_q1_mm": 14.022
+          },
+          "edited": {
+            "variant": "alarmclock_protected_v6_l4",
+            "checkpoint_sha256": "c8635d5a3cd9875927fe467479b62a87270dfd8476d75f2db2acc155f6b50fb4",
+            "official_success": true,
+            "executed_actions": 58,
+            "source_archive": "lingbot_alarmclock_v6_l4_closed_loop.tgz",
+            "source_episode_sha256": "f6f4fb807ecfe4bef1eca9643b56a32211c9c65f832adc220b71b60af450f45c",
+            "action_trace_sha256": "cc60e056687c6cf21186f172528a3e8726bfa5ec218fb55b5a5c760d5103ab7a",
+            "raw_video": {
+              "filename": "source/alarmclock-3300014-v6.mp4",
+              "bytes": 22377,
+              "sha256": "ad58feabdfcc35d32c851c0e1a2c6774b353626049aa64448097836a1aefc739",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 59,
+              "duration_seconds": 5.9,
+              "faststart": false
+            },
+            "physics_trace_sha256": "80a0e9d16b6478985f63c3fe4292eb5b5aca6d42967ade28fd6d937a062bcf46",
+            "first_sampled_left_fingertip_contact_action_zero_based": 57,
+            "measured_left_wrist_z_change_q1_mm": -20.6783
+          },
+          "evidence_frame_hold": {
+            "source_frame_zero_based": 58,
+            "start_seconds": 2.05,
+            "added_duration_seconds": 1.8
+          },
+          "source_pair_summary_sha256": "67ced39ceef199ef640db95f1488d1d99ef82f444ddd172843d42fd204b3af2a",
+          "development_cohort": "初始开发组",
+          "cohort_target_repairs": [
+            1,
+            3
+          ],
+          "cohort_protected_successes_retained": [
+            3,
+            3
+          ]
+        },
+        {
+          "seed": 3300038,
+          "setting": "demo_randomized",
+          "instruction_type": "unseen",
+          "scene_parameters": {
+            "{A}": "046_alarm-clock/base1",
+            "{a}": "left"
+          },
+          "start_seconds": 13.6,
+          "end_seconds_exclusive": 25.4,
+          "match": {
+            "same_initial_scene_instruction_and_first_model_input": true,
+            "same_physical_gpu": true,
+            "gpu_type": "NVIDIA L4",
+            "matched_common_bf16_noise_queries": 8,
+            "identical_model_input_query_indices_zero_based": [
+              0
+            ],
+            "first_model_input_sha256": {
+              "observation.images.cam_high": "39773e39754839d4295c21083d691116564f64efb41718f350622f723dd53cb8",
+              "observation.images.cam_left_wrist": "89c736cd2270d0756c7e86c902a4c008f6283668cae4484d0b884f40652eb2b2",
+              "observation.images.cam_right_wrist": "776a8be30db4d453404f51aeda990bb69855847aee7ecee2fdff1936d3eadc8a",
+              "observation.state": "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214"
+            }
+          },
+          "original": {
+            "variant": "original",
+            "checkpoint_sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+            "official_success": false,
+            "executed_actions": 400,
+            "source_archive": "lingbot_alarmclock_v6_l4_expansion_originals.tgz",
+            "source_episode_sha256": "b53cedbc3f589f1d43679ee61f293abcbb789cbad53be4dec8d3c54da8d163fa",
+            "action_trace_sha256": "a83e12d010772d78ebd70095e8901dc13f12f6c87ef76e078e0fd595137211ae",
+            "raw_video": {
+              "filename": "source/alarmclock-3300038-original.mp4",
+              "bytes": 78584,
+              "sha256": "09536cd7142c4447d670911e21f53a21732650e8aab2209921505f5b8a7d4488",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 400,
+              "duration_seconds": 40.0,
+              "faststart": false
+            },
+            "physics_trace_sha256": "e4a787fbdbfedfcaeb74287ec6bc85f488038a6510f5f3ecb4970aab36e908b3",
+            "first_sampled_left_fingertip_contact_action_zero_based": null,
+            "measured_left_wrist_z_change_q1_mm": 11.4549
+          },
+          "edited": {
+            "variant": "alarmclock_protected_v6_l4",
+            "checkpoint_sha256": "c8635d5a3cd9875927fe467479b62a87270dfd8476d75f2db2acc155f6b50fb4",
+            "official_success": false,
+            "executed_actions": 400,
+            "source_archive": "lingbot_alarmclock_v6_l4_expanded_closed_loop.tgz",
+            "source_episode_sha256": "b5af48b0ad873c30263f040956352981d8d7dc1fa1a674615585f402acda61b4",
+            "action_trace_sha256": "0dcbf40c56692a977e014b046e7a7e36d998d0f30d2487ae0f6f4c0550ae7d82",
+            "raw_video": {
+              "filename": "source/alarmclock-3300038-v6.mp4",
+              "bytes": 78143,
+              "sha256": "3cfe38820c06cfc4495f26aad3e57a4a5e4a02474817aba44c733cbff657b8d8",
+              "codec": "h264",
+              "pixel_format": "yuv420p",
+              "width": 320,
+              "height": 240,
+              "fps": 10,
+              "decoded_frames": 400,
+              "duration_seconds": 40.0,
+              "faststart": false
+            },
+            "physics_trace_sha256": "6cb1592c65191d7f0ce28a47517064a327470dcb06ecdeeea5234e450ba09550",
+            "first_sampled_left_fingertip_contact_action_zero_based": null,
+            "measured_left_wrist_z_change_q1_mm": 9.136
+          },
+          "source_pair_summary_sha256": "c34024a8c8cb24846d8f73b7491dbd5b2da509bc3070b7813c65119bd4f1934b",
+          "development_cohort": "扩展开发组",
+          "cohort_target_repairs": [
+            0,
+            3
+          ],
+          "cohort_protected_successes_retained": [
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

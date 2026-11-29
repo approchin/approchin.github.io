@@ -1,0 +1,197 @@
+{
+  "one_scene_development_closed_loop": {
+    "scope": "one-scene development closed-loop retest",
+    "matched_exactly": true,
+    "shared_noise_queries": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": {
+      "official_success": false,
+      "timesteps": 400,
+      "actual_seed": 3200000
+    },
+    "candidate": {
+      "official_success": false,
+      "timesteps": 400,
+      "actual_seed": 3200000
+    },
+    "reference_physics": {
+      "schema": "wsp-robotwin-atlas-telemetry-v1",
+      "official_success": false,
+      "action_samples": 400,
+      "complete_action_samples": 400,
+      "contact_samples": 400,
+      "failure_stage": "unclassified",
+      "failure_mode": "unclassified",
+      "classification_basis": "sampled evidence does not isolate a failure stage",
+      "evidence": [
+        {
+          "artifact": "physics.jsonl.gz",
+          "timestep": 55,
+          "observation": "This action has the first sampled contact between the right gripper and hammer. Contact appeared at 345 action ends."
+        },
+        {
+          "artifact": "physics.jsonl.gz",
+          "timestep": 249,
+          "observation": "This action has the first sampled contact between the right gripper and block. Contact appeared at 4 action ends."
+        }
+      ],
+      "metrics": {
+        "actors": {
+          "hammer": {
+            "pose_samples": 400,
+            "max_root_displacement_m": 0.2301119,
+            "max_root_rise_m": 0.1244054,
+            "first_finger_contact_action": {
+              "right": 55
+            },
+            "finger_contact_samples": {
+              "left": 0,
+              "right": 345
+            },
+            "closed_command_multifinger_samples": {
+              "left": 0,
+              "right": 338
+            }
+          },
+          "block": {
+            "pose_samples": 400,
+            "max_root_displacement_m": 0,
+            "max_root_rise_m": 0,
+            "first_finger_contact_action": {
+              "right": 249
+            },
+            "finger_contact_samples": {
+              "left": 0,
+              "right": 4
+            },
+            "closed_command_multifinger_samples": {
+              "left": 0,
+              "right": 0
+            }
+          }
+        },
+        "direct_grasp_state": "unknown",
+        "action_sequence_complete": true,
+        "contact_attribution_complete": true
+      },
+      "missing_fields": [],
+      "initial_missing": {},
+      "action_missing_counts": {},
+      "action_missing_examples": {}
+    },
+    "candidate_physics": {
+      "schema": "wsp-robotwin-atlas-telemetry-v1",
+      "official_success": false,
+      "action_samples": 400,
+      "complete_action_samples": 400,
+      "contact_samples": 400,
+      "failure_stage": "unclassified",
+      "failure_mode": "unclassified",
+      "classification_basis": "sampled evidence does not isolate a failure stage",
+      "evidence": [
+        {
+          "artifact": "physics.jsonl.gz",
+          "timestep": 55,
+          "observation": "This action has the first sampled contact between the right gripper and hammer. Contact appeared at 345 action ends."
+        },
+        {
+          "artifact": "physics.jsonl.gz",
+          "timestep": 151,
+          "observation": "This action has the first sampled contact between the right gripper and block. Contact appeared at 112 action ends."
+        }
+      ],
+      "metrics": {
+        "actors": {
+          "hammer": {
+            "pose_samples": 400,
+            "max_root_displacement_m": 0.2284518,
+            "max_root_rise_m": 0.1096317,
+            "first_finger_contact_action": {
+              "right": 55
+            },
+            "finger_contact_samples": {
+              "left": 0,
+              "right": 345
+            },
+            "closed_command_multifinger_samples": {
+              "left": 0,
+              "right": 338
+            }
+          },
+          "block": {
+            "pose_samples": 400,
+            "max_root_displacement_m": 0,
+            "max_root_rise_m": 0,
+            "first_finger_contact_action": {
+              "right": 151
+            },
+            "finger_contact_samples": {
+              "left": 0,
+              "right": 112
+            },
+            "closed_command_multifinger_samples": {
+              "left": 0,
+              "right": 26
+            }
+          }
+        },
+        "direct_grasp_state": "unknown",
+        "action_sequence_complete": true,
+        "contact_attribution_complete": true
+      },
+      "missing_fields": [],
+      "initial_missing": {},
+      "action_missing_counts": {},
+      "action_missing_examples": {}
+    }
+  },
+  "recorded_joint_geometry": {
+    "original": {
+      "first_hammer_block_contact": 110,
+      "first_contact_error_xyz_mm": [
+        53.018113427167684,
+        -2.9604936715787176,
+        13.474543305688979
+      ],
+      "step_99_error_xyz_mm": [
+        57.64972244860263,
+        -11.470881382493095,
+        54.947538009777034
+      ],
+      "hammer_block_contact_action_count": 155,
+      "jointly_within_xy_tolerance_while_contacting": 0
+    },
+    "edited": {
+      "first_hammer_block_contact": 112,
+      "first_contact_error_xyz_mm": [
+        54.84586415409341,
+        -1.2797220802172466,
+        8.71305139085543
+      ],
+      "step_99_error_xyz_mm": [
+        63.698401212182915,
+        -10.289080536097353,
+        49.30158258218997
+      ],
+      "hammer_block_contact_action_count": 201,
+      "jointly_within_xy_tolerance_while_contacting": 0
+    }
+  },
+  "frozen_candidate_identity": {
+    "patch": "[local path removed]",
+    "patch_sha256": "ba1b6c9579153b912e8bb00e2548fdeeab63e975754ff644bbe89c607e020159",
+    "patch_bytes": 41777,
+    "changed_words": 2304,
+    "base_sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+    "edited_sha256": "ac773e67088b88d053859e84aa5e775f42f246ff72eb8c07fee8d6c98d7dc82e"
+  },
+  "scope": "One observed Hammer development scene with matched input and common noise."
+}

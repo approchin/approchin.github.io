@@ -1,0 +1,180 @@
+{
+  "schema": "wsp-historical-clean-development-screen-v1",
+  "scope": "One official Clean development scene per task. The same verified scene links the four recorded variants on each task.",
+  "setting": "demo_clean",
+  "instruction_type": "unseen",
+  "arm_counts": {
+    "original": {
+      "scenes": 50,
+      "successes": 43,
+      "paired_counts": {
+        "both_fail": 7,
+        "repaired": 0,
+        "regressed": 0,
+        "both_succeed": 43
+      }
+    },
+    "v2": {
+      "scenes": 50,
+      "successes": 45,
+      "paired_counts": {
+        "both_fail": 3,
+        "repaired": 4,
+        "regressed": 2,
+        "both_succeed": 41
+      }
+    },
+    "v3": {
+      "scenes": 50,
+      "successes": 44,
+      "paired_counts": {
+        "both_fail": 4,
+        "repaired": 3,
+        "regressed": 2,
+        "both_succeed": 41
+      }
+    },
+    "v4": {
+      "scenes": 50,
+      "successes": 46,
+      "paired_counts": {
+        "both_fail": 3,
+        "repaired": 4,
+        "regressed": 1,
+        "both_succeed": 42
+      }
+    }
+  },
+  "checkpoint_sha256": {
+    "original": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+    "v2": "ef0dd7490c5af70d633cee418fd6df96d80f00e2cab9fb64a949e6bc184d7f74",
+    "v3": "3f0b5cb2a816f09d1f6ed007f3af45c92eb839ae167f917103e4bfe64464148b",
+    "v4": "0daaa083df7faf02ebfcaadda786d015630e109043fe03ac47e58a3895613c05"
+  },
+  "v2_vs_v3": {
+    "both_succeed": 41,
+    "v3_only": 3,
+    "both_fail": 2,
+    "v2_only": 4
+  },
+  "v4_uniform_vs_directed_subset": {
+    "move_stapler_pad": {
+      "original": 0,
+      "v2": 1,
+      "v3": 0,
+      "repair": 1,
+      "uniform": 1
+    },
+    "place_bread_basket": {
+      "original": 0,
+      "v2": 1,
+      "v3": 1,
+      "repair": 1,
+      "uniform": 1
+    },
+    "place_can_basket": {
+      "original": 0,
+      "v2": 1,
+      "v3": 0,
+      "repair": 0,
+      "uniform": 0
+    },
+    "place_object_stand": {
+      "original": 0,
+      "v2": 1,
+      "v3": 0,
+      "repair": 1,
+      "uniform": 0
+    },
+    "rotate_qrcode": {
+      "original": 1,
+      "v2": 0,
+      "v3": 1,
+      "repair": 1,
+      "uniform": 1
+    },
+    "stack_bowls_three": {
+      "original": 1,
+      "v2": 0,
+      "v3": 0,
+      "repair": 1,
+      "uniform": 1
+    }
+  },
+  "same_norm_random": {
+    "stage": "five_task_matched_random_control_development_diagnostic",
+    "matched_pairs": 5,
+    "planned_pairs": 5,
+    "random_draws": 1,
+    "missing_tasks": [],
+    "base_sha256": "12153da33b2712d1e17a35a334596f205bb95b6dcd6ad8725ef5d27d6d968752",
+    "v3_sha256": "3f0b5cb2a816f09d1f6ed007f3af45c92eb839ae167f917103e4bfe64464148b",
+    "random_sha256": "cc95c08a3d6485306f63bd4d51051ef72000892a3cbf87c556e92b32d317634f",
+    "random_patch_sha256": "947e1bbeced2f8a346d2ee01628aed8fb85a963bfdb74769d44cf1e37a30f0ba",
+    "random_seed": 134509,
+    "matched_parameter_count": 292,
+    "fp32_direction_cosine": 0.02834531262742609,
+    "v3_inference_bf16_l2": 0.7725707538059495,
+    "random_inference_bf16_l2": 0.7727647560781833,
+    "relative_norm_gap": 0.0002511126279088873,
+    "successes": {
+      "original": 2,
+      "v2": 2,
+      "v3": 4,
+      "random": 3
+    },
+    "outcomes": {
+      "hanging_mug": {
+        "original": 0,
+        "v2": 0,
+        "v3": 1,
+        "random": 0,
+        "seed": 200000,
+        "original_reference_record_sha256": "f9ff06aa3aaf6d98f944304bcbc8ac168c61bbacd5f1cd5f3974cec8b256d385",
+        "simulator_gpu": "GPU-8d54b478-e9fa-2b5d-4372-fc6545a08a99, NVIDIA A100-SXM4-40GB, 580.82.07",
+        "archive_sha256": "5f6b841ecc90afd103acdfe4bdc8bc0759341afb48f25eaf274d36d502e5ed84"
+      },
+      "open_microwave": {
+        "original": 1,
+        "v2": 1,
+        "v3": 1,
+        "random": 1,
+        "seed": 200000,
+        "original_reference_record_sha256": "265a6b0c92383e85ebaeeabd26317bb64e94a3bbbff8004c4b06fc195e0bf531",
+        "simulator_gpu": "GPU-8d54b478-e9fa-2b5d-4372-fc6545a08a99, NVIDIA A100-SXM4-40GB, 580.82.07",
+        "archive_sha256": "92940f0cad7897064b9f3196dc9e3511e940b242c54f8d31c304d741898d7212"
+      },
+      "blocks_ranking_size": {
+        "original": 0,
+        "v2": 0,
+        "v3": 1,
+        "random": 1,
+        "seed": 200000,
+        "original_reference_record_sha256": "8d1a9e1bebb23df559b09ac71009bd5425ccf01524add89ba51b7ca65c7054c0",
+        "simulator_gpu": "GPU-8d54b478-e9fa-2b5d-4372-fc6545a08a99, NVIDIA A100-SXM4-40GB, 580.82.07",
+        "archive_sha256": "e33da7e353c3717e8fa4870a366e3418fe6227d77aa8c6a5ee2f4afdbed5e93d"
+      },
+      "rotate_qrcode": {
+        "original": 1,
+        "v2": 0,
+        "v3": 1,
+        "random": 1,
+        "seed": 200000,
+        "original_reference_record_sha256": "7ca3d248e0cc490276ce6b6310d94235539448644a70654dd98ea7e1dbcdc4cf",
+        "simulator_gpu": "GPU-8d54b478-e9fa-2b5d-4372-fc6545a08a99, NVIDIA A100-SXM4-40GB, 580.82.07",
+        "archive_sha256": "d5197cc37dfeed3644e42012f41bd63678be8359d6067f285e2e14753876ad1c"
+      },
+      "place_can_basket": {
+        "original": 0,
+        "v2": 1,
+        "v3": 0,
+        "random": 0,
+        "seed": 200000,
+        "original_reference_record_sha256": "0c9184255740dadf69187bf62ee89993d046518cc1c682e80fffc135dc06eba0",
+        "simulator_gpu": "GPU-8d54b478-e9fa-2b5d-4372-fc6545a08a99, NVIDIA A100-SXM4-40GB, 580.82.07",
+        "archive_sha256": "7fc3aeb3e75ac6bc4ce049698d39a52c2d0b3c25e39d97f12308aeddeba3deb4"
+      }
+    },
+    "independent_test": false
+  }
+}

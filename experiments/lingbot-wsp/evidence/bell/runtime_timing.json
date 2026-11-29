@@ -1,0 +1,19 @@
+{
+  "completed_load_and_admission_cycles": 13,
+  "expert_setup_and_check_seconds": 8078.99,
+  "median_action_execution_and_immediate_render_s_per_episode": 5.34,
+  "median_load_and_admission_seconds": 210.0,
+  "median_policy_roundtrip_seconds_per_episode": 2.29,
+  "official_action_execution_and_immediate_render_seconds": 2847.2,
+  "official_rollouts_reported": 240,
+  "official_rows_with_timing": 240,
+  "other_official_episode_seconds": 2805.46,
+  "policy_load_and_admission_seconds": 2637.0,
+  "policy_requests_counted": 758,
+  "policy_roundtrip_seconds": 902.8,
+  "sampled_at_utc": "2026-11-28T21:29:58+00:00",
+  "schema": "wsp-bell-evaluation-timing-v1",
+  "scope": "All completed official arms pooled. The wall time outside committed cases includes setup, waits and restarts. Loading is an auxiliary supervisor interval through the first count after worker launch; part can overlap the first case. Load admission includes metadata and exposure checks.",
+  "wall_seconds_outside_committed_expert_and_episode_intervals": 5529.4,
+  "wall_seconds_through_last_completed_case": 20163.86
+}

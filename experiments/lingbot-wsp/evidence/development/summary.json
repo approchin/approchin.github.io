@@ -1,0 +1,182 @@
+{
+  "schema": "wsp-public-development-summary-v1",
+  "historical_clean_50_one_scene_per_task": {
+    "original": {
+      "scenes": 50,
+      "successes": 43,
+      "paired_counts": {
+        "both_fail": 7,
+        "repaired": 0,
+        "regressed": 0,
+        "both_succeed": 43
+      }
+    },
+    "v2": {
+      "scenes": 50,
+      "successes": 45,
+      "paired_counts": {
+        "both_fail": 3,
+        "repaired": 4,
+        "regressed": 2,
+        "both_succeed": 41
+      }
+    },
+    "v3": {
+      "scenes": 50,
+      "successes": 44,
+      "paired_counts": {
+        "both_fail": 4,
+        "repaired": 3,
+        "regressed": 2,
+        "both_succeed": 41
+      }
+    },
+    "v4": {
+      "scenes": 50,
+      "successes": 46,
+      "paired_counts": {
+        "both_fail": 3,
+        "repaired": 4,
+        "regressed": 1,
+        "both_succeed": 42
+      }
+    }
+  },
+  "alarms": {
+    "observed_original_development_scenes": 32,
+    "verified_native_queries": 102,
+    "fixed_input_queries": 37,
+    "fixed_input_gate_passed": false,
+    "paired_weight_edits": {
+      "protected_v5": {
+        "candidate_sha256": "0be183effe4d124f3051891aac1a4f2c5c058f4d3885f4d8b490d72c01ab9d79",
+        "complete": true,
+        "repaired_of_3": 0,
+        "retained_of_3": 3
+      },
+      "v6_first_panel": {
+        "candidate_sha256": "c8635d5a3cd9875927fe467479b62a87270dfd8476d75f2db2acc155f6b50fb4",
+        "complete": true,
+        "repaired_of_3": 1,
+        "retained_of_3": 3
+      },
+      "v6_expansion": {
+        "candidate_sha256": "c8635d5a3cd9875927fe467479b62a87270dfd8476d75f2db2acc155f6b50fb4",
+        "complete": true,
+        "repaired_of_3": 0,
+        "retained_of_3": 3
+      },
+      "frozen_bell_on_observed_alarmclock": {
+        "candidate_sha256": "3486b93bac37a735ed809cd3632202a7318a48ff54166b11d1eaae0c6a6bbd5b",
+        "complete": true,
+        "repaired_of_3": 0,
+        "retained_of_3": 3
+      }
+    }
+  },
+  "double_bottle": {
+    "v1_observed_pairs": [
+      {
+        "original": {
+          "official_success": false,
+          "steps": 400
+        },
+        "candidate": {
+          "official_success": false,
+          "steps": 400
+        }
+      },
+      {
+        "original": {
+          "official_success": true,
+          "steps": 104
+        },
+        "candidate": {
+          "official_success": true,
+          "steps": 103
+        }
+      }
+    ],
+    "v2_v3": {
+      "v2": {
+        "complete": true,
+        "required_pairs": 6,
+        "repaired_of_3": 0,
+        "retained_of_3": 3
+      },
+      "v3": {
+        "complete": true,
+        "required_pairs": 6,
+        "repaired_of_3": 0,
+        "retained_of_3": 3
+      }
+    }
+  },
+  "microwave": {
+    "committed_cases": 8,
+    "official_successes": 6,
+    "official_failures": 2,
+    "status_counts": {
+      "no_qualifying_closure": 5,
+      "anchor_not_low_angle": 2,
+      "complete_closed_control": 1
+    }
+  },
+  "hanging_mug_clean_exploratory": {
+    "V2": {
+      "edited_sha256": "ef0dd7490c5af70d633cee418fd6df96d80f00e2cab9fb64a949e6bc184d7f74",
+      "paired_scenes": 4,
+      "original_successes": 2,
+      "edited_successes": 2,
+      "paired_counts": {
+        "both_fail": 2,
+        "repaired": 0,
+        "regressed": 0,
+        "both_succeed": 2
+      }
+    },
+    "V3": {
+      "edited_sha256": "3f0b5cb2a816f09d1f6ed007f3af45c92eb839ae167f917103e4bfe64464148b",
+      "paired_scenes": 4,
+      "original_successes": 2,
+      "edited_successes": 4,
+      "paired_counts": {
+        "both_fail": 0,
+        "repaired": 2,
+        "regressed": 0,
+        "both_succeed": 2
+      }
+    },
+    "V4": {
+      "edited_sha256": "0daaa083df7faf02ebfcaadda786d015630e109043fe03ac47e58a3895613c05",
+      "paired_scenes": 1,
+      "original_successes": 0,
+      "edited_successes": 0,
+      "paired_counts": {
+        "both_fail": 1,
+        "repaired": 0,
+        "regressed": 0,
+        "both_succeed": 0
+      }
+    }
+  },
+  "hammer_development": {
+    "reference": {
+      "official_success": false,
+      "timesteps": 400
+    },
+    "candidate": {
+      "official_success": false,
+      "timesteps": 400
+    }
+  },
+  "source_files": {
+    "bell": "bell_pilots.json",
+    "alarmclock": "alarmclock.json",
+    "bottle": "bottle.json",
+    "microwave": "microwave.json",
+    "mug": "hanging_mug.json",
+    "hammer": "hammer.json",
+    "interactions": "patch_interactions.json"
+  }
+}

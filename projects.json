@@ -57,11 +57,11 @@
   },
   {
     "section": "experiments",
-    "slug": "wsp",
-    "title": "LingBot-VLA · 行为缺陷图谱",
-    "description": "RoboTwin 原版随机基线：302 局、失败证据与完整复现流程",
-    "cover": "wsp/media/hammer-success-3200004.png",
-    "alt": "RoboTwin 锤击成功样例的原始头相机首查询画面"
+    "slug": "lingbot-wsp",
+    "title": "LingBot-VLA · 权重编辑与闭环验证",
+    "description": "按铃独立评测 540 局、同场录像与 50 任务原版图谱",
+    "cover": "lingbot-wsp/media/bell-paired.webp",
+    "alt": "按铃场景中官方原版和权重编辑版的头摄对照"
   },
   {
     "section": "essays",

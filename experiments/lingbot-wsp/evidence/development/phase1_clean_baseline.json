@@ -1,0 +1,83 @@
+{
+  "verified_clean_baseline": {
+    "tasks": [
+      {
+        "task": "click_bell",
+        "completed": 10,
+        "successes": 4,
+        "median_policy_rollout_seconds": 42.904,
+        "actual_seeds": [
+          100000,
+          100001,
+          100002,
+          100003,
+          100004,
+          100005,
+          100006,
+          100007,
+          100008,
+          100009
+        ],
+        "failure_steps": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400
+        ]
+      },
+      {
+        "task": "hanging_mug",
+        "completed": 10,
+        "successes": 5,
+        "median_policy_rollout_seconds": 77.964,
+        "actual_seeds": [
+          100000,
+          100001,
+          100002,
+          100003,
+          100004,
+          100005,
+          100006,
+          100008,
+          100009,
+          100010
+        ],
+        "failure_steps": [
+          900,
+          900,
+          900,
+          900,
+          900
+        ]
+      },
+      {
+        "task": "open_microwave",
+        "completed": 10,
+        "successes": 6,
+        "median_policy_rollout_seconds": 60.273,
+        "actual_seeds": [
+          100000,
+          100001,
+          100002,
+          100003,
+          100004,
+          100005,
+          100006,
+          100007,
+          100008,
+          100009
+        ],
+        "failure_steps": [
+          1500,
+          1500,
+          1500,
+          1500
+        ]
+      }
+    ],
+    "episodes_with_video_and_trajectory": 30,
+    "decoded_video_frames": 17418
+  }
+}
