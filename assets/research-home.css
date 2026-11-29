@@ -42,7 +42,10 @@
   .home-nav { grid-column: 1 / -1; justify-content: space-between; padding: .22rem 0 .42rem; }
   .home-nav a { display: inline-flex; align-items: center; min-height: 36px; }
   .catalog-grid { grid-template-columns: 1fr; gap: .58rem; }
-  .catalog-card.has-cover { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); }
+  .catalog-card.has-cover { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); }
   .catalog-thumb { height: 100%; min-height: 4.9rem; border-bottom: 0; border-right: 1px solid var(--index-line); }
-  .catalog-copy { align-self: center; padding: .56rem .65rem; }
+  .catalog-copy { padding: .56rem .65rem; }
+  .has-cover .catalog-copy { align-self: center; }
+  .catalog-label strong { text-wrap: balance; }
+  .catalog-summary { text-wrap: pretty; }
 }
