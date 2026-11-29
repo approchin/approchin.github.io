@@ -1,0 +1,107 @@
+{
+  "robotwin_revision": "13c3c47ff4312dd62484bcd51be034af55c062d1",
+  "catalog_sha256": "41c62bd26184977bae45aee555edd0cc21de5cddf560c2595921fc23a1e3b551",
+  "tasks": 50,
+  "episodes_per_arm_per_task": 1,
+  "purpose": "development screening",
+  "shards": [
+    {
+      "tasks": [
+        "put_bottles_dustbin",
+        "put_object_cabinet",
+        "place_empty_cup",
+        "lift_pot",
+        "place_a2b_right",
+        "rotate_qrcode"
+      ],
+      "max_steps_per_arm": 4100,
+      "id": "panel_01"
+    },
+    {
+      "tasks": [
+        "open_microwave",
+        "place_object_basket",
+        "place_burger_fries",
+        "grab_roller",
+        "place_a2b_left",
+        "press_stapler"
+      ],
+      "max_steps_per_arm": 3900,
+      "id": "panel_02"
+    },
+    {
+      "tasks": [
+        "blocks_ranking_rgb",
+        "stack_blocks_two",
+        "place_bread_skillet",
+        "adjust_bottle",
+        "move_can_pot",
+        "place_container_plate",
+        "stamp_seal"
+      ],
+      "max_steps_per_arm": 4100,
+      "id": "panel_03"
+    },
+    {
+      "tasks": [
+        "blocks_ranking_size",
+        "open_laptop",
+        "dump_bin_bigbin",
+        "beat_block_hammer",
+        "move_pillbottle_pad",
+        "place_fan",
+        "turn_switch"
+      ],
+      "max_steps_per_arm": 4100,
+      "id": "panel_04"
+    },
+    {
+      "tasks": [
+        "stack_blocks_three",
+        "place_bread_basket",
+        "handover_mic",
+        "click_alarmclock",
+        "move_playingcard_away",
+        "place_mouse_pad"
+      ],
+      "max_steps_per_arm": 3700,
+      "id": "panel_05"
+    },
+    {
+      "tasks": [
+        "stack_bowls_three",
+        "place_can_basket",
+        "place_dual_shoes",
+        "click_bell",
+        "move_stapler_pad",
+        "place_object_scale"
+      ],
+      "max_steps_per_arm": 3700,
+      "id": "panel_06"
+    },
+    {
+      "tasks": [
+        "hanging_mug",
+        "handover_block",
+        "shake_bottle",
+        "place_shoe",
+        "pick_diverse_bottles",
+        "place_object_stand"
+      ],
+      "max_steps_per_arm": 3700,
+      "id": "panel_07"
+    },
+    {
+      "tasks": [
+        "stack_bowls_two",
+        "place_cans_plasticbox",
+        "shake_bottle_horizontally",
+        "scan_object",
+        "pick_dual_bottles",
+        "place_phone_stand"
+      ],
+      "max_steps_per_arm": 3700,
+      "id": "panel_08"
+    }
+  ]
+}

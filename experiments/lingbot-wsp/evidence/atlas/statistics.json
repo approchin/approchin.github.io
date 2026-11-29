@@ -1,0 +1,2435 @@
+{
+  "scope": "Interim official original Randomized Failure Atlas. The 5,000-episode collection is in progress.",
+  "schema": "wsp-atlas-task-statistics-at-checkpoint-v1",
+  "index_sha256": "cb443e4f762301f1059d483ec9a2bef9874b84a909c1decfd1ee387cca0276fe",
+  "archived_episodes": 1050,
+  "task_count": 50,
+  "successes": 893,
+  "coverage": {
+    "task_target": 50,
+    "episodes_per_task_target": 100,
+    "episode_target": 5000,
+    "tasks_with_official_results": 50,
+    "tasks_complete": 0,
+    "official_scored_episodes": 1050,
+    "successes": 893,
+    "policy_failures": 157,
+    "atlas_valid_episodes": 1050,
+    "provisional_atlas_valid_episodes": null,
+    "missing_atlas_episodes": 3950,
+    "extra_scored_episodes": 0,
+    "target_coverage": 0.21
+  },
+  "methods": {
+    "outcomes": "Official outcomes on distinct accepted scene seeds, with 95% Wilson intervals.",
+    "behavior_and_stage_frequency": "Official policy failures, including episodes with unclassified failure evidence.",
+    "unclassified": "Retained native telemetry label. Identifiable sampled behavior and identified stage are counted independently.",
+    "infra_and_expert_rejections": "Separate archived event counters from restored task logs. Their changes compare archived cumulative logs.",
+    "missingness": "Target episodes missing, archived episodes with incomplete evidence, and unclassified failure-stage and behavior counts are separate.",
+    "comparison": "Differences between two nested official checkpoints. Success-rate changes are in percentage points. Omitted tasks had no count changes.",
+    "unclassified_recorded_basis": "Exact classification_basis strings from archived telemetry summaries. Counts are conditional on the corresponding audited stage or behavior label being unclassified.",
+    "telemetry_field_coverage": "Archived telemetry summary counters after strict artifact audit. A complete episode artifact may still contain field-level missing observations."
+  },
+  "overall": {
+    "n": 1050,
+    "successes": 893,
+    "failures": 157,
+    "success_rate": 0.8504761904761905,
+    "success_rate_wilson95": [
+      0.8276306328279929,
+      0.870766639209135
+    ],
+    "failure_stages": {
+      "press_actuation": 1,
+      "press_alignment": 2,
+      "unclassified": 154
+    },
+    "failure_modes": {
+      "no_sampled_finger_contact_with_any_task_actor": 3,
+      "no_sampled_finger_contact_with_press_object": 14,
+      "sampled_contacts_outside_press_region": 2,
+      "sampled_in_region_without_required_close_command": 1,
+      "sampled_joint_below_required_threshold": 19,
+      "sampled_object_below_required_height": 2,
+      "unclassified": 116
+    },
+    "failures_with_identified_stage": 3,
+    "failures_with_identified_behavior_type": 41,
+    "failures_without_identified_stage": 154,
+    "failures_without_identified_behavior_type": 116,
+    "infra_error_events": 110,
+    "infra_errors_by_stage": {
+      "expert_play": 109,
+      "rollout_setup": 1
+    },
+    "infra_errors_outside_official_tasks": {},
+    "expert_rejection_events": 992,
+    "incomplete_official_evidence_episodes": 0,
+    "uncommitted_rollout_directories_in_snapshots": 0,
+    "integrity_issue_count": 0,
+    "failing_behavior_frequency_denominator": 157,
+    "unclassified_recorded_basis": {
+      "failure_stage": {
+        "maximum sampled height at the specified reference and official threshold": 2,
+        "sampled evidence does not isolate a failure stage": 116,
+        "press reference and contact rows": 14,
+        "full action-end contact coverage with causal stage unresolved": 3,
+        "maximum sampled joint coordinate and official threshold": 19
+      },
+      "failure_mode": {
+        "sampled evidence does not isolate a failure stage": 116
+      }
+    },
+    "telemetry_field_coverage": {
+      "episodes": 1050,
+      "action_samples": 282041,
+      "complete_action_samples": 282041,
+      "action_samples_with_missing_fields": 0,
+      "action_samples_without_contact_measurement": 0,
+      "episodes_with_missing_action_fields": 0,
+      "episodes_with_missing_initial_fields": 0,
+      "action_field_missing_counts": {},
+      "initial_field_missing_episode_counts": {}
+    }
+  },
+  "per_task": {
+    "adjust_bottle": {
+      "n": 24,
+      "successes": 23,
+      "failure_modes": {
+        "sampled_object_below_required_height": 1
+      },
+      "failure_stages": {
+        "unclassified": 1
+      },
+      "failures": 1,
+      "success_rate": 0.9583333333333334,
+      "success_rate_wilson95": [
+        0.7975819352134406,
+        0.9926065438344942
+      ],
+      "failure_mode_share_of_failures": {
+        "sampled_object_below_required_height": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 24,
+      "missing_target_episodes": 76,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 1,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 14,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "maximum sampled height at the specified reference and official threshold": 1
+        },
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 24,
+        "action_samples": 2998,
+        "complete_action_samples": 2998,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "beat_block_hammer": {
+      "n": 23,
+      "successes": 16,
+      "failure_modes": {
+        "unclassified": 7
+      },
+      "failure_stages": {
+        "unclassified": 7
+      },
+      "failures": 7,
+      "success_rate": 0.6956521739130435,
+      "success_rate_wilson95": [
+        0.49134243731240795,
+        0.8439597554678597
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 23,
+      "missing_target_episodes": 77,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 7,
+      "unclassified_stage_failures": 7,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 6,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 7
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 7
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 23,
+        "action_samples": 4532,
+        "complete_action_samples": 4532,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "blocks_ranking_rgb": {
+      "n": 24,
+      "successes": 21,
+      "failure_modes": {
+        "unclassified": 3
+      },
+      "failure_stages": {
+        "unclassified": 3
+      },
+      "failures": 3,
+      "success_rate": 0.875,
+      "success_rate_wilson95": [
+        0.6899611872949993,
+        0.9565566591987655
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 24,
+      "missing_target_episodes": 76,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 3,
+      "unclassified_stage_failures": 3,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 3,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 3
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 3
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 24,
+        "action_samples": 13954,
+        "complete_action_samples": 13954,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "blocks_ranking_size": {
+      "n": 24,
+      "successes": 16,
+      "failure_modes": {
+        "unclassified": 8
+      },
+      "failure_stages": {
+        "unclassified": 8
+      },
+      "failures": 8,
+      "success_rate": 0.6666666666666666,
+      "success_rate_wilson95": [
+        0.4670631683813174,
+        0.8202780967270225
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 24,
+      "missing_target_episodes": 76,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 8,
+      "unclassified_stage_failures": 8,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 2,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 8
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 8
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 24,
+        "action_samples": 17830,
+        "complete_action_samples": 17830,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "click_alarmclock": {
+      "n": 21,
+      "successes": 8,
+      "failure_modes": {
+        "no_sampled_finger_contact_with_press_object": 11,
+        "sampled_contacts_outside_press_region": 1,
+        "sampled_in_region_without_required_close_command": 1
+      },
+      "failure_stages": {
+        "press_actuation": 1,
+        "press_alignment": 1,
+        "unclassified": 11
+      },
+      "failures": 13,
+      "success_rate": 0.38095238095238093,
+      "success_rate_wilson95": [
+        0.20751011368564493,
+        0.5912134622488425
+      ],
+      "failure_mode_share_of_failures": {
+        "no_sampled_finger_contact_with_press_object": 0.8461538461538461,
+        "sampled_contacts_outside_press_region": 0.07692307692307693,
+        "sampled_in_region_without_required_close_command": 0.07692307692307693
+      },
+      "archive_target": 100,
+      "atlas_valid": 21,
+      "missing_target_episodes": 79,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 11,
+      "infra_error_events": 4,
+      "infra_errors_by_stage": {
+        "expert_play": 4
+      },
+      "expert_rejection_events": 6,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "press reference and contact rows": 11
+        },
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 21,
+        "action_samples": 5702,
+        "complete_action_samples": 5702,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "click_bell": {
+      "n": 22,
+      "successes": 19,
+      "failure_modes": {
+        "no_sampled_finger_contact_with_press_object": 3
+      },
+      "failure_stages": {
+        "unclassified": 3
+      },
+      "failures": 3,
+      "success_rate": 0.8636363636363636,
+      "success_rate_wilson95": [
+        0.6666501283342828,
+        0.9525099628594474
+      ],
+      "failure_mode_share_of_failures": {
+        "no_sampled_finger_contact_with_press_object": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 22,
+      "missing_target_episodes": 78,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 3,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 1,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "press reference and contact rows": 3
+        },
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 22,
+        "action_samples": 2258,
+        "complete_action_samples": 2258,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "dump_bin_bigbin": {
+      "n": 24,
+      "successes": 23,
+      "failure_modes": {
+        "unclassified": 1
+      },
+      "failure_stages": {
+        "unclassified": 1
+      },
+      "failures": 1,
+      "success_rate": 0.9583333333333334,
+      "success_rate_wilson95": [
+        0.7975819352134406,
+        0.9926065438344942
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 24,
+      "missing_target_episodes": 76,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 1,
+      "unclassified_stage_failures": 1,
+      "infra_error_events": 1,
+      "infra_errors_by_stage": {
+        "rollout_setup": 1
+      },
+      "expert_rejection_events": 36,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 1
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 1
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 24,
+        "action_samples": 4675,
+        "complete_action_samples": 4675,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "grab_roller": {
+      "n": 24,
+      "successes": 24,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8620237953250198,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 24,
+      "missing_target_episodes": 76,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 5,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 24,
+        "action_samples": 2054,
+        "complete_action_samples": 2054,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "handover_block": {
+      "n": 24,
+      "successes": 21,
+      "failure_modes": {
+        "unclassified": 3
+      },
+      "failure_stages": {
+        "unclassified": 3
+      },
+      "failures": 3,
+      "success_rate": 0.875,
+      "success_rate_wilson95": [
+        0.6899611872949993,
+        0.9565566591987655
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 24,
+      "missing_target_episodes": 76,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 3,
+      "unclassified_stage_failures": 3,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 11,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 3
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 3
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 24,
+        "action_samples": 8151,
+        "complete_action_samples": 8151,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "handover_mic": {
+      "n": 24,
+      "successes": 22,
+      "failure_modes": {
+        "unclassified": 2
+      },
+      "failure_stages": {
+        "unclassified": 2
+      },
+      "failures": 2,
+      "success_rate": 0.9166666666666666,
+      "success_rate_wilson95": [
+        0.741511978067893,
+        0.9768411847029567
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 24,
+      "missing_target_episodes": 76,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 2,
+      "unclassified_stage_failures": 2,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 9,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 2
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 2
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 24,
+        "action_samples": 5757,
+        "complete_action_samples": 5757,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "hanging_mug": {
+      "n": 24,
+      "successes": 9,
+      "failure_modes": {
+        "unclassified": 15
+      },
+      "failure_stages": {
+        "unclassified": 15
+      },
+      "failures": 15,
+      "success_rate": 0.375,
+      "success_rate_wilson95": [
+        0.21159367559548778,
+        0.5729003755732572
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 24,
+      "missing_target_episodes": 76,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 15,
+      "unclassified_stage_failures": 15,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 49,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 15
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 15
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 24,
+        "action_samples": 16280,
+        "complete_action_samples": 16280,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "lift_pot": {
+      "n": 20,
+      "successes": 19,
+      "failure_modes": {
+        "sampled_object_below_required_height": 1
+      },
+      "failure_stages": {
+        "unclassified": 1
+      },
+      "failures": 1,
+      "success_rate": 0.95,
+      "success_rate_wilson95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "failure_mode_share_of_failures": {
+        "sampled_object_below_required_height": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 1,
+      "infra_error_events": 7,
+      "infra_errors_by_stage": {
+        "expert_play": 7
+      },
+      "expert_rejection_events": 35,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "maximum sampled height at the specified reference and official threshold": 1
+        },
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 2377,
+        "complete_action_samples": 2377,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "move_can_pot": {
+      "n": 20,
+      "successes": 12,
+      "failure_modes": {
+        "no_sampled_finger_contact_with_any_task_actor": 1,
+        "unclassified": 7
+      },
+      "failure_stages": {
+        "unclassified": 8
+      },
+      "failures": 8,
+      "success_rate": 0.6,
+      "success_rate_wilson95": [
+        0.3865815007622531,
+        0.781193467627183
+      ],
+      "failure_mode_share_of_failures": {
+        "no_sampled_finger_contact_with_any_task_actor": 0.125,
+        "unclassified": 0.875
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 7,
+      "unclassified_stage_failures": 8,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 2,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 7,
+          "full action-end contact coverage with causal stage unresolved": 1
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 7
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 4909,
+        "complete_action_samples": 4909,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "move_pillbottle_pad": {
+      "n": 20,
+      "successes": 18,
+      "failure_modes": {
+        "no_sampled_finger_contact_with_any_task_actor": 1,
+        "unclassified": 1
+      },
+      "failure_stages": {
+        "unclassified": 2
+      },
+      "failures": 2,
+      "success_rate": 0.9,
+      "success_rate_wilson95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ],
+      "failure_mode_share_of_failures": {
+        "no_sampled_finger_contact_with_any_task_actor": 0.5,
+        "unclassified": 0.5
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 1,
+      "unclassified_stage_failures": 2,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 4,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "full action-end contact coverage with causal stage unresolved": 1,
+          "sampled evidence does not isolate a failure stage": 1
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 1
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3327,
+        "complete_action_samples": 3327,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "move_playingcard_away": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 2,
+      "infra_errors_by_stage": {
+        "expert_play": 2
+      },
+      "expert_rejection_events": 5,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 2126,
+        "complete_action_samples": 2126,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "move_stapler_pad": {
+      "n": 20,
+      "successes": 11,
+      "failure_modes": {
+        "unclassified": 9
+      },
+      "failure_stages": {
+        "unclassified": 9
+      },
+      "failures": 9,
+      "success_rate": 0.55,
+      "success_rate_wilson95": [
+        0.34208534245034233,
+        0.7418021417443759
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 9,
+      "unclassified_stage_failures": 9,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 4,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 9
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 9
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 5274,
+        "complete_action_samples": 5274,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "open_laptop": {
+      "n": 23,
+      "successes": 22,
+      "failure_modes": {
+        "sampled_joint_below_required_threshold": 1
+      },
+      "failure_stages": {
+        "unclassified": 1
+      },
+      "failures": 1,
+      "success_rate": 0.9565217391304348,
+      "success_rate_wilson95": [
+        0.7900884492974114,
+        0.9922833338565469
+      ],
+      "failure_mode_share_of_failures": {
+        "sampled_joint_below_required_threshold": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 23,
+      "missing_target_episodes": 77,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 1,
+      "infra_error_events": 16,
+      "infra_errors_by_stage": {
+        "expert_play": 16
+      },
+      "expert_rejection_events": 10,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "maximum sampled joint coordinate and official threshold": 1
+        },
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 23,
+        "action_samples": 3935,
+        "complete_action_samples": 3935,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "open_microwave": {
+      "n": 22,
+      "successes": 11,
+      "failure_modes": {
+        "sampled_joint_below_required_threshold": 11
+      },
+      "failure_stages": {
+        "unclassified": 11
+      },
+      "failures": 11,
+      "success_rate": 0.5,
+      "success_rate_wilson95": [
+        0.3072210627372502,
+        0.6927789372627497
+      ],
+      "failure_mode_share_of_failures": {
+        "sampled_joint_below_required_threshold": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 22,
+      "missing_target_episodes": 78,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 11,
+      "infra_error_events": 24,
+      "infra_errors_by_stage": {
+        "expert_play": 24
+      },
+      "expert_rejection_events": 18,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "maximum sampled joint coordinate and official threshold": 11
+        },
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 22,
+        "action_samples": 21288,
+        "complete_action_samples": 21288,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "pick_diverse_bottles": {
+      "n": 20,
+      "successes": 16,
+      "failure_modes": {
+        "unclassified": 4
+      },
+      "failure_stages": {
+        "unclassified": 4
+      },
+      "failures": 4,
+      "success_rate": 0.8,
+      "success_rate_wilson95": [
+        0.5839825677481064,
+        0.919342337420202
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 4,
+      "unclassified_stage_failures": 4,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 39,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 4
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 4
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3253,
+        "complete_action_samples": 3253,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "pick_dual_bottles": {
+      "n": 20,
+      "successes": 14,
+      "failure_modes": {
+        "unclassified": 6
+      },
+      "failure_stages": {
+        "unclassified": 6
+      },
+      "failures": 6,
+      "success_rate": 0.7,
+      "success_rate_wilson95": [
+        0.4810271816464765,
+        0.8545227551323956
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 6,
+      "unclassified_stage_failures": 6,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 8,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 6
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 6
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3868,
+        "complete_action_samples": 3868,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_a2b_left": {
+      "n": 20,
+      "successes": 17,
+      "failure_modes": {
+        "unclassified": 3
+      },
+      "failure_stages": {
+        "unclassified": 3
+      },
+      "failures": 3,
+      "success_rate": 0.85,
+      "success_rate_wilson95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 3,
+      "unclassified_stage_failures": 3,
+      "infra_error_events": 4,
+      "infra_errors_by_stage": {
+        "expert_play": 4
+      },
+      "expert_rejection_events": 7,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 3
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 3
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3495,
+        "complete_action_samples": 3495,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_a2b_right": {
+      "n": 20,
+      "successes": 18,
+      "failure_modes": {
+        "unclassified": 2
+      },
+      "failure_stages": {
+        "unclassified": 2
+      },
+      "failures": 2,
+      "success_rate": 0.9,
+      "success_rate_wilson95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 2,
+      "unclassified_stage_failures": 2,
+      "infra_error_events": 4,
+      "infra_errors_by_stage": {
+        "expert_play": 4
+      },
+      "expert_rejection_events": 5,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 2
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 2
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3274,
+        "complete_action_samples": 3274,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_bread_basket": {
+      "n": 20,
+      "successes": 18,
+      "failure_modes": {
+        "unclassified": 2
+      },
+      "failure_stages": {
+        "unclassified": 2
+      },
+      "failures": 2,
+      "success_rate": 0.9,
+      "success_rate_wilson95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 2,
+      "unclassified_stage_failures": 2,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 5,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 2
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 2
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 4849,
+        "complete_action_samples": 4849,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_bread_skillet": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 40,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3147,
+        "complete_action_samples": 3147,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_burger_fries": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 6,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 4310,
+        "complete_action_samples": 4310,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_can_basket": {
+      "n": 20,
+      "successes": 13,
+      "failure_modes": {
+        "unclassified": 7
+      },
+      "failure_stages": {
+        "unclassified": 7
+      },
+      "failures": 7,
+      "success_rate": 0.65,
+      "success_rate_wilson95": [
+        0.43285427668523624,
+        0.818808175898918
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 7,
+      "unclassified_stage_failures": 7,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 11,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 7
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 7
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 7975,
+        "complete_action_samples": 7975,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_cans_plasticbox": {
+      "n": 20,
+      "successes": 19,
+      "failure_modes": {
+        "unclassified": 1
+      },
+      "failure_stages": {
+        "unclassified": 1
+      },
+      "failures": 1,
+      "success_rate": 0.95,
+      "success_rate_wilson95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 1,
+      "unclassified_stage_failures": 1,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 0,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 1
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 1
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 5087,
+        "complete_action_samples": 5087,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_container_plate": {
+      "n": 21,
+      "successes": 20,
+      "failure_modes": {
+        "unclassified": 1
+      },
+      "failure_stages": {
+        "unclassified": 1
+      },
+      "failures": 1,
+      "success_rate": 0.9523809523809523,
+      "success_rate_wilson95": [
+        0.7733063992587743,
+        0.9915440121901737
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 21,
+      "missing_target_episodes": 79,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 1,
+      "unclassified_stage_failures": 1,
+      "infra_error_events": 6,
+      "infra_errors_by_stage": {
+        "expert_play": 6
+      },
+      "expert_rejection_events": 11,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 1
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 1
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 21,
+        "action_samples": 3023,
+        "complete_action_samples": 3023,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_dual_shoes": {
+      "n": 20,
+      "successes": 18,
+      "failure_modes": {
+        "unclassified": 2
+      },
+      "failure_stages": {
+        "unclassified": 2
+      },
+      "failures": 2,
+      "success_rate": 0.9,
+      "success_rate_wilson95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 2,
+      "unclassified_stage_failures": 2,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 13,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 2
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 2
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 5628,
+        "complete_action_samples": 5628,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_empty_cup": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 6,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 2890,
+        "complete_action_samples": 2890,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_fan": {
+      "n": 20,
+      "successes": 17,
+      "failure_modes": {
+        "unclassified": 3
+      },
+      "failure_stages": {
+        "unclassified": 3
+      },
+      "failures": 3,
+      "success_rate": 0.85,
+      "success_rate_wilson95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 3,
+      "unclassified_stage_failures": 3,
+      "infra_error_events": 2,
+      "infra_errors_by_stage": {
+        "expert_play": 2
+      },
+      "expert_rejection_events": 10,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 3
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 3
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3525,
+        "complete_action_samples": 3525,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_mouse_pad": {
+      "n": 20,
+      "successes": 18,
+      "failure_modes": {
+        "unclassified": 2
+      },
+      "failure_stages": {
+        "unclassified": 2
+      },
+      "failures": 2,
+      "success_rate": 0.9,
+      "success_rate_wilson95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 2,
+      "unclassified_stage_failures": 2,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 1,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 2
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 2
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3346,
+        "complete_action_samples": 3346,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_object_basket": {
+      "n": 20,
+      "successes": 17,
+      "failure_modes": {
+        "unclassified": 3
+      },
+      "failure_stages": {
+        "unclassified": 3
+      },
+      "failures": 3,
+      "success_rate": 0.85,
+      "success_rate_wilson95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 3,
+      "unclassified_stage_failures": 3,
+      "infra_error_events": 6,
+      "infra_errors_by_stage": {
+        "expert_play": 6
+      },
+      "expert_rejection_events": 16,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 3
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 3
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 6179,
+        "complete_action_samples": 6179,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_object_scale": {
+      "n": 20,
+      "successes": 15,
+      "failure_modes": {
+        "no_sampled_finger_contact_with_any_task_actor": 1,
+        "unclassified": 4
+      },
+      "failure_stages": {
+        "unclassified": 5
+      },
+      "failures": 5,
+      "success_rate": 0.75,
+      "success_rate_wilson95": [
+        0.531299122381256,
+        0.8881382985923343
+      ],
+      "failure_mode_share_of_failures": {
+        "no_sampled_finger_contact_with_any_task_actor": 0.2,
+        "unclassified": 0.8
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 4,
+      "unclassified_stage_failures": 5,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 13,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 4,
+          "full action-end contact coverage with causal stage unresolved": 1
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 4
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 4065,
+        "complete_action_samples": 4065,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_object_stand": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 1,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 2699,
+        "complete_action_samples": 2699,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_phone_stand": {
+      "n": 20,
+      "successes": 18,
+      "failure_modes": {
+        "unclassified": 2
+      },
+      "failure_stages": {
+        "unclassified": 2
+      },
+      "failures": 2,
+      "success_rate": 0.9,
+      "success_rate_wilson95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 2,
+      "unclassified_stage_failures": 2,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 15,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 2
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 2
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 2884,
+        "complete_action_samples": 2884,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "place_shoe": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 3,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 2846,
+        "complete_action_samples": 2846,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "press_stapler": {
+      "n": 20,
+      "successes": 19,
+      "failure_modes": {
+        "sampled_contacts_outside_press_region": 1
+      },
+      "failure_stages": {
+        "press_alignment": 1
+      },
+      "failures": 1,
+      "success_rate": 0.95,
+      "success_rate_wilson95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "failure_mode_share_of_failures": {
+        "sampled_contacts_outside_press_region": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 3,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 1720,
+        "complete_action_samples": 1720,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "put_bottles_dustbin": {
+      "n": 21,
+      "successes": 17,
+      "failure_modes": {
+        "unclassified": 4
+      },
+      "failure_stages": {
+        "unclassified": 4
+      },
+      "failures": 4,
+      "success_rate": 0.8095238095238095,
+      "success_rate_wilson95": [
+        0.5999943530979508,
+        0.9233243494723822
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 21,
+      "missing_target_episodes": 79,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 4,
+      "unclassified_stage_failures": 4,
+      "infra_error_events": 24,
+      "infra_errors_by_stage": {
+        "expert_play": 24
+      },
+      "expert_rejection_events": 9,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 4
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 4
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 21,
+        "action_samples": 17334,
+        "complete_action_samples": 17334,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "put_object_cabinet": {
+      "n": 20,
+      "successes": 19,
+      "failure_modes": {
+        "unclassified": 1
+      },
+      "failure_stages": {
+        "unclassified": 1
+      },
+      "failures": 1,
+      "success_rate": 0.95,
+      "success_rate_wilson95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 1,
+      "unclassified_stage_failures": 1,
+      "infra_error_events": 10,
+      "infra_errors_by_stage": {
+        "expert_play": 10
+      },
+      "expert_rejection_events": 406,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 1
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 1
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 5716,
+        "complete_action_samples": 5716,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "rotate_qrcode": {
+      "n": 20,
+      "successes": 19,
+      "failure_modes": {
+        "unclassified": 1
+      },
+      "failure_stages": {
+        "unclassified": 1
+      },
+      "failures": 1,
+      "success_rate": 0.95,
+      "success_rate_wilson95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 1,
+      "unclassified_stage_failures": 1,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 2,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 1
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 1
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3096,
+        "complete_action_samples": 3096,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "scan_object": {
+      "n": 20,
+      "successes": 18,
+      "failure_modes": {
+        "unclassified": 2
+      },
+      "failure_stages": {
+        "unclassified": 2
+      },
+      "failures": 2,
+      "success_rate": 0.9,
+      "success_rate_wilson95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 2,
+      "unclassified_stage_failures": 2,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 56,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 2
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 2
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3783,
+        "complete_action_samples": 3783,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "shake_bottle": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 17,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 1877,
+        "complete_action_samples": 1877,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "shake_bottle_horizontally": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 17,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 1834,
+        "complete_action_samples": 1834,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "stack_blocks_three": {
+      "n": 20,
+      "successes": 16,
+      "failure_modes": {
+        "unclassified": 4
+      },
+      "failure_stages": {
+        "unclassified": 4
+      },
+      "failures": 4,
+      "success_rate": 0.8,
+      "success_rate_wilson95": [
+        0.5839825677481064,
+        0.919342337420202
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 4,
+      "unclassified_stage_failures": 4,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 6,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 4
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 4
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 11990,
+        "complete_action_samples": 11990,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "stack_blocks_two": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 0,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 5890,
+        "complete_action_samples": 5890,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "stack_bowls_three": {
+      "n": 22,
+      "successes": 19,
+      "failure_modes": {
+        "unclassified": 3
+      },
+      "failure_stages": {
+        "unclassified": 3
+      },
+      "failures": 3,
+      "success_rate": 0.8636363636363636,
+      "success_rate_wilson95": [
+        0.6666501283342828,
+        0.9525099628594474
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 22,
+      "missing_target_episodes": 78,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 3,
+      "unclassified_stage_failures": 3,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 15,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 3
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 3
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 22,
+        "action_samples": 11909,
+        "complete_action_samples": 11909,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "stack_bowls_two": {
+      "n": 20,
+      "successes": 20,
+      "failure_modes": {},
+      "failure_stages": {},
+      "failures": 0,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "failure_mode_share_of_failures": {},
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 0,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 10,
+      "unclassified_recorded_basis": {
+        "failure_stage": {},
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 5695,
+        "complete_action_samples": 5695,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "stamp_seal": {
+      "n": 20,
+      "successes": 17,
+      "failure_modes": {
+        "unclassified": 3
+      },
+      "failure_stages": {
+        "unclassified": 3
+      },
+      "failures": 3,
+      "success_rate": 0.85,
+      "success_rate_wilson95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "failure_mode_share_of_failures": {
+        "unclassified": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 20,
+      "missing_target_episodes": 80,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 3,
+      "unclassified_stage_failures": 3,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 15,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "sampled evidence does not isolate a failure stage": 3
+        },
+        "failure_mode": {
+          "sampled evidence does not isolate a failure stage": 3
+        }
+      },
+      "telemetry_field_coverage": {
+        "episodes": 20,
+        "action_samples": 3489,
+        "complete_action_samples": 3489,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    },
+    "turn_switch": {
+      "n": 23,
+      "successes": 16,
+      "failure_modes": {
+        "sampled_joint_below_required_threshold": 7
+      },
+      "failure_stages": {
+        "unclassified": 7
+      },
+      "failures": 7,
+      "success_rate": 0.6956521739130435,
+      "success_rate_wilson95": [
+        0.49134243731240795,
+        0.8439597554678597
+      ],
+      "failure_mode_share_of_failures": {
+        "sampled_joint_below_required_threshold": 1.0
+      },
+      "archive_target": 100,
+      "atlas_valid": 23,
+      "missing_target_episodes": 77,
+      "incomplete_official_evidence_episodes": 0,
+      "unclassified_behavior_failures": 0,
+      "unclassified_stage_failures": 7,
+      "infra_error_events": 0,
+      "infra_errors_by_stage": {},
+      "expert_rejection_events": 6,
+      "unclassified_recorded_basis": {
+        "failure_stage": {
+          "maximum sampled joint coordinate and official threshold": 7
+        },
+        "failure_mode": {}
+      },
+      "telemetry_field_coverage": {
+        "episodes": 23,
+        "action_samples": 3938,
+        "complete_action_samples": 3938,
+        "action_samples_with_missing_fields": 0,
+        "action_samples_without_contact_measurement": 0,
+        "episodes_with_missing_action_fields": 0,
+        "episodes_with_missing_initial_fields": 0
+      }
+    }
+  },
+  "comparison_1026_to_1050": {
+    "before": {
+      "n": 1026,
+      "successes": 875,
+      "failures": 151,
+      "success_rate": 0.8528265107212476,
+      "success_rate_wilson95": [
+        0.8298328798879309,
+        0.8731879528809077
+      ],
+      "failure_stages": {
+        "press_actuation": 1,
+        "press_alignment": 2,
+        "unclassified": 148
+      },
+      "failure_modes": {
+        "no_sampled_finger_contact_with_any_task_actor": 3,
+        "no_sampled_finger_contact_with_press_object": 14,
+        "sampled_contacts_outside_press_region": 2,
+        "sampled_in_region_without_required_close_command": 1,
+        "sampled_joint_below_required_threshold": 19,
+        "sampled_object_below_required_height": 2,
+        "unclassified": 110
+      },
+      "failures_with_identified_stage": 3,
+      "failures_with_identified_behavior_type": 41,
+      "failures_without_identified_stage": 148,
+      "failures_without_identified_behavior_type": 110,
+      "infra_error_events": 110,
+      "infra_errors_by_stage": {
+        "expert_play": 109,
+        "rollout_setup": 1
+      },
+      "infra_errors_outside_official_tasks": {},
+      "expert_rejection_events": 978,
+      "incomplete_official_evidence_episodes": 0,
+      "uncommitted_rollout_directories_in_snapshots": 0,
+      "integrity_issue_count": 0
+    },
+    "after": {
+      "n": 1050,
+      "successes": 893,
+      "failures": 157,
+      "success_rate": 0.8504761904761905,
+      "success_rate_wilson95": [
+        0.8276306328279929,
+        0.870766639209135
+      ],
+      "failure_stages": {
+        "press_actuation": 1,
+        "press_alignment": 2,
+        "unclassified": 154
+      },
+      "failure_modes": {
+        "no_sampled_finger_contact_with_any_task_actor": 3,
+        "no_sampled_finger_contact_with_press_object": 14,
+        "sampled_contacts_outside_press_region": 2,
+        "sampled_in_region_without_required_close_command": 1,
+        "sampled_joint_below_required_threshold": 19,
+        "sampled_object_below_required_height": 2,
+        "unclassified": 116
+      },
+      "failures_with_identified_stage": 3,
+      "failures_with_identified_behavior_type": 41,
+      "failures_without_identified_stage": 154,
+      "failures_without_identified_behavior_type": 116,
+      "infra_error_events": 110,
+      "infra_errors_by_stage": {
+        "expert_play": 109,
+        "rollout_setup": 1
+      },
+      "infra_errors_outside_official_tasks": {},
+      "expert_rejection_events": 992,
+      "incomplete_official_evidence_episodes": 0,
+      "uncommitted_rollout_directories_in_snapshots": 0,
+      "integrity_issue_count": 0,
+      "failing_behavior_frequency_denominator": 157
+    },
+    "change": {
+      "n": 24,
+      "successes": 18,
+      "failures": 6,
+      "infra_error_events": 0,
+      "expert_rejection_events": 14,
+      "success_rate_change_pp": -0.23503202450571026,
+      "failure_modes": {
+        "unclassified": 6
+      },
+      "failure_stages": {
+        "unclassified": 6
+      }
+    },
+    "per_task_changes": {
+      "blocks_ranking_size": {
+        "n": 4,
+        "successes": 2,
+        "failures": 2,
+        "infra_error_events": 0,
+        "expert_rejection_events": 0,
+        "success_rate_change_pp": -3.3333333333333326,
+        "failure_modes": {
+          "unclassified": 2
+        },
+        "failure_stages": {
+          "unclassified": 2
+        }
+      },
+      "dump_bin_bigbin": {
+        "n": 4,
+        "successes": 4,
+        "failures": 0,
+        "infra_error_events": 0,
+        "expert_rejection_events": 4,
+        "success_rate_change_pp": 0.8333333333333415
+      },
+      "grab_roller": {
+        "n": 4,
+        "successes": 4,
+        "failures": 0,
+        "infra_error_events": 0,
+        "expert_rejection_events": 1,
+        "success_rate_change_pp": 0.0
+      },
+      "handover_block": {
+        "n": 4,
+        "successes": 3,
+        "failures": 1,
+        "infra_error_events": 0,
+        "expert_rejection_events": 1,
+        "success_rate_change_pp": -2.500000000000002,
+        "failure_modes": {
+          "unclassified": 1
+        },
+        "failure_stages": {
+          "unclassified": 1
+        }
+      },
+      "handover_mic": {
+        "n": 4,
+        "successes": 4,
+        "failures": 0,
+        "infra_error_events": 0,
+        "expert_rejection_events": 0,
+        "success_rate_change_pp": 1.6666666666666607
+      },
+      "hanging_mug": {
+        "n": 4,
+        "successes": 1,
+        "failures": 3,
+        "infra_error_events": 0,
+        "expert_rejection_events": 8,
+        "success_rate_change_pp": -2.500000000000002,
+        "failure_modes": {
+          "unclassified": 3
+        },
+        "failure_stages": {
+          "unclassified": 3
+        }
+      }
+    },
+    "new_unclassified_recorded_basis": {
+      "failure_stage": {
+        "sampled evidence does not isolate a failure stage": 6
+      },
+      "failure_mode": {
+        "sampled evidence does not isolate a failure stage": 6
+      }
+    }
+  },
+  "source": {
+    "archive_count": 39,
+    "head_manifest_sha256": "a0b368225f5b7480eaee99df6632516ff81fad98c1cda906df9509432e0ac8b0",
+    "catalog_sha256": "41c62bd26184977bae45aee555edd0cc21de5cddf560c2595921fc23a1e3b551",
+    "cohort_sha256": "f87093f8b325ab241d748b778582a284affa2f75b1664fca7dad0468cb8910a6"
+  }
+}

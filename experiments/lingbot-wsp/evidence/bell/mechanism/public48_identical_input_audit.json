@@ -1,0 +1,1202 @@
+{
+  "scope": "public Bell validation, exact common query inputs and BF16 draws",
+  "candidate_sha256": "3486b93bac37a735ed809cd3632202a7318a48ff54166b11d1eaae0c6a6bbd5b",
+  "original_panel_sha256": "c5ec5983df832f4e55867aa74c470558b631bb77ee2085fee8f7ee94c27413f3",
+  "groups": {
+    "left_preserved": {
+      "pairs": 26,
+      "identical_q0": 26,
+      "median_max_q0_active_joint_shift_rad": 0.005577802658081055,
+      "median_max_q0_inactive_joint_shift_rad": 0.010177378775551915,
+      "first_contact_preceded_by_shift_on_identical_input": 25,
+      "precontact_pairs_at_step_110": 0,
+      "median_measured_z_shift_at_step_110_mm": null
+    },
+    "left_still_failed": {
+      "pairs": 2,
+      "identical_q0": 2,
+      "median_max_q0_active_joint_shift_rad": 0.005032062530517578,
+      "median_max_q0_inactive_joint_shift_rad": 0.005088689387775958,
+      "first_contact_preceded_by_shift_on_identical_input": 0,
+      "precontact_pairs_at_step_110": 2,
+      "median_measured_z_shift_at_step_110_mm": -9.992788523402638
+    },
+    "right_preserved": {
+      "pairs": 7,
+      "identical_q0": 7,
+      "median_max_q0_active_joint_shift_rad": 0.0,
+      "median_max_q0_inactive_joint_shift_rad": 0.0,
+      "first_contact_preceded_by_shift_on_identical_input": 7,
+      "precontact_pairs_at_step_110": 0,
+      "median_measured_z_shift_at_step_110_mm": null
+    },
+    "right_repaired": {
+      "pairs": 12,
+      "identical_q0": 12,
+      "median_max_q0_active_joint_shift_rad": 0.0,
+      "median_max_q0_inactive_joint_shift_rad": 0.0,
+      "first_contact_preceded_by_shift_on_identical_input": 12,
+      "precontact_pairs_at_step_110": 6,
+      "median_measured_z_shift_at_step_110_mm": -17.626424115832044
+    },
+    "right_still_failed": {
+      "pairs": 1,
+      "identical_q0": 1,
+      "median_max_q0_active_joint_shift_rad": 0.0,
+      "median_max_q0_inactive_joint_shift_rad": 0.0,
+      "first_contact_preceded_by_shift_on_identical_input": 0,
+      "precontact_pairs_at_step_110": 1,
+      "median_measured_z_shift_at_step_110_mm": -17.738857239884
+    }
+  },
+  "pairs": [
+    {
+      "seed": 73300001,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 53,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 42,
+          "max_active_shift_rad": 0.0004457831382751465,
+          "max_inactive_shift_rad": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 73300002,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 30,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 73300003,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 162,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 50,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.09420043230056763,
+          "max_inactive_shift_rad": 0.01006411388516426
+        }
+      ],
+      "measured_z_at_99_mm": [
+        108.10939691583454,
+        92.10658541652694
+      ],
+      "measured_z_at_110_mm": [
+        109.29051968357307,
+        87.51128313687973
+      ]
+    },
+    {
+      "seed": 73300004,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 107,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 50,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.07065033912658691,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ],
+      "measured_z_at_99_mm": [
+        104.8200454507151,
+        92.1241097180534
+      ]
+    },
+    {
+      "seed": 73300005,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 58,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.010177379474043846,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ]
+    },
+    {
+      "seed": 73300006,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 59,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300008,
+      "arm": "right",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 5,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.03532516956329346,
+          "max_inactive_shift_rad": 0.009669476887211204
+        }
+      ]
+    },
+    {
+      "seed": 73300009,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 5,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300010,
+      "arm": "left",
+      "original_success": false,
+      "candidate_success": false,
+      "candidate_first_contact": null,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005032062530517578,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ],
+      "measured_z_at_99_mm": [
+        108.51555060623619,
+        103.22515220793227
+      ],
+      "measured_z_at_110_mm": [
+        106.54308340832708,
+        96.22311084716617
+      ]
+    },
+    {
+      "seed": 73300013,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 53,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.010064113710541278,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300014,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177379474043846
+        }
+      ]
+    },
+    {
+      "seed": 73300015,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 116,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 50,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.058875203132629395,
+          "max_inactive_shift_rad": 0.01006411388516426
+        }
+      ],
+      "measured_z_at_99_mm": [
+        106.4203000365328,
+        91.98334226782
+      ],
+      "measured_z_at_110_mm": [
+        106.38544392643435,
+        86.90975503762188
+      ]
+    },
+    {
+      "seed": 73300017,
+      "arm": "right",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 6,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.047100186347961426,
+          "max_inactive_shift_rad": 0.003566281870007515
+        }
+      ]
+    },
+    {
+      "seed": 73300018,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 52,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005887508392333984,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ]
+    },
+    {
+      "seed": 73300020,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0002558180131018162
+        }
+      ]
+    },
+    {
+      "seed": 73300021,
+      "arm": "right",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 56,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 7,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.03532516956329346,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ]
+    },
+    {
+      "seed": 73300022,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 113,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005887508392333984,
+          "max_inactive_shift_rad": 0.00483473832719028
+        }
+      ],
+      "measured_z_at_99_mm": [
+        102.76443785926726,
+        89.07525162363639
+      ],
+      "measured_z_at_110_mm": [
+        103.57572158374961,
+        87.798562240898
+      ]
+    },
+    {
+      "seed": 73300023,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 113,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 50,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.08831286430358887,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ],
+      "measured_z_at_99_mm": [
+        107.99604263160812,
+        86.1436510874165
+      ],
+      "measured_z_at_110_mm": [
+        106.23715302467262,
+        86.55405101665237
+      ]
+    },
+    {
+      "seed": 73300024,
+      "arm": "left",
+      "original_success": false,
+      "candidate_success": false,
+      "candidate_first_contact": null,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 19,
+          "max_active_shift_rad": 0.005032062530517578,
+          "max_inactive_shift_rad": 0.0
+        }
+      ],
+      "measured_z_at_99_mm": [
+        109.38350183969392,
+        106.47523955904892
+      ],
+      "measured_z_at_110_mm": [
+        110.02556051634261,
+        100.35995603069824
+      ]
+    },
+    {
+      "seed": 73300025,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 40,
+          "max_active_shift_rad": 0.00030219554901123047,
+          "max_inactive_shift_rad": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 73300026,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0014718822203576565
+        },
+        {
+          "query": 1,
+          "compared_actions": 6,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.005032062530517578,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300027,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 53,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300028,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 137,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 50,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.06476283073425293,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ],
+      "measured_z_at_99_mm": [
+        107.41316390853773,
+        93.29810489580859
+      ],
+      "measured_z_at_110_mm": [
+        107.4613578080158,
+        94.1811567341021
+      ]
+    },
+    {
+      "seed": 73300030,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 53,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300032,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 59,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 1,
+          "max_active_shift_rad": 0.005887508392333984,
+          "max_inactive_shift_rad": 0.005032057117205113
+        }
+      ]
+    },
+    {
+      "seed": 73300033,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 57,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005032062530517578,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300035,
+      "arm": "right",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 5,
+          "first_active_shift_step": 51,
+          "max_active_shift_rad": 0.012212634086608887,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ]
+    },
+    {
+      "seed": 73300036,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 56,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177379474043846
+        }
+      ]
+    },
+    {
+      "seed": 73300038,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 52,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177379474043846
+        }
+      ]
+    },
+    {
+      "seed": 73300039,
+      "arm": "right",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 5,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.029437661170959473,
+          "max_inactive_shift_rad": 0.0035662814043462276
+        }
+      ]
+    },
+    {
+      "seed": 73300041,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.0035662800073623657,
+          "max_inactive_shift_rad": 0.00977016193792224
+        }
+      ]
+    },
+    {
+      "seed": 73300042,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 53,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 14,
+          "max_active_shift_rad": 0.0027889013290405273,
+          "max_inactive_shift_rad": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 73300043,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 6,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300044,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 63,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 14,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.058875322341918945,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ]
+    },
+    {
+      "seed": 73300045,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 5,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.04121267795562744,
+          "max_inactive_shift_rad": 0.009669476887211204
+        }
+      ]
+    },
+    {
+      "seed": 73300046,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 6,
+          "first_active_shift_step": 51,
+          "max_active_shift_rad": 0.01115560531616211,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300047,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300048,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 29,
+          "max_active_shift_rad": 0.0002778768539428711,
+          "max_inactive_shift_rad": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 73300049,
+      "arm": "right",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 6,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.07653790712356567,
+          "max_inactive_shift_rad": 0.00483473832719028
+        }
+      ]
+    },
+    {
+      "seed": 73300050,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300051,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": false,
+      "candidate_first_contact": null,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 50,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.06476283073425293,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ],
+      "measured_z_at_99_mm": [
+        112.22740697101897,
+        104.74551748651673
+      ],
+      "measured_z_at_110_mm": [
+        109.65921237034404,
+        91.92035513046004
+      ]
+    },
+    {
+      "seed": 73300052,
+      "arm": "right",
+      "original_success": false,
+      "candidate_success": true,
+      "candidate_first_contact": 149,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 50,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.058875322341918945,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ],
+      "measured_z_at_99_mm": [
+        105.37382536195416,
+        94.42929087059426
+      ],
+      "measured_z_at_110_mm": [
+        106.15595302575854,
+        99.30476794407228
+      ]
+    },
+    {
+      "seed": 73300053,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300054,
+      "arm": "right",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 1,
+          "max_active_shift_rad": 0.005887508392333984,
+          "max_inactive_shift_rad": 0.010064113710541278
+        }
+      ]
+    },
+    {
+      "seed": 73300055,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    },
+    {
+      "seed": 73300056,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 56,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177379474043846
+        }
+      ]
+    },
+    {
+      "seed": 73300057,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 54,
+      "identical_input_query_indices": [
+        0
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": 0,
+          "max_active_shift_rad": 0.005577802658081055,
+          "max_inactive_shift_rad": 0.010177379474043846
+        }
+      ]
+    },
+    {
+      "seed": 73300058,
+      "arm": "left",
+      "original_success": true,
+      "candidate_success": true,
+      "candidate_first_contact": 55,
+      "identical_input_query_indices": [
+        0,
+        1
+      ],
+      "identical_input_chunks": [
+        {
+          "query": 0,
+          "compared_actions": 50,
+          "first_active_shift_step": null,
+          "max_active_shift_rad": 0.0,
+          "max_inactive_shift_rad": 0.0
+        },
+        {
+          "query": 1,
+          "compared_actions": 6,
+          "first_active_shift_step": 50,
+          "max_active_shift_rad": 0.00222894549369812,
+          "max_inactive_shift_rad": 0.010177378775551915
+        }
+      ]
+    }
+  ]
+}

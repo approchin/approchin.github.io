@@ -1,0 +1,107 @@
+{
+  "schema": "wsp-original-atlas-device-throughput-v1",
+  "official_committed": 1050,
+  "official_remaining": 3950,
+  "official_target": 5000,
+  "tasks": 50,
+  "current_physical_l4_observed_commits": 225,
+  "current_physical_l4_observed_tasks": 50,
+  "devices_in_archived_original_timing": {
+    "NVIDIA A100-SXM4-40GB": 825,
+    "NVIDIA L4": 225
+  },
+  "source_index_sha256": "cb443e4f762301f1059d483ec9a2bef9874b84a909c1decfd1ee387cca0276fe",
+  "source_checkpoint_sha256": "a0b368225f5b7480eaee99df6632516ff81fad98c1cda906df9509432e0ac8b0",
+  "recent_l4_interval": {
+    "official_completions": 49,
+    "window_starts_utc": "2026-11-28T10:49:42.206000+00:00",
+    "window_ends_utc": "2026-11-28T13:09:35.496000+00:00",
+    "wall_seconds": 8393.29,
+    "official_completions_per_hour": 21.017,
+    "median_official_policy_rollout_seconds": 44.827,
+    "median_intercommit_seconds": 74.222,
+    "longest_intercommit_gaps": [
+      {
+        "seconds": 2137.947,
+        "from_utc": "2026-11-28T11:19:30.609000+00:00",
+        "to_utc": "2026-11-28T11:55:08.556000+00:00"
+      },
+      {
+        "seconds": 1687.968,
+        "from_utc": "2026-11-28T12:08:17.496000+00:00",
+        "to_utc": "2026-11-28T12:36:25.464000+00:00"
+      },
+      {
+        "seconds": 871.897,
+        "from_utc": "2026-11-28T10:49:42.206000+00:00",
+        "to_utc": "2026-11-28T11:04:14.103000+00:00"
+      }
+    ]
+  },
+  "full_l4_observed_interval": {
+    "official_completions": 224,
+    "window_starts_utc": "2026-11-28T06:16:21.210000+00:00",
+    "window_ends_utc": "2026-11-28T13:09:35.496000+00:00",
+    "wall_seconds": 24794.286,
+    "official_completions_per_hour": 32.524,
+    "median_official_policy_rollout_seconds": 38.328,
+    "median_intercommit_seconds": 53.178,
+    "longest_intercommit_gaps": [
+      {
+        "seconds": 2137.947,
+        "from_utc": "2026-11-28T11:19:30.609000+00:00",
+        "to_utc": "2026-11-28T11:55:08.556000+00:00"
+      },
+      {
+        "seconds": 1687.968,
+        "from_utc": "2026-11-28T12:08:17.496000+00:00",
+        "to_utc": "2026-11-28T12:36:25.464000+00:00"
+      },
+      {
+        "seconds": 1418.002,
+        "from_utc": "2026-11-28T09:46:34.816000+00:00",
+        "to_utc": "2026-11-28T10:10:12.818000+00:00"
+      }
+    ]
+  },
+  "projected_hours_at_recent_observed_rate": 187.94,
+  "projected_hours_at_full_observed_rate": 121.45,
+  "scope": "Completion-clock throughput from committed official original Atlas rollouts. The intervals include observed gaps. Policy rollout timings exclude expert checks. The projections hold the measured throughput rates fixed.",
+  "public_validation_inside_largest_recent_gaps": [
+    {
+      "seconds": 2137.947,
+      "from_utc": "2026-11-28T11:19:30.609000+00:00",
+      "to_utc": "2026-11-28T11:55:08.556000+00:00",
+      "public_validation_commits_inside": {
+        "candidate": 24
+      },
+      "overlapping_public_validation_episode_wall_seconds": 489.65
+    },
+    {
+      "seconds": 1687.968,
+      "from_utc": "2026-11-28T12:08:17.496000+00:00",
+      "to_utc": "2026-11-28T12:36:25.464000+00:00",
+      "public_validation_commits_inside": {
+        "candidate": 24
+      },
+      "overlapping_public_validation_episode_wall_seconds": 356.606
+    },
+    {
+      "seconds": 871.897,
+      "from_utc": "2026-11-28T10:49:42.206000+00:00",
+      "to_utc": "2026-11-28T11:04:14.103000+00:00",
+      "public_validation_commits_inside": {
+        "original": 3
+      },
+      "overlapping_public_validation_episode_wall_seconds": 89.85
+    }
+  ],
+  "compute_capacity_snapshot": {
+    "balance_cu": 353.72,
+    "rate_cu_per_hour": 2.33,
+    "hours_at_observed_charge_rate": 151.81,
+    "baseline_completions_per_hour_required_with_full_current_balance": 26.02,
+    "baseline_cu_at_recent_observed_rate": 437.91,
+    "baseline_cu_at_full_observed_rate": 282.98
+  }
+}

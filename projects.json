@@ -18,5 +18,10 @@
     "slug": "ardy",
     "title": "ARDY 语音控制动作生成",
     "description": "从三条语音口令生成连续动作，比较 G1 中途改令、停止距离和 MuJoCo 跟踪。"
+  },
+  {
+    "slug": "lingbot-wsp",
+    "title": "LingBot-VLA · 权重编辑与闭环验证",
+    "description": "独立按铃 540 局、实测对照录像、50 任务原版图谱，以及 Colab 复现代码与差分。"
   }
 ]

@@ -1,0 +1,746 @@
+{
+  "schema": "wsp-public-evidence-provenance-v1",
+  "digest_algorithm": "sha256",
+  "scope": "Verified byte-level sources where available, plus compact transforms of recorded completed results.",
+  "files": {
+    "README.md": {
+      "sha256": "bbc92f14eb8eb318b1375833989c30e74eca2444b217853ecc3938340e595da8",
+      "bytes": 5837,
+      "sources": []
+    },
+    "atlas/diagnostics/all_50_tasks.json.gz": {
+      "sha256": "3f501363af0ab55f8ed509ba90c27ea71a80c10e092a4f30d9ceea726d623e93",
+      "bytes": 439906,
+      "sources": [
+        {
+          "source_name": "lingbot_atlas_physical_diagnostics_1050_all_fifty_tasks.json",
+          "source_sha256": "b586cb6e8ef1388712985b9a822e7d0811749fc244d4d79cdd21533cf063c14f",
+          "transformation": "retain original observed physical metrics and chosen retrospective diagnostics with private locators removed"
+        }
+      ]
+    },
+    "atlas/diagnostics/failure_cases.json": {
+      "sha256": "c0b719f6a9fadd480acabb0252594b5ef444b8cd4ac50f1831acc26a8cd07244",
+      "bytes": 174680,
+      "sources": [
+        {
+          "source_name": "lingbot_failure_atlas_observed_1050_recorded_labels.json",
+          "source_sha256": "9a2e802449df4134e9215f9ca703f9e443f6a3b6c0cc8efe0702cbb66d8ff667",
+          "transformation": "extract and link observed failure cases with record SHA-256"
+        }
+      ]
+    },
+    "atlas/query_fingerprints.jsonl.gz": {
+      "sha256": "ba3796cf1b6144cef065363cb93eeea692a3d8387f0521137446a15ecad75c7d",
+      "bytes": 1296762,
+      "sources": [
+        {
+          "source_name": "lingbot_atlas_recovery_index_1050.json",
+          "source_sha256": "cb443e4f762301f1059d483ec9a2bef9874b84a909c1decfd1ee387cca0276fe",
+          "transformation": "replayed manifest checks over 39 archived source digests"
+        }
+      ]
+    },
+    "atlas/source_archives.json": {
+      "sha256": "9538f9b11cbe9be03241e8b12bcc8fc635260f8e44fe1d7a368d5e88ac130269",
+      "bytes": 61966,
+      "sources": [
+        {
+          "source_name": "lingbot_atlas_recovery_index_1050.json",
+          "source_sha256": "cb443e4f762301f1059d483ec9a2bef9874b84a909c1decfd1ee387cca0276fe",
+          "transformation": "retain file identities and cohort counts with baseline receipts from archives"
+        }
+      ]
+    },
+    "atlas/statistics.json": {
+      "sha256": "cd42dd614c3696c19ad2f54302fc3e7be56d8057ebfc2c68071c8a7e40b09354",
+      "bytes": 75081,
+      "sources": [
+        {
+          "source_name": "lingbot_atlas_task_statistics_1050.json",
+          "source_sha256": "523a0f9419e468517c18bcb721cb337d542b242340ae5c02fc4d9e5af818c674",
+          "transformation": "omit private archive locator metadata"
+        }
+      ]
+    },
+    "atlas/task_summary.csv": {
+      "sha256": "a2f4897ea92c0292ae7e43aeab4d7098c5352fad62f206bc28a8d9fbf9a70d5f",
+      "bytes": 10415,
+      "sources": [
+        {
+          "source_name": "lingbot_failure_atlas_observed_1050.csv",
+          "source_sha256": "a2f4897ea92c0292ae7e43aeab4d7098c5352fad62f206bc28a8d9fbf9a70d5f",
+          "transformation": "byte-for-byte copy"
+        }
+      ]
+    },
+    "atlas/throughput.json": {
+      "sha256": "774ff303cb1bee397a4b4e2060f9f35caeb56e1b466bc6716c529864775aa155",
+      "bytes": 3844,
+      "sources": [
+        {
+          "source_name": "atlas_original_l4_throughput_and_budget.json",
+          "source_sha256": "774ff303cb1bee397a4b4e2060f9f35caeb56e1b466bc6716c529864775aa155",
+          "transformation": "preserve timing observations, projections and denominators"
+        }
+      ]
+    },
+    "atlas/trials.csv": {
+      "sha256": "1fabe8edd1bd6c12e8130cf78d7c3eb61c500aa4a2b3957f6c3e6b887496e4a3",
+      "bytes": 1392691,
+      "sources": [
+        {
+          "source_name": "lingbot_atlas_recovery_index_1050.json",
+          "source_sha256": "cb443e4f762301f1059d483ec9a2bef9874b84a909c1decfd1ee387cca0276fe",
+          "transformation": "replayed manifest checks over 39 archived source digests"
+        },
+        {
+          "source_name": "lingbot_failure_atlas_observed_1050_recorded_labels.json",
+          "source_sha256": "9a2e802449df4134e9215f9ca703f9e443f6a3b6c0cc8efe0702cbb66d8ff667",
+          "transformation": "join reanalysed failure pattern by observed task and seed"
+        }
+      ]
+    },
+    "bell/independent_aggregate.json": {
+      "sha256": "d181723d7146410adc1097779a0738e5bb7b4f1777b707eccb24350a50b3927a",
+      "bytes": 288109,
+      "sources": [
+        {
+          "source_name": "lingbot_bell_independent_540_formal_results.tgz",
+          "source_sha256": "78d5fa8c995fe83bcc37cc8be82440c9550916543277977253715f288b3d0347",
+          "transformation": "byte-for-byte copy",
+          "source_archive_bytes": 270755,
+          "source_member": "bell_final_aggregate_bundle.json",
+          "source_member_sha256": "d181723d7146410adc1097779a0738e5bb7b4f1777b707eccb24350a50b3927a"
+        }
+      ]
+    },
+    "bell/independent_verification.json": {
+      "sha256": "dbc4ec1d045b03bf7bd4226e0d27f276fef52ce020059decb0d7553b7effd494",
+      "bytes": 3200,
+      "sources": [
+        {
+          "source_name": "lingbot_bell_independent_540_formal_results.tgz",
+          "source_sha256": "78d5fa8c995fe83bcc37cc8be82440c9550916543277977253715f288b3d0347",
+          "transformation": "byte-for-byte copy",
+          "source_archive_bytes": 270755,
+          "source_member": "bell_final_released_outcomes_verified.json",
+          "source_member_sha256": "dbc4ec1d045b03bf7bd4226e0d27f276fef52ce020059decb0d7553b7effd494"
+        }
+      ]
+    },
+    "bell/mechanism/formal_contact_progression.json": {
+      "sha256": "ce7a4a7a509c63a2208da8cfd4cac28d55524814845e605e371ee038080bf3de",
+      "bytes": 148055,
+      "sources": [
+        {
+          "source_name": "lingbot_bell_independent_540_formal_results.tgz",
+          "source_sha256": "78d5fa8c995fe83bcc37cc8be82440c9550916543277977253715f288b3d0347",
+          "transformation": "byte-for-byte copy",
+          "source_archive_bytes": 270755,
+          "source_member": "bell_contact_progression_aggregate.json",
+          "source_member_sha256": "ce7a4a7a509c63a2208da8cfd4cac28d55524814845e605e371ee038080bf3de"
+        }
+      ]
+    },
+    "bell/mechanism/public48_contact_transitions.json": {
+      "sha256": "9e8cb80ef4f4fa20c53052c4eda6cc2f9df6d844aaa10745bffc29823a2f60b4",
+      "bytes": 106479,
+      "sources": [
+        {
+          "source_name": "bell_public48_contact_transitions_verified.json",
+          "source_sha256": "9e8cb80ef4f4fa20c53052c4eda6cc2f9df6d844aaa10745bffc29823a2f60b4",
+          "transformation": "byte-for-byte copy"
+        }
+      ]
+    },
+    "bell/mechanism/public48_identical_input_audit.json": {
+      "sha256": "8f8063cf4950ffde9ae175af1ca91a6751232d6a0db1c01ad6a689754be0cb2d",
+      "bytes": 31614,
+      "sources": [
+        {
+          "source_name": "bell48_identical_input_action_audit.json",
+          "source_sha256": "8f8063cf4950ffde9ae175af1ca91a6751232d6a0db1c01ad6a689754be0cb2d",
+          "transformation": "byte-for-byte copy"
+        }
+      ]
+    },
+    "bell/mechanism/public48_matched_action_channels.json": {
+      "sha256": "7a93dd77a3d5957d45fc7aa6fd7269ffa55e690db96a1bacc89a2a400ca76fcd",
+      "bytes": 137938,
+      "sources": [
+        {
+          "source_name": "bell48_matched_action_channels_verified.json",
+          "source_sha256": "7a93dd77a3d5957d45fc7aa6fd7269ffa55e690db96a1bacc89a2a400ca76fcd",
+          "transformation": "byte-for-byte copy"
+        }
+      ]
+    },
+    "bell/mechanism/public48_mechanism_summary.json": {
+      "sha256": "83bdfb8789a9b64e8e9152dca070c64cf94690db51d050ac72c72332c66c7526",
+      "bytes": 17278,
+      "sources": [
+        {
+          "source_name": "bell_public48_phase6_supplement_verified.json",
+          "source_sha256": "83bdfb8789a9b64e8e9152dca070c64cf94690db51d050ac72c72332c66c7526",
+          "transformation": "byte-for-byte copy"
+        }
+      ]
+    },
+    "bell/mechanism/public48_trials.csv": {
+      "sha256": "e0df6c893d813185fa8d876324018097e8bc68dcff605a7e09ba16e9e835b9fa",
+      "bytes": 19064,
+      "sources": [
+        {
+          "source_name": "lingbot_bell_independent_validation_first24.tgz",
+          "source_sha256": "7757e93d5423d0eac7590e33b06b5a451a7ab49ec2912f38afde54e89014daf2",
+          "transformation": "cross-check paired scores and source episodes, assign the actual validation tranche",
+          "source_archive_bytes": 52515940,
+          "source_member": "candidate/paired/quick_pair_summary.json",
+          "source_member_sha256": "651ed6a89937c28ab435653decd15607e4face4efc4bb52d1541c64fee94a130"
+        },
+        {
+          "source_name": "lingbot_bell_independent_validation_additional24_paired.tgz",
+          "source_sha256": "d58e3325896eeb60cc0874a87c430e77ce8babdf9aa399aa73e933555cdaa759",
+          "transformation": "cross-check paired scores and source episodes, assign the actual validation tranche",
+          "source_archive_bytes": 50682553,
+          "source_member": "candidate/paired/quick_pair_summary.json",
+          "source_member_sha256": "1df8e003c30c96f2833b6ca0229ab3ba59b72e359d2bace60e7be5e3565793ed"
+        },
+        {
+          "source_name": "bell_public48_contact_transitions_verified.json",
+          "source_sha256": "9e8cb80ef4f4fa20c53052c4eda6cc2f9df6d844aaa10745bffc29823a2f60b4",
+          "transformation": "join matched physical and query endpoints by already-observed public seed"
+        },
+        {
+          "source_name": "bell48_matched_action_channels_verified.json",
+          "source_sha256": "7a93dd77a3d5957d45fc7aa6fd7269ffa55e690db96a1bacc89a2a400ca76fcd",
+          "transformation": "join matched physical and query endpoints by already-observed public seed"
+        },
+        {
+          "source_name": "bell48_identical_input_action_audit.json",
+          "source_sha256": "8f8063cf4950ffde9ae175af1ca91a6751232d6a0db1c01ad6a689754be0cb2d",
+          "transformation": "join matched physical and query endpoints by already-observed public seed"
+        }
+      ]
+    },
+    "bell/mechanism/public48_validation_results.json": {
+      "sha256": "0e89422060f773707120de8c3409da88c1e0c8ca15b108d19153507ac7b57550",
+      "bytes": 6613,
+      "sources": [
+        {
+          "source_name": "bell48_validation_effect_summary.json",
+          "source_sha256": "0e89422060f773707120de8c3409da88c1e0c8ca15b108d19153507ac7b57550",
+          "transformation": "byte-for-byte copy"
+        }
+      ]
+    },
+    "bell/pairing_audit.json": {
+      "sha256": "aaab4e29e4c27d32162b408f540b18ac07e6d23deabe7d29e14fdd72102b4317",
+      "bytes": 3060,
+      "sources": [
+        {
+          "source_name": "bell_final_aggregate_bundle.json",
+          "source_sha256": "d181723d7146410adc1097779a0738e5bb7b4f1777b707eccb24350a50b3927a",
+          "transformation": "join source digests, cohort sizes, and seed-free native audit"
+        },
+        {
+          "source_name": "bell_final_public_seal_summary.json",
+          "source_sha256": "4b6bd6a22017223d6fa4e50a033472902434bc4fb5995e89f155b834b1782015",
+          "transformation": "join source digests, cohort sizes, and seed-free native audit"
+        },
+        {
+          "source_name": "lingbot_bell_independent_540_formal_results.tgz",
+          "source_sha256": "78d5fa8c995fe83bcc37cc8be82440c9550916543277977253715f288b3d0347",
+          "transformation": "bind completion receipt",
+          "source_archive_bytes": 270755,
+          "source_member": "bell_final_progress_accepted.json",
+          "source_member_sha256": "1f0adb5a3908c367f0632b17ea66c430ac6585107bf6b66a9923c6a6f4261d5d"
+        }
+      ]
+    },
+    "bell/results.json": {
+      "sha256": "a90e1cba662e615186cc4d03373e9848dbfe400865c4aead7d112eea182d7def",
+      "bytes": 3166,
+      "sources": [
+        {
+          "source_name": "lingbot_bell_independent_540_formal_results.tgz",
+          "source_sha256": "78d5fa8c995fe83bcc37cc8be82440c9550916543277977253715f288b3d0347",
+          "transformation": "byte-for-byte copy",
+          "source_archive_bytes": 270755,
+          "source_member": "bell_independent_results.json",
+          "source_member_sha256": "a90e1cba662e615186cc4d03373e9848dbfe400865c4aead7d112eea182d7def"
+        }
+      ]
+    },
+    "bell/runtime_timing.json": {
+      "sha256": "8d12f46112b6be7f04a4ba9c63e961272133f0374ae8c2b0423dcb99cf9aedc0",
+      "bytes": 1091,
+      "sources": [
+        {
+          "source_name": "bell_blind_evaluation_timing_240_rollouts.json",
+          "source_sha256": "477d216983fd6b19e1da21cadea81fa28e2911f152e482e43044aaf4ed4f34bf",
+          "transformation": "remove operational locators"
+        }
+      ]
+    },
+    "bell/verify_report.py": {
+      "sha256": "620bf0bcc49f57137824a383dd7c5ff31c534817f4525e5016acf04ea1e0486c",
+      "bytes": 8129,
+      "sources": [
+        {
+          "source_name": "audit_published_bell_result.py",
+          "source_sha256": "620bf0bcc49f57137824a383dd7c5ff31c534817f4525e5016acf04ea1e0486c",
+          "transformation": "byte-for-byte copy"
+        }
+      ]
+    },
+    "development/alarmclock.json": {
+      "sha256": "9a98182658526c65ef21d8189110606e446182dc06ad353acdef5eedf1f58648",
+      "bytes": 988913,
+      "sources": [
+        {
+          "source_name": "alarmclock_development_0032_diagnosis.json",
+          "source_sha256": "e10750768e7879095225e54d13b9cf9712e06bf7623604c27f2d6b530fcfe0cb",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "alarmclock_development_0032_capture_audit.json",
+          "source_sha256": "30b984c1f21142be0cf5c56fd3835c6d4f04bdeefba5c2f34a4d9d787e75b724",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "alarmclock_development_0032_activation_analysis.json",
+          "source_sha256": "f762f152505ed362c1b2570624eb5d704632442c490116f522377284f349ea63",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "alarmclock_early_gate_asset_transfer_verified.json",
+          "source_sha256": "a5466d1a60828a7bcf0402706f060de7e3645646584155142539f5577def2a27",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "alarmclock_l4_q1_world_pose_matches.json",
+          "source_sha256": "a7fb1a56ef0cf66b5ba32fc79bddaf733a3e7db31e4ad71e60bad25c4c01d359",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "alarmclock_query_space_dev32.json",
+          "source_sha256": "b80d304f6c92dcc6c90275b5510a670bc74971114f332026f4cc88219d7d51fc",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "lingbot_alarmclock_protected_v5_l4_closed_loop.json",
+          "source_sha256": "359e11df18765192ae60931e0538686e8280a76bc136d57b17c889110f79f821",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "lingbot_alarmclock_v6_l4_closed_loop.json",
+          "source_sha256": "67ced39ceef199ef640db95f1488d1d99ef82f444ddd172843d42fd204b3af2a",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "lingbot_alarmclock_v6_l4_expanded_closed_loop.json",
+          "source_sha256": "c34024a8c8cb24846d8f73b7491dbd5b2da509bc3070b7813c65119bd4f1934b",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "lingbot_alarmclock_dev32_research_evidence.tgz",
+          "source_sha256": "1465a33d5e2ff914243109b778e85ffb7f7f723ac2ce31a2d13df2d98f2854a7",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 165242,
+          "source_member": "readout_ablation_result.json",
+          "source_member_sha256": "2a35eabbebef88b787522d2856be33edc1677385f634d132d146b2c7a3472c73"
+        },
+        {
+          "source_name": "lingbot_alarmclock_v7_multiscene_cpu_screen.tgz",
+          "source_sha256": "2bf0b142cfebfe086156b10a9c6f2d3c309c1eb55918b48c2a23da0cdb6cc0fb",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 28457,
+          "source_member": "screen_decision.json",
+          "source_member_sha256": "4fab8f3be911879e8ecabda5606a542bf9280327bd6d6ce9aab0bc051d8c9d07"
+        },
+        {
+          "source_name": "lingbot_bell_alarmclock_retention_closed_loop.tgz",
+          "source_sha256": "422f105e0ede259b3ba0807a89e379e179d6413781f28817aefcf62dc34b8c19",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 6549648,
+          "source_member": "paired/quick_pair_summary.json",
+          "source_member_sha256": "33f9e12a9812c93c5e37d96d1d38917e2b12e79f7cb701974902626f78ced541"
+        }
+      ]
+    },
+    "development/bell_pilots.json": {
+      "sha256": "8d155f025ade8029fb9d0a1195931c10b2aef14d011b5e5e3fab2f18157cd77d",
+      "bytes": 48180,
+      "sources": [
+        {
+          "source_name": "dev_comparison.json",
+          "source_sha256": "169be8598d9092649d2683bbf37a46843e1d90fd48c774a7e814d90484bf8d32",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "bell24_validation_effect_summary.json",
+          "source_sha256": "8393db53fcfae36657ac9886aae1cc6939d3a507b8cd2614a8b718ed3e75e26f",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "bell_bilateral_live_word_and_tensor_proof.json",
+          "source_sha256": "57fd6590db2333f83d5f79651c0e68c78cfaff58b2fd5f7c27a64f5017bbd493",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "lingbot_bell_q1_counterfactual_and_frozen_followup_v1_results.tgz",
+          "source_sha256": "7aef3e77a13af840e54b5fd4c5bc9040a52f2593378c95cbbc5f125caa15c0b7",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 12301,
+          "source_member": "q1_counterfactual/counterfactual.json",
+          "source_member_sha256": "068b98624ea268c2fd3ba1b57c64314f03d4c5d573308f60fe8eb8d5a7d54632"
+        },
+        {
+          "source_name": "lingbot_bell_q1_counterfactual_and_frozen_followup_v1_results.tgz",
+          "source_sha256": "7aef3e77a13af840e54b5fd4c5bc9040a52f2593378c95cbbc5f125caa15c0b7",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 12301,
+          "source_member": "candidate/paired/quick_pair_summary.json",
+          "source_member_sha256": "29f3d56c1d7960c0741464caa46d7f60bf06e4e163c867381009fbbae48e6637"
+        },
+        {
+          "source_name": "lingbot_bell_left_l4_lateral_closed_loop.tgz",
+          "source_sha256": "4c5b8eaefe51eacd49444bc6a055b2c03fbfcbdc71335c3517b2974c671a8dce",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 3826245,
+          "source_member": "pilot/paired/quick_pair_summary.json",
+          "source_member_sha256": "15063e8d96d420fbf4c6bf3452be7a9e63cb174016f4f0e418b607678d849ba3"
+        },
+        {
+          "source_name": "lingbot_bell_l4_bilateral_closed_loop.tgz",
+          "source_sha256": "f33413b242c4583d84754bb22aa8de414f6f185f6d9e3b8712c6f99bfc48d31e",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 8015465,
+          "source_member": "pilot/paired/quick_pair_summary.json",
+          "source_member_sha256": "62e0dfc9eedd40714fa7cd3c9cadea31ade628156acbace03f91761322ddd672"
+        }
+      ]
+    },
+    "development/bottle.json": {
+      "sha256": "8d3882d99b9b432bece5606f073d20e44d1be4196d1f08c7c50e4037bbe57440",
+      "bytes": 423435,
+      "sources": [
+        {
+          "source_name": "bottle_phase_0462_evidence.json",
+          "source_sha256": "a73d29f69619d04c1d276789765de6339bf2c111e1bd2790579c6cedcf24f98c",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "bottle_q0_precontact_features.json",
+          "source_sha256": "94d6189330ce4dc448c9e1e187dab3a0d5ea1d01a577e5508bd8e89113e0be67",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "bottle_q0_geometry_11_paired_summary.json",
+          "source_sha256": "a0faf5620ceb1ede3d89fc441a2506b673728e0bc2752365b92463792274775d",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "bottle_q1_independent_geometry_support.json",
+          "source_sha256": "608cf0f781b768dd00376754ad4b2e014e5d0677749b85f055d0390d054ec163",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "bottle_q1_action_expert_readout_screen_v2.json",
+          "source_sha256": "839c59da0ed67551247c89b26d6d8c5b6b126542bb7e8cd2fcb4631814118fc5",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "bottle_q0_astra_weight_pilot_paired_v1.tgz",
+          "source_sha256": "f2d30b14574a9d44b2e7575cfad5366cec344f7f9f2ae2e313a5582724e1a740",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 1781802,
+          "source_member": "closed_loop/seed3500017/comparison.json",
+          "source_member_sha256": "feb7ac2477c4ef15af3a7b13742a9728fa4c177b2444cb72919796d34a58ff13"
+        },
+        {
+          "source_name": "bottle_q0_astra_weight_pilot_paired_v1.tgz",
+          "source_sha256": "f2d30b14574a9d44b2e7575cfad5366cec344f7f9f2ae2e313a5582724e1a740",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 1781802,
+          "source_member": "closed_loop/seed3200009/comparison.json",
+          "source_member_sha256": "56df51418b0cac0a66722d572eaefc432cc845f76d27506cdc67d2edb60a73a6"
+        },
+        {
+          "source_name": "bottle_q0_phase_v2_screen.tgz",
+          "source_sha256": "18edaf4904ca6d24ba40f24bc54cfde7e3487cd96476fbf687d42f8e7b8d2ce8",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 5735077,
+          "source_member": "paired/quick_pair_summary.json",
+          "source_member_sha256": "19b75c6c0fe3e58117ec55c67b8b6b4f5c1bc789a60b3e523ac0a097d4954102"
+        },
+        {
+          "source_name": "bottle_q0_readout_v3_screen.tgz",
+          "source_sha256": "3bb743175d8988632c2020827168c67ab4b48c79156db089da6e8a068165c474",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 5752482,
+          "source_member": "paired/quick_pair_summary.json",
+          "source_member_sha256": "d1b08366769e76d37fd19f7786f7813cc7655a70c0c41fda5badd58281f7a51b"
+        }
+      ]
+    },
+    "development/clean50/results.json": {
+      "sha256": "0e7e7544c25d57918e6afb1ed44ec2b9d57d832f47ac3772859fc7513ee97f9c",
+      "bytes": 5465,
+      "sources": [
+        {
+          "source_name": "v3_same_norm_random_paired_evidence.tgz",
+          "source_sha256": "b19eec1ba3785e845bba2426506a4617db05617eb9bfc3ea22518b69c44bbae4",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 1076060,
+          "source_member": "paired_diagnostic.json",
+          "source_member_sha256": "2d9b5fcdf530e37dc5c2ad16c6ebd9a0f9001d5a8855c7a89ee99ddc326a5dca"
+        },
+        {
+          "source_name": "astra_v2_v3_official50_common_roster.json",
+          "source_sha256": "68e3af02cfabe86d7a840c0a276bac3edb27df428770a4868554e98e68ff42c3",
+          "transformation": "join the complete historical Clean-screen source reports on the verified common original"
+        },
+        {
+          "source_name": "astra_v2_official50_common_roster.json",
+          "source_sha256": "0af5c458ff2f7fe46c422a56d6c0d421555a434dd5992eb54899105d1fcd5ed2",
+          "transformation": "join the complete historical Clean-screen source reports on the verified common original"
+        },
+        {
+          "source_name": "astra_v3_official50_paired_final.json",
+          "source_sha256": "ca7972fe02ed9b503e9c596f80e5ed2be0cfbf6bc0688d13f12d933e485bf9ee",
+          "transformation": "join the complete historical Clean-screen source reports on the verified common original"
+        },
+        {
+          "source_name": "v4_remote_final_results.json",
+          "source_sha256": "aac5a3aa160d6c203b7d0bfb999e1033ce748dec7924c061143dcd263cd0e0cf",
+          "transformation": "join the complete historical Clean-screen source reports on the verified common original"
+        }
+      ]
+    },
+    "development/clean50/trials.csv": {
+      "sha256": "8476e1130b4448a9014206862ca2794650df94df274e18d80e4dbb9ce287cdf8",
+      "bytes": 10351,
+      "sources": [
+        {
+          "source_name": "astra_v2_v3_official50_common_roster.json",
+          "source_sha256": "68e3af02cfabe86d7a840c0a276bac3edb27df428770a4868554e98e68ff42c3",
+          "transformation": "join the complete historical Clean-screen source reports on the verified common original"
+        },
+        {
+          "source_name": "astra_v2_official50_common_roster.json",
+          "source_sha256": "0af5c458ff2f7fe46c422a56d6c0d421555a434dd5992eb54899105d1fcd5ed2",
+          "transformation": "join the complete historical Clean-screen source reports on the verified common original"
+        },
+        {
+          "source_name": "astra_v3_official50_paired_final.json",
+          "source_sha256": "ca7972fe02ed9b503e9c596f80e5ed2be0cfbf6bc0688d13f12d933e485bf9ee",
+          "transformation": "join the complete historical Clean-screen source reports on the verified common original"
+        },
+        {
+          "source_name": "v4_remote_final_results.json",
+          "source_sha256": "aac5a3aa160d6c203b7d0bfb999e1033ce748dec7924c061143dcd263cd0e0cf",
+          "transformation": "join the complete historical Clean-screen source reports on the verified common original"
+        }
+      ]
+    },
+    "development/hammer.json": {
+      "sha256": "6d28054f42a89285bfee9e485f503d40d4218c59c93dfdb85457a1e6a064fc48",
+      "bytes": 6037,
+      "sources": [
+        {
+          "source_name": "hammer_anchor_closed_loop_result.json",
+          "source_sha256": "a2e9be1d80fc4d9861b688e6f2adaa253a6e343d5b9fc7d3351dfd0298ce9186",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "hammer_closed_loop_geometry.json",
+          "source_sha256": "6d1e84129c6e995347c0a2370c46f62bf7368502d335fbb0f9bd5ceac9dcc09f",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "hammer_patch_receipt.json",
+          "source_sha256": "f8fccd734b7b3b8e523a8ebd6dccb098c83ee38f30537a1073677f41b957ac91",
+          "transformation": "redact private locators and unused candidate seeds"
+        }
+      ]
+    },
+    "development/hanging_mug.json": {
+      "sha256": "fc7d934f0a54b61c3ccc7c28ca66b9857b21454336c146a641a650114f64f00e",
+      "bytes": 217308,
+      "sources": [
+        {
+          "source_name": "hanging_mug_historical_recovery.json",
+          "source_sha256": "66de6afc8cb4e293328e381cb6cd831015414de18f8cb6b0a7a3c0ed198f7b27",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "hanging_mug_v3_direct_readout.json",
+          "source_sha256": "85794692328f31e2f22eeb1ac1953bd49f2b2d97f4c4c523bed9c33b95ed27f3",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "hanging_mug_public_q5q6_transfer_verified.json",
+          "source_sha256": "1f70363066477bf22ee12aab6ef612d126b9195167ed4cb205bd2b4fdea2127c",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "hanging_mug_clock_bell_overlap.json",
+          "source_sha256": "ecd5f2938438c9e8846652f762aa7f9c1d907dd02d5080bec7fe30b154714582",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "paired_comparison.json.part",
+          "source_sha256": "77b57838e68d1ec5939275b84aa51b18acd7ff65ae7c31b7474fa8882d4e5bac",
+          "transformation": "extract scored common scenes and report separate arm coverage"
+        }
+      ]
+    },
+    "development/microwave.json": {
+      "sha256": "854162ec592996be2738c7893b9dcd057ba7b896ec7c40cd4dfebacfad244c15",
+      "bytes": 48047,
+      "sources": [
+        {
+          "source_name": "microwave_original_0259_diagnosis.json",
+          "source_sha256": "952d7fa87d0c9ed4bcf458af01322a7faee5486567a6ed43f733a9ea41a1ec96",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "open_microwave.json",
+          "source_sha256": "873ca3357da90d614620bdd5a47499747466d6bf02a808b8dabba16f9848f564",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "lingbot_microwave_preregistered_eight.tgz",
+          "source_sha256": "8870a6cbf450a4183fdf4261684aa89c7c645371049a9c247b982418708e6f4f",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 22186741,
+          "source_member": "microwave_stall_analysis_continued.json",
+          "source_member_sha256": "55e70bf52a2d6ca05b51a9ae6c9b05b2a84fd04588ffd536decfe3272b9fa6e2"
+        },
+        {
+          "source_name": "lingbot_microwave_preregistered_eight.tgz",
+          "source_sha256": "8870a6cbf450a4183fdf4261684aa89c7c645371049a9c247b982418708e6f4f",
+          "transformation": "retain completed archived result with operational locators removed",
+          "source_archive_bytes": 22186741,
+          "source_member": "microwave_activation_alignment_continued.json",
+          "source_member_sha256": "3cd4e24a4c746797d00ee8e9cea12023ed430457a5aa0178d1e01bd8665743f0"
+        }
+      ]
+    },
+    "development/patch_interactions.json": {
+      "sha256": "da16356b434ac162172b8e4036120210592221074258bf57567dc54d255a2c20",
+      "bytes": 102226,
+      "sources": [
+        {
+          "source_name": "phase_vii_public_patch_overlap.json",
+          "source_sha256": "63dd909c5aa1887b2cec82b31fe818aa1eb016cf97a8645d11f33bdc0d8d6945",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "public_bell_clock_readout_interaction_20261128.json",
+          "source_sha256": "26bc678bfbedf40125c612c0a8fd80c5e44e9e79b53f55b87c895c5baf81254f",
+          "transformation": "redact private locators and unused candidate seeds"
+        },
+        {
+          "source_name": "public_bell_mug_readout_interaction_20261129.json",
+          "source_sha256": "f9c064cf755ad5171fe3d10bac18504202b6323215b301db01d294f1ac1f1a78",
+          "transformation": "redact private locators and unused candidate seeds"
+        }
+      ]
+    },
+    "development/phase1_clean_baseline.json": {
+      "sha256": "ab668fde80acff81a4423589dd3f2f1eef7f3c93d7d44d3e0281594650023357",
+      "bytes": 1565,
+      "sources": [
+        {
+          "source_name": "verified_results.json",
+          "source_sha256": "29e39ea7a99dc156b1f723b8ea2a54c208af492f77594d6ea9fc065e6b384503",
+          "transformation": "redact private locators and unused candidate seeds"
+        }
+      ]
+    },
+    "development/summary.json": {
+      "sha256": "1083aa58dcc8361e614919edbba655d9b3fd396ef0c034a3b61b1a28a45f8bfc",
+      "bytes": 4412,
+      "sources": [
+        {
+          "source_name": "development/bell_pilots.json",
+          "source_sha256": "8d155f025ade8029fb9d0a1195931c10b2aef14d011b5e5e3fab2f18157cd77d",
+          "transformation": "summarize completed observations and study-specific denominators"
+        },
+        {
+          "source_name": "development/alarmclock.json",
+          "source_sha256": "9a98182658526c65ef21d8189110606e446182dc06ad353acdef5eedf1f58648",
+          "transformation": "summarize completed observations and study-specific denominators"
+        },
+        {
+          "source_name": "development/bottle.json",
+          "source_sha256": "8d3882d99b9b432bece5606f073d20e44d1be4196d1f08c7c50e4037bbe57440",
+          "transformation": "summarize completed observations and study-specific denominators"
+        },
+        {
+          "source_name": "development/microwave.json",
+          "source_sha256": "854162ec592996be2738c7893b9dcd057ba7b896ec7c40cd4dfebacfad244c15",
+          "transformation": "summarize completed observations and study-specific denominators"
+        },
+        {
+          "source_name": "development/hanging_mug.json",
+          "source_sha256": "fc7d934f0a54b61c3ccc7c28ca66b9857b21454336c146a641a650114f64f00e",
+          "transformation": "summarize completed observations and study-specific denominators"
+        },
+        {
+          "source_name": "development/hammer.json",
+          "source_sha256": "6d28054f42a89285bfee9e485f503d40d4218c59c93dfdb85457a1e6a064fc48",
+          "transformation": "summarize completed observations and study-specific denominators"
+        },
+        {
+          "source_name": "development/patch_interactions.json",
+          "source_sha256": "da16356b434ac162172b8e4036120210592221074258bf57567dc54d255a2c20",
+          "transformation": "summarize completed observations and study-specific denominators"
+        },
+        {
+          "source_name": "development/clean50/results.json",
+          "source_sha256": "0e7e7544c25d57918e6afb1ed44ec2b9d57d832f47ac3772859fc7513ee97f9c",
+          "transformation": "summarize completed observations and study-specific denominators"
+        }
+      ]
+    },
+    "protocols.json": {
+      "sha256": "f2730159f6c158f3b07f93e41ae980ab4e5b4de2df00a97153ce2830ee6310b5",
+      "bytes": 6966,
+      "sources": [
+        {
+          "source_name": "bell_cross_task_regression_public_registration.json",
+          "source_sha256": "3217a39549339daff8152c9e766b6371dbf446deeb71e48a6cc51741192fc845",
+          "transformation": "retain non-sensitive registry summary, fixed endpoints and cohort status"
+        },
+        {
+          "source_name": "bell_cross_task_regression_analysis.json",
+          "source_sha256": "edf5064fe2d1fb736d14c5cbc31ada936530fee79be45b16df36495f4a62b711",
+          "transformation": "retain non-sensitive registry summary, fixed endpoints and cohort status"
+        },
+        {
+          "source_name": "bottle_independent_candidate_public_commitment.json",
+          "source_sha256": "2c89dc9dfc9b48d5624e03d46c78fe03091ce69246f79c5c41562ad807123abd",
+          "transformation": "retain non-sensitive registry summary, fixed endpoints and cohort status"
+        },
+        {
+          "source_name": "lingbot_microwave_preregistered_eight.tgz",
+          "source_sha256": "8870a6cbf450a4183fdf4261684aa89c7c645371049a9c247b982418708e6f4f",
+          "transformation": "retain release-safe protocol and development status",
+          "source_archive_bytes": 22186741,
+          "source_member": "microwave_stall_preregistration_v2.json",
+          "source_member_sha256": "87a46eff45be650e693cdcc3e95f54a14e49a2252490d0f7c574173e4a329a7f"
+        }
+      ]
+    },
+    "verify.py": {
+      "sha256": "d33484d295745f83eba91caa3c6d5c52979db9b249588bccf1055ecb77d25ef8",
+      "bytes": 8160,
+      "sources": []
+    }
+  }
+}

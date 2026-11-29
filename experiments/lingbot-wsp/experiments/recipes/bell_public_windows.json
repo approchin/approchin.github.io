@@ -1,0 +1,38 @@
+{
+  "schema": "wsp-phase3-observed-registry-v1",
+  "scenes": [],
+  "reserved_run_seeds": [
+    {
+      "task": "click_bell",
+      "run_seed": 0
+    },
+    {
+      "task": "click_bell",
+      "run_seed": 1
+    },
+    {
+      "task": "click_bell",
+      "run_seed": 31
+    },
+    {
+      "task": "click_bell",
+      "run_seed": 32
+    },
+    {
+      "task": "click_bell",
+      "run_seed": 33
+    },
+    {
+      "task": "click_bell",
+      "run_seed": 34
+    },
+    {
+      "task": "click_bell",
+      "run_seed": 731
+    },
+    {
+      "task": "click_bell",
+      "run_seed": 732
+    }
+  ]
+}

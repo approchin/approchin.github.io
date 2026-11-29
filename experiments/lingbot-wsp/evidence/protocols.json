@@ -1,0 +1,92 @@
+{
+  "schema": "wsp-public-experiment-status-v1",
+  "formal_bell": {
+    "status": "completed_and_native_verified",
+    "reference": "bell/pairing_audit.json",
+    "condition": "Official RoboTwin demo_randomized, unseen task instruction",
+    "primary_unique_scenes": 150,
+    "shared_control_subset_scenes": 40,
+    "official_rollouts": 540
+  },
+  "original_failure_atlas": {
+    "status": "partially_completed",
+    "condition": "Official RoboTwin demo_randomized, unseen task instruction",
+    "scored_trials": 1050,
+    "planned_trials": 5000,
+    "planned_tasks": 50
+  },
+  "independent_four_task_bell_regression": {
+    "status": "registered_with_no_verified_scored_results_in_this_release",
+    "analysis_sha256": "edf5064fe2d1fb736d14c5cbc31ada936530fee79be45b16df36495f4a62b711",
+    "registered_pair_count_by_task": {
+      "click_alarmclock": 8,
+      "handover_mic": 8,
+      "move_playingcard_away": 8,
+      "press_stapler": 8
+    },
+    "registered_rollouts": 64,
+    "condition": "demo_randomized",
+    "instruction_type": "unseen",
+    "pairing": "同一任务和正式指令、同一初始场景及首次策略观测、同一 BF16 噪声序列、同一物理 GPU 配对。保留原始成功判定并记录共同推理步数上的噪声一致性。",
+    "primary_endpoint": "每任务原版成功且候选失败的比例，分母为原版在该独立任务样本中成功的局数。",
+    "precision_rule": "小样本用于筛查。报告条件退化率单侧 95% 精确上界。若零退化，分母 8 的上界约 31.2%。若要把任务内上界压到 10% 以下，至少要 29 个原版成功局且无退化。无原版成功局时条件退化率不可估计。多个任务的推断范围逐项报告。"
+  },
+  "independent_double_bottle": {
+    "status": "candidate_order_committed_pending_official_expert_preflight",
+    "candidate_commitment_sha256": "805997adb52ac9951d26f5287181b7badbb2d8f0f5bad6818d93457e09c6a8c2",
+    "registered_task_counts": {
+      "development": {
+        "new_target": 16,
+        "target_including_existing": 32,
+        "task": "pick_dual_bottles"
+      },
+      "held_out": {
+        "target": 100,
+        "task": "pick_dual_bottles"
+      },
+      "regression": {
+        "target": 36,
+        "targets_by_task": {
+          "adjust_bottle": 12,
+          "pick_diverse_bottles": 12,
+          "put_bottles_dustbin": 12
+        }
+      },
+      "validation": {
+        "target": 50,
+        "task": "pick_dual_bottles"
+      }
+    }
+  },
+  "microwave_low_angle_stall": {
+    "status": "development_completed_no_qualified_recovery_pairs",
+    "registered_utc": "2026-11-27T21:49:03Z",
+    "source_protocol": {
+      "schema": "lingbot-microwave-low-stall-preregistration-v2",
+      "source_sha256": "d98251d508a53a03dff4cf2f709bcd24f502f467b03aa9ee3cdb57958f385c28",
+      "archive_reader_sha256": "3b55aa3ad0db6f9852d9c94557d6b0b988deb548993026ef9a7d7efd75f94104",
+      "registration": {
+        "decision": {
+          "model": "gpt-6.2-astra",
+          "archived_response_sha256": "dc1826dd47b30bbe13bf50b44bbb35b80996a329382196824d6ee26dbe57e748"
+        },
+        "clock": "Zero-based actual action ends, including the final executed action of a successful episode.",
+        "anchor": "Use only the first prior-reader closure after an earlier observation of two distinct left driven fingers on the link containing expert handle reference 0. Both measured finger coordinates have absolute value <=1 mm and applied opening command <0.2.",
+        "detection": "Use the first 20 action ends beginning at that anchor. Require EVERY sample to have joint 0 <0.10 rad, physical finger closure and applied close. Peak-to-peak angle <=1 degree. Detect at anchor+19. A short window is unobserved. Do not search for a later, more favorable window.",
+        "followup": "Actual actions detection+1 through detection+200 inclusive. The same upper time limit applies to recovery and controls. Record truncation and official termination separately.",
+        "recovery": "First raw opening command >0.8 must strictly precede the first joint 0 increase >=1 degree relative to detection. Following earlier bilateral contact, require an interruption with fewer than two left driven fingers on the handle-bearing link. The interruption may start before, at, or after the opening command. The transition back to both fingers must occur strictly AFTER opening. In that new bilateral bout require applied close <0.2, then >=5 degrees further joint 0 increase from this closed recontact sample, within the same horizon.",
+        "contact_evidence": "Separate single-finger from contact-free interruptions and report their timing relative to opening. An uninterrupted bilateral manifold cannot count as reacquisition. Report if bilateral contact persisted during the subsequent angle increase. Link contact and finger readings are sampled evidence, without a direct grasp or force sensor.",
+        "control": "All 200 follow-up actions must be observed. Raw and applied left gripper commands must remain <0.2 and both physical finger positions within 1 mm of zero. The maximum forward joint 0 excursion relative to detection must be strictly <5 degrees.",
+        "censoring": "An observed recovery before termination is a witnessed event, even if the rest of its horizon is censored. Uncompleted windows cannot be closed controls. No missing observation is coded as a negative completed horizon.",
+        "behavior_gate": "In new Development only, match distinct recoveries to distinct closed controls of the same asset at <=2 degrees difference in detection angle. Require at least two disjoint pairs on ONE asset. Keep unmatched and historical cases visible. Never use official success to choose a role.",
+        "allocation": "Within each asset, sort by (detection angle, seed). Choose a noncrossing one-to-one matching of maximum size, then minimum total absolute angle gap, then lexicographically smallest seed pairs. At qualification select the asset with the most pairs, then smallest total angle gap, then asset name. Sort the selected pairs by recovery seed and control seed. The first is discovery and the others are held Development pairs, not an independent final test.",
+        "direct_preview": {
+          "status": "registered_only_no_weights_or_activations",
+          "construction": "One candidate output-weight direction from one matched discovery pair using native pre-opening activations, only if the behavior gate passes.",
+          "requirements": "Require a nonzero discovery opening-command contrast D, a held recovery with the correct sign and |predicted opening shift| >=0.25*|D|. Require |shift| <0.10*|D| separately on held early-pull and matched closed-stall rows. Missing controls, zero contrast or a failed gate require no write. Passing allows only a CPU candidate preview."
+        }
+      }
+    },
+    "verified_regime": "insufficient_disjoint_same_asset_development_pairs"
+  }
+}
