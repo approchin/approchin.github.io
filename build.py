@@ -252,6 +252,7 @@ def build():
     write_page(DIST / "essays" / "index.html", {}, template="essays.html", source="essays.md", base="../")
     shutil.copytree(ROOT / "wsp", DIST / "wsp", dirs_exist_ok=True)
     build_lingbot_wsp()
+    shutil.copytree(ROOT / "agentic-robot", DIST / "agentic-robot", dirs_exist_ok=True)
     build_catalog()
     (DIST / ".nojekyll").touch()
 

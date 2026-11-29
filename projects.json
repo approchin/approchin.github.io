@@ -72,6 +72,14 @@
     "alt": "按铃场景中官方原版和权重编辑版的头摄对照"
   },
   {
+    "section": "experiments",
+    "slug": "agentic-robot",
+    "title": "SO-101 · 大模型视觉闭环控制",
+    "description": "Astra 看图抓放、滑落重抓与 V0/R2 放置对照",
+    "cover": "agentic-robot/media/so101-camera.png",
+    "alt": "SO-101 仿真的正交顶视和斜上视相机画面"
+  },
+  {
     "section": "essays",
     "slug": "essays",
     "title": "随笔记录"

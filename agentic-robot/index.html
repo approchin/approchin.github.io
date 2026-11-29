@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Astra 根据相机图像和执行反馈控制 SO-101 仿真机械臂。包含滑落重抓、释放控制对照和长程分类实验。">
+  <meta name="theme-color" content="#f3f6f3">
+  <link rel="canonical" href="https://approchin.github.io/agentic-robot/">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="study.css">
+  <title>SO-101 · 大模型视觉闭环控制</title>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="home-link" href="../"><img src="../assets/mark.svg" width="25" height="25" alt="">项目目录</a>
+      <nav aria-label="本页目录">
+        <a href="#loop">控制闭环</a>
+        <a href="#release">放置对照</a>
+        <a href="#limits">复杂任务</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    <div class="hero">
+      <div>
+        <h1>大模型如何控制 SO-101 机械臂</h1>
+        <p class="lead">Astra 每轮看一张新的相机图，根据机械臂状态和夹爪接触力选择移动、开爪或闭爪。MuJoCo 执行指令，下一帧再交给 Astra。方块滑落时，模型可以改变原来的抓点并重抓。</p>
+        <p>整个项目在 CPU 仿真中运行。Astra 通过 API 做决策，模型权重保持不变。R2 是改进后的本地夹持与释放控制器。</p>
+      </div>
+      <figure class="media">
+        <video controls playsinline preload="none" poster="media/so101-demo.jpg" width="600" height="522" aria-label="SO-101 视觉闭环抓放、滑落恢复、清障和长程分类的仿真录像">
+          <source src="media/so101-demo.mp4" type="video/mp4">
+          <a href="media/so101-demo.mp4">打开仿真演示录像</a>
+        </video>
+        <figcaption>实测仿真合辑，含抓放、滑落重抓、清障、球体释放失败和被额度中断的长程配对。</figcaption>
+      </figure>
+    </div>
+
+    <section id="loop">
+      <h2>从图像到动作</h2>
+      <p>模型收到 800 × 320 的双视角 RGB 拼图、由顶视颜色像素估计的位置、机器人关节和末端位置，以及两侧的理想接触力。每轮模型调用 <code>move_tcp</code>、<code>set_gripper</code> 或 <code>finish_task</code>。本地逆运动学和关节驱动负责执行。仿真物体的精确位置只用于事后评分。</p>
+      <figure class="image">
+        <img src="media/so101-camera.png" width="800" height="320" alt="输入图像左侧为俯视，右侧为斜上视，显示黄色 SO-101 机械臂和桌面的堆叠物体" loading="lazy" decoding="async">
+        <figcaption>清障成功回合的实际首帧。左侧顶视用于定位，右侧斜视用于观察堆叠、夹爪高度和遮挡。</figcaption>
+      </figure>
+      <p>在单次滑落实验中，方块夹起约 23 毫米后滑出，落稳时横向偏移约 33 毫米。Astra 根据新画面和双指接触消失的反馈，主动开爪并对准新位置。第二次夹起约 33 毫米，最终方块在绿区连续稳定 0.45 秒。</p>
+    </section>
+
+    <section id="release">
+      <h2>释放为什么失败</h2>
+      <p>有些球体已到达目标上方，却在开爪后滚出边界。逐步轨迹显示，原控制器夹得较紧，先把球沿指面挤高。开爪后球再次撞到固定指，角速度在落桌前明显上升。三个历史样本里，开爪时末端水平只移了 0.04–0.09 毫米，物体却移了 29–40 毫米。</p>
+      <p>R2 继承了限力夹持和清指动作。有负载的开爪完成后，机器人保持原关节目标，再推进四秒真实仿真。开发重放中，保留 V0 的原动作并在最后一个物理动作后多等四秒，五个旧场景由 2/5 提高到 3/5。这挽回了一个入区后还在转动的椭球。已经越界的物体仍然失败。</p>
+      <div class="table-scroll" role="region" aria-label="独立配对的严格单物放置结果" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">独立配对</th><th scope="col">V0</th><th scope="col">R2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">第一批新布局</th><td>2/5</td><td>5/5</td></tr>
+            <tr><th scope="row">第二批新布局</th><td>1/5</td><td>5/5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>两批都包含一例 25 毫米基础立方体，两版均通过。放置评分要求双指抬升、合格释放、整个物体入区并由桌面支撑，脱离机械臂后连续静稳至少 0.20 秒。两轮独立测试比较的是整套控制器。四秒静置的单变量证据来自同状态重放。</p>
+    </section>
+
+    <section id="limits">
+      <h2>清障与四物体分类</h2>
+      <p>复杂场景的原始测试包含三组，每组五局。未知物体严格完成 2/5，空间阻挡完成 2/5，四物体分类没有完整成功，20 件中有 10 件合格搬运。一次清障成功中，Astra 先把压在目标上的圆柱移开，再夹起下方的目标物。另一次抓球时，虽然指尖离桌已很近，球底仍有约 22 毫米的落差，释放后滚出了目标区。</p>
+      <p>最后另开五个四物体布局做 V0/R2 配对。两版共收到 287 次有效 API 回执，十条运行都因额度耗尽而提前中断。截断时 V0 有 6/20 件合格，R2 有 8/20 件。没有回合到达原定终点，因此这批数据没有给出完整成功率，也不足以判断放置改进是否传递到了长程任务。</p>
+      <p>这些结果覆盖仿真中的有限布局，并依赖当前的相机与理想力传感。R2 已作为仿真放置任务的默认控制器，V0 保留为原始基线。</p>
+      <p class="reference">抓放流程参考 <a href="https://github.com/google-deepmind/robotics-antigravity-plugin/blob/main/plugins/robotics/skills/pick-and-place/SKILL.md">Google DeepMind 的公开抓放指南</a>。</p>
+    </section>
+  </main>
+</body>
+</html>
