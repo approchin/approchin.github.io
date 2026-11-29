@@ -32,7 +32,7 @@
           <h1>LingBot-VLA<br>行为缺陷图谱</h1>
           <p class="lead">先用 RoboTwin 找出原版策略在哪些场景失手，再挑可以复现的问题做权重编辑。这里记录第一步的原始回合、相机画面和动作轨迹。</p>
           <div class="actions">
-            <a class="button" href="#videos">看场景和原始录像</a>
+            <a class="button" href="#videos">看逐步录像</a>
             <a class="button secondary" href="REPRODUCE.md">取完整复现说明</a>
           </div>
         </div>
@@ -48,9 +48,9 @@
     </section>
 
     <div class="wrap scene-strip" aria-label="三个真实评测场景，点击查看完整样例">
-      <a class="scene-thumb" href="#case-hammer-success-3200004"><img src="media/hammer-success-3200004-last-query.png" alt="" width="320" height="240" decoding="async"><span>敲方块 · 查看样例</span></a>
-<a class="scene-thumb" href="#case-microwave-success-3200001"><img src="media/microwave-success-3200001-last-query.png" alt="" width="320" height="240" decoding="async"><span>打开微波炉 · 查看样例</span></a>
-<a class="scene-thumb" href="#case-stack-three-success-3200000"><img src="media/stack-three-success-3200000-last-query.png" alt="" width="320" height="240" decoding="async"><span>堆叠三个方块 · 查看样例</span></a>
+      <a class="scene-thumb" href="#case-hammer-success-3200004"><img src="media/replay-beat-block-hammer-3200004-terminal.png" alt="" width="320" height="240" decoding="async"><span>敲方块 · 查看样例</span></a>
+<a class="scene-thumb" href="#case-replay-open-microwave-3200001"><img src="media/replay-open-microwave-3200001-terminal.png" alt="" width="320" height="240" decoding="async"><span>打开微波炉 · 查看样例</span></a>
+<a class="scene-thumb" href="#case-replay-stack-blocks-three-3200000"><img src="media/replay-stack-blocks-three-3200000-terminal.png" alt="" width="320" height="240" decoding="async"><span>堆叠三个方块 · 查看样例</span></a>
     </div>
 
     <section class="section wrap" id="baseline">
@@ -88,13 +88,13 @@
     <section class="section band" id="videos">
       <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">02 · 原始评测样例</p>
-          <h2>机械臂看到了什么</h2>
-          <p>先对照同一局的首次、末次策略查询画面，再展开原档录像。锤击、闹钟等任务可在图库里对看成功和失败的不同随机场景。</p>
+          <p class="eyebrow">02 · 逐步相机录像</p>
+          <h2>看机械臂从开局到结束</h2>
+          <p>并排对照每局的开局和结束画面，再展开连续录像。支持按任务和成败筛选。</p>
         </div>
         <aside class="capture-note">
-          <strong>为什么录像会跳？</strong>
-          <p>记录器在策略查询之间复用上一张头相机画面，约每 50 个动作才更新一次观测。以锤击成功局为例，109 个编码帧在动作块内基本静止，到下次查询和片尾才明显变化。末次查询图也不是终态。</p>
+          <strong>每个动作完成后，仿真相机重新取一帧</strong>
+          <p>把原局的控制指令重新送入 RoboTwin 仿真执行。开局和每步结束都重新取图，以 24 帧/秒播放，不插帧。这些是原动作复录，不增加基线局数。</p>
         </aside>
         <div class="gallery-controls" id="gallery-controls" hidden>
       <div class="gallery-filters" role="group" aria-label="按结果筛选">
@@ -102,216 +102,250 @@
         <button type="button" data-result="success" aria-pressed="false">成功</button>
         <button type="button" data-result="failure" aria-pressed="false">失败</button>
       </div>
-      <label class="task-select" for="gallery-task">任务 <select id="gallery-task"><option value="all">全部任务</option><option value="beat_block_hammer">敲方块</option><option value="click_alarmclock">按闹钟</option><option value="open_microwave">打开微波炉</option><option value="turn_switch">拨动开关</option><option value="click_bell">按铃</option><option value="place_burger_fries">摆放汉堡和薯条</option><option value="stack_blocks_three">堆叠三个方块</option></select></label>
-      <p class="gallery-count" id="gallery-count" aria-live="polite">12 段录像 · 7 项任务</p>
+      <label class="task-select" for="gallery-task">任务 <select id="gallery-task"><option value="all">全部任务</option><option value="beat_block_hammer">敲方块</option><option value="click_alarmclock">按闹钟</option><option value="open_microwave">打开微波炉</option><option value="turn_switch">拨动开关</option><option value="click_bell">按铃</option><option value="place_burger_fries">摆放汉堡和薯条</option><option value="stack_blocks_three">堆叠三个方块</option><option value="handover_mic">双臂交接麦克风</option><option value="place_phone_stand">把手机放上支架</option></select></label>
+      <p class="gallery-count" id="gallery-count" aria-live="polite">14 段录像 · 9 项任务</p>
     </div>
         <div class="video-grid" id="gallery">
           <article class="video-card" id="case-hammer-success-3200004" data-task="beat_block_hammer" data-outcome="success">
       <header class="video-caption">
         <div class="video-heading"><h3>敲方块</h3><span class="tag good">成功</span></div>
-        <p>种子 <code>3200004</code> · 108 个动作 · 3 次查询</p>
+        <p>种子 <code>3200004</code> · 108 个动作 · 109 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/hammer-success-3200004-first-query.png">
-      <img src="media/hammer-success-3200004-first-query.png" alt="敲方块 · 种子 3200004 · 成功的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/hammer-success-3200004-last-query.png">
-      <img src="media/hammer-success-3200004-last-query.png" alt="敲方块 · 种子 3200004 · 成功的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 100</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="敲方块 · 种子 3200004 · 成功的原始录像" poster="media/hammer-success-3200004-first-query.png">
-          <source src="media/hammer-success-3200004.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-beat-block-hammer-3200004-initial.png">
+      <img src="media/replay-beat-block-hammer-3200004-initial.png" alt="敲方块 · 种子 3200004 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-beat-block-hammer-3200004-terminal.png">
+      <img src="media/replay-beat-block-hammer-3200004-terminal.png" alt="敲方块 · 种子 3200004 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 108</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="敲方块 · 种子 3200004 · 成功的逐步录像" poster="media/replay-beat-block-hammer-3200004-initial.png">
+          <source src="media/replay-beat-block-hammer-3200004.mp4" type="video/mp4">
         </video>
-        <p><a href="media/hammer-success-3200004.mp4" download>下载原始 MP4</a> · 109 编码帧</p>
+        <p><a href="media/replay-beat-block-hammer-3200004.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
 <article class="video-card" id="case-hammer-failure-3200007" data-task="beat_block_hammer" data-outcome="failure">
       <header class="video-caption">
         <div class="video-heading"><h3>敲方块</h3><span class="tag warn">失败</span></div>
-        <p>种子 <code>3200007</code> · 400 个动作 · 8 次查询</p>
+        <p>种子 <code>3200007</code> · 400 个动作 · 401 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/hammer-failure-3200007-first-query.png">
-      <img src="media/hammer-failure-3200007-first-query.png" alt="敲方块 · 种子 3200007 · 失败的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/hammer-failure-3200007-last-query.png">
-      <img src="media/hammer-failure-3200007-last-query.png" alt="敲方块 · 种子 3200007 · 失败的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 350</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="敲方块 · 种子 3200007 · 失败的原始录像" poster="media/hammer-failure-3200007-first-query.png">
-          <source src="media/hammer-failure-3200007.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-beat-block-hammer-3200007-initial.png">
+      <img src="media/replay-beat-block-hammer-3200007-initial.png" alt="敲方块 · 种子 3200007 · 失败的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-beat-block-hammer-3200007-terminal.png">
+      <img src="media/replay-beat-block-hammer-3200007-terminal.png" alt="敲方块 · 种子 3200007 · 失败的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 400</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="敲方块 · 种子 3200007 · 失败的逐步录像" poster="media/replay-beat-block-hammer-3200007-initial.png">
+          <source src="media/replay-beat-block-hammer-3200007.mp4" type="video/mp4">
         </video>
-        <p><a href="media/hammer-failure-3200007.mp4" download>下载原始 MP4</a> · 400 编码帧</p>
+        <p><a href="media/replay-beat-block-hammer-3200007.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-hammer-failure-3200000" data-task="beat_block_hammer" data-outcome="failure">
+<article class="video-card" id="case-replay-beat-block-hammer-3200000" data-task="beat_block_hammer" data-outcome="failure">
       <header class="video-caption">
         <div class="video-heading"><h3>敲方块</h3><span class="tag warn">失败</span></div>
-        <p>种子 <code>3200000</code> · 400 个动作 · 8 次查询</p>
+        <p>种子 <code>3200000</code> · 400 个动作 · 401 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/hammer-failure-3200000-first-query.png">
-      <img src="media/hammer-failure-3200000-first-query.png" alt="敲方块 · 种子 3200000 · 失败的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/hammer-failure-3200000-last-query.png">
-      <img src="media/hammer-failure-3200000-last-query.png" alt="敲方块 · 种子 3200000 · 失败的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 350</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="敲方块 · 种子 3200000 · 失败的原始录像" poster="media/hammer-failure-3200000-first-query.png">
-          <source src="media/hammer-failure-3200000.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-beat-block-hammer-3200000-initial.png">
+      <img src="media/replay-beat-block-hammer-3200000-initial.png" alt="敲方块 · 种子 3200000 · 失败的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-beat-block-hammer-3200000-terminal.png">
+      <img src="media/replay-beat-block-hammer-3200000-terminal.png" alt="敲方块 · 种子 3200000 · 失败的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 400</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="敲方块 · 种子 3200000 · 失败的逐步录像" poster="media/replay-beat-block-hammer-3200000-initial.png">
+          <source src="media/replay-beat-block-hammer-3200000.mp4" type="video/mp4">
         </video>
-        <p><a href="media/hammer-failure-3200000.mp4" download>下载原始 MP4</a> · 400 编码帧</p>
+        <p><a href="media/replay-beat-block-hammer-3200000.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-alarmclock-success-3200000" data-task="click_alarmclock" data-outcome="success">
+<article class="video-card" id="case-replay-click-alarmclock-3200000" data-task="click_alarmclock" data-outcome="success">
       <header class="video-caption">
         <div class="video-heading"><h3>按闹钟</h3><span class="tag good">成功</span></div>
-        <p>种子 <code>3200000</code> · 68 个动作 · 2 次查询</p>
+        <p>种子 <code>3200000</code> · 68 个动作 · 69 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/alarmclock-success-3200000-first-query.png">
-      <img src="media/alarmclock-success-3200000-first-query.png" alt="按闹钟 · 种子 3200000 · 成功的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/alarmclock-success-3200000-last-query.png">
-      <img src="media/alarmclock-success-3200000-last-query.png" alt="按闹钟 · 种子 3200000 · 成功的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 50</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="按闹钟 · 种子 3200000 · 成功的原始录像" poster="media/alarmclock-success-3200000-first-query.png">
-          <source src="media/alarmclock-success-3200000.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-click-alarmclock-3200000-initial.png">
+      <img src="media/replay-click-alarmclock-3200000-initial.png" alt="按闹钟 · 种子 3200000 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-click-alarmclock-3200000-terminal.png">
+      <img src="media/replay-click-alarmclock-3200000-terminal.png" alt="按闹钟 · 种子 3200000 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 68</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="按闹钟 · 种子 3200000 · 成功的逐步录像" poster="media/replay-click-alarmclock-3200000-initial.png">
+          <source src="media/replay-click-alarmclock-3200000.mp4" type="video/mp4">
         </video>
-        <p><a href="media/alarmclock-success-3200000.mp4" download>下载原始 MP4</a> · 69 编码帧</p>
+        <p><a href="media/replay-click-alarmclock-3200000.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-alarmclock-failure-3200001" data-task="click_alarmclock" data-outcome="failure">
+<article class="video-card" id="case-replay-click-alarmclock-3200001" data-task="click_alarmclock" data-outcome="failure">
       <header class="video-caption">
         <div class="video-heading"><h3>按闹钟</h3><span class="tag warn">失败</span></div>
-        <p>种子 <code>3200001</code> · 400 个动作 · 8 次查询</p>
+        <p>种子 <code>3200001</code> · 400 个动作 · 401 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/alarmclock-failure-3200001-first-query.png">
-      <img src="media/alarmclock-failure-3200001-first-query.png" alt="按闹钟 · 种子 3200001 · 失败的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/alarmclock-failure-3200001-last-query.png">
-      <img src="media/alarmclock-failure-3200001-last-query.png" alt="按闹钟 · 种子 3200001 · 失败的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 350</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="按闹钟 · 种子 3200001 · 失败的原始录像" poster="media/alarmclock-failure-3200001-first-query.png">
-          <source src="media/alarmclock-failure-3200001.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-click-alarmclock-3200001-initial.png">
+      <img src="media/replay-click-alarmclock-3200001-initial.png" alt="按闹钟 · 种子 3200001 · 失败的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-click-alarmclock-3200001-terminal.png">
+      <img src="media/replay-click-alarmclock-3200001-terminal.png" alt="按闹钟 · 种子 3200001 · 失败的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 400</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="按闹钟 · 种子 3200001 · 失败的逐步录像" poster="media/replay-click-alarmclock-3200001-initial.png">
+          <source src="media/replay-click-alarmclock-3200001.mp4" type="video/mp4">
         </video>
-        <p><a href="media/alarmclock-failure-3200001.mp4" download>下载原始 MP4</a> · 400 编码帧</p>
+        <p><a href="media/replay-click-alarmclock-3200001.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-microwave-success-3200001" data-task="open_microwave" data-outcome="success">
+<article class="video-card" id="case-replay-open-microwave-3200001" data-task="open_microwave" data-outcome="success">
       <header class="video-caption">
         <div class="video-heading"><h3>打开微波炉</h3><span class="tag good">成功</span></div>
-        <p>种子 <code>3200001</code> · 414 个动作 · 9 次查询</p>
+        <p>种子 <code>3200001</code> · 414 个动作 · 415 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/microwave-success-3200001-first-query.png">
-      <img src="media/microwave-success-3200001-first-query.png" alt="打开微波炉 · 种子 3200001 · 成功的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/microwave-success-3200001-last-query.png">
-      <img src="media/microwave-success-3200001-last-query.png" alt="打开微波炉 · 种子 3200001 · 成功的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 400</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="打开微波炉 · 种子 3200001 · 成功的原始录像" poster="media/microwave-success-3200001-first-query.png">
-          <source src="media/microwave-success-3200001.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-open-microwave-3200001-initial.png">
+      <img src="media/replay-open-microwave-3200001-initial.png" alt="打开微波炉 · 种子 3200001 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-open-microwave-3200001-terminal.png">
+      <img src="media/replay-open-microwave-3200001-terminal.png" alt="打开微波炉 · 种子 3200001 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 414</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="打开微波炉 · 种子 3200001 · 成功的逐步录像" poster="media/replay-open-microwave-3200001-initial.png">
+          <source src="media/replay-open-microwave-3200001.mp4" type="video/mp4">
         </video>
-        <p><a href="media/microwave-success-3200001.mp4" download>下载原始 MP4</a> · 415 编码帧</p>
+        <p><a href="media/replay-open-microwave-3200001.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-microwave-failure-3200006" data-task="open_microwave" data-outcome="failure">
+<article class="video-card" id="case-replay-open-microwave-3200006" data-task="open_microwave" data-outcome="failure">
       <header class="video-caption">
         <div class="video-heading"><h3>打开微波炉</h3><span class="tag warn">失败</span></div>
-        <p>种子 <code>3200006</code> · 1500 个动作 · 30 次查询</p>
+        <p>种子 <code>3200006</code> · 1500 个动作 · 1501 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/microwave-failure-3200006-first-query.png">
-      <img src="media/microwave-failure-3200006-first-query.png" alt="打开微波炉 · 种子 3200006 · 失败的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/microwave-failure-3200006-last-query.png">
-      <img src="media/microwave-failure-3200006-last-query.png" alt="打开微波炉 · 种子 3200006 · 失败的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 1450</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="打开微波炉 · 种子 3200006 · 失败的原始录像" poster="media/microwave-failure-3200006-first-query.png">
-          <source src="media/microwave-failure-3200006.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-open-microwave-3200006-initial.png">
+      <img src="media/replay-open-microwave-3200006-initial.png" alt="打开微波炉 · 种子 3200006 · 失败的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-open-microwave-3200006-terminal.png">
+      <img src="media/replay-open-microwave-3200006-terminal.png" alt="打开微波炉 · 种子 3200006 · 失败的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 1500</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="打开微波炉 · 种子 3200006 · 失败的逐步录像" poster="media/replay-open-microwave-3200006-initial.png">
+          <source src="media/replay-open-microwave-3200006.mp4" type="video/mp4">
         </video>
-        <p><a href="media/microwave-failure-3200006.mp4" download>下载原始 MP4</a> · 1500 编码帧</p>
+        <p><a href="media/replay-open-microwave-3200006.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-switch-success-3200000" data-task="turn_switch" data-outcome="success">
+<article class="video-card" id="case-replay-turn-switch-3200000" data-task="turn_switch" data-outcome="success">
       <header class="video-caption">
         <div class="video-heading"><h3>拨动开关</h3><span class="tag good">成功</span></div>
-        <p>种子 <code>3200000</code> · 67 个动作 · 2 次查询</p>
+        <p>种子 <code>3200000</code> · 67 个动作 · 68 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/switch-success-3200000-first-query.png">
-      <img src="media/switch-success-3200000-first-query.png" alt="拨动开关 · 种子 3200000 · 成功的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/switch-success-3200000-last-query.png">
-      <img src="media/switch-success-3200000-last-query.png" alt="拨动开关 · 种子 3200000 · 成功的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 50</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="拨动开关 · 种子 3200000 · 成功的原始录像" poster="media/switch-success-3200000-first-query.png">
-          <source src="media/switch-success-3200000.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-turn-switch-3200000-initial.png">
+      <img src="media/replay-turn-switch-3200000-initial.png" alt="拨动开关 · 种子 3200000 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-turn-switch-3200000-terminal.png">
+      <img src="media/replay-turn-switch-3200000-terminal.png" alt="拨动开关 · 种子 3200000 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 67</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="拨动开关 · 种子 3200000 · 成功的逐步录像" poster="media/replay-turn-switch-3200000-initial.png">
+          <source src="media/replay-turn-switch-3200000.mp4" type="video/mp4">
         </video>
-        <p><a href="media/switch-success-3200000.mp4" download>下载原始 MP4</a> · 68 编码帧</p>
+        <p><a href="media/replay-turn-switch-3200000.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-switch-failure-3200002" data-task="turn_switch" data-outcome="failure">
+<article class="video-card" id="case-replay-turn-switch-3200002" data-task="turn_switch" data-outcome="failure">
       <header class="video-caption">
         <div class="video-heading"><h3>拨动开关</h3><span class="tag warn">失败</span></div>
-        <p>种子 <code>3200002</code> · 400 个动作 · 8 次查询</p>
+        <p>种子 <code>3200002</code> · 400 个动作 · 401 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/switch-failure-3200002-first-query.png">
-      <img src="media/switch-failure-3200002-first-query.png" alt="拨动开关 · 种子 3200002 · 失败的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/switch-failure-3200002-last-query.png">
-      <img src="media/switch-failure-3200002-last-query.png" alt="拨动开关 · 种子 3200002 · 失败的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 350</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="拨动开关 · 种子 3200002 · 失败的原始录像" poster="media/switch-failure-3200002-first-query.png">
-          <source src="media/switch-failure-3200002.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-turn-switch-3200002-initial.png">
+      <img src="media/replay-turn-switch-3200002-initial.png" alt="拨动开关 · 种子 3200002 · 失败的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-turn-switch-3200002-terminal.png">
+      <img src="media/replay-turn-switch-3200002-terminal.png" alt="拨动开关 · 种子 3200002 · 失败的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 400</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="拨动开关 · 种子 3200002 · 失败的逐步录像" poster="media/replay-turn-switch-3200002-initial.png">
+          <source src="media/replay-turn-switch-3200002.mp4" type="video/mp4">
         </video>
-        <p><a href="media/switch-failure-3200002.mp4" download>下载原始 MP4</a> · 400 编码帧</p>
+        <p><a href="media/replay-turn-switch-3200002.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-bell-success-3200000" data-task="click_bell" data-outcome="success">
+<article class="video-card" id="case-replay-click-bell-3200000" data-task="click_bell" data-outcome="success">
       <header class="video-caption">
         <div class="video-heading"><h3>按铃</h3><span class="tag good">成功</span></div>
-        <p>种子 <code>3200000</code> · 55 个动作 · 2 次查询</p>
+        <p>种子 <code>3200000</code> · 55 个动作 · 56 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/bell-success-3200000-first-query.png">
-      <img src="media/bell-success-3200000-first-query.png" alt="按铃 · 种子 3200000 · 成功的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/bell-success-3200000-last-query.png">
-      <img src="media/bell-success-3200000-last-query.png" alt="按铃 · 种子 3200000 · 成功的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 50</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="按铃 · 种子 3200000 · 成功的原始录像" poster="media/bell-success-3200000-first-query.png">
-          <source src="media/bell-success-3200000.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-click-bell-3200000-initial.png">
+      <img src="media/replay-click-bell-3200000-initial.png" alt="按铃 · 种子 3200000 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-click-bell-3200000-terminal.png">
+      <img src="media/replay-click-bell-3200000-terminal.png" alt="按铃 · 种子 3200000 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 55</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="按铃 · 种子 3200000 · 成功的逐步录像" poster="media/replay-click-bell-3200000-initial.png">
+          <source src="media/replay-click-bell-3200000.mp4" type="video/mp4">
         </video>
-        <p><a href="media/bell-success-3200000.mp4" download>下载原始 MP4</a> · 56 编码帧</p>
+        <p><a href="media/replay-click-bell-3200000.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-burger-fries-success-3200000" data-task="place_burger_fries" data-outcome="success">
+<article class="video-card" id="case-replay-place-burger-fries-3200000" data-task="place_burger_fries" data-outcome="success">
       <header class="video-caption">
         <div class="video-heading"><h3>摆放汉堡和薯条</h3><span class="tag good">成功</span></div>
-        <p>种子 <code>3200000</code> · 212 个动作 · 5 次查询</p>
+        <p>种子 <code>3200000</code> · 212 个动作 · 213 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/burger-fries-success-3200000-first-query.png">
-      <img src="media/burger-fries-success-3200000-first-query.png" alt="摆放汉堡和薯条 · 种子 3200000 · 成功的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/burger-fries-success-3200000-last-query.png">
-      <img src="media/burger-fries-success-3200000-last-query.png" alt="摆放汉堡和薯条 · 种子 3200000 · 成功的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 200</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="摆放汉堡和薯条 · 种子 3200000 · 成功的原始录像" poster="media/burger-fries-success-3200000-first-query.png">
-          <source src="media/burger-fries-success-3200000.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-place-burger-fries-3200000-initial.png">
+      <img src="media/replay-place-burger-fries-3200000-initial.png" alt="摆放汉堡和薯条 · 种子 3200000 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-place-burger-fries-3200000-terminal.png">
+      <img src="media/replay-place-burger-fries-3200000-terminal.png" alt="摆放汉堡和薯条 · 种子 3200000 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 212</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="摆放汉堡和薯条 · 种子 3200000 · 成功的逐步录像" poster="media/replay-place-burger-fries-3200000-initial.png">
+          <source src="media/replay-place-burger-fries-3200000.mp4" type="video/mp4">
         </video>
-        <p><a href="media/burger-fries-success-3200000.mp4" download>下载原始 MP4</a> · 213 编码帧</p>
+        <p><a href="media/replay-place-burger-fries-3200000.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
-<article class="video-card" id="case-stack-three-success-3200000" data-task="stack_blocks_three" data-outcome="success">
+<article class="video-card" id="case-replay-stack-blocks-three-3200000" data-task="stack_blocks_three" data-outcome="success">
       <header class="video-caption">
         <div class="video-heading"><h3>堆叠三个方块</h3><span class="tag good">成功</span></div>
-        <p>种子 <code>3200000</code> · 457 个动作 · 10 次查询</p>
+        <p>种子 <code>3200000</code> · 457 个动作 · 458 帧</p>
       </header>
-      <div class="paired-stills"><div><a href="media/stack-three-success-3200000-first-query.png">
-      <img src="media/stack-three-success-3200000-first-query.png" alt="堆叠三个方块 · 种子 3200000 · 成功的首次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>首次查询 · 动作 0</p></div><div><a href="media/stack-three-success-3200000-last-query.png">
-      <img src="media/stack-three-success-3200000-last-query.png" alt="堆叠三个方块 · 种子 3200000 · 成功的末次策略查询画面" width="320" height="240" loading="lazy" decoding="async"></a>
-      <p>末次查询 · 动作 450</p></div></div>
-      <details class="raw-video"><summary>播放原始录像</summary>
-        <video controls playsinline preload="none" aria-label="堆叠三个方块 · 种子 3200000 · 成功的原始录像" poster="media/stack-three-success-3200000-first-query.png">
-          <source src="media/stack-three-success-3200000.mp4" type="video/mp4">
+      <div class="paired-stills"><div><a href="media/replay-stack-blocks-three-3200000-initial.png">
+      <img src="media/replay-stack-blocks-three-3200000-initial.png" alt="堆叠三个方块 · 种子 3200000 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-stack-blocks-three-3200000-terminal.png">
+      <img src="media/replay-stack-blocks-three-3200000-terminal.png" alt="堆叠三个方块 · 种子 3200000 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 457</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="堆叠三个方块 · 种子 3200000 · 成功的逐步录像" poster="media/replay-stack-blocks-three-3200000-initial.png">
+          <source src="media/replay-stack-blocks-three-3200000.mp4" type="video/mp4">
         </video>
-        <p><a href="media/stack-three-success-3200000.mp4" download>下载原始 MP4</a> · 458 编码帧</p>
+        <p><a href="media/replay-stack-blocks-three-3200000.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
+      </details>
+    </article>
+<article class="video-card" id="case-replay-handover-mic-3200000" data-task="handover_mic" data-outcome="success">
+      <header class="video-caption">
+        <div class="video-heading"><h3>双臂交接麦克风</h3><span class="tag good">成功</span></div>
+        <p>种子 <code>3200000</code> · 201 个动作 · 202 帧</p>
+      </header>
+      <div class="paired-stills"><div><a href="media/replay-handover-mic-3200000-initial.png">
+      <img src="media/replay-handover-mic-3200000-initial.png" alt="双臂交接麦克风 · 种子 3200000 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-handover-mic-3200000-terminal.png">
+      <img src="media/replay-handover-mic-3200000-terminal.png" alt="双臂交接麦克风 · 种子 3200000 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 201</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="双臂交接麦克风 · 种子 3200000 · 成功的逐步录像" poster="media/replay-handover-mic-3200000-initial.png">
+          <source src="media/replay-handover-mic-3200000.mp4" type="video/mp4">
+        </video>
+        <p><a href="media/replay-handover-mic-3200000.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
+      </details>
+    </article>
+<article class="video-card" id="case-replay-place-phone-stand-3200004" data-task="place_phone_stand" data-outcome="success">
+      <header class="video-caption">
+        <div class="video-heading"><h3>把手机放上支架</h3><span class="tag good">成功</span></div>
+        <p>种子 <code>3200004</code> · 112 个动作 · 113 帧</p>
+      </header>
+      <div class="paired-stills"><div><a href="media/replay-place-phone-stand-3200004-initial.png">
+      <img src="media/replay-place-phone-stand-3200004-initial.png" alt="把手机放上支架 · 种子 3200004 · 成功的开局画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>开局 · 动作 0</p></div><div><a href="media/replay-place-phone-stand-3200004-terminal.png">
+      <img src="media/replay-place-phone-stand-3200004-terminal.png" alt="把手机放上支架 · 种子 3200004 · 成功的回合结束画面" width="320" height="240" loading="lazy" decoding="async"></a>
+      <p>回合结束 · 动作 112</p></div></div>
+      <details class="raw-video"><summary>播放逐步录像</summary>
+        <video controls playsinline preload="none" aria-label="把手机放上支架 · 种子 3200004 · 成功的逐步录像" poster="media/replay-place-phone-stand-3200004-initial.png">
+          <source src="media/replay-place-phone-stand-3200004.mp4" type="video/mp4">
+        </video>
+        <p><a href="media/replay-place-phone-stand-3200004.mp4" download>下载 MP4</a> · 24 帧/秒 · 不插帧</p>
       </details>
     </article>
         </div>
-        <p class="micro">全部来自这批 RoboTwin 原版基线档案。<a href="data/gallery.json">逐片来源与 SHA-256</a></p>
+        <p class="micro">卡片的任务和种子均可在<a href="data/episodes.csv">原版基线逐局记录</a>里查到。</p>
       </div>
     </section>
 
@@ -370,7 +404,7 @@
         <p>从固定版本、启动仿真到保存一局完整记录。可执行命令和核验条件见复现说明。</p>
       </div>
       <ol class="workflow">
-        <li><div><h3>锁定模型、环境和随机化</h3><p>固定官方第一代无 Depth RoboTwin 后训练权重、LingBot/RoboTwin 提交、归一化配置及随机纹理。权重只读，加载前验 SHA-256；推理保持原版 BF16。</p></div></li>
+        <li><div><h3>锁定模型、环境和随机化</h3><p>固定官方第一代 RoboTwin 无深度版本的权重、仿真器版本和随机纹理；以原版 BF16 运行策略。</p></div></li>
         <li><div><h3>验真实渲染与独立进程</h3><p>策略服务和仿真分别启动，先核验物理 NVIDIA 渲染设备与显存、首个原版服务回执，再对接本机端口。环境或模型加载异常不当作策略失败。</p></div></li>
         <li><div><h3>选有效种子，运行官方随机闭环</h3><p>按资格检查记录每个候选及拒绝理由；固定种子、指令口径和实际 BF16 初噪。在 <code>demo_randomized</code> 下，策略读三路相机和关节状态，返回动作块，再由 RoboTwin 执行。</p></div></li>
         <li><div><h3>保全每一局，不丢失败</h3><p>保留官方成败、轨迹、末端采样、关键帧、视频及原件摘要。成功率按该任务正式回合数计算；机器人接触等解释性标签单独存放。</p></div></li>
@@ -392,9 +426,6 @@
         <div class="downloads" aria-label="证据下载">
           <a href="data/episodes.csv">逐局结果 · 302 条</a>
           <a href="data/task-summary.csv">50 任务汇总</a>
-          <a href="data/verified-summary.json">文件来源和 SHA-256</a>
-          <a href="data/gallery.json">图像与录像索引</a>
-          <a href="data/diagnostic-sources.json">诊断图数据来源</a>
           <a href="EXPERIMENT_AUDIT.md">实验审计</a>
         </div>
         <div class="sheet task-table">
