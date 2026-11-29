@@ -179,8 +179,9 @@ def build_navrl():
     )
     build_technical_notes(
         "navrl", "NavRL", "navrl-notes.md",
-        "稀疏 LiDAR 观测、统一碰撞判分和 GAE 的回合边界。",
-        (("setup", "静态距离观测"), ("oracle", "环境判分"), ("migration", "回合边界")),
+        "从飞行轨迹到 PPO 更新，详解概率比裁剪、GAE、价值损失与课程学习。",
+        (("setup", "采样架构"), ("objective", "策略梯度"), ("actor", "Actor 损失"),
+         ("gae", "GAE"), ("critic", "Critic 损失"), ("curriculum", "课程学习")),
     )
 
 

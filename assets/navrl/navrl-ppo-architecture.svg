@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1000" viewBox="0 0 1160 1000" role="img" aria-label="NavRL 采样与 PPO 更新总流程">
+  <title>NavRL 采样与 PPO 更新总流程</title>
+  <rect id="element-1" x="0" y="0" width="1160" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+  <rect id="element-2" x="42" y="33" width="1076" height="465" rx="16" fill="#f6f9fa" stroke="#c9d9df" stroke-width="2" />
+  <rect id="element-3" x="42" y="528" width="1076" height="437" rx="16" fill="#f6f9fa" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-4" x="67" y="78" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" text-anchor="start">并行采样</text>
+  <text id="element-5" x="67" y="572" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" text-anchor="start">PPO 更新</text>
+  <rect id="element-6" x="70" y="152" width="278" height="116" rx="13" fill="#ffffff" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-7" x="89" y="193" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">Isaac Sim 环境</text>
+  <text id="element-8" x="89" y="227" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">飞行体与障碍场景</text>
+  <rect id="element-9" x="405" y="152" width="310" height="116" rx="13" fill="#edf5fb" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-10" x="424" y="193" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">共享观测编码</text>
+  <text id="element-11" x="424" y="227" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">稀疏距离、目标与机体状态</text>
+  <text id="element-12" x="424" y="257" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">动态障碍特征</text>
+  <rect id="element-13" x="795" y="139" width="293" height="106" rx="13" fill="#edf5fb" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-14" x="814" y="180" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">Actor · 三轴 Beta</text>
+  <text id="element-15" x="814" y="214" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">采样动作和旧对数概率</text>
+  <rect id="element-16" x="795" y="278" width="293" height="106" rx="13" fill="#edf5fb" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-17" x="814" y="319" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">Critic · 价值预测</text>
+  <text id="element-18" x="814" y="353" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">保存采样时的价值估计</text>
+  <rect id="element-19" x="70" y="341" width="278" height="119" rx="13" fill="#ffffff" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-20" x="89" y="382" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">144 射线裁判</text>
+  <text id="element-21" x="89" y="416" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">静态安全奖励与碰撞</text>
+  <rect id="element-22" x="405" y="404" width="683" height="77" rx="13" fill="#ffffff" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-23" x="424" y="445" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">Rollout</text>
+  <text id="element-24" x="548" y="445" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">观测、动作、奖励、边界、旧概率和旧价值</text>
+  <polyline id="element-25" points="348,210 405,210" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-26" points="405,210 392.00,215.20 392.00,204.80" fill="#225d85" />
+  <polyline id="element-27" points="715,210 757,210" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="element-28" points="757,210 757,192 795,192" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-29" points="795,192 782.00,197.20 782.00,186.80" fill="#225d85" />
+  <polyline id="element-30" points="757,210 757,331 795,331" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-31" points="795,331 782.00,336.20 782.00,325.80" fill="#225d85" />
+  <polyline id="element-32" points="952,139 952,118 206,118 206,152" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-33" points="206,152 200.80,139.00 211.20,139.00" fill="#225d85" />
+  <text id="element-34" x="576" y="111" fill="#225d85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle">速度指令</text>
+  <polyline id="element-35" points="203,341 203,268" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-36" points="203,268 208.20,281.00 197.80,281.00" fill="#167365" />
+  <polyline id="element-37" points="313,268 313,300 373,300 373,435 405,435" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-38" points="405,435 392.00,440.20 392.00,429.80" fill="#225d85" />
+  <polyline id="element-39" points="1088,190 1104,190 1104,448 1088,448" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-40" points="1088,448 1101.00,442.80 1101.00,453.20" fill="#225d85" />
+  <polyline id="element-41" points="933,384 933,404" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-42" points="933,404 927.80,391.00 938.20,391.00" fill="#225d85" />
+  <polyline id="element-43" points="626,481 626,586 224,586 224,608" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-44" points="224,608 218.80,595.00 229.20,595.00" fill="#225d85" />
+  <rect id="element-45" x="70" y="608" width="308" height="121" rx="13" fill="#e9f7f2" stroke="#9bcbbb" stroke-width="2" />
+  <text id="element-46" x="89" y="649" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">GAE 逆向计算</text>
+  <text id="element-47" x="89" y="683" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">用 TD 残差估计优势</text>
+  <text id="element-48" x="89" y="713" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">回报 = 旧价值 + 原始优势</text>
+  <rect id="element-49" x="431" y="601" width="319" height="109" rx="13" fill="#edf5fb" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-50" x="450" y="642" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">Actor 损失与熵</text>
+  <text id="element-51" x="450" y="676" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">标准化优势、概率比裁剪</text>
+  <rect id="element-52" x="431" y="751" width="319" height="109" rx="13" fill="#e9f7f2" stroke="#9bcbbb" stroke-width="2" />
+  <text id="element-53" x="450" y="792" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">Critic 损失</text>
+  <text id="element-54" x="450" y="826" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">λ 回报作为价值目标</text>
+  <rect id="element-55" x="801" y="663" width="286" height="125" rx="13" fill="#ffffff" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-56" x="820" y="704" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">联合更新</text>
+  <text id="element-57" x="820" y="738" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">更新共享编码与两头</text>
+  <text id="element-58" x="820" y="768" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">同批数据做多轮更新</text>
+  <polyline id="element-59" points="378,668 403,668" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="element-60" points="403,668 403,656 431,656" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-61" points="431,656 418.00,661.20 418.00,650.80" fill="#167365" />
+  <polyline id="element-62" points="403,668 403,808 431,808" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-63" points="431,808 418.00,813.20 418.00,802.80" fill="#167365" />
+  <polyline id="element-64" points="750,656 775,656 775,700 801,700" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-65" points="801,700 788.00,705.20 788.00,694.80" fill="#225d85" />
+  <polyline id="element-66" points="750,808 775,808 775,751 801,751" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-67" points="801,751 788.00,756.20 788.00,745.80" fill="#167365" />
+  <rect id="element-68" x="250" y="884" width="516" height="58" rx="10" fill="#ffffff" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-69" x="508" y="921" fill="#225d85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle">更新后的策略开始下一批采样</text>
+  <line id="element-70" x1="941.00" y1="788.00" x2="941.00" y2="797.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-71" x1="941.00" y1="805.00" x2="941.00" y2="814.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-72" x1="941.00" y1="822.00" x2="941.00" y2="831.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-73" x1="941.00" y1="839.00" x2="941.00" y2="848.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-74" x1="941.00" y1="856.00" x2="941.00" y2="865.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-75" x1="941.00" y1="873.00" x2="941.00" y2="882.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-76" x1="941.00" y1="890.00" x2="941.00" y2="899.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-77" x1="941.00" y1="907.00" x2="941.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-78" x1="941.00" y1="913.00" x2="932.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-79" x1="924.00" y1="913.00" x2="915.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-80" x1="907.00" y1="913.00" x2="898.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-81" x1="890.00" y1="913.00" x2="881.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-82" x1="873.00" y1="913.00" x2="864.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-83" x1="856.00" y1="913.00" x2="847.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-84" x1="839.00" y1="913.00" x2="830.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-85" x1="822.00" y1="913.00" x2="813.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-86" x1="805.00" y1="913.00" x2="796.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-87" x1="788.00" y1="913.00" x2="779.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <line id="element-88" x1="771.00" y1="913.00" x2="766.00" y2="913.00" stroke="#225d85" stroke-width="3" stroke-linecap="round" />
+  <polygon id="element-89" points="766,913 779.00,907.80 779.00,918.20" fill="#225d85" />
+</svg>

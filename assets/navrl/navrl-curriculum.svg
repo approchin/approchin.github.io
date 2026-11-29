@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1000" viewBox="0 0 1160 1000" role="img" aria-label="NavRL 固定预算课程学习和独立选权">
+  <title>NavRL 固定预算课程学习和独立选权</title>
+  <rect id="element-1" x="0" y="0" width="1160" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+  <text id="element-2" x="61" y="83" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" text-anchor="start">从课程训练到锁定权重</text>
+  <rect id="element-3" x="60" y="119" width="1040" height="345" rx="15" fill="#f6f9fa" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-4" x="83" y="165" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="700" text-anchor="start">阶段训练</text>
+  <rect id="element-5" x="82" y="202" width="277" height="116" rx="13" fill="#edf5fb" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-6" x="101" y="243" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">80 个动态障碍</text>
+  <text id="element-7" x="101" y="277" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">约 50 M 环境帧</text>
+  <rect id="element-8" x="441" y="202" width="277" height="116" rx="13" fill="#edf5fb" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-9" x="460" y="243" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">100 个动态障碍</text>
+  <text id="element-10" x="460" y="277" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">约 250 M 环境帧</text>
+  <rect id="element-11" x="800" y="202" width="277" height="116" rx="13" fill="#edf5fb" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-12" x="819" y="243" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="start">120 个动态障碍</text>
+  <text id="element-13" x="819" y="277" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">约 150 M 环境帧</text>
+  <polyline id="element-14" points="359,260 441,260" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-15" points="441,260 428.00,265.20 428.00,254.80" fill="#225d85" />
+  <polyline id="element-16" points="718,260 800,260" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-17" points="800,260 787.00,265.20 787.00,254.80" fill="#225d85" />
+  <text id="element-18" x="399" y="243" fill="#225d85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle">final</text>
+  <text id="element-19" x="758" y="243" fill="#225d85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle">final</text>
+  <text id="element-20" x="85" y="398" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" text-anchor="start">延续策略与 ValueNorm</text>
+  <text id="element-21" x="631" y="398" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" text-anchor="start">下一阶段重建优化器</text>
+  <polyline id="element-22" points="580,318 580,339" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="element-23" points="939,318 939,339" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="element-24" points="580,339 939,339" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="element-25" points="580,339 580,495" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-26" points="580,495 574.80,482.00 585.20,482.00" fill="#167365" />
+  <rect id="element-27" x="194" y="495" width="772" height="113" rx="14" fill="#e9f7f2" stroke="#a0cbbb" stroke-width="2" />
+  <text id="element-28" x="580" y="542" fill="#167365" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" text-anchor="middle">验证场景选权</text>
+  <text id="element-29" x="580" y="582" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle">固定 80 起点与 100、120 阶段候选</text>
+  <polyline id="element-30" points="580,608 580,648" fill="none" stroke="#167365" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-31" points="580,648 574.80,635.00 585.20,635.00" fill="#167365" />
+  <rect id="element-32" x="342" y="648" width="476" height="91" rx="13" fill="#ffffff" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-33" x="580" y="704" fill="#225d85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle">每种射线配置锁定一个候选</text>
+  <polyline id="element-34" points="580,739 580,781" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-35" points="580,781 574.80,768.00 585.20,768.00" fill="#225d85" />
+  <rect id="element-36" x="194" y="781" width="772" height="120" rx="14" fill="#edf5fb" stroke="#a7c6da" stroke-width="2" />
+  <text id="element-37" x="580" y="831" fill="#225d85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" text-anchor="middle">未见地图独立测试</text>
+  <text id="element-38" x="580" y="871" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle">固定权重，逐个密度报告成功与碰撞</text>
+</svg>

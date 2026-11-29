@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1000" viewBox="0 0 1160 1000" role="img" aria-label="GAE 的价值自举和优势递推边界">
+  <title>GAE 的价值自举和优势递推边界</title>
+  <rect id="element-1" x="0" y="0" width="1160" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+  <text id="element-2" x="61" y="83" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" text-anchor="start">GAE 的两个边界开关</text>
+  <text id="element-3" x="1099" y="82" fill="#167365" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="end">Isaac Lab 修正版</text>
+  <rect id="element-4" x="60" y="116" width="1040" height="143" rx="14" fill="#edf5fb" stroke="#b2cddc" stroke-width="2" />
+  <text id="element-5" x="86" y="169" fill="#225d85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start">TD 残差</text>
+  <text id="element-6" x="273" y="169" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="700" text-anchor="start">δ(t) = r(t) + γ b(t) V(末观测) − V(当前观测)</text>
+  <text id="element-7" x="86" y="225" fill="#225d85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start">优势递推</text>
+  <text id="element-8" x="273" y="225" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="700" text-anchor="start">A(t) = δ(t) + γ λ c(t) A(t+1)</text>
+  <rect id="element-9" x="60" y="296" width="1040" height="178" rx="14" fill="#f6f9fa" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-10" x="82" y="348" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="33" font-weight="700" text-anchor="start">自然终止</text>
+  <text id="element-11" x="82" y="390" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="start">碰撞或越界</text>
+  <line id="element-12" x1="326" y1="323" x2="326" y2="446" stroke="#c9d9df" stroke-width="2" />
+  <rect id="element-13" x="355" y="328" width="310" height="58" rx="9" fill="#ffffff" stroke="#b2cddc" stroke-width="2" />
+  <text id="element-14" x="510" y="365" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="middle">末状态</text>
+  <polyline id="element-15" points="510,386 510,413" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-16" points="510,413 504.80,400.00 515.20,400.00" fill="#225d85" />
+  <text id="element-17" x="510" y="445" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle">环境重置</text>
+  <line id="element-18" x1="690" y1="323" x2="690" y2="446" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-19" x="716" y="366" fill="#167365" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start">b(t) = 0  ·  不接价值</text>
+  <text id="element-20" x="716" y="420" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start">c(t) = 0  ·  递推停止</text>
+  <rect id="element-21" x="60" y="504" width="1040" height="178" rx="14" fill="#f6f9fa" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-22" x="82" y="556" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="33" font-weight="700" text-anchor="start">时限截断</text>
+  <text id="element-23" x="82" y="598" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="start">单独发生超时</text>
+  <line id="element-24" x1="326" y1="531" x2="326" y2="654" stroke="#c9d9df" stroke-width="2" />
+  <rect id="element-25" x="355" y="536" width="310" height="58" rx="9" fill="#ffffff" stroke="#b2cddc" stroke-width="2" />
+  <text id="element-26" x="510" y="573" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="middle">重置前末状态</text>
+  <polyline id="element-27" points="510,594 510,621" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-28" points="510,621 504.80,608.00 515.20,608.00" fill="#225d85" />
+  <text id="element-29" x="510" y="653" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle">环境重置</text>
+  <line id="element-30" x1="690" y1="531" x2="690" y2="654" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-31" x="716" y="574" fill="#167365" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start">b(t) = 1  ·  保留末值</text>
+  <text id="element-32" x="716" y="628" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start">c(t) = 0  ·  递推停止</text>
+  <rect id="element-33" x="60" y="712" width="1040" height="178" rx="14" fill="#f6f9fa" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-34" x="82" y="764" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="33" font-weight="700" text-anchor="start">采样窗口结束</text>
+  <text id="element-35" x="82" y="806" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="start">回合继续</text>
+  <line id="element-36" x1="326" y1="739" x2="326" y2="862" stroke="#c9d9df" stroke-width="2" />
+  <rect id="element-37" x="355" y="744" width="310" height="58" rx="9" fill="#ffffff" stroke="#b2cddc" stroke-width="2" />
+  <text id="element-38" x="510" y="781" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="middle">同回合下一观测</text>
+  <polyline id="element-39" points="510,802 510,829" fill="none" stroke="#225d85" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon id="element-40" points="510,829 504.80,816.00 515.20,816.00" fill="#225d85" />
+  <text id="element-41" x="510" y="861" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle">继续采样</text>
+  <line id="element-42" x1="690" y1="739" x2="690" y2="862" stroke="#c9d9df" stroke-width="2" />
+  <text id="element-43" x="716" y="782" fill="#167365" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start">b(t) = 1  ·  保留下一值</text>
+  <text id="element-44" x="716" y="836" fill="#19333f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start">本批 A(t+1) = 0</text>
+  <text id="element-45" x="60" y="950" fill="#49646d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start">时限截断取重置前的末观测，下一回合单独计算优势。</text>
+</svg>

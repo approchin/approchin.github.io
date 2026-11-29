@@ -27,7 +27,7 @@
     "section": "notes",
     "slug": "navrl/notes",
     "title": "NavRL 技术笔记",
-    "description": "稀疏 LiDAR 观测、统一碰撞判分与 GAE 回合边界"
+    "description": "PPO 公式推导 · GAE 回合边界与课程学习"
   },
   {
     "section": "experiments",
