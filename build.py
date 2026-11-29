@@ -65,12 +65,10 @@ def build_supermimic():
         "PROJECT": "supermimic",
         "PROJECT_NAME": "SuperMimic-PM01",
         "DISPLAY_NAME": "SuperMimic",
-        "DESCRIPTION": "SuperMimic 在众擎 PM01 上的适配记录：65k 仿真对照、训练与推理、数学推导和实验分析。",
-        "TITLE": "SuperMimic-PM01 · 从参考动作到闭环跟踪",
+        "DESCRIPTION": "SuperMimic-PM01 的 65k 仿真回放、固定 200 段复测与检查点对照。",
+        "TITLE": "SuperMimic-PM01 · 仿真实验",
         "BASE": base,
-        "DECK": "给众擎 PM01 一段参考动作，观察它如何跟上。下面从 65k 策略的一段仿真对照讲起，串起训练、推理和实验结果。",
-        "METHOD_URL": "#training",
-        "METHOD_LABEL": "训练",
+        "DECK": "65k 策略的 8 段动作回放、固定 200 段复测与检查点对照。",
         "ASSET_CREDIT": "../assets/sonic/licenses/ENGINEAI-NATIVE-SDK-BSD-3-CLAUSE.txt",
         "VIDEO_WIDTH": "1280",
         "VIDEO_HEIGHT": "480",
@@ -84,6 +82,11 @@ def build_supermimic():
         "FEATURE_METRICS": f'{hero["seconds"]:.2f} 秒 · 关节 MAE {hero["mae"]:.2f}°',
         "CLIP_LINKS": "\n              ".join(cards),
     }, source="article.md", table_label="固定 200 段仿真复测结果", base=base)
+    build_pm01_notes(
+        "supermimic-pm01", "SuperMimic-PM01", "supermimic-notes.md",
+        "世界模型的拟合、Actor 和 Critic 的更新，以及从 23 维动作到 24 维关节目标的推理。",
+        (("training", "训练循环"), ("inference", "关节目标"), ("sources", "源码与参考")),
+    )
 
 
 def build_sonic():
@@ -114,12 +117,10 @@ def build_sonic():
         "PROJECT": "sonic",
         "PROJECT_NAME": "SONIC-PM01",
         "DISPLAY_NAME": "SONIC",
-        "DESCRIPTION": "SONIC 从 G1 适配到众擎 PM01：同参考 A/B 仿真回放、适配公式和固定 500 段评测。",
-        "TITLE": "SONIC-PM01 · 同一个动作，两种微调",
+        "DESCRIPTION": "SONIC-PM01 的 A/B 仿真对照、固定 500 段评测与检查点资料。",
+        "TITLE": "SONIC-PM01 · 仿真实验",
         "BASE": base,
-        "DECK": "把 G1 上的 SONIC 策略迁到众擎 PM01。对比两种微调方式：固定参考编码器，或者让它和动作解码器一起学习。",
-        "METHOD_URL": "#adaptation",
-        "METHOD_LABEL": "适配与训练",
+        "DECK": "比较固定编码器和联合微调两种方案，附 7 组同参考回放与固定 500 段的仿真评测。",
         "ASSET_CREDIT": "../assets/sonic/licenses/ENGINEAI-NATIVE-SDK-BSD-3-CLAUSE.txt",
         "VIDEO_WIDTH": "1386",
         "VIDEO_HEIGHT": "438",
@@ -139,6 +140,20 @@ def build_sonic():
         "FEATURE_METRICS": f'{hero["seconds"]:.2f} 秒',
         "CLIP_LINKS": "\n              ".join(cards),
     }, source="sonic-article.md", table_label="SONIC-PM01 的方案对照", base=base)
+    build_pm01_notes(
+        "sonic-pm01", "SONIC-PM01", "sonic-notes.md",
+        "从 G1 到 PM01 的坐标映射、PPO 更新和参考编码到关节目标的计算。",
+        (("adaptation", "跨形态适配"), ("training", "PPO 更新"), ("inference", "关节目标"), ("sources", "源码与参考")),
+    )
+
+
+def build_pm01_notes(slug, name, source, description, sections):
+    write_page(DIST / slug / "notes" / "index.html", {
+        "PROJECT_NAME": escape(name),
+        "DESCRIPTION": escape(description, quote=True),
+        "SECTION_LINKS": "\n          ".join(
+            f'<a href="#{escape(key, quote=True)}">{escape(label)}</a>' for key, label in sections),
+    }, template="pm01-notes.html", source=source, table_label=f"{name} 技术说明", base="../../")
 
 
 def write_page(path, fields, *, template="page.html", source=None, table_label="", base=""):

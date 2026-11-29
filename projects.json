@@ -8,10 +8,26 @@
     "alt": "ARDY 的 History、Current 和 Future 输入结构图"
   },
   {
+    "section": "notes",
+    "slug": "supermimic-pm01/notes",
+    "title": "SuperMimic-PM01 技术笔记",
+    "description": "世界模型训练、TD/GAE 与关节目标",
+    "cover": "assets/figures/training-loop.png",
+    "alt": "SuperMimic 用 Replay、世界模型和想象轨迹训练 Actor 与 Critic 的流程图"
+  },
+  {
+    "section": "notes",
+    "slug": "sonic-pm01/notes",
+    "title": "SONIC-PM01 技术笔记",
+    "description": "跨形态适配、PPO 与参考推理",
+    "cover": "assets/sonic/diagrams/overview.svg",
+    "alt": "SONIC-PM01 参考编码、FSQ 与动作解码流程图"
+  },
+  {
     "section": "experiments",
     "slug": "supermimic-pm01",
     "title": "SuperMimic-PM01",
-    "description": "PM01 动作跟踪、仿真对照与 65k 权重",
+    "description": "65k 回放、200 段复测与检查点对照",
     "cover": "assets/media/02_turn_and_walk.jpg",
     "alt": "SuperMimic 的 PM01 转身行走与参考动作对照"
   },
@@ -19,7 +35,7 @@
     "section": "experiments",
     "slug": "sonic-pm01",
     "title": "SONIC-PM01",
-    "description": "G1 到 PM01 的策略迁移与 A/B 对照",
+    "description": "A/B 回放、500 段评测与检查点对照",
     "cover": "assets/sonic/media/full_turn_dance-a.jpg",
     "alt": "SONIC 策略在 PM01 上的转身舞步对照"
   },

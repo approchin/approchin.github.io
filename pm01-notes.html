@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#f3f6f5">
+  <title>{{PROJECT_NAME}} 技术笔记</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    .pm01-notes .article-open h1 { font-size: clamp(2rem, 4.8vw, 4rem); line-height: 1.13; text-wrap: balance; }
+    .pm01-notes .article-nav-inner { flex-wrap: wrap; }
+  </style>
+</head>
+<body class="pm01-notes">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="site-id" href="../../"><img class="site-mark" src="../../assets/mark.svg" width="26" height="26" alt="">首页</a>
+      <div class="masthead-links"><a class="masthead-link" href="../">实验记录</a><!-- site-editor-control --></div>
+    </div>
+  </header>
+  <main id="content">
+    <article>
+      <header class="article-open frame" id="top">
+        <h1>{{PROJECT_NAME}} 技术笔记</h1>
+      </header>
+      <nav class="article-nav" aria-label="本文目录">
+        <div class="frame article-nav-inner">
+          {{SECTION_LINKS}}
+        </div>
+      </nav>
+      <div class="frame story">{{ARTICLE}}</div>
+    </article>
+  </main>
+</body>
+</html>
