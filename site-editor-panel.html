@@ -1,0 +1,28 @@
+  <div id="note-edit-bar" class="note-edit-bar" hidden>
+    <div class="frame note-edit-row">
+      <span>点段落或标题编辑</span>
+      <div class="note-edit-actions">
+        <button type="button" id="note-edit-insert">在下方加一段</button>
+        <button type="button" id="note-edit-heading" hidden>加小标题</button>
+        <button type="button" id="note-edit-publish" class="note-primary" disabled>发布更改</button>
+        <button type="button" id="note-edit-exit">退出</button>
+        <a class="note-edit-source" href="{{SOURCE_URL}}" target="_blank" rel="noopener noreferrer">源稿</a>
+      </div>
+    </div>
+  </div>
+  <p class="frame note-edit-notice" id="note-edit-notice" role="status" hidden></p>
+  <dialog class="note-publish-dialog" id="note-publish-dialog" aria-labelledby="note-publish-title">
+    <form id="note-publish-form" method="dialog" autocomplete="off">
+      <h2 id="note-publish-title">解锁编辑</h2>
+      <div id="note-token-entry">
+        <label for="note-token">GitHub 授权令牌</label>
+        <input id="note-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <p class="note-token-help">可使用已为 <code>approchin.github.io</code> 开通 <strong>Contents</strong> 读写权限的令牌。<a href="https://github.com/settings/personal-access-tokens/new?name=Site+editor&amp;target_name=approchin&amp;expires_in=30&amp;contents=write" target="_blank" rel="noopener noreferrer">创建令牌</a></p>
+      </div>
+      <p class="note-publish-message" id="note-publish-message" role="status" hidden></p>
+      <div class="note-edit-actions">
+        <button id="note-token-cancel" type="button">取消</button>
+        <button id="note-token-submit" class="note-primary" type="submit">进入编辑</button>
+      </div>
+    </form>
+  </dialog>

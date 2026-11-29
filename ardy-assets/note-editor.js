@@ -1,32 +1,40 @@
 (() => {
   const byId = id => document.getElementById(id);
-  const story = byId('note-story');
-  if (!story) return;
+  const story = document.querySelector('main');
+  const metadata = byId('note-editor-data');
+  if (!story || !metadata) return;
 
   for (const math of story.querySelectorAll('span.arithmatex')) {
     const match = math.textContent.match(/^\\\(([\s\S]*)\\\)$/);
-    if (match) math.dataset.noteTex = match[1];
+    const tex = math.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? match?.[1];
+    if (tex !== undefined) math.dataset.noteTex = tex;
   }
   if (typeof renderMathInElement === 'function') {
-    renderMathInElement(story, {
-      delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
-      throwOnError: false,
-    });
+    for (const formula of story.querySelectorAll('.arithmatex')) {
+      if (formula.querySelector('.katex')) continue;
+      renderMathInElement(formula, {
+        delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+        throwOnError: false,
+      });
+    }
   }
 
-  const source = JSON.parse(byId('note-editor-data').textContent);
-  const records = [...story.querySelectorAll(':scope > [data-edit-part]')];
-  if (!records.length || !/^[0-9a-f]{40}$/.test(source.sha)) return;
+  const source = JSON.parse(metadata.textContent);
+  const file = source.path ?? 'ardy-notes.md';
+  const records = [...story.querySelectorAll('[data-edit-part]')];
+  if (!records.length || !/^[0-9a-f]{40}$/.test(source.sha) || !/^(?:[a-z][a-z\d-]*\.md|home\.html|streamtalk\/index\.html)$/.test(file)) return;
   const toggle = byId('note-edit-toggle');
   const bar = byId('note-edit-bar');
   const notice = byId('note-edit-notice');
+  const addParagraph = byId('note-edit-insert');
+  const addHeading = byId('note-edit-heading');
   const publish = byId('note-edit-publish');
   const dialog = byId('note-publish-dialog');
   const tokenField = byId('note-token');
   const submit = byId('note-token-submit');
   const returnToEdit = byId('note-token-cancel');
   const message = byId('note-publish-message');
-  const articlePath = '/repos/approchin/approchin.github.io/contents/ardy-notes.md';
+  const articlePath = '/repos/approchin/approchin.github.io/contents/' + file.split('/').map(encodeURIComponent).join('/');
   const nodeEntries = new WeakMap();
   let focused;
   let editing = false;
@@ -34,8 +42,8 @@
   let accessToken = '';
   let dialogMode = 'unlock';
 
-  function entry(group, node, text, saved) {
-    const item = {group, node, text, html: node.innerHTML, saved};
+  function entry(group, node, text, saved, htmlFormat) {
+    const item = {group, node, text, html: node.innerHTML, saved, htmlFormat};
     nodeEntries.set(node, item);
     return item;
   }
@@ -43,13 +51,16 @@
   const groups = records.map(node => {
     const index = Number(node.dataset.editPart);
     const group = {index, entries: []};
-    group.entries.push(entry(group, node, source.parts[index], true));
+    group.entries.push(entry(group, node, source.parts[index], true, source.htmlParts?.[index]));
     return group;
   });
   const entries = () => groups.flatMap(group => group.entries);
   const changed = () => entries().some(item => item.node.innerHTML !== item.html);
   const activeEntry = target => nodeEntries.get(target.closest('[contenteditable="true"]'));
-  const updateButton = () => { publish.disabled = submitting || !changed(); };
+  function updateButtons() {
+    publish.disabled = submitting || !changed();
+    addParagraph.disabled = focused?.node.tagName === 'FIGCAPTION';
+  }
 
   function show(node, text) {
     node.textContent = text;
@@ -59,15 +70,15 @@
   function setEditing(active) {
     editing = active;
     bar.hidden = !active;
-    story.classList.toggle('note-editing', active);
+    document.body.classList.toggle('note-editing', active);
     toggle.setAttribute('aria-expanded', String(active));
-    toggle.textContent = active ? '结束编辑' : '编辑本文';
+    toggle.textContent = active ? '结束编辑' : '编辑页面';
     for (const item of entries()) {
       item.node.hidden = !active && !item.text.trim();
       if (active) item.node.contentEditable = 'true';
       else item.node.removeAttribute('contenteditable');
     }
-    updateButton();
+    updateButtons();
   }
 
   function leave() {
@@ -86,14 +97,16 @@
     toggle.focus({preventScroll: true});
   }
 
-  function insert(after) {
-    const paragraph = document.createElement('p');
-    paragraph.className = 'note-new-paragraph';
-    paragraph.contentEditable = 'true';
-    after.node.after(paragraph);
-    const item = entry(after.group, paragraph, '', false);
+  function insert(after, tag = 'p') {
+    if (after.node.tagName === 'FIGCAPTION') return;
+    const element = document.createElement(tag);
+    element.className = tag === 'p' ? 'note-new-paragraph' : 'note-new-heading';
+    element.contentEditable = 'true';
+    after.node.after(element);
+    const htmlFormat = source.style === 'html' ? [`<${tag}>`, `</${tag}>`] : undefined;
+    const item = entry(after.group, element, '', false, htmlFormat);
     after.group.entries.splice(after.group.entries.indexOf(after) + 1, 0, item);
-    paragraph.focus();
+    element.focus();
     focused = item;
   }
 
@@ -107,18 +120,25 @@
     openDialog('unlock');
   });
   byId('note-edit-exit').addEventListener('click', leave);
-  byId('note-edit-insert').addEventListener('click', () => insert(focused ?? groups[0].entries[0]));
+  addParagraph.addEventListener('click', () => insert(focused ?? groups[0].entries[0]));
+  if (addHeading && file === 'essays.md') {
+    addHeading.hidden = false;
+    addHeading.addEventListener('click', () => insert(focused ?? groups[0].entries[0], 'h2'));
+  }
   story.addEventListener('focusin', event => {
-    if (editing) focused = activeEntry(event.target) ?? focused;
+    if (!editing) return;
+    focused = activeEntry(event.target) ?? focused;
+    updateButtons();
   });
   story.addEventListener('input', event => {
     if (editing) focused = activeEntry(event.target) ?? focused;
-    updateButton();
+    updateButtons();
   });
   story.addEventListener('click', event => {
     const item = editing && activeEntry(event.target);
     if (!item) return;
     focused = item;
+    updateButtons();
     if (event.target.closest('a')) event.preventDefault();
   });
   story.addEventListener('drop', event => {
@@ -155,7 +175,7 @@
     range.collapse(true);
     selection.removeAllRanges();
     selection.addRange(range);
-    updateButton();
+    updateButtons();
   });
 
   function escaped(text) {
@@ -181,7 +201,7 @@
     if (node.tagName === 'A') {
       const destination = node.getAttribute('href');
       if (!destination || !['https:', 'http:', 'mailto:'].includes(new URL(destination, window.location.href).protocol)) return text;
-      const url = destination.replace(/^\.\.\/\.\.\/assets\//, 'assets/').replace(/[<>\s]/g, encodeURIComponent);
+      const url = destination.replace(/^(?:\.\.\/)+assets\//, 'assets/').replace(/[<>\s]/g, encodeURIComponent);
       const title = node.getAttribute('title');
       return '[' + text + '](<' + url + '>' + (title ? ' "' + title.replace(/["\\]/g, '\\$&') + '"' : '') + ')';
     }
@@ -191,8 +211,22 @@
   }
 
   function sourceText(item) {
-    const {node, html, text} = item;
+    const {node, html, text, htmlFormat} = item;
     if (node.innerHTML === html) return text;
+    if (htmlFormat) {
+      if (!node.textContent.trim()) {
+        if (/^H[1-6]$/.test(node.tagName)) throw new Error('请给标题保留文字。');
+        return '';
+      }
+      const copy = node.cloneNode(true);
+      for (const math of copy.querySelectorAll('[data-note-tex]')) {
+        math.textContent = '\\(' + math.dataset.noteTex + '\\)';
+        math.removeAttribute('data-note-tex');
+        math.removeAttribute('contenteditable');
+      }
+      const content = copy.innerHTML.replaceAll('{', '&#123;').replaceAll('}', '&#125;');
+      return htmlFormat[0] + content + htmlFormat[1];
+    }
     const value = markdown(node).trim();
     if (node.tagName === 'P') {
       const paragraph = value.replace(/^(\s*)(#{1,6}|[-+]|\d+[.)])(?=\s)/gm,
@@ -252,7 +286,7 @@
     const latestSha = await checkVersion(token);
     const saved = await github(token, articlePath, {
       method: 'PUT',
-      body: JSON.stringify({message: 'Update ARDY technical note', content: base64(text), branch: 'main', sha: latestSha}),
+      body: JSON.stringify({message: 'Edit ' + file + ' from the website', content: base64(text), branch: 'main', sha: latestSha}),
     });
     return saved.content.sha;
   }
@@ -325,10 +359,11 @@
       submit.disabled = false;
       tokenField.disabled = dialogMode !== 'unlock';
       if (!tokenField.disabled && dialog.open) tokenField.focus();
-      updateButton();
+      updateButtons();
     }
   });
 
+  story.before(bar, notice);
   byId('note-source-link').hidden = true;
   toggle.hidden = false;
   window.addEventListener('beforeunload', event => {

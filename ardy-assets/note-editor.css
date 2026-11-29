@@ -1,5 +1,6 @@
-.ardy-notes [hidden] { display: none !important; }
-.ardy-notes .note-edit-link, .note-edit-actions button {
+.site-edit-entry [hidden], #note-edit-bar[hidden], #note-edit-notice[hidden], .note-edit-actions [hidden], .note-publish-dialog [hidden] { display: none !important; }
+.site-edit-entry { display: inline-flex; }
+.site-edit-entry .note-edit-link, .note-edit-actions button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13,7 +14,7 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.ardy-notes .note-edit-link:hover, .note-edit-actions button:hover:enabled { border-color: currentColor; }
+.site-edit-entry .note-edit-link:hover, .note-edit-actions button:hover:enabled { border-color: currentColor; }
 .note-edit-actions button:disabled { opacity: .55; cursor: default; }
 .note-edit-actions .note-primary { background: var(--steel); border-color: var(--steel); color: #fff; }
 .note-edit-bar {
@@ -25,11 +26,14 @@
 }
 .note-edit-row, .note-edit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .note-edit-row { justify-content: space-between; padding-block: .4rem; color: var(--muted); font-size: .9rem; }
+.note-edit-source { padding: .4rem; white-space: nowrap; }
 .note-edit-notice { margin-block: 0; padding-block: .65rem; color: var(--muted); }
+.note-editing .article-nav { position: static; }
 .note-editing [contenteditable="true"] { outline: 1px dashed var(--rule); outline-offset: .35rem; border-radius: .12rem; scroll-margin-top: 5.5rem; }
 .note-editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); }
 .note-editing .note-new-paragraph { min-height: 1.8em; }
 .note-editing .note-new-paragraph:empty::before { content: "输入新段落"; color: var(--muted); pointer-events: none; }
+.note-editing .note-new-heading:empty::before { content: "输入小标题"; color: var(--muted); pointer-events: none; }
 .note-publish-dialog {
   width: min(28rem, calc(100% - 2rem));
   padding: 1.25rem;

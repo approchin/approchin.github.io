@@ -1,4 +1,4 @@
-"""Build the two editable Markdown project articles for GitHub Pages."""
+"""Build the research catalogue and editable articles for GitHub Pages."""
 
 from html import escape
 from pathlib import Path
@@ -7,15 +7,10 @@ import re
 import shutil
 
 from markdown import markdown
-from ardy_note_editor import note_editor_payload
+from ardy_note_editor import attach_editor, html_editor, markdown_editor
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-
-
-def render_article(source, table_label, base=""):
-    content = (ROOT / source).read_text(encoding="utf-8")
-    return render_markdown(content, table_label, base)
 
 
 def render_markdown(content, table_label, base=""):
@@ -85,8 +80,7 @@ def build_supermimic():
         "FEATURE_LABEL": escape(hero["label"], quote=True),
         "FEATURE_METRICS": f'{hero["seconds"]:.2f} 秒 · 关节 MAE {hero["mae"]:.2f}°',
         "CLIP_LINKS": "\n              ".join(cards),
-        "ARTICLE": render_article("article.md", "固定 200 段仿真复测结果", base),
-    })
+    }, source="article.md", table_label="固定 200 段仿真复测结果", base=base)
 
 
 def build_sonic():
@@ -141,13 +135,21 @@ def build_sonic():
         "FEATURE_LABEL": escape(hero["label"], quote=True),
         "FEATURE_METRICS": f'{hero["seconds"]:.2f} 秒',
         "CLIP_LINKS": "\n              ".join(cards),
-        "ARTICLE": render_article("sonic-article.md", "SONIC-PM01 的方案对照"),
-    })
+    }, source="sonic-article.md", table_label="SONIC-PM01 的方案对照", base=base)
 
 
-def write_page(path, fields, template="page.html"):
-    page = (ROOT / template).read_text(encoding="utf-8")
+def write_page(path, fields, *, template="page.html", source=None, table_label="", base=""):
+    raw_template = (ROOT / template).read_bytes()
+    if source:
+        article, editor = markdown_editor((ROOT / source).read_bytes(), source,
+                                          lambda text: render_markdown(text, table_label, base))
+        page = raw_template.decode('utf-8')
+        fields = {**fields, 'ARTICLE': article}
+    else:
+        page, editor = html_editor(raw_template, template)
     page = re.sub(r"\{\{([A-Z_]+)\}\}", lambda marker: fields[marker[1]], page)
+    panel = (ROOT / 'site-editor-panel.html').read_text(encoding='utf-8')
+    page = attach_editor(page, editor, base, panel)
     path.parent.mkdir(exist_ok=True, parents=True)
     path.write_text(page, encoding="utf-8")
     print(f"Built {path.relative_to(ROOT)}")
@@ -155,17 +157,10 @@ def write_page(path, fields, template="page.html"):
 
 def build_ardy():
     shutil.copytree(ROOT / "ardy-assets", DIST / "assets" / "ardy", dirs_exist_ok=True)
-    write_page(DIST / "ardy" / "index.html", {
-        "ARTICLE": render_article("ardy-article.md", "ARDY 语音指令和 G1 实验结果", "../"),
-    }, template="ardy-page.html")
-    article, editor = note_editor_payload(
-        (ROOT / "ardy-notes.md").read_bytes(),
-        lambda text: render_markdown(text, "ARDY 动作特征与模型输入", "../../"),
-    )
-    write_page(DIST / "ardy" / "notes" / "index.html", {
-        "ARTICLE": article,
-        "EDITOR_SOURCE": editor,
-    }, template="ardy-notes-page.html")
+    write_page(DIST / "ardy" / "index.html", {}, template="ardy-page.html",
+               source="ardy-article.md", table_label="ARDY 语音指令和 G1 实验结果", base="../")
+    write_page(DIST / "ardy" / "notes" / "index.html", {}, template="ardy-notes-page.html",
+               source="ardy-notes.md", table_label="ARDY 动作特征与模型输入", base="../../")
 
 
 def build_catalog():
@@ -175,15 +170,21 @@ def build_catalog():
         slug = project["slug"]
         assert re.fullmatch(r"[a-z0-9-]+", slug)
         assert (DIST / slug / "index.html").is_file()
+        cover = project.get('cover')
+        image = ''
+        if cover:
+            assert (DIST / cover).is_file(), cover
+            image = (f'<span class="experiment-thumb"><img src="{escape(cover, quote=True)}" '
+                     f'alt="{escape(project.get("alt", ""), quote=True)}" loading="lazy" decoding="async"></span>')
         rows.append(
-            f'<li><a class="project-row" href="{slug}/index.html">'
-            f'<span><strong>{escape(project["title"])}</strong>'
-            f'<span class="project-summary">{escape(project["description"])}</span></span>'
-            '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24">'
-            '<path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" '
-            'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>'
+            f'<li><a class="experiment-tile" data-project="{slug}" href="{slug}/">{image}'
+            f'<span class="experiment-label"><strong>{escape(project["title"])}</strong>'
+            '<span class="experiment-arrow" aria-hidden="true">↗</span></span>'
+            f'<span class="experiment-summary">{escape(project["description"])}</span></a></li>'
         )
-    write_page(DIST / "index.html", {"PROJECT_ROWS": "\n      ".join(rows)}, template="home.html")
+    essays = (ROOT / 'essays.md').read_text(encoding='utf-8').strip()
+    status = '<p class="essay-status">暂未发布随笔。</p>' if essays in ('', '暂未发布随笔。') else ''
+    write_page(DIST / "index.html", {"PROJECT_ROWS": "\n      ".join(rows), "ESSAY_STATUS": status}, template="home.html")
 
 
 def build():
@@ -192,7 +193,9 @@ def build():
     build_supermimic()
     build_sonic()
     shutil.copytree(ROOT / "streamtalk", DIST / "streamtalk", dirs_exist_ok=True)
+    write_page(DIST / "streamtalk" / "index.html", {}, template="streamtalk/index.html", base="../")
     build_ardy()
+    write_page(DIST / "essays" / "index.html", {}, template="essays.html", source="essays.md", base="../")
     build_catalog()
     (DIST / ".nojekyll").touch()
 
