@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LingBot-VLA 权重空间编程：RoboTwin 2.0 原版随机基线、失败样本、实验流程与可复算证据。">
+  <meta name="color-scheme" content="light">
+  <title>LingBot-VLA 行为缺陷图谱 · Approchin</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到内容</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">A</span>Approchin</a>
+      <nav aria-label="项目导航">
+        <a href="#baseline">基线</a>
+        <a href="#videos">视频证据</a>
+        <a href="#workflow">实验流程</a>
+        <a href="#data">数据</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero">
+      <div class="wrap hero-layout">
+        <div>
+          <div class="eyebrow">RoboTwin 2.0 · 权重空间编程</div>
+          <h1>LingBot-VLA<br>行为缺陷图谱</h1>
+          <p class="lead">不重新训练，只改少量权重，能不能修复一个可复现的失败，同时保住其他能力？这份记录先回答前置问题：原版策略到底在哪些场景失败，证据是什么。</p>
+          <div class="actions">
+            <a class="button" href="#videos">看原始视频</a>
+            <a class="button secondary" href="REPRODUCE.md">取完整复现说明</a>
+          </div>
+        </div>
+        <aside class="hero-measure" aria-label="Phase I 当前进度">
+          <p class="tag">Phase I · 部分基线</p>
+          <p class="measure">302<span> / 5,000</span></p>
+          <p class="measure-caption">经核验的原版随机回合 / 预定回合</p>
+          <div class="meter" aria-hidden="true"><div style="width:6.04%"></div></div>
+          <div class="hero-foot"><span>50 个任务均已覆盖</span><span>每项仅 3–8 局</span></div>
+          <p class="hero-note">原始权重未改。这不是完整基准，也没有得出编辑有效的结论。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="baseline">
+      <div class="section-heading">
+        <p class="eyebrow">01 · 结果边界</p>
+        <h2>先分清两个分母</h2>
+        <p>进度用目标回合做分母，结果只用已完成且通过核验的回合。未跑的回合不计为失败。</p>
+      </div>
+      <div class="result-grid">
+        <figure class="sheet result-chart">
+          <figcaption>预定回合的覆盖</figcaption>
+          <div class="bar bar-coverage" role="img" aria-label="5,000 个目标回合中，302 个已核验，4,698 个未完成"><i></i></div>
+          <div class="bar-label"><span><strong>302</strong> 已核验</span><span><strong>4,698</strong> 未完成</span></div>
+          <p class="quiet">6.04% 覆盖率；没有任务达到 100 局。</p>
+        </figure>
+        <figure class="sheet result-chart">
+          <figcaption>已核验回合的成败</figcaption>
+          <div class="bar bar-outcome" role="img" aria-label="302 个已核验回合，259 个成功，43 个策略失败"><i></i></div>
+          <div class="bar-label"><span><strong>259</strong> 成功</span><span><strong>43</strong> 策略失败</span></div>
+          <p class="quiet">85.76% 只描述这 302 局，不外推为全基准得分。</p>
+        </figure>
+      </div>
+      <p class="annotation">43 个失败中，8 局有更细的采样标签，35 局未分类；这些采样标签都没有确认因果阶段。专家资格拒绝和基础设施异常也不充作策略失败。</p>
+    </section>
+
+    <section class="section band" id="videos">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">02 · 同任务取证</p>
+          <h2>同一个原策略，两个不同结局</h2>
+          <p>敲方块的这两局来自同一批原始基线、同一锤型与右手场景标签；种子不同。它们不是权重修改前后，也不是独立测试集。</p>
+        </div>
+        <div class="video-grid">
+          <figure class="video-card">
+            <video controls playsinline preload="metadata" aria-label="原始基线锤击成功，种子 3200004" poster="media/hammer-success-3200004.png">
+              <source src="media/hammer-success-3200004.mp4" type="video/mp4">
+              <a href="media/hammer-success-3200004.mp4">下载成功录像</a>
+            </video>
+            <figcaption class="video-caption">
+              <div><strong>敲方块 · 成功</strong><span class="tag good">历史原始基线</span></div>
+              <p>种子 <code>3200004</code> · 108 个已执行动作 · 3 次策略查询</p>
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="metadata" aria-label="原始基线锤击失败，种子 3200007" poster="media/hammer-failure-3200007.png">
+              <source src="media/hammer-failure-3200007.mp4" type="video/mp4">
+              <a href="media/hammer-failure-3200007.mp4">下载失败录像</a>
+            </video>
+            <figcaption class="video-caption">
+              <div><strong>敲方块 · 达到上限</strong><span class="tag warn">历史原始基线</span></div>
+              <p>种子 <code>3200007</code> · 400 个已执行动作 · 8 次策略查询</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="micro">封面均为各原始回合第一次策略查询的头相机帧。录像是模拟器头部相机记录，策略查询之间可能复用上一次画面；录像帧数不等于独立传感器采样数。</p>
+        <figure class="sheet trajectory">
+          <figcaption><strong>动作 90–105：锤尖有没有进入水平门槛？</strong><br>
+            取两条录像相同的动作末端窗口。横纵偏差都要小于 20 mm；图中 0 以下只表示水平条件满足，官方成功还要求接触。</figcaption>
+          <div class="legend"><span><i class="leg-good"></i>3200004 · 成功局</span><span><i class="leg-bad"></i>3200007 · 失败局</span></div>
+          <div id="hammer-chart" aria-live="polite" class="plot"><p>正在读取冻结档案的动作末端数据。</p></div>
+          <p class="micro">事后选窗的几何对照，不是干预实验。完整四局窗口可 <a href="data/hammer-window-90-105.csv">下载 CSV</a> 复算。</p>
+        </figure>
+        <div class="additional">
+          <a href="media/bell-success-3200000.mp4">原始按铃成功录像 · 3200000（MP4）</a>
+          <a href="media/hammer-failure-3200000.mp4">锤击复验选例 · 原始失败录像 3200000（MP4）</a>
+        </div>
+        <p class="annotation">后来单独复跑的按铃局是同一个已知种子：2 次查询、55 个已执行动作，成功；其留存输入、噪声回执和执行轨迹与原档对账一致。这不是新增正式回合，也没有验证未执行的动作尾段。上面的按铃录像属于历史原档，不是这次复跑。</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="workflow">
+      <div class="section-heading">
+        <p class="eyebrow">03 · 可复现流程</p>
+        <h2>从固定输入到可恢复的基线</h2>
+        <p>复现说明保留版本、命令和拒绝条件。这里把一次原版评测如何成为一条正式记录讲清楚。</p>
+      </div>
+      <ol class="workflow">
+        <li><div><h3>锁定模型、环境和随机化</h3><p>固定官方第一代无 Depth RoboTwin 后训练权重、LingBot/RoboTwin 提交、归一化配置及随机纹理。权重只读，加载前验 SHA-256；推理保持原版 BF16。</p></div></li>
+        <li><div><h3>验真实渲染与独立进程</h3><p>策略服务和仿真分别启动，先核验物理 NVIDIA 渲染设备与显存、首个原版服务回执，再对接本机端口。环境或模型加载异常不当作策略失败。</p></div></li>
+        <li><div><h3>选有效种子，运行官方随机闭环</h3><p>按资格检查记录每个候选及拒绝理由；固定种子、指令口径和实际 BF16 初噪。在 <code>demo_randomized</code> 下，策略读三路相机和关节状态，返回动作块，再由 RoboTwin 执行。</p></div></li>
+        <li><div><h3>保全每一局，不丢失败</h3><p>保留官方成败、轨迹、末端采样、关键帧、视频及原件摘要。成功率按该任务正式回合数计算；机器人接触等解释性标签单独存放。</p></div></li>
+        <li><div><h3>验证可比性，再从断点续跑</h3><p>新机器先在已知铃铛和锤击种子上做独立同条件复跑，核对三路输入、噪声、完整动作块（含未执行尾段）与实际轨迹。未过验收不并入 302 局；未验证的设备和历史后继批次单列。</p></div></li>
+      </ol>
+      <div class="workflow-end">
+        <a class="button secondary" href="REPRODUCE.md">复现命令、版本与恢复门槛</a>
+        <p>下一阶段要在独立场景验证专项权重编辑及其副作用。本页不报告该阶段成绩。</p>
+      </div>
+    </section>
+
+    <section class="section band" id="data">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">04 · 数据与审计</p>
+          <h2>每项任务跑了多少，都能查</h2>
+          <p>95% Wilson 区间随任务样本量变化；每项仅 3–8 局，不合适排出模型能力名次。</p>
+        </div>
+        <div class="downloads" aria-label="证据下载">
+          <a href="data/episodes.csv">逐局结果 · 302 条</a>
+          <a href="data/task-summary.csv">50 任务汇总</a>
+          <a href="data/verified-summary.json">文件来源和 SHA-256</a>
+          <a href="EXPERIMENT_AUDIT.md">实验审计</a>
+        </div>
+        <div class="sheet task-table">
+          <div class="table-head"><label for="task-filter">按任务名筛选</label><input id="task-filter" type="search" placeholder="例如 beat_block_hammer" autocomplete="off"></div>
+          <div class="scroll-table" tabindex="0" aria-label="任务统计表，可横向滚动">
+            <table>
+              <thead><tr><th scope="col">任务</th><th scope="col">有效局</th><th scope="col">成功</th><th scope="col">失败</th><th scope="col">成功率</th><th scope="col">Wilson 95%</th></tr></thead>
+              <tbody id="task-rows"><tr><td colspan="6">正在读取数据；也可直接下载 CSV。</td></tr></tbody>
+            </table>
+          </div>
+          <p id="task-result" class="micro" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>Approchin · LingBot-VLA WSP</p><p><a href="https://github.com/Robbyant/lingbot-vla">LingBot-VLA 官方代码</a> · <a href="https://github.com/RoboTwin-Platform/RoboTwin">RoboTwin 官方代码</a> · <a href="/">返回主页</a></p></div></footer>
+</body>
+</html>

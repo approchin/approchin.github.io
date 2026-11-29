@@ -1,0 +1,196 @@
+{
+  "schema": "wsp-public-evidence-summary-v1",
+  "scope": {
+    "kind": "Archived, incomplete 302-episode discovery snapshot, not an independent test or a completed 5,000-episode benchmark.",
+    "official_scored_episodes": 302,
+    "successes": 259,
+    "policy_failures": 43,
+    "tasks_with_results": 50,
+    "episodes_per_task_target": 100,
+    "episodes_target": 5000,
+    "tasks_complete": 0,
+    "target_coverage": 0.0604,
+    "excluded_successor_episodes": 3,
+    "formal_new_episodes_in_archived_aa_reference": 0,
+    "fresh_aa_executed_in_archived_aa_reference": false
+  },
+  "input_sha256": {
+    "analysis-cohort-manifest.json": "111dd8a8a549f9a01652d507dc3b8d18fa46a285e0877a346650774b04490434",
+    "DERIVED-CAPSULE.json": "c0eceebc49cd55afc075f878dcada3248e008ad9ae8c3d2c382f006ff8efab01",
+    "failure-atlas-rates-302-analysis.json": "897684cfb73dce0609e1eb9f52423df610ba45dae5c8a4fe50143798fa13531d",
+    "predecessor-287030-approved-analysis-audit.json": "481d8dd27d6ee17e90abc3e3acac56289c6d58b2abc3b04daf3f95357582d153",
+    "phase1-hammer-tcp-offset-discovery-302.json": "a5ba95beeb14003e91875fd36c79ff7cc39e945b2dc0957e1437b737ec1d3e7f",
+    "phase1-aa-archived-discovery-v1.json": "bd077f14d51f87464b23de484fefd691f1eceebd5053bb505b696afdffc69fe4"
+  },
+  "data": {
+    "episodes.csv": {
+      "rows": 302,
+      "sha256": "e65945ce83c0c8714876d278ffca7451899c012a87e320d6fdff2b22cd75c1c3",
+      "transformation": "One row per committed cohort entry. Identity, official outcome, timesteps and policy queries copied from the individually hash-verified archived episode; episode hash checked against cohort and capsule. Booleans serialized as lowercase true/false. Excluded successor rows omitted."
+    },
+    "task-summary.csv": {
+      "rows": 50,
+      "sha256": "052abdcf0944e416f7db8e99202dfa9babafac0eda41ac601e8dca0d57fc4765",
+      "transformation": "Counts independently recomputed from episodes and checked against both analysis tables; rates and 95% Wilson interval endpoints copied from the existing rates table. Rows are per task, not 100 episodes each."
+    },
+    "hammer-window-90-105.csv": {
+      "rows": 64,
+      "sha256": "d2dbf2f182d125a0bf834cf613905b53650337f0f0be842779622c7c0ea90231",
+      "transformation": "Flattened the 16 existing archived action-end samples for each of four explicitly selected hammer cases; labels and numerical measurements unchanged. Source episode, atlas, physics and trajectory hashes were verified against the archived files and capsule.",
+      "analysis": {
+        "mode": "ANALYZED_ARCHIVED_ACTION_ENDS_ONLY",
+        "window_inclusive": [
+          90,
+          105
+        ],
+        "window_choice": "Exploratory, common pre-terminal 16 action ends before a previously described sequence of contact-positive action ends for seed 3200007. Not a preregistered window.",
+        "calculation": "At each observed TCP pose, project the same episode's hammer-tip offset measured at action 90. Compare the two per-axis 20 mm geometry bounds only.",
+        "stratum": {
+          "hammer": "020_hammer/base0",
+          "expert_scene_arm_tag": "right",
+          "other_scene_variables_matched": false
+        },
+        "limits": "Projection uses measured simulator poses, not a counterfactual rollout, causal test, policy input, or complete official predicate. Contact absence means no listed positive-point sample; no substep data, force, raw zero-point contact, or initial grasp-mechanism identification.",
+        "inference": "No hypothesis tests, rate extrapolation, relabeling, or new formal episodes."
+      },
+      "case_sources": [
+        {
+          "episode_key": "beat_block_hammer/000",
+          "actual_seed": 3200000,
+          "source_sha256": {
+            "episode.json": "47acf65dfeae7f86d6e1501bc83f390be617babebd190d29351fc90fafc36474",
+            "atlas.json": "8ce9e0e807b5aaafbd96b717b8331d198f98ae7bdc13824a903ed8557e9f62e8",
+            "physics.jsonl.gz": "588bb7c71534d2ac5ac970a7eacb611a5f4e60a6f948e13776799074cc09ee77",
+            "trajectory.jsonl": "e824ae0634856490cc427e12b98b0b915db52024dd090c86282ff0b1850e00f3"
+          }
+        },
+        {
+          "episode_key": "beat_block_hammer/001",
+          "actual_seed": 3200001,
+          "source_sha256": {
+            "episode.json": "175331c959110286a44ea4335afbe59e092a73d4f9806ce9b8d13595c9add0a6",
+            "atlas.json": "89d87a122a88fa16230cde263a2c1a9e9d043a2bccd9b35265238233c92f0cd3",
+            "physics.jsonl.gz": "90c11e32a501f8cc2ca19322edefcb654d49bc5fba9428e5f287adc5d3dd4dcf",
+            "trajectory.jsonl": "56e7508ce284517fbfb34f53b10fc06557e70e7df9fbf62ec7a5f8965fe532c2"
+          }
+        },
+        {
+          "episode_key": "beat_block_hammer/004",
+          "actual_seed": 3200004,
+          "source_sha256": {
+            "episode.json": "ed0be60a98400fc28e5083c50168b13058f911ad9c5f971e81785d8f9ac86d14",
+            "atlas.json": "e7e54372c7bafc424af701ef8d8ec3e787bba6d6c0f08efd1232707d6bf57126",
+            "physics.jsonl.gz": "8c6bdcbae1ff90a00e9b7347935bd13868e1cf86b895185a20a59121793bb62e",
+            "trajectory.jsonl": "f165c9bd266d53bc69a3eec828808df7dfd5b5ac8d8638601e6f34851d7888d6"
+          }
+        },
+        {
+          "episode_key": "beat_block_hammer/007",
+          "actual_seed": 3200007,
+          "source_sha256": {
+            "episode.json": "dd159b54b7f1ed214700ecdec62f8addac572a3eb278aaacdc4122cbe3644744",
+            "atlas.json": "634485f0f5e73b3578ad8787360a36ff8aa2de460d1c8fec9efb2234704b74ba",
+            "physics.jsonl.gz": "a92aa2fb1d604b2cbd8be6a0cfda4a153e47a3d00952e020e18964a24c481191",
+            "trajectory.jsonl": "e67b469704e275a58bd02e341f52e2647ff9d8968a84aa16ba4baf9282656960"
+          }
+        }
+      ]
+    }
+  },
+  "videos": [
+    {
+      "file": "media/bell-success-3200000.mp4",
+      "task": "click_bell",
+      "episode_index": 0,
+      "actual_seed": 3200000,
+      "official_success": true,
+      "episode_sha256": "59bf13472f04353cf35bc74dbc57945f46cbfa1c72840a7613b574a95d61343d",
+      "video_sha256": "54ec29f5a4af8acd6c10a5123e5330fed07c628bd4189a88d34b822d730f4401",
+      "bytes": 22533,
+      "archive_id": "raw_archive_6",
+      "archive_sha256": "db95e1dc093cbe8b4ea99d647219acbc6baa4f1284b312cf31800cc6c46c32d0",
+      "video_properties": {
+        "codec": "h264",
+        "width": 320,
+        "height": 240,
+        "fps": "10/1",
+        "frames": 56,
+        "duration_seconds": 5.6,
+        "streams": 1
+      },
+      "verification": "Frozen episode hash matches cohort and capsule; video hash matches capsule; copied bytes match; all video frames decoded and equal declared frame count."
+    },
+    {
+      "file": "media/hammer-success-3200004.mp4",
+      "task": "beat_block_hammer",
+      "episode_index": 4,
+      "actual_seed": 3200004,
+      "official_success": true,
+      "episode_sha256": "ed0be60a98400fc28e5083c50168b13058f911ad9c5f971e81785d8f9ac86d14",
+      "video_sha256": "c6f40f89657899bf9c6e9a3025f2de76592ee395dfac7541f987cd57bd6c51d0",
+      "bytes": 38189,
+      "archive_id": "raw_archive_220",
+      "archive_sha256": "2b58f6b8f11b691b394fa581ea23ca146aa27d1c97f2e30b664267653e8ecece",
+      "video_properties": {
+        "codec": "h264",
+        "width": 320,
+        "height": 240,
+        "fps": "10/1",
+        "frames": 109,
+        "duration_seconds": 10.9,
+        "streams": 1
+      },
+      "verification": "Frozen episode hash matches cohort and capsule; video hash matches capsule; copied bytes match; all video frames decoded and equal declared frame count."
+    },
+    {
+      "file": "media/hammer-failure-3200007.mp4",
+      "task": "beat_block_hammer",
+      "episode_index": 7,
+      "actual_seed": 3200007,
+      "official_success": false,
+      "episode_sha256": "dd159b54b7f1ed214700ecdec62f8addac572a3eb278aaacdc4122cbe3644744",
+      "video_sha256": "d57933be6e77450dae83d6b21e1b04d33c1e171e715897f30aaabbc78a2128cc",
+      "bytes": 74912,
+      "archive_id": "raw_archive_220",
+      "archive_sha256": "2b58f6b8f11b691b394fa581ea23ca146aa27d1c97f2e30b664267653e8ecece",
+      "video_properties": {
+        "codec": "h264",
+        "width": 320,
+        "height": 240,
+        "fps": "10/1",
+        "frames": 400,
+        "duration_seconds": 40.0,
+        "streams": 1
+      },
+      "verification": "Frozen episode hash matches cohort and capsule; video hash matches capsule; copied bytes match; all video frames decoded and equal declared frame count."
+    },
+    {
+      "file": "media/hammer-failure-3200000.mp4",
+      "task": "beat_block_hammer",
+      "episode_index": 0,
+      "actual_seed": 3200000,
+      "official_success": false,
+      "episode_sha256": "47acf65dfeae7f86d6e1501bc83f390be617babebd190d29351fc90fafc36474",
+      "video_sha256": "9d448b317ee25041ed6ac6e04c8f13cc5b8ffc0c40a6317c8a1d4223d80bcea0",
+      "bytes": 84484,
+      "archive_id": "raw_archive_22",
+      "archive_sha256": "6b8efd4ae70fe520a177caba88126519158819b961362e662471b492f9464ad9",
+      "video_properties": {
+        "codec": "h264",
+        "width": 320,
+        "height": 240,
+        "fps": "10/1",
+        "frames": 400,
+        "duration_seconds": 40.0,
+        "streams": 1
+      },
+      "verification": "Frozen episode hash matches cohort and capsule; video hash matches capsule; copied bytes match; all video frames decoded and equal declared frame count."
+    }
+  ],
+  "limitations": [
+    "All clips are byte-identical historical archived simulator head-camera MP4 files, not recordings of a later diagnostic or independent replay; no frame, audio, or container edits were made.",
+    "Both hammer 3200004 and 3200007 share the same frozen archive source; the analysis states that other scene variables were not matched, so this is not a controlled causal comparison.",
+    "Capsule attests original archive-member hashing; this export independently verified the selected extracted files against that capsule, not the original tar archives themselves.",
+    "Small, uneven per-task sample sizes and discovery-stage selection limit interpretation. Wilson intervals reflect the recorded accepted seed outcomes, not independent held-out evaluation."
+  ]
+}

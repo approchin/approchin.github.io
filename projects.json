@@ -40,6 +40,14 @@
     "alt": "ARDY 生成的宇树 G1 参考动作在 MuJoCo 中的回放"
   },
   {
+    "section": "experiments",
+    "slug": "wsp",
+    "title": "LingBot-VLA · 行为缺陷图谱",
+    "description": "RoboTwin 原版随机基线：302 局、失败证据与完整复现流程",
+    "cover": "wsp/media/hammer-success-3200004.png",
+    "alt": "RoboTwin 锤击成功样例的原始头相机首查询画面"
+  },
+  {
     "section": "essays",
     "slug": "essays",
     "title": "随笔记录"
