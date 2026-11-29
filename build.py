@@ -168,26 +168,35 @@ def build_ardy():
 
 def build_catalog():
     projects = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
-    rows = []
-    for project in projects:
+    rows = {"notes": [], "experiments": [], "essays": []}
+    essay_text = (ROOT / "essays.md").read_text(encoding="utf-8").strip()
+    for index, project in enumerate(projects):
         slug = project["slug"]
-        assert re.fullmatch(r"[a-z0-9-]+", slug)
+        section = project.get("section", "experiments")
+        assert section in rows, section
+        assert re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)*", slug), slug
         assert (DIST / slug / "index.html").is_file()
-        cover = project.get('cover')
-        image = ''
+        cover = project.get("cover")
+        image = ""
         if cover:
             assert (DIST / cover).is_file(), cover
-            image = (f'<span class="experiment-thumb"><img src="{escape(cover, quote=True)}" '
+            image = (f'<span class="catalog-thumb"><img src="{escape(cover, quote=True)}" '
                      f'alt="{escape(project.get("alt", ""), quote=True)}" loading="lazy" decoding="async"></span>')
-        rows.append(
-            f'<li><a class="experiment-tile" data-project="{slug}" href="{slug}/">{image}'
-            f'<span class="experiment-label"><strong>{escape(project["title"])}</strong>'
-            '<span class="experiment-arrow" aria-hidden="true">↗</span></span>'
-            f'<span class="experiment-summary">{escape(project["description"])}</span></a></li>'
+        description = project.get("description", "")
+        if slug == "essays" and essay_text in ("", "暂未发布随笔。"):
+            description = "暂无记录"
+        summary = f'<span class="catalog-summary">{escape(description)}</span>' if description else ""
+        classes = "catalog-card has-cover" if cover else "catalog-card"
+        label_id = f"catalog-entry-{index}"
+        rows[section].append(
+            f'<li><a class="{classes}" data-project="{slug}" href="{slug}/" aria-labelledby="{label_id}">{image}'
+            f'<span class="catalog-copy"><span class="catalog-label"><strong id="{label_id}">{escape(project["title"])}</strong>'
+            '<span class="catalog-arrow" aria-hidden="true">→</span></span>'
+            f'{summary}</span></a></li>'
         )
-    essays = (ROOT / 'essays.md').read_text(encoding='utf-8').strip()
-    status = '<p class="essay-status">暂未发布随笔。</p>' if essays in ('', '暂未发布随笔。') else ''
-    write_page(DIST / "index.html", {"PROJECT_ROWS": "\n      ".join(rows), "ESSAY_STATUS": status}, template="home.html")
+    fields = {f"{section.upper()}_ROWS": "\n        ".join(cards) for section, cards in rows.items()}
+    fields["HOME_STYLE_REVISION"] = sha256((ROOT / "assets/research-home.css").read_bytes()).hexdigest()[:12]
+    write_page(DIST / "index.html", fields, template="home.html")
 
 
 def build():

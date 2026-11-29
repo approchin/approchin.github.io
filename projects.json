@@ -1,30 +1,47 @@
 [
   {
+    "section": "notes",
+    "slug": "ardy/notes",
+    "title": "ARDY 技术笔记",
+    "description": "G1 H8 · 动作编码、去噪与在线重规划",
+    "cover": "assets/ardy/notes/03-history-current-future.svg",
+    "alt": "ARDY 的 History、Current 和 Future 输入结构图"
+  },
+  {
+    "section": "experiments",
     "slug": "supermimic-pm01",
     "title": "SuperMimic-PM01",
-    "description": "用世界模型训练 PM01 动作跟踪策略，查看仿真对照、评测、源码与 65k 权重。",
+    "description": "PM01 动作跟踪、仿真对照与 65k 权重",
     "cover": "assets/media/02_turn_and_walk.jpg",
     "alt": "SuperMimic 的 PM01 转身行走与参考动作对照"
   },
   {
+    "section": "experiments",
     "slug": "sonic-pm01",
     "title": "SONIC-PM01",
-    "description": "将 G1 上的 SONIC 策略迁移到 PM01，查看 A/B 对照、推理源码与四组权重。",
+    "description": "G1 到 PM01 的策略迁移与 A/B 对照",
     "cover": "assets/sonic/media/full_turn_dance-a.jpg",
     "alt": "SONIC 策略在 PM01 上的转身舞步对照"
   },
   {
+    "section": "experiments",
     "slug": "streamtalk",
     "title": "StreamTalk · 语音驱动手势",
-    "description": "Colab T4 推理、关键姿态对照和静音恢复实验，与 EMAGE 共用同一段录音。",
+    "description": "关键姿态、静音恢复与 EMAGE 对照",
     "cover": "streamtalk/media/pause-still.jpg",
     "alt": "StreamTalk 静音恢复实验中的两组生成骨架"
   },
   {
+    "section": "experiments",
     "slug": "ardy",
     "title": "ARDY 语音控制动作生成",
-    "description": "从三条语音口令生成连续动作，比较 G1 中途改令、停止距离和 MuJoCo 跟踪。",
+    "description": "G1 中途改令、停止距离与 MuJoCo 跟踪",
     "cover": "assets/research/ardy-g1.jpg",
     "alt": "ARDY 生成的宇树 G1 参考动作在 MuJoCo 中的回放"
+  },
+  {
+    "section": "essays",
+    "slug": "essays",
+    "title": "随笔记录"
   }
 ]

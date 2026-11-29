@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="人形机器人的动作生成、运动跟踪与仿真。阅读技术笔记、实验记录和随笔。">
-  <meta name="theme-color" content="#f2f5f1">
-  <title>机器人运动与控制 · 技术笔记、实验与随笔</title>
+  <meta name="description" content="机器人与具身智能的技术笔记、实验和随笔索引。">
+  <meta name="theme-color" content="#f3f6f3">
+  <title>资料索引 · 机器人与具身智能</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/article.css">
-  <link rel="stylesheet" href="assets/research-home.css">
+  <link rel="stylesheet" href="assets/research-home.css?v={{HOME_STYLE_REVISION}}">
 </head>
 <body class="research-home">
   <a class="skip" href="#content">跳到正文</a>
@@ -23,49 +23,26 @@
       <!-- site-editor-control -->
     </div>
   </header>
-  <main class="home-frame" id="content">
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="hero-copy">
-        <h1 id="home-title">从动作生成<br>到机器人控制</h1>
-        <p>读模型怎样生成动作，看人形机器人怎样在仿真里跟上参考。</p>
-        <div class="hero-actions">
-          <a class="home-cta" href="ardy/notes/">读 ARDY 笔记 <span aria-hidden="true">↗</span></a>
-          <a class="home-text-link" href="#experiments">浏览实验 <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <figure class="hero-motion">
-        <img src="assets/media/04_fast_locking.jpg" width="1280" height="480" fetchpriority="high" alt="同一段 PM01 舞步的两幅 MuJoCo 仿真画面，左侧是参考动作，右侧是控制策略的跟踪结果">
-        <figcaption><a href="supermimic-pm01/">SuperMimic-PM01 <span aria-hidden="true">↗</span></a><span>参考动作与闭环跟踪</span></figcaption>
-      </figure>
-    </section>
-
-    <section class="home-section" id="notes" aria-labelledby="notes-title">
+  <main class="home-frame home-index" id="content" aria-label="资料索引">
+    <section class="index-section" id="notes" aria-labelledby="notes-title">
       <h2 id="notes-title">技术笔记</h2>
-      <article class="note-feature">
-        <div class="note-feature-copy">
-          <h3>ARDY 怎样用<span class="title-phrase">两枚 Token</span> <span class="title-phrase">续写 8 帧动作</span></h3>
-          <p>以宇树 G1 H8 为例，用五张图讲清动作表示、两阶段去噪和在线重规划。</p>
-          <a class="home-text-link" href="ardy/notes/">阅读技术笔记 <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="note-feature-image">
-          <img src="assets/ardy/notes/03-history-current-future.svg" width="1728" height="972" loading="lazy" decoding="async" alt="ARDY 中 History、Current 和 Future 三类动作条件的输入结构图">
-        </div>
-      </article>
-    </section>
-
-    <section class="home-section" id="experiments" aria-labelledby="experiments-title">
-      <h2 id="experiments-title">实验</h2>
-      <ul class="experiment-grid">
-        {{PROJECT_ROWS}}
+      <ul class="catalog-grid">
+        {{NOTES_ROWS}}
       </ul>
     </section>
 
-    <section class="home-section essay-section" id="essays" aria-labelledby="essays-title">
-      <div>
-        <h2 id="essays-title">随笔</h2>
-        {{ESSAY_STATUS}}
-      </div>
-      <a class="home-text-link" href="essays/">打开随笔 <span aria-hidden="true">↗</span></a>
+    <section class="index-section" id="experiments" aria-labelledby="experiments-title">
+      <h2 id="experiments-title">实验</h2>
+      <ul class="catalog-grid">
+        {{EXPERIMENTS_ROWS}}
+      </ul>
+    </section>
+
+    <section class="index-section" id="essays" aria-labelledby="essays-title">
+      <h2 id="essays-title">随笔</h2>
+      <ul class="catalog-grid">
+        {{ESSAYS_ROWS}}
+      </ul>
     </section>
   </main>
 </body>
