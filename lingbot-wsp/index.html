@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="在 RoboTwin 2.0 中直接编辑 LingBot-VLA 权重。公开独立按铃评测、实测录像、50 任务原版数据和复现代码。">
   <meta name="theme-color" content="#f3f6f9">
-  <title>LingBot-VLA 权重编辑与闭环验证</title>
+  <title>LingBot-VLA 定向权重空间编程</title>
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
   <link rel="stylesheet" href="study.css">
   <script src="atlas.js" defer></script>
@@ -29,7 +29,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="context">RoboTwin 2.0 · 直接编辑模型权重</p>
+          <p class="context">RoboTwin 2.0 · 定向权重空间编程</p>
           <h1>LingBot-VLA<span>修复按铃动作</span></h1>
           <p class="lead">机械手已经合爪，却悬停在铃上方。我们改写动作专家末层的两个单元，让手在接近铃时补足下压。实验全程使用官方推理和物理判分。</p>
           <dl class="hero-stat">
@@ -96,19 +96,17 @@
       </div>
       <div class="proof-grid">
         <figure class="clip">
-          <video controls playsinline preload="none" poster="media/mug-v3-paired.webp" width="1024" height="588" aria-label="挂杯开发组同场。原版在架旁松爪，完整 V3 成功挂杯">
-            <source src="media/mug-v3-paired.mp4" type="video/mp4">
-            <a href="media/mug-v3-paired.mp4">打开挂杯录像</a>
-          </video>
-          <figcaption><strong>挂杯 · 完整 V3</strong>原版 900 步超时，V3 在 305 步成功。松爪时两版分别与桌面、杯架接触。独立挂杯分量的随机场景结果待测。</figcaption>
-        </figure>
-        <figure class="clip">
           <video controls playsinline preload="none" poster="media/alarmclock-v6-paired.webp" width="1024" height="588" aria-label="按闹钟 V6 两例。同场修复一例，扩展开发组双方仍失败一例">
             <source src="media/alarmclock-v6-paired.mp4" type="video/mp4">
             <a href="media/alarmclock-v6-paired.mp4">打开按闹钟录像</a>
           </video>
           <figcaption><strong>按闹钟 · V6</strong>首例由 400 步超时改为 58 步成功。13.6 秒起展示扩展组中仍超时的一例。两组 12 对共修复 1/6，保持 6/6。</figcaption>
         </figure>
+        <article>
+          <h3>挂杯专项与多任务干扰</h3>
+          <p>独立挂杯分量的四组闭环尚待完成。组合分析分别记录权重地址冲突和固定观测上的动作变化，组合闭环仍待评测。</p>
+          <p class="links-row"><a href="https://github.com/approchin/approchin.github.io/blob/main/experiments/lingbot-wsp/evidence/protocols.json">挂杯评测协议</a><a href="https://github.com/approchin/approchin.github.io/blob/main/experiments/lingbot-wsp/evidence/development/patch_interactions.json">组合编辑证据</a></p>
+        </article>
       </div>
       <p class="links-row"><a href="#bell-video">回看按铃录像</a><a href="https://github.com/approchin/approchin.github.io/tree/main/experiments/lingbot-wsp/media">录像出处、原始片段与校验值</a></p>
     </section>
@@ -119,18 +117,18 @@
         <p>全程从同一官方 checkpoint 派生。CPU 生成可回滚差分，Colab GPU 跑官方仿真。所有候选都采用直接张量运算，未使用反向传播、LoRA 或梯度训练。</p>
       </div>
       <ol class="process">
-        <li><div><h3>跑通官方策略与原版闭环</h3><p>固定第一代无 Depth 的 LingBot-VLA-4B-Posttrain-Robotwin。初筛按铃、挂杯、开微波炉各 10 局，成功分别为 4、5、6 局。记录动作、录像和物理接触，随后按官方规则分批采集 50 任务的随机场景。</p></div></li>
-        <li><div><h3>用真实闭环反馈淘汰候选</h3><p>GPT-6.2 Astra 经 API 读取小份统计和轨迹，提出 V1–V3 局部张量改动。V1 按铃开发组 7/10 降至 6/10。Clean 50 任务中，原版 43/50，V2、V3、V4 分别为 45、44、46 局，各版有不同的修复与退步。</p></div></li>
+        <li><div><h3>建立官方原版的随机化基线</h3><p>使用第一代无 Depth 的 LingBot-VLA-4B-Posttrain-Robotwin，按 RoboTwin 官方流程采集动作、录像和接触数据。最早记录的 302 局逐局包含在 1,050 局扩展数据中。</p></div></li>
+        <li><div><h3>定位可重复的物理失败</h3><p>参考 π0.5 研究的专项设计，按接触和动作阶段区分失败。按铃专项聚焦已合爪但手指始终未接触铃体的悬停，并同时记录正常按压轨迹用于对照。</p></div></li>
         <li><div><h3>将动作修正放在故障阶段</h3><p>Action Expert 第 35 层的 1906 和 1648 在原版探针中的下投影贡献很小。将两路单元分别用于右、左臂的末段修正。原版隐藏态离线回放中，编辑后目标阶段的激活变强，部分正常按压后段也会响应。</p></div></li>
         <li><div><h3>冻结候选，再跑独立场景</h3><p>先跑 48 对公开验证场景，原版 33/48，候选 45/48。之后冻结权重、正式场景和对照分配，逐局匹配输入与初噪，复核物理接触变化。四项 64 局跨任务回归已登记，正式分数待测。</p></div></li>
       </ol>
-      <p class="links-row"><a href="https://github.com/approchin/approchin.github.io/blob/main/experiments/lingbot-wsp/docs/report.md">完整过程、编辑机制与探索负结果</a></p>
+      <p class="links-row"><a href="https://github.com/approchin/approchin.github.io/blob/main/experiments/lingbot-wsp/docs/report.md#3-按铃机制与阶段触发">按铃编辑机制与正式评测</a></p>
     </section>
 
     <section class="wrap section" id="atlas">
       <div class="section-head">
         <h2>50 任务原版失败图谱</h2>
-        <p>已记录 1,050 个有效 Randomized 回合，目标 5,000 局。当前 893 成功、157 失败，其中 116 局缺行为标签，154 局缺阶段标签。</p>
+        <p>50 项任务累计 1,050 个有效 Randomized 回合，893 成功、157 失败。302 局原版快照全部包含在其中。按任务和实际场景种子配对后，302 条原始回合摘要全部一致。</p>
       </div>
       <div class="atlas-layout">
         <figure class="figure atlas-figure">
@@ -151,7 +149,7 @@
             </table>
           </div>
           <noscript><p>启用 JavaScript 可筛选，或下载下方的逐任务 CSV。</p></noscript>
-          <p class="links-row"><a href="data/atlas-tasks.csv">逐任务 CSV</a><a href="https://github.com/approchin/approchin.github.io/blob/main/experiments/lingbot-wsp/evidence/atlas/trials.csv">1,050 局明细</a><a href="../wsp/">早期图谱和样例</a></p>
+          <p class="links-row"><a href="data/atlas-tasks.csv">逐任务 CSV</a><a href="https://github.com/approchin/approchin.github.io/blob/main/experiments/lingbot-wsp/evidence/atlas/trials.csv">1,050 局明细</a><a href="../wsp/">302 局基线快照和录像</a></p>
         </div>
       </div>
     </section>
