@@ -32,7 +32,6 @@
   const deleteParagraph = byId('note-edit-delete');
   const undoDelete = byId('note-edit-restore');
   const splitBlock = byId('note-split-block');
-  const dragHandle = byId('note-drag-block');
   const undoMove = byId('note-undo-move');
   const addFormula = byId('note-edit-formula');
   const mathDialog = byId('note-math-dialog');
@@ -120,7 +119,9 @@
   }
   let formatting;
   formatting = window.initSiteEditorFormatting?.({story, bar, isEditing: () => editing, onChange: updateButtons});
-  const blockDrag = dragHandle && window.initSiteEditorBlockDrag?.({handle: dragHandle, bar, current: currentParagraph, move: moveParagraph});
+  const blockDrag = window.initSiteEditorParagraphGrips?.({story, bar, move: moveParagraph});
+  const legacyDragHandle = byId('note-drag-block');
+  if (blockDrag && legacyDragHandle) legacyDragHandle.hidden = true;
   function updateButtons() {
     publish.disabled = submitting || !changed();
     addParagraph.disabled = addHeading.disabled = addTable.disabled = !acceptsBlock(insertTarget());
@@ -128,10 +129,7 @@
     const paragraph = currentParagraph();
     deleteParagraph.disabled = !paragraph;
     if (splitBlock) splitBlock.disabled = !paragraph;
-    if (dragHandle) {
-      dragHandle.disabled = !blockDrag || !paragraph ||
-        paragraph.parentElement.querySelectorAll(':scope > p[contenteditable="true"]:not([hidden])').length < 2;
-    }
+    blockDrag?.update(editing ? entries().filter(isParagraph).map(item => item.node) : []);
     undoDelete.hidden = !deletedParagraphs.length;
     if (undoMove) undoMove.hidden = !blockMoves.length;
     tableTools.hidden = !(editing && focused?.table);
@@ -264,6 +262,7 @@
     if (dest === group && index < offset) offset -= 1;
     blockMoves.push({item, group, index, previous: group.entries[index - 1], next: group.entries[index + 1]});
     positionBlock(item, dest, offset);
+    remember(node);
     show(notice, '已移动段落。发布前可以撤销移动。');
     updateButtons();
     return true;
@@ -279,7 +278,7 @@
     positionBlock(item, group, before >= 0 ? before : after >= 0 ? after + 1 : index);
     show(notice, '已撤销移动。');
     updateButtons();
-    if (undoMove.hidden) dragHandle.focus({preventScroll: true});
+    if (undoMove.hidden) blockDrag?.focus(item.node);
   }
 
   function copyParagraphFragment(range, paragraph) {
