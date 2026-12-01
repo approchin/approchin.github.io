@@ -28,8 +28,9 @@
   const notice = byId('note-edit-notice');
   const addParagraph = byId('note-edit-insert');
   const addHeading = byId('note-edit-heading');
+  const headingDialog = byId('note-heading-dialog');
   const addTable = byId('note-edit-table');
-  const deleteParagraph = byId('note-edit-delete');
+  const deleteBlock = byId('note-edit-delete');
   const undoDelete = byId('note-edit-restore');
   const splitBlock = byId('note-split-block');
   const undoMove = byId('note-undo-move');
@@ -50,11 +51,12 @@
   const message = byId('note-publish-message');
   const articlePath = '/repos/approchin/approchin.github.io/contents/' + file.split('/').map(encodeURIComponent).join('/');
   const nodeEntries = new WeakMap();
-  const deletedParagraphs = [];
+  const deletedBlocks = [];
   const blockMoves = [];
   let focused;
   let focusedHost;
   let focusedCell;
+  let headingTarget;
   let formulaTarget;
   let editing = false;
   let submitting = false;
@@ -112,6 +114,9 @@
   }
   const acceptsBlock = item => item?.group && !item.table && item.node.tagName !== 'FIGCAPTION';
   const isParagraph = item => item?.group && item.node.tagName === 'P' && !item.deleted;
+  const isSectionHeading = item => item?.group && /^H[2-6]$/.test(item.node.tagName) && !item.deleted;
+  const isMovableBlock = item => isParagraph(item) || isSectionHeading(item);
+  const blockLabel = item => item?.node.tagName === 'P' ? '段落' : '标题';
   const currentParagraph = () => editing && isParagraph(focused) ? focused.node : null;
   function insertTarget() {
     const anchors = groups.flatMap(group => group.entries).filter(acceptsBlock);
@@ -119,7 +124,8 @@
   }
   let formatting;
   formatting = window.initSiteEditorFormatting?.({story, bar, isEditing: () => editing, onChange: updateButtons});
-  const blockDrag = window.initSiteEditorParagraphGrips?.({story, bar, move: moveParagraph});
+  const initBlockGrips = window.initSiteEditorBlockGrips ?? window.initSiteEditorParagraphGrips;
+  const blockDrag = initBlockGrips?.({story, bar, move: moveBlock});
   const legacyDragHandle = byId('note-drag-block');
   if (blockDrag && legacyDragHandle) legacyDragHandle.hidden = true;
   function updateButtons() {
@@ -127,10 +133,13 @@
     addParagraph.disabled = addHeading.disabled = addTable.disabled = !acceptsBlock(insertTarget());
     addFormula.disabled = !editing || !focused?.group || !focusedHost?.isContentEditable;
     const paragraph = currentParagraph();
-    deleteParagraph.disabled = !paragraph;
+    deleteBlock.disabled = !editing || !isMovableBlock(focused);
+    const deleteLabel = isSectionHeading(focused) ? '标题' : '段落';
+    deleteBlock.textContent = '删除' + deleteLabel;
+    deleteBlock.title = '删除当前' + deleteLabel;
     if (splitBlock) splitBlock.disabled = !paragraph;
-    blockDrag?.update(editing ? entries().filter(isParagraph).map(item => item.node) : []);
-    undoDelete.hidden = !deletedParagraphs.length;
+    blockDrag?.update(editing ? entries().filter(isMovableBlock).map(item => item.node) : []);
+    undoDelete.hidden = !deletedBlocks.length;
     if (undoMove) undoMove.hidden = !blockMoves.length;
     tableTools.hidden = !(editing && focused?.table);
     for (const control of tableButtons) {
@@ -168,7 +177,7 @@
 
   function leave() {
     if (changed() && !window.confirm('放弃这次未发布的修改？')) return;
-    for (const item of deletedParagraphs.splice(0)) item.deleted = false;
+    for (const item of deletedBlocks.splice(0)) item.deleted = false;
     for (const group of groups) {
       for (const item of group.entries) {
         if (!item.saved) blockNode(item).remove();
@@ -214,29 +223,29 @@
     return item;
   }
 
-  function removeCurrentParagraph() {
-    if (!editing || !isParagraph(focused)) return;
+  function removeCurrentBlock() {
+    if (!editing || !isMovableBlock(focused)) return;
     const item = focused;
     item.deleted = true;
     item.node.hidden = true;
     setEditable(item, false);
-    deletedParagraphs.push(item);
+    deletedBlocks.push(item);
     focused = undefined;
     focusedHost = undefined;
     focusedCell = null;
     updateButtons();
     undoDelete.focus({preventScroll: true});
-    show(notice, '已删除段落，可在发布前撤销。');
+    show(notice, '已删除' + blockLabel(item) + '，可在发布前撤销。');
   }
 
-  function restoreParagraph() {
-    const item = deletedParagraphs.pop();
+  function restoreDeletedBlock() {
+    const item = deletedBlocks.pop();
     if (!editing || !item) return;
     item.deleted = false;
     item.node.hidden = false;
     setEditable(item, true);
     item.node.focus();
-    show(notice, '已恢复段落。');
+    show(notice, '已恢复' + blockLabel(item) + '。');
     updateButtons();
   }
 
@@ -250,10 +259,10 @@
     item.group = group;
   }
 
-  function moveParagraph(node, target, after) {
+  function moveBlock(node, target, after) {
     const item = nodeEntries.get(node);
     const reference = nodeEntries.get(target);
-    if (!editing || !isParagraph(item) || !isParagraph(reference) || node === target || node.parentElement !== target.parentElement) return false;
+    if (!editing || !isMovableBlock(item) || !isMovableBlock(reference) || node === target || node.parentElement !== target.parentElement) return false;
     if ((after ? target.nextElementSibling : target.previousElementSibling) === node) return false;
     const group = item.group;
     const index = group.entries.indexOf(item);
@@ -263,7 +272,7 @@
     blockMoves.push({item, group, index, previous: group.entries[index - 1], next: group.entries[index + 1]});
     positionBlock(item, dest, offset);
     remember(node);
-    show(notice, '已移动段落。发布前可以撤销移动。');
+    show(notice, '已移动' + blockLabel(item) + '。发布前可以撤销移动。');
     updateButtons();
     return true;
   }
@@ -428,10 +437,25 @@
   byId('note-edit-exit').addEventListener('click', leave);
   addParagraph.addEventListener('click', () => insert(insertTarget()));
   addHeading.hidden = false;
-  addHeading.addEventListener('click', () => insert(insertTarget(), 'h2'));
+  addHeading.addEventListener('click', () => {
+    const target = insertTarget();
+    if (!editing || !acceptsBlock(target)) return;
+    if (!headingDialog) {
+      insert(target, 'h2');
+      return;
+    }
+    headingTarget = target;
+    headingDialog.returnValue = '';
+    headingDialog.showModal();
+  });
+  headingDialog?.addEventListener('close', () => {
+    const target = headingTarget;
+    headingTarget = undefined;
+    if (editing && target && /^h[2-6]$/.test(headingDialog.returnValue)) insert(target, headingDialog.returnValue);
+  });
   addTable.addEventListener('click', () => insert(insertTarget(), 'table'));
-  deleteParagraph.addEventListener('click', removeCurrentParagraph);
-  undoDelete.addEventListener('click', restoreParagraph);
+  deleteBlock.addEventListener('click', removeCurrentBlock);
+  undoDelete.addEventListener('click', restoreDeletedBlock);
   splitBlock?.addEventListener('pointerdown', event => event.preventDefault());
   splitBlock?.addEventListener('click', isolateParagraphBlock);
   undoMove?.addEventListener('click', restoreBlockPosition);
@@ -536,7 +560,7 @@
         (_, indent, mark) => indent + mark.slice(0, -1) + '\\' + mark.slice(-1));
       return paragraph + (text.endsWith('\n') ? '\n' : '');
     }
-    if (!value) throw new Error('请给小标题保留文字。');
+    if (!value) throw new Error('请给标题保留文字。');
     const heading = text.match(/^(#{1,6}[ \t]+)(.*?)([ \t]+\{[^{}\n]+\})?(\r?\n)?$/);
     const prefix = heading ? heading[1] : '#'.repeat(Number(node.tagName[1])) + ' ';
     return prefix + value + (heading?.[3] ?? '') + (heading?.[4] ?? '');
@@ -733,7 +757,7 @@
       for (const [item, text] of article.written) Object.assign(item, {text, html: snapshot(item), saved: true});
       for (const group of groups) group.savedEntries = [...group.entries];
       blockMoves.length = 0;
-      for (const item of deletedParagraphs.splice(0)) {
+      for (const item of deletedBlocks.splice(0)) {
         item.node.replaceChildren();
         item.html = '';
       }

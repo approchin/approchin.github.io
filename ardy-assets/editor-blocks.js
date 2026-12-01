@@ -1,9 +1,9 @@
 (() => {
-  window.initSiteEditorParagraphGrips = ({story, bar, move}) => {
+  window.initSiteEditorBlockGrips = ({story, bar, move}) => {
     const layer = document.createElement('div');
     layer.className = 'note-block-grips';
     layer.setAttribute('role', 'group');
-    layer.setAttribute('aria-label', '段落移动');
+    layer.setAttribute('aria-label', '正文块排序');
     layer.hidden = true;
     document.body.append(layer);
 
@@ -174,8 +174,9 @@
       grip.type = 'button';
       grip.className = 'note-inline-grip';
       grip.dataset.gripFor = node.dataset.editPart ?? '';
-      grip.setAttribute('aria-label', '拖动段落');
-      grip.title = '拖动段落，也可用上下方向键移动';
+      const label = node.tagName === 'P' ? '拖动段落' : '拖动标题';
+      grip.setAttribute('aria-label', label);
+      grip.title = label + '，也可用上下方向键移动';
       grip.hidden = true;
       node.dataset.noteGrip = '';
       layer.append(grip);

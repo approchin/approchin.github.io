@@ -20,7 +20,7 @@
       <div class="note-edit-actions note-edit-main-actions">
         <div class="note-insert-group" role="group" aria-label="插入内容">
           <button type="button" id="note-edit-insert" aria-label="在下方加一段"><span class="note-label-full">加段落</span><span class="note-label-compact" aria-hidden="true">段落</span></button>
-          <button type="button" id="note-edit-heading" aria-label="加小标题" hidden><span class="note-label-full">加小标题</span><span class="note-label-compact" aria-hidden="true">小标题</span></button>
+          <button type="button" id="note-edit-heading" aria-haspopup="dialog" aria-controls="note-heading-dialog" aria-label="加标题" hidden>加标题</button>
           <button type="button" id="note-edit-table" aria-label="插入表格"><span class="note-label-full">插入表格</span><span class="note-label-compact" aria-hidden="true">表格</span></button>
         </div>
         <button type="button" id="note-edit-publish" class="note-primary" aria-label="发布更改" disabled><span class="note-label-full">发布更改</span><span class="note-label-compact" aria-hidden="true">发布</span></button>
@@ -58,6 +58,19 @@
         <button id="note-token-cancel" type="button">取消</button>
         <button id="note-token-submit" class="note-primary" type="submit">进入编辑</button>
       </div>
+    </form>
+  </dialog>
+  <dialog class="note-publish-dialog" id="note-heading-dialog" aria-labelledby="note-heading-title">
+    <form method="dialog">
+      <h2 id="note-heading-title">选择标题层级</h2>
+      <div class="note-heading-options" role="group" aria-label="标题层级">
+        <button type="submit" value="h2"><span>二级标题</span><code>H2</code></button>
+        <button type="submit" value="h3"><span>三级标题</span><code>H3</code></button>
+        <button type="submit" value="h4"><span>四级标题</span><code>H4</code></button>
+        <button type="submit" value="h5"><span>五级标题</span><code>H5</code></button>
+        <button type="submit" value="h6"><span>六级标题</span><code>H6</code></button>
+      </div>
+      <div class="note-edit-actions"><button type="submit" value="">取消</button></div>
     </form>
   </dialog>
   <dialog class="note-publish-dialog note-math-dialog" id="note-math-dialog" aria-labelledby="note-math-title">

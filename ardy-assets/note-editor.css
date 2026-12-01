@@ -89,7 +89,7 @@
   pointer-events: none;
 }
 @media (max-width: 560px) {
-  .note-editing p[data-note-grip] { margin-inline-start: 1.55rem; }
+  .note-editing [data-note-grip] { margin-inline-start: 1.55rem; }
   .note-inline-grip { width: 34px; height: 40px; }
 }
 .note-edit-format, .note-edit-main-actions, .note-edit-table-tools { min-width: 0; }
@@ -107,7 +107,7 @@
 .note-edit-source { padding: .4rem; white-space: nowrap; }
 .note-edit-notice { margin-block: 0; padding-block: .65rem; color: var(--muted); }
 .note-editing .article-nav { position: static; }
-.note-editing :is([data-edit-part], .note-new-paragraph)[hidden] { display: none !important; }
+.note-editing :is([data-edit-part], .note-new-paragraph, .note-new-heading)[hidden] { display: none !important; }
 .note-editing [contenteditable="true"] { outline: 1px dashed var(--rule); outline-offset: .35rem; border-radius: .12rem; scroll-margin-top: 7.5rem; }
 .note-editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); }
 .note-editing :is(th, td)[contenteditable="true"] { outline-offset: -1px; }
@@ -127,7 +127,7 @@
 }
 .note-editing .note-new-paragraph { min-height: 1.8em; }
 .note-editing .note-new-paragraph:empty::before { content: "输入新段落"; color: var(--muted); pointer-events: none; }
-.note-editing .note-new-heading:empty::before { content: "输入小标题"; color: var(--muted); pointer-events: none; }
+.note-editing .note-new-heading:empty::before { content: "输入标题"; color: var(--muted); pointer-events: none; }
 .note-editing [data-edit-field="subtitle"][contenteditable="true"] { min-height: 1.8em; }
 .note-editing [data-edit-field="subtitle"][contenteditable="true"]:empty::before,
 .note-editing [data-edit-field="subtitle"][contenteditable="true"]:has(> br:only-child)::before {
@@ -152,6 +152,24 @@
 .note-token-help { color: var(--muted); }
 .note-publish-message { color: var(--accent); }
 .note-publish-dialog .note-edit-actions { justify-content: flex-end; }
+.note-heading-options { display: grid; gap: .35rem; margin-bottom: .8rem; }
+.note-heading-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.note-heading-options button:hover, .note-heading-options button:focus-visible { border-color: var(--accent); }
+.note-heading-options code { color: var(--muted); font-size: .85em; }
 .note-math-dialog :is(select, textarea) {
   box-sizing: border-box;
   width: 100%;
