@@ -22,12 +22,18 @@
   const source = JSON.parse(metadata.textContent);
   const file = source.path ?? 'ardy-notes.md';
   const records = [...story.querySelectorAll('[data-edit-part]')];
-  if (!records.length || !/^[0-9a-f]{40}$/.test(source.sha) || !/^(?:[a-z][a-z\d-]*\.md|home\.html|streamtalk\/index\.html)$/.test(file)) return;
+  const fields = [...story.querySelectorAll('[data-edit-field]')];
+  const content = window.siteEditorContent;
+  if ((!records.length && !fields.length) || !content || !/^[0-9a-f]{40}$/.test(source.sha) ||
+      !/^(?:[a-z][a-z\d-]*\.md|home\.html|(?:streamtalk|g1-contact-study|agentic-robot|lingbot-wsp|wsp)\/index\.html)$/.test(file)) return;
   const toggle = byId('note-edit-toggle');
   const bar = byId('note-edit-bar');
   const notice = byId('note-edit-notice');
   const addParagraph = byId('note-edit-insert');
   const addHeading = byId('note-edit-heading');
+  const addTable = byId('note-edit-table');
+  const tableTools = byId('note-edit-table-tools');
+  const tableButtons = [...tableTools.querySelectorAll('[data-table-action]')];
   const publish = byId('note-edit-publish');
   const dialog = byId('note-publish-dialog');
   const tokenField = byId('note-token');
@@ -37,13 +43,22 @@
   const articlePath = '/repos/approchin/approchin.github.io/contents/' + file.split('/').map(encodeURIComponent).join('/');
   const nodeEntries = new WeakMap();
   let focused;
+  let focusedCell;
   let editing = false;
   let submitting = false;
   let accessToken = '';
   let dialogMode = 'unlock';
+  let savedMeta = {...source.meta};
+  let savedHeader = source.metaPart == null ? '' : source.parts[source.metaPart];
+
+  function snapshot(item) {
+    const html = item.node.innerHTML;
+    return item.table ? html.replace(/ contenteditable="true"/g, '') : html;
+  }
 
   function entry(group, node, text, saved, htmlFormat) {
-    const item = {group, node, text, html: node.innerHTML, saved, htmlFormat};
+    const item = {group, node, text, saved, htmlFormat, table: node.tagName === 'TABLE'};
+    item.html = snapshot(item);
     nodeEntries.set(node, item);
     return item;
   }
@@ -54,12 +69,35 @@
     group.entries.push(entry(group, node, source.parts[index], true, source.htmlParts?.[index]));
     return group;
   });
-  const entries = () => groups.flatMap(group => group.entries);
-  const changed = () => entries().some(item => item.node.innerHTML !== item.html);
-  const activeEntry = target => nodeEntries.get(target.closest('[contenteditable="true"]'));
+  const headerEntries = fields
+    .filter(node => ['title', 'subtitle'].includes(node.dataset.editField))
+    .map(node => entry(null, node, node.innerHTML, true));
+  const entries = () => [...headerEntries, ...groups.flatMap(group => group.entries)];
+  const isChanged = item => (item.table && !item.saved) || snapshot(item) !== item.html;
+  const changed = () => entries().some(isChanged);
+  const activeHost = target => target instanceof Element && target.closest('[contenteditable="true"]');
+  function activeEntry(target) {
+    const host = activeHost(target);
+    return host && (nodeEntries.get(host) ?? nodeEntries.get(host.closest('table')));
+  }
+  function remember(target) {
+    const item = activeEntry(target);
+    if (!item) return;
+    focused = item;
+    focusedCell = item.table ? target.closest('th, td') : null;
+  }
+  const acceptsBlock = item => item?.group && !item.table && item.node.tagName !== 'FIGCAPTION';
+  const insertTarget = () => focused ?? groups.flatMap(group => group.entries).find(acceptsBlock);
+  let formatting;
+  formatting = window.initSiteEditorFormatting?.({story, bar, isEditing: () => editing, onChange: updateButtons});
   function updateButtons() {
     publish.disabled = submitting || !changed();
-    addParagraph.disabled = focused?.node.tagName === 'FIGCAPTION';
+    addParagraph.disabled = addHeading.disabled = addTable.disabled = !acceptsBlock(insertTarget());
+    tableTools.hidden = !(editing && focused?.table);
+    for (const control of tableButtons) {
+      control.disabled = tableTools.hidden || !content.canChangeTable(focused.node, focusedCell, control.dataset.tableAction);
+    }
+    formatting?.update();
   }
 
   function show(node, text) {
@@ -74,23 +112,32 @@
     toggle.setAttribute('aria-expanded', String(active));
     toggle.textContent = active ? '结束编辑' : '编辑页面';
     for (const item of entries()) {
-      item.node.hidden = !active && !item.text.trim();
-      if (active) item.node.contentEditable = 'true';
-      else item.node.removeAttribute('contenteditable');
+      if (!item.table) item.node.hidden = !active && !item.text.trim();
+      setEditable(item, active);
     }
     updateButtons();
+  }
+
+  function setEditable(item, active) {
+    const targets = item.table ? item.node.querySelectorAll('th, td, caption') : [item.node];
+    for (const node of targets) {
+      if (active) node.contentEditable = 'true';
+      else node.removeAttribute('contenteditable');
+    }
   }
 
   function leave() {
     if (changed() && !window.confirm('放弃这次未发布的修改？')) return;
     for (const group of groups) {
       for (const item of group.entries) {
-        if (!item.saved) item.node.remove();
-        else if (item.node.innerHTML !== item.html) item.node.innerHTML = item.html;
+        if (!item.saved) (item.wrapper ?? item.node).remove();
+        else if (snapshot(item) !== item.html) item.node.innerHTML = item.html;
       }
       group.entries = group.entries.filter(item => item.saved);
     }
+    for (const item of headerEntries) if (snapshot(item) !== item.html) item.node.innerHTML = item.html;
     focused = undefined;
+    focusedCell = null;
     accessToken = '';
     setEditing(false);
     show(notice, '');
@@ -98,46 +145,65 @@
   }
 
   function insert(after, tag = 'p') {
-    if (after.node.tagName === 'FIGCAPTION') return;
-    const element = document.createElement(tag);
-    element.className = tag === 'p' ? 'note-new-paragraph' : 'note-new-heading';
-    element.contentEditable = 'true';
-    after.node.after(element);
+    if (!acceptsBlock(after)) return;
+    const element = tag === 'table' ? content.createTable() : document.createElement(tag);
+    if (tag !== 'table') element.className = tag === 'p' ? 'note-new-paragraph' : 'note-new-heading';
     const htmlFormat = source.style === 'html' ? [`<${tag}>`, `</${tag}>`] : undefined;
     const item = entry(after.group, element, '', false, htmlFormat);
+    if (item.table) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-scroll';
+      wrapper.append(element);
+      item.wrapper = wrapper;
+    }
+    after.node.after(item.wrapper ?? element);
     after.group.entries.splice(after.group.entries.indexOf(after) + 1, 0, item);
-    element.focus();
+    setEditable(item, true);
     focused = item;
+    focusedCell = item.table ? element.querySelector('th, td') : null;
+    (focusedCell ?? element).focus();
+    updateButtons();
   }
 
   for (const math of story.querySelectorAll('[data-note-tex]')) {
     math.contentEditable = 'false';
   }
-  for (const item of entries()) item.html = item.node.innerHTML;
+  for (const item of entries()) item.html = snapshot(item);
 
   toggle.addEventListener('click', () => {
     if (editing) { leave(); return; }
     openDialog('unlock');
   });
   byId('note-edit-exit').addEventListener('click', leave);
-  addParagraph.addEventListener('click', () => insert(focused ?? groups[0].entries[0]));
-  if (addHeading && file === 'essays.md') {
-    addHeading.hidden = false;
-    addHeading.addEventListener('click', () => insert(focused ?? groups[0].entries[0], 'h2'));
+  addParagraph.addEventListener('click', () => insert(insertTarget()));
+  addHeading.hidden = false;
+  addHeading.addEventListener('click', () => insert(insertTarget(), 'h2'));
+  addTable.addEventListener('click', () => insert(insertTarget(), 'table'));
+  for (const control of tableButtons) {
+    control.addEventListener('click', () => {
+      if (!editing || !focused?.table || control.disabled) return;
+      const action = control.dataset.tableAction;
+      if (action.startsWith('remove-') && !window.confirm('删除所选的' + (action === 'remove-row' ? '一行' : '一列') + '？')) return;
+      const target = content.editTable(focused.node, focusedCell, action);
+      setEditable(focused, true);
+      target?.focus();
+      if (target) remember(target);
+      updateButtons();
+    });
   }
   story.addEventListener('focusin', event => {
     if (!editing) return;
-    focused = activeEntry(event.target) ?? focused;
+    remember(event.target);
     updateButtons();
   });
   story.addEventListener('input', event => {
-    if (editing) focused = activeEntry(event.target) ?? focused;
+    if (editing) remember(event.target);
     updateButtons();
   });
   story.addEventListener('click', event => {
     const item = editing && activeEntry(event.target);
     if (!item) return;
-    focused = item;
+    remember(event.target);
     updateButtons();
     if (event.target.closest('a')) event.preventDefault();
   });
@@ -149,20 +215,25 @@
     if (!item || event.isComposing) return;
     if (event.inputType === 'insertParagraph') {
       event.preventDefault();
-      insert(item);
+      if (item.table) insertPlain(activeHost(event.target), '\n', true);
+      else insert(item);
     }
-    if (event.inputType === 'insertLineBreak' && item.node.tagName !== 'P') event.preventDefault();
+    if (event.inputType === 'insertLineBreak' && !item.table && item.node.tagName !== 'P') event.preventDefault();
   });
   story.addEventListener('paste', event => {
     const item = editing && activeEntry(event.target);
     if (!item) return;
     event.preventDefault();
+    insertPlain(activeHost(event.target), event.clipboardData.getData('text/plain'), item.table || item.node.tagName === 'P');
+  });
+
+  function insertPlain(host, value, multiline) {
     const selection = window.getSelection();
-    if (!selection.rangeCount) return;
+    if (!host || !selection.rangeCount) return;
     const range = selection.getRangeAt(0);
-    if (!item.node.contains(range.commonAncestorContainer)) return;
-    const text = event.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n');
-    const lines = item.node.tagName === 'P' ? text.split('\n') : [text.replaceAll('\n', ' ')];
+    if (!host.contains(range.commonAncestorContainer)) return;
+    const text = value.replace(/\r\n?/g, '\n');
+    const lines = multiline ? text.split('\n') : [text.replaceAll('\n', ' ')];
     const content = document.createDocumentFragment();
     lines.forEach((line, index) => {
       if (index) content.append(document.createElement('br'));
@@ -176,67 +247,45 @@
     selection.removeAllRanges();
     selection.addRange(range);
     updateButtons();
-  });
-
-  function escaped(text) {
-    return text.replace(/\u00a0/g, ' ')
-      .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-      .replaceAll('{', '&#123;').replaceAll('}', '&#125;')
-      .replace(/[\\`*_~\[\]$]/g, '\\$&');
-  }
-
-  function markdown(node) {
-    if (node.nodeType === Node.TEXT_NODE) return escaped(node.nodeValue);
-    if (node.nodeType !== Node.ELEMENT_NODE) return '';
-    if ('noteTex' in node.dataset) return '$' + node.dataset.noteTex + '$';
-    const text = [...node.childNodes].map(markdown).join('');
-    if (node.tagName === 'BR') return '  \n';
-    if (node.tagName === 'CODE') {
-      const code = node.textContent.replaceAll('\n', ' ');
-      const size = Math.max(0, ...[...code.matchAll(/`+/g)].map(run => run[0].length)) + 1;
-      const mark = '`'.repeat(size);
-      const pad = code.startsWith('`') || code.endsWith('`') ? ' ' : '';
-      return mark + pad + code + pad + mark;
-    }
-    if (node.tagName === 'A') {
-      const destination = node.getAttribute('href');
-      if (!destination || !['https:', 'http:', 'mailto:'].includes(new URL(destination, window.location.href).protocol)) return text;
-      const url = destination.replace(/^(?:\.\.\/)+assets\//, 'assets/').replace(/[<>\s]/g, encodeURIComponent);
-      const title = node.getAttribute('title');
-      return '[' + text + '](<' + url + '>' + (title ? ' "' + title.replace(/["\\]/g, '\\$&') + '"' : '') + ')';
-    }
-    const marker = {B: '**', STRONG: '**', I: '*', EM: '*'}[node.tagName];
-    if (!marker || !text.trim()) return text;
-    return text.replace(/^(\s*)([\s\S]*?)(\s*)$/, `$1${marker}$2${marker}$3`);
   }
 
   function sourceText(item) {
-    const {node, html, text, htmlFormat} = item;
-    if (node.innerHTML === html) return text;
+    const {node, text, htmlFormat} = item;
+    if (!isChanged(item)) return text;
+    const markdownSource = source.style !== 'html';
+    if (item.table) {
+      if (htmlFormat && !item.wrapper) return htmlFormat[0] + content.serializeTable(node, {markdownSource, bodyOnly: true}) + htmlFormat[1];
+      const table = content.serializeTable(node, {markdownSource});
+      if (item.wrapper && !markdownSource) return '<div class="table-scroll">' + table + '</div>';
+      return table + (text.match(/(?:\r?\n)+$/)?.[0] ?? '');
+    }
     if (htmlFormat) {
       if (!node.textContent.trim()) {
         if (/^H[1-6]$/.test(node.tagName)) throw new Error('请给标题保留文字。');
-        return '';
+        if (node.tagName !== 'FIGCAPTION') return '';
       }
-      const copy = node.cloneNode(true);
-      for (const math of copy.querySelectorAll('[data-note-tex]')) {
-        math.textContent = '\\(' + math.dataset.noteTex + '\\)';
-        math.removeAttribute('data-note-tex');
-        math.removeAttribute('contenteditable');
-      }
-      const content = copy.innerHTML.replaceAll('{', '&#123;').replaceAll('}', '&#125;');
-      return htmlFormat[0] + content + htmlFormat[1];
+      return htmlFormat[0] + content.inlineHTML(node, {markdownSource}) + htmlFormat[1];
     }
-    const value = markdown(node).trim();
+    const value = content.toMarkdown(node).trim();
     if (node.tagName === 'P') {
       const paragraph = value.replace(/^(\s*)(#{1,6}|[-+]|\d+[.)])(?=\s)/gm,
         (_, indent, mark) => indent + mark.slice(0, -1) + '\\' + mark.slice(-1));
       return paragraph + (text.endsWith('\n') ? '\n' : '');
     }
     if (!value) throw new Error('请给小标题保留文字。');
-    const heading = text.match(/^(#{2,6}[ \t]+)(.*?)([ \t]+\{[^{}\n]+\})?(\r?\n)?$/);
+    const heading = text.match(/^(#{1,6}[ \t]+)(.*?)([ \t]+\{[^{}\n]+\})?(\r?\n)?$/);
     const prefix = heading ? heading[1] : '#'.repeat(Number(node.tagName[1])) + ' ';
     return prefix + value + (heading?.[3] ?? '') + (heading?.[4] ?? '');
+  }
+
+  function headerText(item) {
+    if (!item.node.textContent.trim()) return '';
+    const copy = item.node.cloneNode(true);
+    for (const time of copy.querySelectorAll('time[datetime]')) {
+      const date = time.textContent.trim().match(/^(\d{4})\s*(?:年|-)\s*(\d{1,2})\s*(?:月|-)\s*(\d{1,2})\s*日?$/);
+      if (date) time.setAttribute('datetime', [date[1], date[2].padStart(2, '0'), date[3].padStart(2, '0')].join('-'));
+    }
+    return content.inlineHTML(copy);
   }
 
   function draft() {
@@ -247,7 +296,20 @@
       for (let index = 0; index < values.length; index++) written.push([group.entries[index], values[index]]);
       parts[group.index] = values.length === 1 ? values[0] : values.filter(text => text.trim()).map(text => text.trimEnd()).join('\n\n') + (parts[group.index].endsWith('\n') ? '\n' : '');
     }
-    return {text: parts.join(''), written};
+    const meta = {...savedMeta};
+    const editedFields = headerEntries.filter(isChanged);
+    for (const item of editedFields) {
+      const field = item.node.dataset.editField;
+      const text = headerText(item);
+      if (field === 'title' && !text) throw new Error('请给大标题保留文字。');
+      meta[field] = text;
+      written.push([item, text]);
+    }
+    const header = editedFields.length
+      ? '<!-- site-editor-meta ' + JSON.stringify(meta).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e') + ' -->\n\n'
+      : savedHeader;
+    if (source.metaPart != null) parts[source.metaPart] = header;
+    return {text: (source.metaPart == null ? header : '') + parts.join(''), written, meta, header};
   }
 
   function base64(text) {
@@ -340,7 +402,9 @@
       }
       const article = draft();
       source.sha = await saveToGitHub(token, article.text);
-      for (const [item, text] of article.written) Object.assign(item, {text, html: item.node.innerHTML, saved: true});
+      savedMeta = article.meta;
+      savedHeader = article.header;
+      for (const [item, text] of article.written) Object.assign(item, {text, html: snapshot(item), saved: true});
       dialog.close();
       show(notice, '已提交到 GitHub。站点构建完成后，访客会看到新版。');
       notice.scrollIntoView({block: 'nearest'});

@@ -9,12 +9,13 @@ import re
 import shutil
 
 from markdown import markdown
-from ardy_note_editor import attach_editor, html_editor, markdown_editor
+from ardy_note_editor import (EDITOR_SCRIPTS, attach_editor, html_editor, markdown_editor,
+                              markdown_metadata, render_header_fields, wrap_tables)
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 EDITOR_REVISION = sha256(b''.join((ROOT / 'ardy-assets' / file).read_bytes()
-                                  for file in ('note-editor.css', 'note-editor.js'))).hexdigest()[:12]
+                                  for file in ('note-editor.css', *EDITOR_SCRIPTS))).hexdigest()[:12]
 
 
 def render_markdown(content, table_label, base=""):
@@ -24,15 +25,7 @@ def render_markdown(content, table_label, base=""):
         extensions=["attr_list", "tables", "fenced_code", "pymdownx.arithmatex"],
         extension_configs={"pymdownx.arithmatex": {"generic": True}},
     )
-    return re.sub(
-        r"(<table>.*?</table>)",
-        lambda table: (
-            f'<div class="table-scroll" role="region" aria-label="{escape(table_label)}" tabindex="0">'
-            + table.group(0) + '</div>'
-        ),
-        body,
-        flags=re.S,
-    )
+    return wrap_tables(body, table_label)
 
 
 def verified_asset(path):
@@ -195,6 +188,8 @@ def write_page(path, fields, *, template="page.html", source=None, table_label="
     else:
         page, editor = html_editor(raw_template, template)
     page = re.sub(r"\{\{([A-Z_]+)\}\}", lambda marker: fields[marker[1]], page)
+    if source:
+        page = render_header_fields(page, editor['meta'])
     panel = (ROOT / 'site-editor-panel.html').read_text(encoding='utf-8')
     page = attach_editor(page, editor, base, panel, EDITOR_REVISION)
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -213,7 +208,7 @@ def build_ardy():
 def build_lingbot_wsp():
     destination = DIST / "lingbot-wsp"
     source = ROOT / "experiments" / "lingbot-wsp"
-    shutil.copytree(ROOT / "lingbot-wsp", destination, dirs_exist_ok=True)
+    copy_html_project("lingbot-wsp")
     shutil.copytree(source / "figures" / "output", destination / "figures", dirs_exist_ok=True)
     data = destination / "data"
     data.mkdir(exist_ok=True)
@@ -239,7 +234,9 @@ def build_lingbot_wsp():
 def build_catalog():
     projects = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
     rows = {"notes": [], "experiments": [], "essays": []}
-    essay_text = (ROOT / "essays.md").read_text(encoding="utf-8").strip()
+    essay_source = (ROOT / "essays.md").read_text(encoding="utf-8")
+    _, header_end = markdown_metadata(essay_source)
+    essay_text = essay_source[header_end:].strip()
     for index, project in enumerate(projects):
         slug = project["slug"]
         section = project.get("section", "experiments")
@@ -269,20 +266,25 @@ def build_catalog():
     write_page(DIST / "index.html", fields, template="home.html")
 
 
+def copy_html_project(slug):
+    destination = DIST / slug
+    shutil.copytree(ROOT / slug, destination, dirs_exist_ok=True)
+    write_page(destination / 'index.html', {}, template=f'{slug}/index.html', base='../')
+
+
 def build():
     DIST.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
     build_supermimic()
     build_sonic()
     build_navrl()
-    shutil.copytree(ROOT / "streamtalk", DIST / "streamtalk", dirs_exist_ok=True)
-    write_page(DIST / "streamtalk" / "index.html", {}, template="streamtalk/index.html", base="../")
-    shutil.copytree(ROOT / "g1-contact-study", DIST / "g1-contact-study", dirs_exist_ok=True)
+    copy_html_project("streamtalk")
+    copy_html_project("g1-contact-study")
     build_ardy()
     write_page(DIST / "essays" / "index.html", {}, template="essays.html", source="essays.md", base="../")
-    shutil.copytree(ROOT / "wsp", DIST / "wsp", dirs_exist_ok=True)
+    copy_html_project("wsp")
     build_lingbot_wsp()
-    shutil.copytree(ROOT / "agentic-robot", DIST / "agentic-robot", dirs_exist_ok=True)
+    copy_html_project("agentic-robot")
     build_catalog()
     (DIST / ".nojekyll").touch()
 

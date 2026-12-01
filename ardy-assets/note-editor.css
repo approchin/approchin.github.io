@@ -1,6 +1,6 @@
-.site-edit-entry [hidden], #note-edit-bar[hidden], #note-edit-notice[hidden], .note-edit-actions [hidden], .note-publish-dialog [hidden] { display: none !important; }
+.site-edit-entry [hidden], #note-edit-bar[hidden], #note-edit-bar [hidden], #note-edit-notice[hidden], .note-publish-dialog [hidden] { display: none !important; }
 .site-edit-entry { display: inline-flex; }
-.site-edit-entry .note-edit-link, .note-edit-actions button {
+.site-edit-entry .note-edit-link, .note-edit-actions button, .note-edit-format button, .note-edit-table-tools button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -14,8 +14,9 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.site-edit-entry .note-edit-link:hover, .note-edit-actions button:hover:enabled { border-color: currentColor; }
-.note-edit-actions button:disabled { opacity: .55; cursor: default; }
+.site-edit-entry .note-edit-link:hover, .note-edit-actions button:hover:enabled, .note-edit-format button:hover:enabled, .note-edit-table-tools button:hover:enabled { border-color: currentColor; }
+.note-edit-bar button:focus-visible, .note-edit-bar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note-edit-actions button:disabled, .note-edit-format button:disabled, .note-edit-table-tools button:disabled { opacity: .5; cursor: default; }
 .note-edit-actions .note-primary { background: var(--steel); border-color: var(--steel); color: #fff; }
 .note-edit-bar {
   position: sticky;
@@ -24,16 +25,50 @@
   border-block: 1px solid var(--rule);
   background: var(--paper);
 }
-.note-edit-row, .note-edit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
-.note-edit-row { justify-content: space-between; padding-block: .4rem; color: var(--muted); font-size: .9rem; }
+.note-edit-row, .note-edit-actions, .note-edit-format, .note-format-group, .note-insert-group, .note-edit-table-tools { display: flex; align-items: center; gap: .35rem; }
+.note-edit-row { flex-wrap: wrap; justify-content: space-between; padding-block: .4rem; color: var(--muted); font-size: .9rem; }
+.note-edit-format, .note-edit-main-actions, .note-edit-table-tools { min-width: 0; }
+.note-format-group, .note-insert-group { flex: 0 0 auto; }
+.note-colors { padding-left: .4rem; border-left: 1px solid var(--rule); }
+.note-edit-format .note-format-icon { width: 44px; min-width: 44px; padding-inline: 0; font-size: 1.1rem; }
+.note-format-underline { text-decoration: underline; }
+.note-format-strike { text-decoration: line-through; }
+.note-format-label { padding-inline: .1rem; white-space: nowrap; }
+.note-edit-format .note-color { width: 44px; min-width: 44px; padding: 0; }
+.note-color::before { content: ""; width: 18px; height: 18px; border: 1px solid #0002; border-radius: 50%; background: var(--swatch); }
+.note-edit-format button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--paper)); box-shadow: inset 0 0 0 1px var(--accent); }
+.note-edit-table-tools { flex-basis: 100%; }
+.note-label-compact { display: none; }
 .note-edit-source { padding: .4rem; white-space: nowrap; }
 .note-edit-notice { margin-block: 0; padding-block: .65rem; color: var(--muted); }
 .note-editing .article-nav { position: static; }
-.note-editing [contenteditable="true"] { outline: 1px dashed var(--rule); outline-offset: .35rem; border-radius: .12rem; scroll-margin-top: 5.5rem; }
+.note-editing [contenteditable="true"] { outline: 1px dashed var(--rule); outline-offset: .35rem; border-radius: .12rem; scroll-margin-top: 7.5rem; }
 .note-editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); }
+.note-editing :is(th, td)[contenteditable="true"] { outline-offset: -1px; }
+.note-editing :is(th, td)[contenteditable="true"]:focus { outline-offset: -2px; }
+.note-editing caption.sr-only[contenteditable="true"] {
+  position: static;
+  display: table-caption;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: .35rem .25rem;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+  text-align: left;
+}
 .note-editing .note-new-paragraph { min-height: 1.8em; }
 .note-editing .note-new-paragraph:empty::before { content: "输入新段落"; color: var(--muted); pointer-events: none; }
 .note-editing .note-new-heading:empty::before { content: "输入小标题"; color: var(--muted); pointer-events: none; }
+.note-editing [data-edit-field="subtitle"][contenteditable="true"] { min-height: 1.8em; }
+.note-editing [data-edit-field="subtitle"][contenteditable="true"]:empty::before,
+.note-editing [data-edit-field="subtitle"][contenteditable="true"]:has(> br:only-child)::before {
+  content: "输入副标题或日期";
+  color: var(--muted);
+  pointer-events: none;
+}
 .note-publish-dialog {
   width: min(28rem, calc(100% - 2rem));
   padding: 1.25rem;
@@ -50,4 +85,22 @@
 .note-token-help { color: var(--muted); }
 .note-publish-message { color: var(--accent); }
 .note-publish-dialog .note-edit-actions { justify-content: flex-end; }
-@media (max-width: 600px) { .note-editing [contenteditable="true"] { scroll-margin-top: 7rem; } }
+@media (max-width: 800px) {
+  .note-edit-row { gap: .2rem; }
+  .note-edit-format, .note-edit-main-actions, .note-edit-table-tools { width: 100%; padding-block: .2rem; }
+  .note-edit-format { flex-wrap: wrap; }
+  .note-edit-main-actions, .note-edit-table-tools { flex-wrap: nowrap; overflow-x: auto; }
+  .note-edit-main-actions, .note-edit-main-actions .note-insert-group { gap: .2rem; }
+  .note-edit-main-actions button { min-width: 44px; padding-inline: .3rem; }
+  .note-edit-main-actions .note-edit-source { padding-inline: .2rem; }
+  .note-edit-format > *, .note-edit-main-actions > *, .note-edit-table-tools > * { flex-shrink: 0; }
+  .note-editing [contenteditable="true"] { scroll-margin-top: 15rem; }
+}
+@media (max-width: 360px) {
+  .note-colors { gap: .2rem; padding-left: .2rem; }
+  .note-edit-main-actions .note-label-full { display: none; }
+  .note-edit-main-actions .note-label-compact { display: inline; }
+  .note-edit-table-tools { gap: .15rem; }
+  .note-edit-table-tools button { min-width: 44px; padding-inline: .25rem; font-size: .75rem; }
+  .note-edit-table-tools .note-format-label { font-size: .75rem; }
+}

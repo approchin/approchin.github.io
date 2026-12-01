@@ -22,6 +22,7 @@
         <a href="#atlas">原版图谱</a>
         <a href="#reproduce">复现</a>
       </nav>
+      <!-- site-editor-control -->
       <a class="repo-link" href="https://github.com/approchin/approchin.github.io/tree/main/experiments/lingbot-wsp">GitHub</a>
     </div>
   </header>
@@ -142,7 +143,7 @@
           </form>
           <p id="atlas-count" class="muted" aria-live="polite">正在读取逐任务数据。</p>
           <div class="table-scroll">
-            <table>
+            <table data-edit-ignore>
               <caption class="sr-only">原版随机场景任务成功率</caption>
               <thead><tr><th scope="col">任务</th><th scope="col">成功 / 局数</th><th scope="col">成功率</th></tr></thead>
               <tbody id="atlas-rows"></tbody>

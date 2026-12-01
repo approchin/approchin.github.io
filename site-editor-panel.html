@@ -1,12 +1,39 @@
   <div id="note-edit-bar" class="note-edit-bar" hidden>
     <div class="frame note-edit-row">
-      <span>点段落或标题编辑</span>
-      <div class="note-edit-actions">
-        <button type="button" id="note-edit-insert">在下方加一段</button>
-        <button type="button" id="note-edit-heading" hidden>加小标题</button>
-        <button type="button" id="note-edit-publish" class="note-primary" disabled>发布更改</button>
+      <div class="note-edit-format" role="group" aria-label="文字格式">
+        <div class="note-format-group" role="group" aria-label="文字样式">
+          <button type="button" class="note-format-icon" data-format-command="bold" aria-label="加粗" aria-pressed="false" title="加粗" disabled><strong aria-hidden="true">B</strong></button>
+          <button type="button" class="note-format-icon" data-format-command="italic" aria-label="斜体" aria-pressed="false" title="斜体" disabled><em aria-hidden="true">I</em></button>
+          <button type="button" class="note-format-icon" data-format-command="underline" aria-label="下划线" aria-pressed="false" title="下划线" disabled><span aria-hidden="true" class="note-format-underline">U</span></button>
+          <button type="button" class="note-format-icon" data-format-command="strikeThrough" aria-label="删除线" aria-pressed="false" title="删除线" disabled><span aria-hidden="true" class="note-format-strike">S</span></button>
+        </div>
+        <button type="button" class="note-clear-format" data-format-command="removeFormat" title="清除所选文字的格式" disabled>清除格式</button>
+        <div class="note-format-group note-colors" role="group" aria-label="文字颜色">
+          <span class="note-format-label">颜色</span>
+          <button type="button" class="note-color" data-format-color="#b42318" style="--swatch: #b42318" aria-label="红色文字" aria-pressed="false" title="红色文字" disabled></button>
+          <button type="button" class="note-color" data-format-color="#9a6700" style="--swatch: #9a6700" aria-label="赭色文字" aria-pressed="false" title="赭色文字" disabled></button>
+          <button type="button" class="note-color" data-format-color="#216b4f" style="--swatch: #216b4f" aria-label="绿色文字" aria-pressed="false" title="绿色文字" disabled></button>
+          <button type="button" class="note-color" data-format-color="#1d5e9a" style="--swatch: #1d5e9a" aria-label="蓝色文字" aria-pressed="false" title="蓝色文字" disabled></button>
+          <button type="button" class="note-color" data-format-color="#724a9e" style="--swatch: #724a9e" aria-label="紫色文字" aria-pressed="false" title="紫色文字" disabled></button>
+        </div>
+      </div>
+      <div class="note-edit-actions note-edit-main-actions">
+        <div class="note-insert-group" role="group" aria-label="插入内容">
+          <button type="button" id="note-edit-insert" aria-label="在下方加一段"><span class="note-label-full">加段落</span><span class="note-label-compact" aria-hidden="true">段落</span></button>
+          <button type="button" id="note-edit-heading" aria-label="加小标题" hidden><span class="note-label-full">加小标题</span><span class="note-label-compact" aria-hidden="true">小标题</span></button>
+          <button type="button" id="note-edit-table" aria-label="插入表格"><span class="note-label-full">插入表格</span><span class="note-label-compact" aria-hidden="true">表格</span></button>
+        </div>
+        <button type="button" id="note-edit-publish" class="note-primary" aria-label="发布更改" disabled><span class="note-label-full">发布更改</span><span class="note-label-compact" aria-hidden="true">发布</span></button>
         <button type="button" id="note-edit-exit">退出</button>
         <a class="note-edit-source" href="{{SOURCE_URL}}" target="_blank" rel="noopener noreferrer">源稿</a>
+      </div>
+      <div id="note-edit-table-tools" class="note-edit-table-tools" role="group" aria-label="表格操作" hidden>
+        <span class="note-format-label">表格</span>
+        <button type="button" data-table-action="add-row">加行</button>
+        <button type="button" data-table-action="remove-row">删行</button>
+        <button type="button" data-table-action="add-column">加列</button>
+        <button type="button" data-table-action="remove-column">删列</button>
+        <button type="button" data-table-action="caption">表格说明</button>
       </div>
     </div>
   </div>

@@ -5,15 +5,18 @@ from html import escape
 from html.parser import HTMLParser
 import json
 import re
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 
+EDITOR_SCRIPTS = ('editor-content.js', 'editor-formatting.js', 'note-editor.js')
 TEXT_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'figcaption'}
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
              'meta', 'param', 'source', 'track', 'wbr'}
-EXCLUDED_PARENTS = {'nav', 'table', 'details', 'form', 'svg', 'script', 'style', 'template'}
-COMPLEX_TEXT = re.compile(r'<(?:script|style|video|audio|picture|img|svg|button|form|input|iframe|div|table|p|h[1-6])\b', re.I)
+EXCLUDED_PARENTS = {'nav', 'table', 'form', 'pre', 'code', 'svg', 'math', 'script', 'style', 'template'}
+COMPLEX_TEXT = re.compile(r'<(?:script|style|video|audio|picture|img|svg|button|form|input|iframe|div|figure|figcaption|table|details|ol|ul|section|p|h[1-6])\b', re.I)
 MARKER = re.compile(r'\{\{[A-Z_]+\}\}')
+META_HEADER = re.compile(r'\A<!-- site-editor-meta (\{[^\r\n]*\}) -->[ \t]*(?:\r?\n(?:[ \t]*\r?\n)?|\Z)')
+FIELD_ELEMENT = re.compile(r'(<(?P<tag>h1|p)\b[^>]*? data-edit-field="(?P<key>title|subtitle)"[^>]*>)(.*?)</(?P=tag)>', re.S)
 
 
 @dataclass(frozen=True)
@@ -27,8 +30,24 @@ class TextBlock:
     def format(self, text):
         return [text[self.start:self.open_end], text[self.close_start:self.end]]
 
+    @property
+    def attribute_offset(self):
+        return self.start + len(self.tag) + 1
+
+
+@dataclass(frozen=True)
+class OpenElement:
+    tag: str
+    start: int
+    open_end: int
+    eligible: bool
+    ignored: bool
+    table_scroll: bool
+
 
 class TextBlocks(HTMLParser):
+    """Locate editable elements without serializing any of the surrounding source."""
+
     def __init__(self, html, *, inside_main=False):
         super().__init__(convert_charrefs=False)
         self.html = html
@@ -36,6 +55,7 @@ class TextBlocks(HTMLParser):
         self.line_starts = [0, *(match.end() for match in re.finditer('\n', html))]
         self.stack = []
         self.blocks = []
+        self.unwrapped_tables = []
         self.feed(html)
         self.close()
 
@@ -46,74 +66,273 @@ class TextBlocks(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in VOID_TAGS:
             return
-        parents = {item[0] for item in self.stack}
-        location = ('main' in parents and not (parents & (EXCLUDED_PARENTS | TEXT_TAGS))) if self.inside_main else not parents
+        attrs = dict(attrs)
+        parents = {node.tag for node in self.stack}
+        ignored = ('data-edit-ignore' in attrs or attrs.get('aria-live') in {'polite', 'assertive'}
+                   or bool(self.stack and self.stack[-1].ignored))
+        in_content = not self.inside_main or 'main' in parents
+        structural = tag in {'figcaption', 'table'}
+        # Markdown can emit a paragraph around a raw figure. The browser
+        # implicitly closes the paragraph at the start of the figure.
+        text_parents = TEXT_TAGS - {'p'} if structural else TEXT_TAGS
+        eligible = in_content and not ignored and not parents.intersection(EXCLUDED_PARENTS | text_parents)
+        if not self.inside_main and parents and not structural:
+            eligible = False
+        wrapped = ('table-scroll' in (attrs.get('class') or '').split()
+                   or bool(self.stack and self.stack[-1].table_scroll))
         start = self.position()
-        self.stack.append((tag, start, start + len(self.get_starttag_text()), location and tag in TEXT_TAGS))
+        self.stack.append(OpenElement(tag, start, start + len(self.get_starttag_text()), eligible, ignored, wrapped))
 
     def handle_startendtag(self, tag, attrs):
         pass
 
     def handle_endtag(self, tag):
-        closer = next((index for index in range(len(self.stack)-1, -1, -1) if self.stack[index][0] == tag), None)
+        closer = next((i for i in range(len(self.stack) - 1, -1, -1) if self.stack[i].tag == tag), None)
         if closer is None:
             return
-        _, start, open_end, eligible = self.stack[closer]
+        opening = self.stack[closer]
         del self.stack[closer:]
-        if not eligible:
+        if not opening.eligible or tag not in TEXT_TAGS | {'table'}:
             return
         close_start = self.position()
         end = self.html.index('>', close_start) + 1
-        inner = self.html[open_end:close_start]
-        if inner.strip() and not (MARKER.search(inner) or COMPLEX_TEXT.search(inner)):
-            self.blocks.append(TextBlock(tag, start, open_end, close_start, end))
+        inner = self.html[opening.open_end:close_start]
+        if MARKER.search(inner):
+            return
+        if tag != 'table' and (COMPLEX_TEXT.search(inner) or (not inner.strip() and tag != 'figcaption')):
+            return
+        block = TextBlock(tag, opening.start, opening.open_end, close_start, end)
+        self.blocks.append(block)
+        if tag == 'table' and not opening.table_scroll:
+            self.unwrapped_tables.append(block)
 
 
-def mark_text(html, marks):
-    for offset, index in sorted(marks, reverse=True):
-        html = html[:offset] + f' data-edit-part="{index}"' + html[offset:]
-    return html
+def insert_at(text, inserts):
+    pieces = []
+    position = 0
+    for offset, addition in sorted(inserts, key=lambda item: item[0]):
+        pieces.extend((text[position:offset], addition))
+        position = offset
+    pieces.append(text[position:])
+    return ''.join(pieces)
 
 
-def editor_data(raw, path, parts, html_parts, default_style):
-    if ''.join(parts).encode() != raw:
+def mark_text(html, marks, attribute='data-edit-part'):
+    return insert_at(html, ((offset, f' {attribute}="{index}"') for offset, index in marks))
+
+
+def wrap_tables(html, label):
+    if '<table' not in html.lower():
+        return html
+    wrapper = f'<div class="table-scroll" role="region" aria-label="{escape(label, quote=True)}" tabindex="0">'
+    inserts = []
+    for table in TextBlocks(html).unwrapped_tables:
+        inserts.extend(((table.start, wrapper), (table.end, '</div>')))
+    return insert_at(html, inserts)
+
+
+def markdown_metadata(source):
+    match = META_HEADER.match(source)
+    if match:
+        try:
+            fields = json.loads(match[1])
+            if isinstance(fields, dict):
+                return fields, match.end()
+        except ValueError:
+            pass
+    return {}, 0
+
+
+STYLE_VALUES = {
+    'color': r'(?:#[0-9a-f]{3}(?:[0-9a-f]|[0-9a-f]{3}(?:[0-9a-f]{2})?)?|[a-z]+|(?:rgb|hsl)a?\([0-9+.,% /-]+\))',
+    'font-weight': r'(?:normal|bold|bolder|lighter|[1-9][0-9]{0,2}|1000)',
+    'font-style': r'(?:normal|italic|oblique(?: -?[0-9]+(?:\.[0-9]+)?deg)?)',
+    'text-decoration-line': r'(?:none|(?:underline|overline|line-through)(?: (?:underline|overline|line-through))*)',
+    'text-align': r'(?:left|right|center|start|end|justify)',
+}
+INLINE_TAGS = {'strong', 'b', 'em', 'i', 'u', 's', 'del', 'strike', 'span', 'time', 'code', 'sub', 'sup', 'a', 'br'}
+HIDE_CONTENT = {'script', 'style', 'iframe', 'object', 'template', 'math', 'svg', 'textarea'}
+
+
+def inline_attrs(tag, attrs):
+    result = {}
+    if tag == 'span' and 'title-phrase' in attrs.get('class', '').split():
+        result['class'] = 'title-phrase'
+    if tag == 'time' and attrs.get('datetime'):
+        result['datetime'] = attrs['datetime']
+    if tag == 'a':
+        href = attrs.get('href', '').strip()
+        try:
+            valid = urlsplit(href).scheme.lower() in {'', 'http', 'https', 'mailto'}
+        except ValueError:
+            valid = False
+        if href and valid and not re.search(r'[\x00-\x1f\x7f\\]', href):
+            result['href'] = href
+        if attrs.get('title'):
+            result['title'] = attrs['title']
+        if attrs.get('target') == '_blank':
+            result.update(target='_blank', rel='noopener noreferrer')
+    style = []
+    for declaration in attrs.get('style', '').split(';'):
+        name, _, value = declaration.partition(':')
+        name, value = name.strip().lower(), value.strip().lower()
+        if name in STYLE_VALUES and re.fullmatch(STYLE_VALUES[name], value):
+            style.append(f'{name}: {value}')
+    if style:
+        result['style'] = '; '.join(style)
+    return ''.join(f' {key}="{escape(value, quote=True)}"' for key, value in result.items())
+
+
+class SafeInline(HTMLParser):
+    """Keep the title and subtitle inside their template elements."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.output = []
+
+    def handle_starttag(self, tag, attrs):
+        hidden = tag in HIDE_CONTENT or bool(self.stack and self.stack[-1][1])
+        if not hidden and tag in INLINE_TAGS:
+            attributes = inline_attrs(tag, {key: value or '' for key, value in attrs})
+            self.output.append(f'<{tag}{attributes}>')
+        if tag not in VOID_TAGS:
+            self.stack.append((tag, hidden))
+
+    def handle_endtag(self, tag):
+        pos = next((i for i in range(len(self.stack) - 1, -1, -1) if self.stack[i][0] == tag), None)
+        if pos is not None:
+            self.close_elements(pos)
+
+    def close_elements(self, start):
+        for name, hidden in reversed(self.stack[start:]):
+            if name in INLINE_TAGS and not hidden:
+                self.output.append(f'</{name}>')
+        del self.stack[start:]
+
+    def handle_data(self, data):
+        if not self.stack or not self.stack[-1][1]:
+            self.output.append(escape(data, quote=False))
+
+    def sanitized(self, fragment):
+        self.feed(fragment)
+        self.close()
+        self.close_elements(0)
+        return ''.join(self.output)
+
+
+def render_header_fields(page, meta):
+    if not meta:
+        return page
+    pending = {key: value for key, value in meta.items() if key in {'title', 'subtitle'} and isinstance(value, str)}
+
+    def replace(match):
+        key = match['key']
+        if key not in pending:
+            return match[0]
+        value = SafeInline().sanitized(pending.pop(key))
+        opening = match[1]
+        if key == 'subtitle':
+            opening = re.sub(r' hidden(?=[ >])', '', opening)
+            if not value.strip():
+                opening = opening[:-1] + ' hidden>'
+        return f"{opening}{value}</{match['tag']}>"
+
+    return FIELD_ELEMENT.sub(replace, page)
+
+
+def editor_data(raw, path, parts, html_parts, default_style, meta=None, meta_part=None):
+    if ''.join(parts).encode('utf-8') != raw:
         raise ValueError(f'Editor source mismatch for {path}')
     digest = sha1(f'blob {len(raw)}\0'.encode() + raw).hexdigest()
-    return {'path': path, 'parts': parts, 'htmlParts': html_parts, 'style': default_style, 'sha': digest}
+    return {'path': path, 'parts': parts, 'htmlParts': html_parts, 'style': default_style, 'sha': digest,
+            'meta': meta or {}, 'metaPart': meta_part}
+
+
+def raw_markdown_blocks(source, render, available):
+    # Probe a second rendering. A tag in a code example cannot claim the
+    # source range of a real figure/table with identical markup.
+    raw_blocks = TextBlocks(source).blocks
+    if not raw_blocks:
+        return []
+    probe = 'data-site-editor-origin'
+    while probe in source.lower():
+        probe += '-x'
+    marked = mark_text(source, ((block.attribute_offset, i) for i, block in enumerate(raw_blocks)), probe)
+    shadow = render(marked)
+    attr = re.compile(rf' {probe}="(\d+)"')
+    origins = defaultdict(list)
+    for block in TextBlocks(shadow).blocks:
+        opening = shadow[block.start:block.open_end]
+        found = attr.search(opening)
+        fragment = attr.sub('', opening) + shadow[block.open_end:block.end]
+        origins[fragment].append(int(found[1]) if found else None)
+
+    mapped = []
+    for fragment, indices in origins.items():
+        offsets = available.get(fragment, [])
+        if len(indices) != len(offsets):
+            continue
+        for index, offset in zip(indices, offsets):
+            if index is not None:
+                mapped.append((raw_blocks[index], offset))
+    return sorted(mapped, key=lambda pair: pair[0].start)
 
 
 def markdown_editor(raw, path, render):
     source = raw.decode('utf-8')
-    parts = re.split(r'(\r?\n(?:[ \t]*\r?\n)+)', source)
-    html = render(source)
+    meta, header_end = markdown_metadata(source)
+    body = source[header_end:]
+    html = render(body)
     available = defaultdict(list)
     for block in TextBlocks(html).blocks:
-        available[html[block.start:block.end]].append(block.start + len(block.tag) + 1)
-    sources = defaultdict(list)
-    html_parts = {}
-    for index, part in enumerate(parts[::2]):
-        if not part.strip():
-            continue
-        part_index = index * 2
-        fragment = render(part).strip()
-        if fragment not in available:
-            continue
-        if part.lstrip().startswith('<'):
-            raw_blocks = TextBlocks(part).blocks
-            if len(raw_blocks) != 1:
-                continue
-            block = raw_blocks[0]
-            if part[:block.start].strip() or part[block.end:].strip():
-                continue
-            html_parts[part_index] = [part[:block.open_end], part[block.close_start:]]
-        sources[fragment].append(part_index)
+        available[html[block.start:block.end]].append(block.attribute_offset)
 
-    # Match duplicate paragraphs in source order. Reference definitions and
-    # multiline constructs that render differently stay in the source file.
-    marks = [(offset, index) for fragment, indices in sources.items()
-             if len(indices) == len(available[fragment])
-             for offset, index in zip(available[fragment], indices)]
-    return mark_text(html, marks), editor_data(raw, path, parts, html_parts, 'markdown')
+    raw_blocks = raw_markdown_blocks(body, render, available)
+    parts = [source[:header_end]] if header_end else []
+    marks, html_parts = [], {}
+    sources = defaultdict(list)
+
+    def append_markdown(chunk):
+        for part in re.split(r'(\r?\n(?:[ \t]*\r?\n)+)', chunk):
+            index = len(parts)
+            parts.append(part)
+            if not part.strip():
+                continue
+            fragment = render(part).strip()
+            if fragment.startswith('<div class="table-scroll"') and fragment.endswith('</div>'):
+                tables = TextBlocks(fragment).blocks
+                if len(tables) == 1 and tables[0].tag == 'table':
+                    fragment = fragment[tables[0].start:tables[0].end]
+            if fragment in available:
+                sources[fragment].append(index)
+
+    cursor = 0
+    for block, offset in raw_blocks:
+        append_markdown(body[cursor:block.start])
+        index = len(parts)
+        parts.append(body[block.start:block.end])
+        html_parts[index] = block.format(body)
+        marks.append((offset, index))
+        cursor = block.end
+    if body.strip():
+        append_markdown(body[cursor:])
+    else:
+        # Keep indentation after the insertion point so the first paragraph
+        # cannot become a Markdown code block in an otherwise blank file.
+        index = len(parts)
+        parts.append('')
+        if body:
+            parts.append(body)
+        html = f'<p data-edit-part="{index}" class="note-new-paragraph" hidden></p>'
+
+    occupied = {offset for offset, _ in marks}
+    for fragment, indices in sources.items():
+        offsets = [offset for offset in available[fragment] if offset not in occupied]
+        if len(indices) == len(offsets):
+            marks.extend(zip(offsets, indices))
+    return mark_text(html, marks), editor_data(raw, path, parts, html_parts, 'markdown',
+                                              meta=meta, meta_part=0 if header_end else None)
 
 
 def html_editor(raw, path):
@@ -125,7 +344,7 @@ def html_editor(raw, path):
         index = len(parts)
         parts.append(source[block.start:block.end])
         html_parts[index] = block.format(source)
-        marks.append((block.start + len(block.tag) + 1, index))
+        marks.append((block.attribute_offset, index))
         cursor = block.end
     parts.append(source[cursor:])
     return mark_text(source, marks), editor_data(raw, path, parts, html_parts, 'html')
@@ -146,8 +365,9 @@ def attach_editor(page, data, base, panel, revision):
     head = (
         f'  <meta http-equiv="Content-Security-Policy" content="{policy}">\n'
         f'  <link rel="stylesheet" href="{base}assets/ardy/note-editor.css?v={revision}">\n'
-        f'  <script defer src="{base}assets/ardy/note-editor.js?v={revision}"></script>\n'
     )
+    head += ''.join(f'  <script defer src="{base}assets/ardy/{script}?v={revision}"></script>\n'
+                    for script in EDITOR_SCRIPTS)
     payload = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     panel = panel.replace('{{SOURCE_URL}}', escape(source_url, quote=True))
     tail = f'{panel}\n  <script type="application/json" id="note-editor-data">{payload}</script>\n'

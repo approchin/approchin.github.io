@@ -22,6 +22,7 @@
         <a href="#data">数据</a>
         <a href="../lingbot-wsp/">完整实验与正式结果</a>
       </nav>
+      <!-- site-editor-control -->
     </div>
   </header>
   <main id="content">
@@ -431,7 +432,7 @@
         <div class="sheet task-table">
           <div class="table-head"><label for="task-filter">按任务名筛选</label><input id="task-filter" type="search" placeholder="例如 beat_block_hammer" autocomplete="off"></div>
           <div class="scroll-table" tabindex="0" aria-label="任务统计表，可横向滚动">
-            <table>
+            <table data-edit-ignore>
               <thead><tr><th scope="col">任务</th><th scope="col">有效局</th><th scope="col">成功</th><th scope="col">失败</th><th scope="col">成功率</th><th scope="col">Wilson 95%</th></tr></thead>
               <tbody id="task-rows"><tr><td colspan="6">正在读取数据；也可直接下载 CSV。</td></tr></tbody>
             </table>
