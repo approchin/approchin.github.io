@@ -9,9 +9,9 @@
   <figcaption><strong>图 1</strong>　从已有动作和新指令出发，生成下一窗显式参考。保留下来的参考可接入下一次生成的历史。</figcaption>
 </figure>
 
-先记两个阶段。Stage 1 学会怎么打包和还原已有动作，根的全局运动保留显式值，身体动作压缩成 latent。Stage 2 把已有动作、当前窗草稿、窗外目标、文本和扩散步组织起来，用 Root 和 Body 两个 Transformer 反复修当前的两枚 Token。去噪结束，Stage 1 的 Decoder 把结果变回 8 帧显式参考。
+ARDY 的训练分为两个阶段。Stage 1 通过 Motion Tokenizer 学习一种紧凑的动作表征，将显式的 Global Root 与压缩后的 Body latent 拼接为 Hybrid Token。Stage 2 则在这一动作空间中训练扩散模型，根据历史动作、文本指令和空间约束生成下一段动作。
 
-窗外目标也会影响这一窗。比如用户要求第 20 帧到达某个路点，ARDY 当前仍只生成第 1–8 帧。它能提前看见路点，决定这 8 帧里怎么起步、要不要开始转身。下一窗接着已保留的动作再做一次。语音复现测试了两种入口。一种把语音转写的文本交给编码器，另一种把前进、转向和停止这几类固定口令映成地面路径。[ARDY 论文 §3.3–3.4](https://arxiv.org/html/2607.08741#S3.SS3) · [语音复现与 G1 跟踪实验](../)
+ARDY 将自回归生成与扩散生成结合起来：窗口内部通过多次去噪并行生成一段动作，窗口之间通过历史条件实现自回归接续。每次生成后，保留下来的动作成为下一窗口的历史，使模型能够持续生成新的动作，而不必预先生成完整的运动序列。<a href="../"></a>
 
 ## 2. Stage 1 怎样把四帧装进一枚 Token {#tokenizer}
 
@@ -37,11 +37,29 @@ G1 的这套动作骨架有 34 个节点，其中包括骨盆根、29 个驱动�
 </tbody>
 </table>
 
-Global Root 每帧保留 $[x,y,z,\cos\psi,\sin\psi]$ (全局根坐标中的sin和cos我们称之为航向角，并不是用来表示位置 而是用于表示机器人朝向的 本质上是一种人为设计 且 具有周期连续性的角度表征) 加上 Body 一帧共 414 维。四帧打包时，Global Root 的 20 维直接保留，Body 的 $4\times409=1636$ 维经 Encoder 变成 128 维。两路沿特征轴拼接，得到 $20+128=148$ 维 Hybrid Token。
+Global Root 每帧保留 $[x,y,z,\cos\psi,\sin\psi]$ 表示根节点的位置与航向。采用正弦和余弦共同表示航向，是为了避免角度在 ±180° 附近产生数值突变，使方向变化在特征空间中保持连续。（数值突变处实际上在动作层面上来看并没有动太多，因此这种数值变化极大但是机械结构并没有动很多的情况，会让模型额外学习一种极其特殊且冗余的映射规则，给模型的学习带来较大的困难）
 
-### 512、因果注意力和 FSQ
+ARDY 将每四帧动作打包为一个 Patch，其中 Global Root 的 20 维特征直接保留，Body 的 1636(409&#42;4 = 1639) 维特征经过 Encoder 压缩为 128 维。两者拼接后得到一枚 148 维的 Hybrid Token。这样的设计既保留了根轨迹的显式可控性，也降低了身体动作的生成难度。
 
-Encoder 的数据流是 **1636 → 512 → 128**。512 是 Transformer 内部的隐藏宽度，Decoder 也有自己的 512 维骨干。128 是交给 Stage 2 的 Body latent 宽度。所谓因果，描述的是 Patch 之间的注意力。把 1–4、5–8、9–12 帧各打成一格时，中间一格可以读自己和第一格，第三格在这条注意力路径上被遮住。同一格的四帧在进入 Transformer 前已经拼到一起。[Tokenizer 结构](https://arxiv.org/html/2607.08741#S3.SS2) · [Encoder 实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/autoencoder/transformer.py#L106-L141)
+实际上对于patch所包含的帧数4是一个超参数 对于到底是如何选择出来的 文章做了消融实验进行了分析 最终验证Patch = 4 Frame效果较好。
+
+### Causal Encoder 与 Causal Decoder
+
+ARDY 的 Motion Tokenizer 采用非对称的条件自编码器架构，<span style="color: rgb(180, 35, 24)">Encoder 和 Decoder 均由使用因果注意力的 Transformer Encoder Layer 构成</span>。Encoder 将高维身体动作压缩为紧凑的 latent，Decoder 则结合 latent 与 Local Root 恢复显式身体动作。<br>
+
+引入 Transformer 的意义在于建立不同动作片段之间的时间关联（为什么不是帧与帧之间的关系 因为这个时候数据已经被打包成了token 送入transformer架构中的最小单位是token 而不是frame 因此此处我们说建立不同<strong>动作片段</strong>(Patches)之间的时间关联）。<span style="color: rgb(180, 35, 24)">如果仅使用线性层，每个Patch将被独立编码</span>；而通过Self-Attention，当前 Patch 可以参考此前的步态、身体姿态及运动趋势。Decoder 同样能够利用历史信息(看过去的历史 因果掩码)恢复连续的身体动作，而不是孤立地重建每一段动作。<br>
+
+这里的因果性并非来自 Transformer 本身，而是来自 Causal Attention Mask。每个 Token 只能访问自身及之前的 Token，无法读取后续 Token。所以实际上来说transformer本身是存在双向访问的能力的 之所以延伸出来很多种不同的形式类似causal/bidirectional 实际上是和attn mask有直接关系的<br>
+
+注意，ARDY 的因果性建立在 Patch 层面，而不是严格的逐帧层面。每四帧动作在进入 Transformer 前已经沿特征维度拼接，Token 才是 Transformer 注意力计算的最小单位，因此 Patch 内部不再进行逐帧的因果区分。上文有所提及 此处详细讲解 主题思想就是token才是最小单位 且内部的frame由于经过混合编码 + 拼接 实际上已经是大揉杂了 没有办法再做成frame based形式了 只能token based<br>所以在运行的时候 内部的token生成是可以看自己这一个token和之前所生成的所有token的 但是后面看不到<br>
+
+这种设计使 Stage 1 的动作表征适用于后续的自回归流式生成：<strong>已生成的动作可以持续作为历史条件，新的动作窗口在此基础上进行扩散生成，而不需要依赖尚未产生的未来动作。</strong><br>所以这个地方也在此说明 encoder-decoder相配合的目的并不是为了产生出一种下面网络结构非常熟悉/零成本开箱即用的那种编码形式 而是
+
+1\.  经过transformer的因果训练使得整体生成的编码能够具备自回归流式推理的latent形式<br>2. 训练的decoder可以用于后期的自回归流式数据解码<br>3. encoder-decoder联合训练可以使得整体编码得到的数据大融合每一帧之间的关系 密度更高 下面的网络结构也更容易捕捉到这些信息与映射关系，在后期更容易和具体的动作联系起来 提升训练效果<a href="https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/autoencoder/transformer.py#L106-L141"></a>
+
+<strong>FSQ：对 latent 空间施加离散约束</strong>
+
+## <br>
 
 FSQ（有限标量量化）给每个潜变量设定可取的刻度。G1 H8 的 128 个坐标各用 64 级，训练时用直通估计传过取整操作。它省去了学习向量码本和查找最近码字的步骤。论文观察到普通 AE 在较长生成窗上的训练容易不稳，采用了 FSQ。扩散在连续的归一化数值向量上加噪和去噪。最终解码前，预测的 Body latent 会反归一化，再裁剪并按刻度取整。[FSQ 原论文](https://arxiv.org/abs/2309.15505) · [ARDY 的 Tokenizer 消融](https://arxiv.org/html/2607.08741#S5.SS3) · [量化与解码实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/autoencoder/fsq.py#L191-L254)
 
