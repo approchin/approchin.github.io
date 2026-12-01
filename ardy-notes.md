@@ -30,7 +30,7 @@ G1 的这套动作骨架有 34 个节点，其中包括骨盆根、29 个驱动�
 | 足部接触 | 左右脚各两处 | 4 |
 | **合计** | | **409** |
 
-Global Root 每帧保留 $[x,y,z,\cos\psi,\sin\psi]$，加上 Body 一帧共 414 维。四帧打包时，Global Root 的 20 维直接保留，Body 的 $4\times409=1636$ 维经 Encoder 变成 128 维。两路沿特征轴拼接，得到 $20+128=148$ 维 Hybrid Token。[混合动作表示](https://arxiv.org/html/2607.08741#S3.SS1) · [G1 H8 配置](https://huggingface.co/nvidia/ARDY-G1-RP-25FPS-Horizon8/blob/fb815e8021d700af523ac32d9851b7e489fbb60b/config.yaml)
+Global Root 每帧保留 $[x,y,z,\cos\psi,\sin\psi]$ (全局根坐标中的sin和cos我们称之为航向角，并不是用来表示位置 而是用于表示机器人朝向的 本质上是一种人为设计 且 具有周期连续性的角度表征) 加上 Body 一帧共 414 维。四帧打包时，Global Root 的 20 维直接保留，Body 的 $4\times409=1636$ 维经 Encoder 变成 128 维。两路沿特征轴拼接，得到 $20+128=148$ 维 Hybrid Token。
 
 ### 512、因果注意力和 FSQ
 
