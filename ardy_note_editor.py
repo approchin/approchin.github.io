@@ -11,7 +11,7 @@ from markdown.extensions.fenced_code import FencedBlockPreprocessor
 
 
 EDITOR_SCRIPTS = ('markdown-it.min.js', 'editor-content.js', 'editor-formatting.js', 'editor-blocks.js',
-                  'editor-published.js', 'note-editor.js')
+                  'editor-catalog.js', 'editor-published.js', 'note-editor.js')
 TEXT_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'figcaption'}
 LIST_TAGS = {'ol', 'ul'}
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
@@ -392,14 +392,34 @@ def html_editor(raw, path):
     return mark_text(source, marks), editor_data(raw, path, parts, html_parts, 'html')
 
 
+def catalog_editor(raw, path):
+    source = raw.decode('utf-8')
+    decoder = json.JSONDecoder()
+    parts, rows = [], []
+    cursor = 0
+    start = source.index('[') + 1
+    for project in decoder.decode(source):
+        while source[start].isspace() or source[start] == ',':
+            start += 1
+        _, end = decoder.raw_decode(source, start)
+        parts.append(source[cursor:start])
+        rows.append({'slug': project['slug'], 'section': project.get('section', 'experiments'), 'part': len(parts)})
+        parts.append(source[start:end])
+        cursor = start = end
+    parts.append(source[cursor:])
+    return {**editor_data(raw, path, parts, {}, 'catalog'), 'catalog': rows}
+
+
 def attach_editor(page, data, base, panel, revision):
     source_url = 'https://github.com/approchin/approchin.github.io/edit/main/' + quote(data['path'])
+    catalog = data['style'] == 'catalog'
+    edit_label = '调整卡片' if catalog else '编辑页面'
     control = (
         '<span class="site-edit-entry">'
         f'<a class="masthead-link note-edit-link" id="note-source-link" href="{escape(source_url)}" '
         'target="_blank" rel="noopener noreferrer">编辑源稿</a>'
         '<button class="masthead-link note-edit-link" type="button" id="note-edit-toggle" '
-        'aria-controls="note-edit-bar" aria-expanded="false" hidden>编辑页面</button></span>'
+        f'aria-controls="note-edit-bar" aria-expanded="false" hidden>{edit_label}</button></span>'
     )
     policy = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
               "img-src 'self' data:; connect-src 'self' https://api.github.com; "
@@ -408,11 +428,13 @@ def attach_editor(page, data, base, panel, revision):
         f'  <meta http-equiv="Content-Security-Policy" content="{policy}">\n'
         f'  <link rel="stylesheet" href="{base}assets/ardy/note-editor.css?v={revision}">\n'
     )
-    if 'assets/katex/katex.min.js' not in page:
+    if not catalog and 'assets/katex/katex.min.js' not in page:
         head += (f'  <link rel="stylesheet" href="{base}assets/katex/katex.min.css">\n'
                  f'  <script defer src="{base}assets/katex/katex.min.js"></script>\n')
+    scripts = ('editor-catalog.js', 'editor-published.js', 'note-editor.js') if catalog else tuple(
+        script for script in EDITOR_SCRIPTS if script != 'editor-catalog.js')
     head += ''.join(f'  <script defer src="{base}assets/ardy/{script}?v={revision}"></script>\n'
-                    for script in EDITOR_SCRIPTS)
+                    for script in scripts)
     payload = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     panel = panel.replace('{{SOURCE_URL}}', escape(source_url, quote=True))
     tail = f'{panel}\n  <script type="application/json" id="note-editor-data">{payload}</script>\n'

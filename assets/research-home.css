@@ -35,6 +35,49 @@
 .catalog-arrow { color: var(--index-link); font-size: 1rem; }
 .catalog-summary { display: block; margin-top: .29rem; color: var(--index-muted); font-size: .83rem; line-height: 1.53; }
 .research-home :focus-visible { outline: 2px solid var(--index-link); outline-offset: 3px; }
+.catalog-editing .catalog-grid { position: relative; }
+.catalog-editing .catalog-grid li { position: relative; }
+.catalog-editing .catalog-grid:has(> li:nth-child(2)) .catalog-card { cursor: grab; }
+.note-catalog-grip {
+  position: absolute;
+  z-index: 1;
+  inset: .4rem auto auto .4rem;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--index-line);
+  border-radius: .35rem;
+  background: var(--index-card);
+  color: var(--index-link);
+  cursor: grab;
+  touch-action: none;
+}
+.note-catalog-grip::before {
+  content: "";
+  width: 10px;
+  height: 15px;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 5px 5px;
+}
+.note-catalog-placeholder {
+  outline: 1px dashed var(--index-link);
+  outline-offset: -1px;
+  border-radius: .5rem;
+  background: #e5ede7;
+}
+.note-catalog-placeholder > * { visibility: hidden; }
+.note-catalog-ghost {
+  position: fixed;
+  z-index: 7;
+  inset: 0 auto auto 0;
+  margin: 0;
+  list-style: none;
+  border-radius: .5rem;
+  box-shadow: 0 8px 24px #17362b35;
+  opacity: .94;
+  pointer-events: none;
+}
 
 @media (max-width: 540px) {
   .home-masthead-inner { grid-template-columns: 1fr auto; gap: .1rem .6rem; padding-top: .28rem; }

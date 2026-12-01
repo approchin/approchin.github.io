@@ -4,8 +4,10 @@
   const metadata = byId('note-editor-data');
   if (!story || !metadata) return;
 
+  const source = JSON.parse(metadata.textContent);
+  const catalogPage = source.style === 'catalog' && source.path === 'projects.json';
   const content = window.siteEditorContent;
-  if (!content) return;
+  if (!content && !catalogPage) return;
   const renderMath = (node, tex, display, throwOnError) => window.katex.render(tex, node, {
     displayMode: display, throwOnError, trust: false,
   });
@@ -19,7 +21,6 @@
       if (window.katex && !math.querySelector('.katex')) renderMath(math, info.tex, info.display, false);
     }
   }
-  const source = JSON.parse(metadata.textContent);
   const fields = [...story.querySelectorAll('[data-edit-field]')];
   const titleField = fields.find(field => field.dataset.editField === 'title');
   function syncTabTitle(meta) {
@@ -30,14 +31,17 @@
   syncTabTitle(source.meta);
   const publishedView = window.initSitePublishedView?.(story, source);
   if (publishedView?.showCached()) return;
-  initializeMath(story);
+  if (!catalogPage) initializeMath(story);
   const file = source.path ?? 'ardy-notes.md';
   const records = [...story.querySelectorAll('[data-edit-part]')];
-  if ((!records.length && !fields.length) || !/^[0-9a-f]{40}$/.test(source.sha) ||
-      !/^(?:[a-z][a-z\d-]*\.md|home\.html|(?:streamtalk|g1-contact-study|agentic-robot|lingbot-wsp|wsp)\/index\.html)$/.test(file)) return;
+  const articlePathAllowed = /^(?:[a-z][a-z\d-]*\.md|(?:streamtalk|g1-contact-study|agentic-robot|lingbot-wsp|wsp)\/index\.html)$/.test(file);
+  if (!/^[0-9a-f]{40}$/.test(source.sha) ||
+      (!catalogPage && ((!records.length && !fields.length) || !articlePathAllowed))) return;
   const toggle = byId('note-edit-toggle');
   const bar = byId('note-edit-bar');
   const notice = byId('note-edit-notice');
+  const catalog = catalogPage ? window.initSiteCatalogEditor?.({story, bar, source, onChange: updateButtons}) : null;
+  if (catalogPage && !catalog) return;
   const addParagraph = byId('note-edit-insert');
   const addHeading = byId('note-edit-heading');
   const headingDialog = byId('note-heading-dialog');
@@ -156,7 +160,7 @@
     const saved = group.entries.filter(item => item.saved);
     return saved.length !== group.savedEntries.length || saved.some((item, index) => item !== group.savedEntries[index]);
   }
-  const changed = () => entries().some(isChanged) || groups.some(layoutChanged);
+  const changed = () => catalog ? catalog.changed() : entries().some(isChanged) || groups.some(layoutChanged);
   const blockNode = item => item.wrapper ?? item.node;
   const activeHost = target => target instanceof Element && target.closest('[contenteditable="true"]');
   function activeEntry(target) {
@@ -235,6 +239,7 @@
   if (blockDrag && legacyDragHandle) legacyDragHandle.hidden = true;
   function updateButtons() {
     publish.disabled = submitting || !changed();
+    if (catalog) return;
     addParagraph.disabled = addTable.disabled = !acceptsBlock(insertTarget());
     addHeading.disabled = !editing || !entries().some(acceptsBlock);
     for (const button of listButtons) button.disabled = addHeading.disabled;
@@ -388,6 +393,10 @@
   }
 
   function undoEdit(redo = false) {
+    if (catalog) {
+      catalog.undo(redo);
+      return;
+    }
     const sourceHistory = redo ? redoHistory : undoHistory;
     const destination = redo ? undoHistory : redoHistory;
     const state = sourceHistory.pop();
@@ -420,7 +429,12 @@
     bar.hidden = !active;
     document.body.classList.toggle('note-editing', active);
     toggle.setAttribute('aria-expanded', String(active));
-    toggle.textContent = active ? '结束编辑' : '编辑页面';
+    toggle.textContent = catalog ? (active ? '结束调整' : '调整卡片') : (active ? '结束编辑' : '编辑页面');
+    if (catalog) {
+      catalog.setEditing(active);
+      updateButtons();
+      return;
+    }
     for (const item of entries()) {
       if (!item.table) item.node.hidden = item.deleted || (!active && !item.text.trim());
       setEditable(item, active && !item.deleted);
@@ -442,6 +456,7 @@
 
   function leave() {
     if (changed() && !window.confirm('放弃这次未发布的修改？')) return;
+    catalog?.restore();
     for (const item of deletedBlocks.splice(0)) {
       item.deleted = false;
       setBlockHidden(item, false);
@@ -501,7 +516,7 @@
 
   function setBlockHidden(item, hidden) {
     const parent = item.table && item.node.parentElement;
-    const tableContainer = parent && parent.matches('.table-scroll') && parent.children.length === 1
+    const tableContainer = parent && parent.matches('.table-scroll, .table-frame, .study-table, .scroll-table') && parent.children.length === 1
       && ![...parent.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
     const visibleBlock = tableContainer ? parent : blockNode(item);
     visibleBlock.hidden = hidden;
@@ -1222,6 +1237,7 @@
   }
 
   function draft() {
+    if (catalog) return {text: catalog.draft(), written: [], meta: savedMeta, header: savedHeader};
     const parts = [...source.parts];
     const written = [];
     for (const group of groups) {
@@ -1403,6 +1419,7 @@
       const article = draft();
       const previousSha = source.sha;
       source.sha = await saveToGitHub(token, article.text);
+      catalog?.acceptPublished();
       savedMeta = article.meta;
       syncTabTitle(savedMeta);
       savedHeader = article.header;

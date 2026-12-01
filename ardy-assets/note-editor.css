@@ -118,8 +118,25 @@
 .note-label-compact { display: none; }
 .note-edit-source { padding: .4rem; white-space: nowrap; }
 .note-edit-notice { margin-block: 0; padding-block: .65rem; color: var(--muted); }
+.note-catalog-help { display: none; margin: 0; }
+.note-catalog-bar .note-catalog-help { display: block; }
+.note-catalog-bar :is(.note-edit-format, .note-insert-group, .note-paragraph-actions, .note-edit-source) { display: none; }
+.note-edit-bar.note-catalog-bar .note-edit-main-actions { width: auto; flex-wrap: wrap; overflow: visible; }
+main :is(.table-scroll, .table-frame, .study-table, .scroll-table) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+main :is(.table-scroll, .table-frame, .study-table, .scroll-table) > table :is(th, td):first-child {
+  min-inline-size: 8.25rem;
+}
+main :is(.table-scroll, .table-frame, .study-table, .scroll-table) > table th:not(:first-child) {
+  min-inline-size: 5.25rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .note-editing .article-nav { position: static; }
-.note-editing :is([data-edit-part], .note-new-paragraph, .note-new-heading, .table-scroll)[hidden] { display: none !important; }
+.note-editing :is([data-edit-part], .note-new-paragraph, .note-new-heading, .table-scroll, .table-frame, .study-table, .scroll-table)[hidden] { display: none !important; }
 .note-editing [contenteditable="true"] { outline: 1px dashed var(--rule); outline-offset: .35rem; border-radius: .12rem; scroll-margin-top: 7.5rem; }
 .note-editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); }
 .note-editing :is(th, td)[contenteditable="true"] { outline-offset: -1px; }

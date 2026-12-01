@@ -1,5 +1,6 @@
   <div id="note-edit-bar" class="note-edit-bar" hidden>
     <div class="frame note-edit-row">
+      <p class="note-catalog-help">在同一区域内拖动卡片排序</p>
       <div class="note-edit-format" role="group" aria-label="文字格式">
         <div class="note-format-group" role="group" aria-label="文字样式">
           <button type="button" class="note-format-icon" data-format-command="bold" aria-label="加粗" aria-pressed="false" title="加粗" disabled><strong aria-hidden="true">B</strong></button>
@@ -25,6 +26,7 @@
           <button type="button" id="note-edit-heading" aria-haspopup="dialog" aria-controls="note-heading-dialog" aria-label="加标题" hidden>加标题</button>
           <button type="button" id="note-edit-table" aria-haspopup="dialog" aria-controls="note-table-dialog" aria-label="插入表格"><span class="note-label-full">插入表格</span><span class="note-label-compact" aria-hidden="true">表格</span></button>
         </div>
+        <button type="button" id="note-catalog-undo" hidden>撤销排序</button>
         <button type="button" id="note-edit-publish" class="note-primary" aria-label="发布更改" disabled><span class="note-label-full">发布更改</span><span class="note-label-compact" aria-hidden="true">发布</span></button>
         <button type="button" id="note-edit-exit">退出</button>
         <a class="note-edit-source" href="{{SOURCE_URL}}" target="_blank" rel="noopener noreferrer">源稿</a>

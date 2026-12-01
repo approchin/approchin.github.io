@@ -27,7 +27,9 @@
     "section": "notes",
     "slug": "navrl/notes",
     "title": "NavRL 技术笔记",
-    "description": "PPO 公式推导 · GAE 回合边界与课程学习"
+    "description": "PPO 公式推导 · GAE 回合边界与课程学习",
+    "cover": "assets/navrl/navrl-ppo-architecture.svg",
+    "alt": "NavRL 采样、GAE 与 PPO 策略更新的流程图"
   },
   {
     "section": "experiments",

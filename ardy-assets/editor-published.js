@@ -1,6 +1,6 @@
 (() => {
   window.initSitePublishedView = (story, source) => {
-    const body = source.style === 'markdown' && story.querySelector('.story');
+    const body = source.style === 'catalog' ? story : source.style === 'markdown' && story.querySelector('.story');
     if (!body) return null;
     const initialSha = source.sha;
     const key = 'site-editor-published:' + location.pathname + ':' + source.path;

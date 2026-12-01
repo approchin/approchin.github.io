@@ -9,7 +9,7 @@ import re
 import shutil
 
 from markdown import markdown
-from ardy_note_editor import (EDITOR_SCRIPTS, attach_editor, html_editor, markdown_editor,
+from ardy_note_editor import (EDITOR_SCRIPTS, attach_editor, catalog_editor, html_editor, markdown_editor,
                               markdown_metadata, render_header_fields, wrap_tables)
 
 ROOT = Path(__file__).resolve().parent
@@ -178,13 +178,16 @@ def build_navrl():
     )
 
 
-def write_page(path, fields, *, template="page.html", source=None, table_label="", base=""):
+def write_page(path, fields, *, template="page.html", source=None, catalog_source=None, table_label="", base=""):
     raw_template = (ROOT / template).read_bytes()
     if source:
         article, editor = markdown_editor((ROOT / source).read_bytes(), source,
                                           lambda text: render_markdown(text, table_label, base))
         page = raw_template.decode('utf-8')
         fields = {**fields, 'ARTICLE': article}
+    elif catalog_source:
+        page = raw_template.decode('utf-8')
+        editor = catalog_editor((ROOT / catalog_source).read_bytes(), catalog_source)
     else:
         page, editor = html_editor(raw_template, template)
     page = re.sub(r"\{\{([A-Z_]+)\}\}", lambda marker: fields[marker[1]], page)
@@ -263,7 +266,7 @@ def build_catalog():
         )
     fields = {f"{section.upper()}_ROWS": "\n        ".join(cards) for section, cards in rows.items()}
     fields["HOME_STYLE_REVISION"] = sha256((ROOT / "assets/research-home.css").read_bytes()).hexdigest()[:12]
-    write_page(DIST / "index.html", fields, template="home.html")
+    write_page(DIST / "index.html", fields, template="home.html", catalog_source="projects.json")
 
 
 def copy_html_project(slug):
