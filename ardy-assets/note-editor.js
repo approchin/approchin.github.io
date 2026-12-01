@@ -452,10 +452,12 @@
   }
 
   async function github(token, path, options = {}) {
+    const headers = {Accept: 'application/vnd.github+json', 'Content-Type': 'application/json'};
+    if (token) headers.Authorization = 'Bearer ' + token;
     const response = await fetch('https://api.github.com' + path, {
       ...options, redirect: 'error', credentials: 'omit', cache: 'no-store',
       signal: AbortSignal.timeout(15000),
-      headers: {Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'Content-Type': 'application/json'},
+      headers,
     });
     if (response.ok) return response.json();
     const details = {
@@ -471,7 +473,7 @@
   async function checkVersion(token) {
     const latest = await github(token, articlePath + '?ref=main');
     if (latest.sha !== source.sha) {
-      throw new Error(editing ? '源稿已有更新。你的草稿留在本页，可以先复制再合并。' : '当前页面的源稿较旧，请刷新后再编辑。');
+      throw Object.assign(new Error('源稿已有更新。你的草稿留在本页，可以先复制再合并。'), {sourceSha: latest.sha});
     }
     return latest.sha;
   }
@@ -485,14 +487,40 @@
     return saved.content.sha;
   }
 
+  async function refreshPublishedPage(expectedSha) {
+    show(message, '正在检查新版网页…');
+    const url = new URL(window.location.href);
+    url.searchParams.set('edit-version', String(Date.now()));
+    try {
+      const response = await fetch(url, {cache: 'no-store', redirect: 'error', credentials: 'omit', signal: AbortSignal.timeout(8000)});
+      if (!response.ok) throw new Error('Published page unavailable');
+      const page = document.createElement('template');
+      page.innerHTML = await response.text();
+      const version = page.content.querySelector('#note-editor-data');
+      const fresh = version && JSON.parse(version.textContent);
+      if (fresh?.path === file && /^[0-9a-f]{40}$/.test(fresh.sha) && fresh.sha !== source.sha) {
+        const current = fresh.sha === expectedSha || fresh.sha === (await github(null, articlePath + '?ref=main')).sha;
+        if (current) {
+          show(message, '新版已就绪，正在打开…');
+          window.location.replace(url.href);
+          return;
+        }
+      }
+      show(message, 'GitHub 源稿已更新，网页还在等新版。稍后可点「检查新版」。');
+    } catch {
+      show(message, '暂时无法读取新版网页。可以点「检查新版」重试。');
+    }
+  }
+
   function setDialogMode(mode) {
     dialogMode = mode;
     const unlock = mode === 'unlock';
-    byId('note-publish-title').textContent = unlock ? '解锁编辑' : '发布到网站';
+    const refresh = mode === 'refresh';
+    byId('note-publish-title').textContent = unlock ? '解锁编辑' : refresh ? '更新网页版本' : '发布到网站';
     byId('note-token-entry').hidden = !unlock;
     tokenField.required = unlock;
     tokenField.disabled = !unlock;
-    submit.textContent = unlock ? '进入编辑' : '发布';
+    submit.textContent = unlock ? '进入编辑' : refresh ? '检查新版' : '发布';
     tokenField.value = '';
   }
 
@@ -511,17 +539,22 @@
     event.preventDefault();
     if (submitting) return;
     const unlock = dialogMode === 'unlock';
+    const refresh = dialogMode === 'refresh';
     const token = unlock ? tokenField.value.trim() : accessToken;
     tokenField.value = '';
-    if (!token.startsWith('github_pat_')) {
+    if (!refresh && !token.startsWith('github_pat_')) {
       show(message, '请填写 GitHub 细粒度访问令牌。');
       tokenField.focus();
       return;
     }
     submitting = true;
     submit.disabled = returnToEdit.disabled = tokenField.disabled = true;
-    show(message, unlock ? '正在核对 GitHub 账号…' : '正在提交到 GitHub…');
     try {
+      if (refresh) {
+        await refreshPublishedPage();
+        return;
+      }
+      show(message, unlock ? '正在核对 GitHub 账号…' : '正在提交到 GitHub…');
       if (unlock) {
         const user = await github(token, '/user');
         if (user.login?.toLowerCase() !== 'approchin') throw new Error('请使用 approchin 账号签发的令牌。');
@@ -545,7 +578,10 @@
       show(notice, '已提交到 GitHub。站点构建完成后，访客会看到新版。');
       notice.scrollIntoView({block: 'nearest'});
     } catch (error) {
-      if (!unlock && [401, 403, 404].includes(error.status)) {
+      if (unlock && !editing && error.sourceSha) {
+        setDialogMode('refresh');
+        await refreshPublishedPage(error.sourceSha);
+      } else if (!unlock && [401, 403, 404].includes(error.status)) {
         accessToken = '';
         setDialogMode('unlock');
         show(message, error.message + ' 草稿留在本页。');
@@ -559,6 +595,7 @@
       submit.disabled = false;
       tokenField.disabled = dialogMode !== 'unlock';
       if (!tokenField.disabled && dialog.open) tokenField.focus();
+      if (dialogMode === 'refresh' && dialog.open) submit.focus();
       updateButtons();
     }
   });
