@@ -38,13 +38,17 @@ Encoder 的数据流是 **1636 → 512 → 128**。512 是 Transformer 内部的
 
 FSQ（有限标量量化）给每个潜变量设定可取的刻度。G1 H8 的 128 个坐标各用 64 级，训练时用直通估计传过取整操作。它省去了学习向量码本和查找最近码字的步骤。论文观察到普通 AE 在较长生成窗上的训练容易不稳，采用了 FSQ。扩散在连续的归一化数值向量上加噪和去噪。最终解码前，预测的 Body latent 会反归一化，再裁剪并按刻度取整。[FSQ 原论文](https://arxiv.org/abs/2309.15505) · [ARDY 的 Tokenizer 消融](https://arxiv.org/html/2607.08741#S5.SS3) · [量化与解码实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/autoencoder/fsq.py#L191-L254)
 
-**Encoder 先学会说一种 Decoder 听得懂的话。** Stage 1 把真实动作编码后还原，重建误差更新 Decoder 和 Encoder。脚滑损失用预测的足部接触为脚点速度加权，总损失中这一项乘以 0.01。Stage 2 固定预训练 Tokenizer，用真实的干净 Token 监督预测，再把解码出的身体与真实动作比较。我的理解是，先把 1636 维身体特征整理成 128 维固定刻度的表示，去噪器就能把学习容量更多用在步伐接续和身体如何配合路径上。推理时，最后一次去噪得到的 Body latent 也由这个 Decoder 还原成显式 Body。[ARDY 训练细节](https://arxiv.org/html/2607.08741#S3.SS5) · [Hybrid Token 解码](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/latent_utils.py#L67-L101)
+**Encoder与Decoder的重建损失：**这种重建损失实际上在Sonic中也有呈现 也就是说encoder进行编码 下面会紧跟着一个decoder进行解码 解码完了之后会返回来和encoder进行比较计算一个损失函数再对中间的数据进行参数更新 这种处理方式我们称之为重建损失。实际上encoder所学习出来的表达方式并无法直接被下面的网络立刻学会 这个地方是非常反直觉的一件事情 也就是说encoder最终的输出实际上只有在训练时候的decoder能够完整的理解 那为什么还会有损失函数这种东西？
+
+==&gt; 放入decoder重建公式
+
+原因在于在两者重建的时候 encoder在不断的重建损失下 他所学会的表达更有规律性 直观来理解一下就是encoder在经过若干次重建损失之后 他的表达更加便于后面的神经网络提取特征 后面跟的神经网络很有可能在没有经过重建损失的对照下 需要很长时间才能学习到每个位置的含义还有位之间的关系 但是经过重建之后 这个信息载体变得更加紧凑 从而更容易被下面的网络学习
 
 ### 腿怎么迈，取决于根这一拍怎么走
 
 同一套步法搬到地图另一边，迈腿的方式可以照旧。走得更快、开始转身或骨盆压低时，手脚就得换一种配合。ARDY 在这条条件边上把 Global Root 转成每帧 4 维的 $[\dot\psi,v_x,v_z,y]$，即航向角速度、场景坐标下的水平速度和根高度。25 Hz 下，相邻两帧的 $x$ 从 0.40 m 变到 0.44 m，对应 $v_x=1$ m/s。Decoder 和 Body Transformer 都能直接读这组运动量。Global Root 仍负责放回绝对位置和航向。[Global→Local 实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/motion_rep/reps/base.py#L140-L183) · [论文表 2](https://arxiv.org/html/2607.08741#S5.T2)
 
-SONIC 的训练里也有用重建约束动作表示的解码头。SONIC 部署时的控制 Decoder 读取 Token 与本体状态，给出这一拍的关节目标。ARDY 的动作 Decoder 交付的是一段参考，这段参考还可以送给下游跟踪器执行。[SONIC §3.2](https://arxiv.org/html/2511.07820#S3.SS2)
+SONIC 的训练里也有用重建约束动作表示的解码头。SONIC 部署时的控制 Decoder 读取 Token 与本体状态，给出这一拍的关节目标。ARDY 的动作 Decoder 交付的是一段参考，这段参考还可以送给下游跟踪器执行。[SONIC §3.2](<https://arxiv.org/html/2511.07820#S3.SS2>)  此段删掉 完全没意义
 
 ### 为什么这个模型用四帧一格
 
