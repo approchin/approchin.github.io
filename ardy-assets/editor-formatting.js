@@ -97,6 +97,6 @@
     story.addEventListener('input', capture);
     story.addEventListener('focusin', capture);
     update();
-    return {update};
+    return {update, selection: () => saved && validRange(saved.range)};
   };
 })();

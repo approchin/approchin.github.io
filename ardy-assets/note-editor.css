@@ -42,6 +42,7 @@
 .note-edit-source { padding: .4rem; white-space: nowrap; }
 .note-edit-notice { margin-block: 0; padding-block: .65rem; color: var(--muted); }
 .note-editing .article-nav { position: static; }
+.note-editing :is([data-edit-part], .note-new-paragraph)[hidden] { display: none !important; }
 .note-editing [contenteditable="true"] { outline: 1px dashed var(--rule); outline-offset: .35rem; border-radius: .12rem; scroll-margin-top: 7.5rem; }
 .note-editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); }
 .note-editing :is(th, td)[contenteditable="true"] { outline-offset: -1px; }
@@ -70,6 +71,7 @@
   pointer-events: none;
 }
 .note-publish-dialog {
+  box-sizing: border-box;
   width: min(28rem, calc(100% - 2rem));
   padding: 1.25rem;
   border: 1px solid var(--rule);
@@ -85,6 +87,21 @@
 .note-token-help { color: var(--muted); }
 .note-publish-message { color: var(--accent); }
 .note-publish-dialog .note-edit-actions { justify-content: flex-end; }
+.note-math-dialog :is(select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  margin: .25rem 0 .75rem;
+  padding: .45rem .55rem;
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.note-math-dialog select { min-height: 44px; }
+.note-math-dialog textarea { font-family: ui-monospace, monospace; resize: vertical; }
+.note-math-preview { margin-bottom: .8rem; padding: .55rem; border: 1px solid var(--rule); border-radius: .35rem; overflow-x: auto; }
+.arithmatex > .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 800px) {
   .note-edit-row { gap: .2rem; }
   .note-edit-format, .note-edit-main-actions, .note-edit-table-tools { width: 100%; padding-block: .2rem; }

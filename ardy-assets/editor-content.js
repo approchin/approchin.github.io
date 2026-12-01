@@ -84,13 +84,26 @@
     if (declarations.length) attrs.style = declarations.join('; ');
   }
 
+  function mathInfo(node) {
+    if (!node.classList.contains('arithmatex')) return null;
+    const matched = node.textContent.match(/^\\(?:\(([\s\S]*)\\\)|\[([\s\S]*)\\\])$/);
+    const tex = node.dataset.noteTex ?? node.querySelector('annotation[encoding="application/x-tex"]')?.textContent
+      ?? matched?.[1] ?? matched?.[2];
+    return tex === undefined ? null : {
+      tex,
+      display: node.dataset.noteDisplay === 'true' || matched?.[2] !== undefined || Boolean(node.querySelector('.katex-display')),
+    };
+  }
+
   function mathSource(node, options) {
     if (node.tagName !== 'SPAN') return undefined;
-    const tex = node.getAttribute('data-note-tex') ?? (node.classList.contains('arithmatex')
-      ? node.textContent.match(/^\\\(([\s\S]*)\\\)$/)?.[1] : undefined);
-    if (tex === undefined) return undefined;
-    if (options.markdown && tex === tex.trim() && /^(?:\\.|[^\\$\u0000-\u001f\u007f])+$/.test(tex)) return `$${tex}$`;
-    const source = escapeText(`\\(${tex}\\)`, options.markdown);
+    const info = mathInfo(node);
+    if (!info) return undefined;
+    const {tex, display} = info;
+    if (options.markdown && !display && tex === tex.trim() && !tex.includes('{{') &&
+        /^(?:\\.|[^\\$\u0000-\u001f\u007f])+$/.test(tex)) return `$${tex}$`;
+    const delimited = display ? `\\[${tex}\\]` : `\\(${tex}\\)`;
+    const source = escapeText(delimited, options.markdown);
     return elementHTML('SPAN', {class: 'arithmatex'}, source.replaceAll('\r', '&#13;').replaceAll('\n', '&#10;'));
   }
 
@@ -258,5 +271,5 @@
     return table;
   }
 
-  window.siteEditorContent = {inlineHTML, toMarkdown, serializeTable, editTable, createTable, canChangeTable};
+  window.siteEditorContent = {inlineHTML, toMarkdown, serializeTable, editTable, createTable, canChangeTable, mathInfo};
 })();

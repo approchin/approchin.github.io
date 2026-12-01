@@ -4,27 +4,24 @@
   const metadata = byId('note-editor-data');
   if (!story || !metadata) return;
 
-  for (const math of story.querySelectorAll('span.arithmatex')) {
-    const match = math.textContent.match(/^\\\(([\s\S]*)\\\)$/);
-    const tex = math.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? match?.[1];
-    if (tex !== undefined) math.dataset.noteTex = tex;
+  const content = window.siteEditorContent;
+  if (!content) return;
+  const renderMath = (node, tex, display, throwOnError) => window.katex.render(tex, node, {
+    displayMode: display, throwOnError, trust: false,
+  });
+  for (const math of story.querySelectorAll('.arithmatex')) {
+    const info = content.mathInfo(math);
+    if (!info) continue;
+    math.dataset.noteTex = info.tex;
+    if (info.display) math.dataset.noteDisplay = 'true';
+    math.contentEditable = 'false';
+    if (window.katex && !math.querySelector('.katex')) renderMath(math, info.tex, info.display, false);
   }
-  if (typeof renderMathInElement === 'function') {
-    for (const formula of story.querySelectorAll('.arithmatex')) {
-      if (formula.querySelector('.katex')) continue;
-      renderMathInElement(formula, {
-        delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
-        throwOnError: false,
-      });
-    }
-  }
-
   const source = JSON.parse(metadata.textContent);
   const file = source.path ?? 'ardy-notes.md';
   const records = [...story.querySelectorAll('[data-edit-part]')];
   const fields = [...story.querySelectorAll('[data-edit-field]')];
-  const content = window.siteEditorContent;
-  if ((!records.length && !fields.length) || !content || !/^[0-9a-f]{40}$/.test(source.sha) ||
+  if ((!records.length && !fields.length) || !/^[0-9a-f]{40}$/.test(source.sha) ||
       !/^(?:[a-z][a-z\d-]*\.md|home\.html|(?:streamtalk|g1-contact-study|agentic-robot|lingbot-wsp|wsp)\/index\.html)$/.test(file)) return;
   const toggle = byId('note-edit-toggle');
   const bar = byId('note-edit-bar');
@@ -32,6 +29,15 @@
   const addParagraph = byId('note-edit-insert');
   const addHeading = byId('note-edit-heading');
   const addTable = byId('note-edit-table');
+  const deleteParagraph = byId('note-edit-delete');
+  const undoDelete = byId('note-edit-restore');
+  const addFormula = byId('note-edit-formula');
+  const mathDialog = byId('note-math-dialog');
+  const mathInput = byId('note-math-input');
+  const mathLayout = byId('note-math-layout');
+  const mathPreview = byId('note-math-preview');
+  const mathSubmit = byId('note-math-submit');
+  const mathError = byId('note-math-error');
   const tableTools = byId('note-edit-table-tools');
   const tableButtons = [...tableTools.querySelectorAll('[data-table-action]')];
   const publish = byId('note-edit-publish');
@@ -42,8 +48,11 @@
   const message = byId('note-publish-message');
   const articlePath = '/repos/approchin/approchin.github.io/contents/' + file.split('/').map(encodeURIComponent).join('/');
   const nodeEntries = new WeakMap();
+  const deletedParagraphs = [];
   let focused;
+  let focusedHost;
   let focusedCell;
+  let formulaTarget;
   let editing = false;
   let submitting = false;
   let accessToken = '';
@@ -73,7 +82,7 @@
     .filter(node => ['title', 'subtitle'].includes(node.dataset.editField))
     .map(node => entry(null, node, node.innerHTML, true));
   const entries = () => [...headerEntries, ...groups.flatMap(group => group.entries)];
-  const isChanged = item => (item.table && !item.saved) || snapshot(item) !== item.html;
+  const isChanged = item => item.deleted ? Boolean(item.text) : (item.table && !item.saved) || snapshot(item) !== item.html;
   const changed = () => entries().some(isChanged);
   const activeHost = target => target instanceof Element && target.closest('[contenteditable="true"]');
   function activeEntry(target) {
@@ -84,15 +93,23 @@
     const item = activeEntry(target);
     if (!item) return;
     focused = item;
+    focusedHost = activeHost(target);
     focusedCell = item.table ? target.closest('th, td') : null;
   }
   const acceptsBlock = item => item?.group && !item.table && item.node.tagName !== 'FIGCAPTION';
-  const insertTarget = () => focused ?? groups.flatMap(group => group.entries).find(acceptsBlock);
+  const isParagraph = item => item?.group && item.node.tagName === 'P' && !item.deleted;
+  function insertTarget() {
+    const anchors = groups.flatMap(group => group.entries).filter(acceptsBlock);
+    return focused ?? anchors.find(item => !item.deleted) ?? anchors[0];
+  }
   let formatting;
   formatting = window.initSiteEditorFormatting?.({story, bar, isEditing: () => editing, onChange: updateButtons});
   function updateButtons() {
     publish.disabled = submitting || !changed();
     addParagraph.disabled = addHeading.disabled = addTable.disabled = !acceptsBlock(insertTarget());
+    addFormula.disabled = !editing || !focused?.group || !focusedHost?.isContentEditable;
+    deleteParagraph.disabled = !editing || !isParagraph(focused);
+    undoDelete.hidden = !deletedParagraphs.length;
     tableTools.hidden = !(editing && focused?.table);
     for (const control of tableButtons) {
       control.disabled = tableTools.hidden || !content.canChangeTable(focused.node, focusedCell, control.dataset.tableAction);
@@ -112,8 +129,8 @@
     toggle.setAttribute('aria-expanded', String(active));
     toggle.textContent = active ? '结束编辑' : '编辑页面';
     for (const item of entries()) {
-      if (!item.table) item.node.hidden = !active && !item.text.trim();
-      setEditable(item, active);
+      if (!item.table) item.node.hidden = item.deleted || (!active && !item.text.trim());
+      setEditable(item, active && !item.deleted);
     }
     updateButtons();
   }
@@ -128,6 +145,7 @@
 
   function leave() {
     if (changed() && !window.confirm('放弃这次未发布的修改？')) return;
+    for (const item of deletedParagraphs.splice(0)) item.deleted = false;
     for (const group of groups) {
       for (const item of group.entries) {
         if (!item.saved) (item.wrapper ?? item.node).remove();
@@ -137,6 +155,7 @@
     }
     for (const item of headerEntries) if (snapshot(item) !== item.html) item.node.innerHTML = item.html;
     focused = undefined;
+    focusedHost = undefined;
     focusedCell = null;
     accessToken = '';
     setEditing(false);
@@ -161,14 +180,115 @@
     setEditable(item, true);
     focused = item;
     focusedCell = item.table ? element.querySelector('th, td') : null;
-    (focusedCell ?? element).focus();
+    focusedHost = focusedCell ?? element;
+    focusedHost.focus();
+    updateButtons();
+    return item;
+  }
+
+  function removeCurrentParagraph() {
+    if (!editing || !isParagraph(focused)) return;
+    const item = focused;
+    item.deleted = true;
+    item.node.hidden = true;
+    setEditable(item, false);
+    deletedParagraphs.push(item);
+    focused = undefined;
+    focusedHost = undefined;
+    focusedCell = null;
+    updateButtons();
+    undoDelete.focus({preventScroll: true});
+    show(notice, '已删除段落，可在发布前撤销。');
+  }
+
+  function restoreParagraph() {
+    const item = deletedParagraphs.pop();
+    if (!editing || !item) return;
+    item.deleted = false;
+    item.node.hidden = false;
+    setEditable(item, true);
+    item.node.focus();
+    show(notice, '已恢复段落。');
     updateButtons();
   }
 
-  for (const math of story.querySelectorAll('[data-note-tex]')) {
-    math.contentEditable = 'false';
+  function mathInputText() {
+    const value = mathInput.value.trim();
+    for (const [left, right] of [['$$', '$$'], ['\\[', '\\]'], ['\\(', '\\)'], ['$', '$']]) {
+      if (value.length >= left.length + right.length && value.startsWith(left) && value.endsWith(right)) {
+        return value.slice(left.length, -right.length).trim();
+      }
+    }
+    return value;
   }
-  for (const item of entries()) item.html = snapshot(item);
+
+  function previewMath() {
+    const tex = mathInputText();
+    mathPreview.hidden = true;
+    mathSubmit.disabled = true;
+    show(mathError, '');
+    if (!tex) return null;
+    if (!window.katex) {
+      show(mathError, '公式渲染器加载失败，请刷新页面。');
+      return null;
+    }
+    const display = mathLayout.value === 'block';
+    try {
+      renderMath(mathPreview, tex, display, true);
+    } catch (error) {
+      show(mathError, error.message.replace(/^KaTeX parse error:\s*/, '公式语法错误：'));
+      return null;
+    }
+    mathPreview.hidden = false;
+    mathSubmit.disabled = false;
+    return {tex, display};
+  }
+
+  function openFormulaDialog() {
+    if (addFormula.disabled) return;
+    const selection = formatting?.selection();
+    const range = selection?.host === focusedHost ? selection.range : document.createRange();
+    if (selection?.host !== focusedHost) {
+      range.selectNodeContents(focusedHost);
+      range.collapse(false);
+    }
+    formulaTarget = {item: focused, host: focusedHost, range};
+    byId('note-math-block').disabled = !isParagraph(formulaTarget.item);
+    mathLayout.value = 'inline';
+    mathInput.value = '';
+    previewMath();
+    mathDialog.showModal();
+    mathInput.focus();
+  }
+
+  byId('note-math-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!editing || !formulaTarget) return;
+    const info = previewMath();
+    if (!info) return;
+    const {item, host, range} = formulaTarget;
+    if (!host.isConnected || !host.isContentEditable || !host.contains(range.commonAncestorContainer)) return;
+    const formula = document.createElement('span');
+    formula.className = 'arithmatex';
+    formula.dataset.noteTex = info.tex;
+    if (info.display) formula.dataset.noteDisplay = 'true';
+    formula.contentEditable = 'false';
+    renderMath(formula, info.tex, info.display, true);
+    mathDialog.close();
+    if (info.display) {
+      const paragraph = insert(item).node;
+      const paragraphRange = document.createRange();
+      paragraphRange.selectNodeContents(paragraph);
+      replaceRange(paragraphRange, formula);
+    } else {
+      host.focus({preventScroll: true});
+      replaceRange(range, formula);
+    }
+  });
+  mathInput.addEventListener('input', previewMath);
+  mathLayout.addEventListener('change', previewMath);
+  byId('note-math-cancel').addEventListener('click', () => mathDialog.close());
+  mathDialog.addEventListener('close', () => { formulaTarget = undefined; });
 
   toggle.addEventListener('click', () => {
     if (editing) { leave(); return; }
@@ -179,6 +299,10 @@
   addHeading.hidden = false;
   addHeading.addEventListener('click', () => insert(insertTarget(), 'h2'));
   addTable.addEventListener('click', () => insert(insertTarget(), 'table'));
+  deleteParagraph.addEventListener('click', removeCurrentParagraph);
+  undoDelete.addEventListener('click', restoreParagraph);
+  addFormula.addEventListener('pointerdown', event => event.preventDefault());
+  addFormula.addEventListener('click', openFormulaDialog);
   for (const control of tableButtons) {
     control.addEventListener('click', () => {
       if (!editing || !focused?.table || control.disabled) return;
@@ -239,11 +363,16 @@
       if (index) content.append(document.createElement('br'));
       content.append(document.createTextNode(line));
     });
-    const last = content.lastChild;
+    replaceRange(range, content);
+  }
+
+  function replaceRange(range, node) {
+    const last = node.nodeType === Node.DOCUMENT_FRAGMENT_NODE ? node.lastChild : node;
     range.deleteContents();
-    range.insertNode(content);
+    range.insertNode(node);
     range.setStartAfter(last);
     range.collapse(true);
+    const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
     updateButtons();
@@ -251,6 +380,7 @@
 
   function sourceText(item) {
     const {node, text, htmlFormat} = item;
+    if (item.deleted) return '';
     if (!isChanged(item)) return text;
     const markdownSource = source.style !== 'html';
     if (item.table) {
@@ -294,7 +424,9 @@
     for (const group of groups) {
       const values = group.entries.map(sourceText);
       for (let index = 0; index < values.length; index++) written.push([group.entries[index], values[index]]);
-      parts[group.index] = values.length === 1 ? values[0] : values.filter(text => text.trim()).map(text => text.trimEnd()).join('\n\n') + (parts[group.index].endsWith('\n') ? '\n' : '');
+      const blocks = values.filter(text => text.trim());
+      parts[group.index] = values.length === 1 ? values[0]
+        : blocks.length ? blocks.map(text => text.trimEnd()).join('\n\n') + (parts[group.index].endsWith('\n') ? '\n' : '') : '';
     }
     const meta = {...savedMeta};
     const editedFields = headerEntries.filter(isChanged);
@@ -405,6 +537,10 @@
       savedMeta = article.meta;
       savedHeader = article.header;
       for (const [item, text] of article.written) Object.assign(item, {text, html: snapshot(item), saved: true});
+      for (const item of deletedParagraphs.splice(0)) {
+        item.node.replaceChildren();
+        item.html = '';
+      }
       dialog.close();
       show(notice, '已提交到 GitHub。站点构建完成后，访客会看到新版。');
       notice.scrollIntoView({block: 'nearest'});

@@ -27,6 +27,11 @@
         <button type="button" id="note-edit-exit">退出</button>
         <a class="note-edit-source" href="{{SOURCE_URL}}" target="_blank" rel="noopener noreferrer">源稿</a>
       </div>
+      <div class="note-edit-actions" role="group" aria-label="正文编辑">
+        <button type="button" id="note-edit-formula" title="把光标放进正文后插入公式" disabled>插入公式</button>
+        <button type="button" id="note-edit-delete" title="删除当前段落" disabled>删除段落</button>
+        <button type="button" id="note-edit-restore" hidden>撤销删除</button>
+      </div>
       <div id="note-edit-table-tools" class="note-edit-table-tools" role="group" aria-label="表格操作" hidden>
         <span class="note-format-label">表格</span>
         <button type="button" data-table-action="add-row">加行</button>
@@ -50,6 +55,24 @@
       <div class="note-edit-actions">
         <button id="note-token-cancel" type="button">取消</button>
         <button id="note-token-submit" class="note-primary" type="submit">进入编辑</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="note-publish-dialog note-math-dialog" id="note-math-dialog" aria-labelledby="note-math-title">
+    <form id="note-math-form" method="dialog" autocomplete="off">
+      <h2 id="note-math-title">插入公式</h2>
+      <label for="note-math-layout">显示方式</label>
+      <select id="note-math-layout">
+        <option value="inline">行内公式</option>
+        <option value="block" id="note-math-block">独立一行（放在当前段落下方）</option>
+      </select>
+      <label for="note-math-input">LaTeX</label>
+      <textarea id="note-math-input" rows="3" placeholder="\hat{x}_0 = f_\theta(x_k, k)" spellcheck="false" autocapitalize="off" required></textarea>
+      <div id="note-math-preview" class="note-math-preview" aria-label="公式预览" hidden></div>
+      <p class="note-publish-message" id="note-math-error" role="status" hidden></p>
+      <div class="note-edit-actions">
+        <button id="note-math-cancel" type="button">取消</button>
+        <button id="note-math-submit" class="note-primary" type="submit" disabled>插入</button>
       </div>
     </form>
   </dialog>

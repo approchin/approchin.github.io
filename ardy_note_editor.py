@@ -366,6 +366,9 @@ def attach_editor(page, data, base, panel, revision):
         f'  <meta http-equiv="Content-Security-Policy" content="{policy}">\n'
         f'  <link rel="stylesheet" href="{base}assets/ardy/note-editor.css?v={revision}">\n'
     )
+    if 'assets/katex/katex.min.js' not in page:
+        head += (f'  <link rel="stylesheet" href="{base}assets/katex/katex.min.css">\n'
+                 f'  <script defer src="{base}assets/katex/katex.min.js"></script>\n')
     head += ''.join(f'  <script defer src="{base}assets/ardy/{script}?v={revision}"></script>\n'
                     for script in EDITOR_SCRIPTS)
     payload = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
