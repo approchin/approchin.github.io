@@ -59,6 +59,7 @@
   const mathPreview = byId('note-math-preview');
   const mathSubmit = byId('note-math-submit');
   const mathError = byId('note-math-error');
+  const mathDelete = byId('note-math-delete');
   const tableTools = byId('note-edit-table-tools');
   const tableButtons = [...tableTools.querySelectorAll('[data-table-action]')];
   const publish = byId('note-edit-publish');
@@ -114,6 +115,7 @@
   }
 
   function snapshot(item) {
+    if (item.code) return item.text;
     if (item.formula) return item.node.dataset.noteTex ?? '';
     let html = item.node.innerHTML;
     if (html.includes(' ' + formulaAction + '=')) {
@@ -128,7 +130,7 @@
   function entry(group, node, text, saved, htmlFormat) {
     const item = {
       group, node, text, saved, htmlFormat, table: node.tagName === 'TABLE',
-      list: node.matches('ol, ul'), formula: node.matches('div.arithmatex'),
+      list: node.matches('ol, ul'), formula: node.matches('div.arithmatex'), code: node.tagName === 'PRE',
     };
     item.snapshot = snapshot(item);
     nodeEntries.set(node, item);
@@ -148,7 +150,8 @@
     .filter(node => ['title', 'subtitle'].includes(node.dataset.editField))
     .map(node => entry(null, node, node.innerHTML, true));
   const entries = () => [...headerEntries, ...groups.flatMap(group => group.entries)];
-  const isChanged = item => item.deleted ? Boolean(item.text) : (item.table && !item.saved) || snapshot(item) !== item.snapshot;
+  const isChanged = item => item.deleted ? Boolean(item.text)
+    : ((item.table || item.formula) && !item.saved) || snapshot(item) !== item.snapshot;
   function layoutChanged(group) {
     const saved = group.entries.filter(item => item.saved);
     return saved.length !== group.savedEntries.length || saved.some((item, index) => item !== group.savedEntries[index]);
@@ -168,19 +171,36 @@
     return item?.group && !item.deleted ? item : null;
   }
   function remember(target) {
-    const item = activeEntry(target);
+    const formula = target instanceof Element && target.closest('.arithmatex[data-note-tex]');
+    const item = formula ? formulaEntry(formula) : activeEntry(target) ?? nodeEntries.get(target);
     if (!item) return;
     focused = item;
-    focusedHost = activeHost(target);
+    focusedHost = item.formula ? item.node : activeHost(target);
     focusedCell = item.table ? target.closest('th, td') : null;
   }
   const acceptsBlock = item => item?.group && !item.table && item.node.tagName !== 'FIGCAPTION';
   const isParagraph = item => item?.group && item.node.tagName === 'P' && !item.deleted;
   const isSectionHeading = item => item?.group && /^H[2-6]$/.test(item.node.tagName) && !item.deleted;
-  const isMovableBlock = item => isParagraph(item) || isSectionHeading(item) || (item?.group && item.list && !item.deleted);
-  const isDeletableBlock = item => isMovableBlock(item) || (item?.group && item.table && !item.deleted);
-  const blockLabel = item => item.table ? '表格' : item.list ? '列表' : item.node.tagName === 'P' ? '段落' : '标题';
+  const isMovableBlock = item => isParagraph(item) || isSectionHeading(item) ||
+    (item?.group && (item.list || item.formula || item.code) && !item.deleted);
+  const isDeletableBlock = item => (isMovableBlock(item) && !item.code) || (item?.group && item.table && !item.deleted);
+  const blockLabel = item => item.table ? '表格' : item.list ? '列表' : item.formula ? '公式'
+    : item.code ? '代码块' : item.node.tagName === 'P' ? '段落' : '标题';
   const currentParagraph = () => editing && isParagraph(focused) ? focused.node : null;
+
+  function hasNonFormulaContent(node) {
+    return [...node.childNodes].some(child => {
+      if (child.nodeType === Node.TEXT_NODE) return Boolean(child.textContent.trim());
+      return child instanceof Element && !child.matches('.arithmatex') &&
+        (child.matches('img, svg, audio, video') || hasNonFormulaContent(child));
+    });
+  }
+
+  function isFormulaBlock(item) {
+    if (!item?.group || item.deleted) return false;
+    return item.formula || (isParagraph(item) &&
+      Boolean(item.node.querySelector('.arithmatex[data-note-tex]')) && !hasNonFormulaContent(item.node));
+  }
   function insertTarget() {
     const anchors = groups.flatMap(group => group.entries).filter(acceptsBlock);
     return focused ?? anchors.find(item => !item.deleted) ?? anchors[0];
@@ -218,7 +238,9 @@
     addParagraph.disabled = addTable.disabled = !acceptsBlock(insertTarget());
     addHeading.disabled = !editing || !entries().some(acceptsBlock);
     for (const button of listButtons) button.disabled = addHeading.disabled;
-    addFormula.disabled = !editing || !focused?.group || !focusedHost?.isContentEditable;
+    const formulaBlock = isFormulaBlock(focused);
+    addFormula.disabled = !editing || !focused?.group || (!formulaBlock && !focusedHost?.isContentEditable);
+    addFormula.title = formulaBlock ? '在当前公式下方插入独立公式' : '在正文中插入公式';
     const paragraph = currentParagraph();
     deleteBlock.disabled = !editing || !isDeletableBlock(focused);
     const deleteLabel = isDeletableBlock(focused) ? blockLabel(focused) : '段落';
@@ -347,7 +369,7 @@
     if (saved?.item.node.isConnected && !saved.item.deleted) {
       const host = childAt(saved.item.node, saved.host) ?? saved.item.node;
       host.focus?.({preventScroll: true});
-      if (host.isContentEditable) remember(host);
+      if (host.isContentEditable || saved.item.formula) remember(host);
       const start = childAt(saved.item.node, saved.start);
       const end = childAt(saved.item.node, saved.end);
       if (start && end) {
@@ -407,7 +429,7 @@
   }
 
   function setEditable(item, active) {
-    if (item.formula) return;
+    if (item.formula || item.code) return;
     const targets = item.table ? item.node.querySelectorAll('th, td, caption')
       : item.list ? item.node.querySelectorAll('li') : [item.node];
     for (const node of targets) {
@@ -457,7 +479,8 @@
     const element = preparedNode ?? (tag === 'table' ? content.createTable() : document.createElement(tag));
     if (tag === 'table') initializeMath(element);
     if (!preparedNode && tag !== 'table') element.className = tag === 'p' ? 'note-new-paragraph' : 'note-new-heading';
-    const htmlFormat = source.style === 'html' && !element.matches('ul, ol') ? [`<${tag}>`, `</${tag}>`] : undefined;
+    const htmlFormat = source.style === 'html' && !element.matches('ul, ol, div.arithmatex')
+      ? [`<${tag}>`, `</${tag}>`] : undefined;
     const item = entry(after.group, element, '', false, htmlFormat);
     if (item.table) {
       const wrapper = document.createElement('div');
@@ -471,8 +494,8 @@
     focused = item;
     focusedCell = item.table ? element.querySelector('th, td') : null;
     focusedHost = focusedCell ?? (item.list ? element.querySelector('li') : element);
-    focusedHost.focus();
     updateButtons();
+    focusedHost.focus();
     return item;
   }
 
@@ -484,9 +507,8 @@
     visibleBlock.hidden = hidden;
   }
 
-  function removeCurrentBlock() {
-    if (!editing || !isDeletableBlock(focused)) return;
-    const item = focused;
+  function removeBlock(item) {
+    if (!editing || !isDeletableBlock(item)) return;
     item.deleted = true;
     setBlockHidden(item, true);
     setEditable(item, false);
@@ -511,45 +533,60 @@
     updateButtons();
   }
 
-  function positionBlock(item, group, index) {
+  function unlinkBlock(item) {
     const origin = item.group.entries;
     origin.splice(origin.indexOf(item), 1);
-    const offset = Math.min(index, group.entries.length);
-    const previous = group.entries[offset - 1];
-    (previous ? blockNode(previous) : group.anchor).after(item.node);
-    group.entries.splice(offset, 0, item);
-    item.group = group;
   }
 
-  function moveBlock(node, target, after) {
-    const item = nodeEntries.get(node);
+  function positionBlocks(items, group, index) {
+    const offset = Math.min(index, group.entries.length);
+    const previous = group.entries[offset - 1];
+    (previous ? blockNode(previous) : group.anchor).after(...items.map(blockNode));
+    group.entries.splice(offset, 0, ...items);
+    for (const item of items) item.group = group;
+  }
+
+  function moveBlock(nodes, target, after) {
     const reference = nodeEntries.get(target);
-    if (!editing || !isMovableBlock(item) || !isMovableBlock(reference) || node === target || node.parentElement !== target.parentElement) return false;
-    if ((after ? target.nextElementSibling : target.previousElementSibling) === node) return false;
-    const group = item.group;
-    const index = group.entries.indexOf(item);
-    const dest = reference.group;
-    let offset = dest.entries.indexOf(reference) + Number(after);
-    if (dest === group && index < offset) offset -= 1;
-    blockMoves.push({item, group, index, previous: group.entries[index - 1], next: group.entries[index + 1]});
-    positionBlock(item, dest, offset);
-    remember(node);
-    show(notice, '已移动' + blockLabel(item) + '。发布前可以撤销移动。');
+    if (!editing || !isMovableBlock(reference)) return false;
+    const selected = new Set(Array.isArray(nodes) ? nodes : [nodes]);
+    const blocks = [...target.parentElement.children].filter(node => selected.has(node));
+    const items = blocks.map(node => nodeEntries.get(node));
+    if (!items.length || items.length !== selected.size || selected.has(target) || !items.every(isMovableBlock)) return false;
+    const contiguous = blocks.every((node, index) => !index || node.previousElementSibling === blocks[index - 1]);
+    if (contiguous && (after ? target.nextElementSibling === blocks[0] : target.previousElementSibling === blocks.at(-1))) {
+      return false;
+    }
+    const positions = items.map(item => {
+      const group = item.group;
+      const index = group.entries.indexOf(item);
+      return {item, group, index, previous: group.entries[index - 1], next: group.entries[index + 1]};
+    });
+    const destination = reference.group;
+    const boundary = destination.entries.indexOf(reference) + Number(after);
+    const offset = boundary - destination.entries.slice(0, boundary).filter(item => selected.has(item.node)).length;
+    for (const item of items) unlinkBlock(item);
+    positionBlocks(items, destination, offset);
+    blockMoves.push(positions);
+    remember(blocks[0]);
+    const label = items.length === 1 ? blockLabel(items[0]) : ' ' + items.length + ' 个块';
+    show(notice, '已移动' + label + '。发布前可以撤销移动。');
     updateButtons();
     return true;
   }
 
   function restoreBlockPosition() {
-    const previous = blockMoves.pop();
-    if (!editing || !previous) return;
-    const {item, group, index} = previous;
-    const neighbors = group.entries.filter(other => other !== item);
-    const before = neighbors.indexOf(previous.next);
-    const after = neighbors.indexOf(previous.previous);
-    positionBlock(item, group, before >= 0 ? before : after >= 0 ? after + 1 : index);
+    const positions = blockMoves.pop();
+    if (!editing || !positions) return;
+    for (const {item} of positions) unlinkBlock(item);
+    for (const {item, group, index, previous, next} of positions) {
+      const before = group.entries.indexOf(next);
+      const after = group.entries.indexOf(previous);
+      positionBlocks([item], group, before >= 0 ? before : after >= 0 ? after + 1 : index);
+    }
     show(notice, '已撤销移动。');
     updateButtons();
-    if (undoMove.hidden) blockDrag?.focus(item.node);
+    if (undoMove.hidden) blockDrag?.focus(positions[0].item.node);
   }
 
   function copyParagraphFragment(range, paragraph) {
@@ -747,11 +784,13 @@
   function showFormulaDialog(target) {
     formulaTarget = target;
     const info = target.formula && content.mathInfo(target.formula);
+    const independent = !info && isFormulaBlock(target.item);
     byId('note-math-title').textContent = info ? '编辑公式' : '插入公式';
     mathSubmit.textContent = info ? '应用更改' : '插入';
-    byId('note-math-block').disabled = !info && !isParagraph(target.item);
-    mathLayout.value = info?.display ? 'block' : 'inline';
-    mathLayout.disabled = Boolean(info);
+    if (mathDelete) mathDelete.hidden = !info;
+    byId('note-math-block').disabled = !info && !independent && !isParagraph(target.item);
+    mathLayout.value = info?.display || independent ? 'block' : 'inline';
+    mathLayout.disabled = Boolean(info || independent);
     mathInput.value = info?.tex ?? '';
     previewMath();
     mathDialog.showModal();
@@ -762,12 +801,18 @@
     if (!editing || !formula || mathDialog.open) return false;
     const item = formulaEntry(formula);
     if (!item || !content.mathInfo(formula)) return false;
+    remember(formula);
+    updateButtons();
     showFormulaDialog({item, formula});
     return true;
   }
 
   function openFormulaDialog() {
     if (addFormula.disabled) return;
+    if (isFormulaBlock(focused)) {
+      showFormulaDialog({item: focused});
+      return;
+    }
     const selection = formatting?.selection();
     const range = selection?.host === focusedHost ? selection.range : document.createRange();
     if (selection?.host !== focusedHost) {
@@ -790,27 +835,51 @@
       updateButtons();
       return;
     }
-    if (!host.isConnected || !host.isContentEditable || !host.contains(range.commonAncestorContainer)) return;
-    const formula = document.createElement('span');
+    if (!item.node.isConnected || (info.display ? !acceptsBlock(item)
+      : (!host?.isConnected || !host.isContentEditable || !host.contains(range.commonAncestorContainer)))) return;
+    const formula = document.createElement(info.display ? 'div' : 'span');
     formula.className = 'arithmatex';
     writeFormula(formula, info);
     mathDialog.close();
     withEditorHistory(() => {
       if (info.display) {
-        const paragraph = insert(item).node;
-        const paragraphRange = document.createRange();
-        paragraphRange.selectNodeContents(paragraph);
-        replaceRange(paragraphRange, formula);
+        insert(item, 'div', formula);
       } else {
         host.focus({preventScroll: true});
         replaceRange(range, formula);
       }
-    }, info.display ? null : item);
+    }, info.display ? null : item, item);
   });
   mathInput.addEventListener('input', previewMath);
   mathLayout.addEventListener('change', previewMath);
+  mathDelete?.addEventListener('click', () => {
+    const item = formulaTarget?.item;
+    const formula = formulaTarget?.formula;
+    if (!editing || !formula || formulaEntry(formula) !== item) return;
+    const whole = item.formula || (isFormulaBlock(item) && item.node.querySelectorAll('.arithmatex[data-note-tex]').length === 1);
+    mathDialog.close();
+    if (whole) {
+      withEditorHistory(() => removeBlock(item), null, item);
+      return;
+    }
+    withEditorHistory(() => {
+      const host = activeHost(formula);
+      const caret = document.createRange();
+      caret.setStartBefore(formula);
+      caret.collapse(true);
+      formula.remove();
+      host?.focus({preventScroll: true});
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(caret);
+      show(notice, '已删除公式，可按 Cmd+Z 撤销。');
+      updateButtons();
+    }, item);
+  });
   byId('note-math-cancel').addEventListener('click', () => mathDialog.close());
-  mathDialog.addEventListener('close', () => { formulaTarget = undefined; });
+  mathDialog.addEventListener('close', () => {
+    if (!mathDialog.open) formulaTarget = undefined;
+  });
 
   toggle.addEventListener('click', () => {
     if (editing) { leave(); return; }
@@ -877,7 +946,7 @@
   byId('note-table-empty')?.addEventListener('click', () => finishTable());
   byId('note-table-cancel')?.addEventListener('click', () => tableDialog.close());
   tableDialog?.addEventListener('close', () => { tableTarget = undefined; });
-  deleteBlock.addEventListener('click', () => withEditorHistory(removeCurrentBlock));
+  deleteBlock.addEventListener('click', () => withEditorHistory(() => removeBlock(focused)));
   undoDelete.addEventListener('click', () => withEditorHistory(restoreDeletedBlock));
   splitBlock?.addEventListener('pointerdown', event => event.preventDefault());
   splitBlock?.addEventListener('click', () => withEditorHistory(isolateParagraphBlock));
@@ -1020,11 +1089,21 @@
     updateButtons();
   }
 
+  function lastLineContent(parent) {
+    for (let child = parent.lastChild; child; child = child.previousSibling) {
+      if (child.nodeType === Node.TEXT_NODE && child.textContent.trim()) return child;
+      if (!(child instanceof Element) || child.hasAttribute('data-note-caret-pad')) continue;
+      if (child.matches('br, img, svg, video, audio, ul, ol, .arithmatex')) return child;
+      const content = lastLineContent(child);
+      if (content) return content;
+    }
+    return null;
+  }
+
   function repairTrailingLine(host) {
     if (!host.matches('p, li, td, th')) return;
     const pad = host.querySelector(':scope > br[data-note-caret-pad]');
-    let last = [...host.childNodes].reverse().find(node => node !== pad && (node.nodeType !== Node.TEXT_NODE || node.length));
-    while (last instanceof Element && !last.matches('br, ul, ol, .arithmatex') && last.lastChild) last = last.lastChild;
+    const last = lastLineContent(host);
     const trailingBreak = last instanceof Element && last.matches('br') &&
       (host.textContent.trim() || host.querySelector('img, .arithmatex') ||
         host.querySelectorAll('br:not([data-note-caret-pad])').length > 1);
@@ -1043,7 +1122,7 @@
 
   function placeOnBlankLine(event, item) {
     const host = activeHost(event.target);
-    if (!host || event.target !== host || !host.matches('p, li, td, th')) return;
+    if (!host || !host.matches('p, li, td, th')) return;
     const pad = host.querySelector(':scope > br[data-note-caret-pad]');
     const range = document.createRange();
     if (pad) {
@@ -1056,7 +1135,7 @@
       selection.addRange(range);
       return;
     }
-    if (!isParagraph(item) || !host.textContent.trim()) return;
+    if (event.target !== host || !isParagraph(item) || !host.textContent.trim()) return;
     range.selectNodeContents(host);
     range.collapse(false);
     const end = range.getBoundingClientRect();

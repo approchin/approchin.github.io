@@ -10,11 +10,13 @@
         <button type="button" class="note-clear-format" data-format-command="removeFormat" title="清除所选文字的格式" disabled>清除格式</button>
         <div class="note-format-group note-colors" role="group" aria-label="文字颜色">
           <span class="note-format-label">颜色</span>
+          <button type="button" class="note-color" data-format-color="#000000" style="--swatch: #000000" aria-label="黑色文字" aria-pressed="false" title="黑色文字" disabled></button>
           <button type="button" class="note-color" data-format-color="#b42318" style="--swatch: #b42318" aria-label="红色文字" aria-pressed="false" title="红色文字" disabled></button>
           <button type="button" class="note-color" data-format-color="#9a6700" style="--swatch: #9a6700" aria-label="赭色文字" aria-pressed="false" title="赭色文字" disabled></button>
           <button type="button" class="note-color" data-format-color="#216b4f" style="--swatch: #216b4f" aria-label="绿色文字" aria-pressed="false" title="绿色文字" disabled></button>
           <button type="button" class="note-color" data-format-color="#1d5e9a" style="--swatch: #1d5e9a" aria-label="蓝色文字" aria-pressed="false" title="蓝色文字" disabled></button>
           <button type="button" class="note-color" data-format-color="#724a9e" style="--swatch: #724a9e" aria-label="紫色文字" aria-pressed="false" title="紫色文字" disabled></button>
+          <button type="button" data-format-color="default" aria-pressed="false" title="恢复当前块的默认文字颜色" disabled>默认色</button>
         </div>
       </div>
       <div class="note-edit-actions note-edit-main-actions">
@@ -34,6 +36,7 @@
         <button type="button" id="note-split-block" title="选中文字成块，或者从光标位置拆开段落" disabled>独立成块</button>
         <button type="button" data-note-list="ul" aria-label="项目符号列表" title="项目符号列表。段首也可以输入 - 再按空格">• 列表</button>
         <button type="button" data-note-list="ol" aria-label="编号列表" title="编号列表。段首也可以输入 1. 再按空格">1. 列表</button>
+        <button type="button" id="note-multi-select" aria-label="多选正文块" aria-pressed="false" title="点击抓手选块，拖动其中一个抓手移动整组" disabled>多选块</button>
         <button type="button" id="note-undo-move" hidden>撤销移动</button>
       </div>
       <div id="note-edit-table-tools" class="note-edit-table-tools" role="group" aria-label="表格操作" hidden>
@@ -103,6 +106,7 @@
       <div id="note-math-preview" class="note-math-preview" aria-label="公式预览" hidden></div>
       <p class="note-publish-message" id="note-math-error" role="status" hidden></p>
       <div class="note-edit-actions">
+        <button id="note-math-delete" type="button" hidden>删除公式</button>
         <button id="note-math-cancel" type="button">取消</button>
         <button id="note-math-submit" class="note-primary" type="submit" disabled>插入</button>
       </div>

@@ -41,6 +41,11 @@
       catch { return ''; }
     }
 
+    function formatColor(button, host) {
+      const value = button.dataset.formatColor;
+      return value === 'default' ? getComputedStyle(host).color : value;
+    }
+
     function update() {
       if (!isEditing()) saved = null;
       if (saved && (!saved.host.isConnected || !validRange(saved.range, true))) saved = null;
@@ -50,7 +55,7 @@
         button.disabled = !available;
         if (!button.hasAttribute('aria-pressed')) continue;
         const active = available && (button.dataset.formatColor
-          ? color === colorValue(button.dataset.formatColor)
+          ? color === colorValue(formatColor(button, saved.host))
           : queryState(button.dataset.formatCommand));
         button.setAttribute('aria-pressed', String(Boolean(active)));
       }
@@ -78,7 +83,7 @@
       selection.removeAllRanges();
       selection.addRange(current.range);
       const command = button.dataset.formatColor ? 'foreColor' : button.dataset.formatCommand;
-      const value = button.dataset.formatColor || null;
+      const value = formatColor(button, current.host) || null;
       let applied = false;
       const execute = () => document.execCommand(command, false, value);
       try { applied = runCommand ? runCommand(execute, current.host) : execute(); }

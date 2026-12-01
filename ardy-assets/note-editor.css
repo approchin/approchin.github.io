@@ -89,13 +89,24 @@
   pointer-events: none;
 }
 .note-block-ghost:is(ul, ol) { padding-inline-start: 1.75rem; }
+.note-block-ghost-group { display: grid; gap: .45rem; }
+.note-block-ghost-item { margin: 0; }
+.note-editing [data-note-block-selected] {
+  outline: 2px solid var(--accent, #526a65);
+  outline-offset: .35rem;
+  background: color-mix(in srgb, var(--accent, #526a65) 9%, transparent);
+}
+.note-inline-grip[aria-pressed="true"], .note-edit-actions #note-multi-select[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+}
 @media (max-width: 560px) {
   .note-editing [data-note-grip] { margin-inline-start: 1.55rem; }
   .note-inline-grip { width: 34px; height: 40px; }
 }
 .note-edit-format, .note-edit-main-actions, .note-edit-table-tools { min-width: 0; }
 .note-format-group, .note-insert-group { flex: 0 0 auto; }
-.note-colors { padding-left: .4rem; border-left: 1px solid var(--rule); }
+.note-colors { box-sizing: border-box; max-width: 100%; flex-wrap: wrap; padding-left: .4rem; border-left: 1px solid var(--rule); }
 .note-edit-format .note-format-icon { width: 44px; min-width: 44px; padding-inline: 0; font-size: 1.1rem; }
 .note-format-underline { text-decoration: underline; }
 .note-format-strike { text-decoration: line-through; }
@@ -192,7 +203,13 @@
 .note-table-preview :is(th, td) { padding: .4rem .55rem; border: 1px solid var(--rule); text-align: start; }
 .note-table-preview th { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); }
 .note-math-preview { margin-bottom: .8rem; padding: .55rem; border: 1px solid var(--rule); border-radius: .35rem; overflow-x: auto; }
+.note-math-dialog #note-math-delete { margin-inline-end: auto; color: var(--accent); }
 .note-editing [data-note-formula-action] { cursor: pointer; border-radius: .2rem; }
+.note-editing div.arithmatex[data-note-formula-action] {
+  outline: 1px dashed var(--rule);
+  outline-offset: .35rem;
+  scroll-margin-top: 7.5rem;
+}
 .note-editing span[data-note-formula-action] { display: inline-block; }
 .note-editing span[data-note-formula-action][data-note-display] { display: block; }
 .note-editing [data-note-formula-action]:is(:hover, :focus-visible) {
@@ -200,6 +217,8 @@
   outline-offset: .18rem;
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
+div.arithmatex { text-align: center; }
+.arithmatex .katex-display { text-align: center; }
 .arithmatex > .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 800px) {
   .note-edit-row { gap: .2rem; }
@@ -210,7 +229,7 @@
   .note-edit-main-actions button { min-width: 44px; padding-inline: .3rem; }
   .note-edit-main-actions .note-edit-source { padding-inline: .2rem; }
   .note-edit-format > *, .note-edit-main-actions > *, .note-edit-table-tools > * { flex-shrink: 0; }
-  .note-editing [contenteditable="true"] { scroll-margin-top: 15rem; }
+  .note-editing :is([contenteditable="true"], div.arithmatex[data-note-formula-action]) { scroll-margin-top: 15rem; }
 }
 @media (max-width: 360px) {
   .note-colors { gap: .2rem; padding-left: .2rem; }

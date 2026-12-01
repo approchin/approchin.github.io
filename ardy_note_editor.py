@@ -1,3 +1,4 @@
+from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass
 from hashlib import sha1
@@ -6,6 +7,7 @@ from html.parser import HTMLParser
 import json
 import re
 from urllib.parse import quote, urlsplit
+from markdown.extensions.fenced_code import FencedBlockPreprocessor
 
 
 EDITOR_SCRIPTS = ('markdown-it.min.js', 'editor-content.js', 'editor-formatting.js', 'editor-blocks.js',
@@ -101,12 +103,14 @@ class TextBlocks(HTMLParser):
             return
         opening = self.stack[closer]
         del self.stack[closer:]
-        if not opening.eligible or (tag not in TEXT_TAGS | LIST_TAGS | {'table'} and not opening.math_block):
+        if not opening.eligible or (tag not in TEXT_TAGS | LIST_TAGS | {'table', 'pre'} and not opening.math_block):
             return
         close_start = self.position()
         end = self.html.index('>', close_start) + 1
         inner = self.html[opening.open_end:close_start]
-        if MARKER.search(inner):
+        if MARKER.search(inner) and (tag != 'pre' or self.inside_main):
+            return
+        if tag == 'pre' and not re.fullmatch(r'\s*<code\b[^>]*>.*</code>\s*', inner, re.S):
             return
         complex_content = COMPLEX_LIST if tag in LIST_TAGS else COMPLEX_TEXT
         if tag != 'table' and (complex_content.search(inner) or (not inner.strip() and tag != 'figcaption')):
@@ -301,6 +305,22 @@ def raw_markdown_blocks(source, render, available):
     return sorted(mapped, key=lambda pair: pair[0].start)
 
 
+def markdown_parts(chunk):
+    """Keep fenced code together, including blank lines within the fence."""
+    crlf = [match.start() - i for i, match in enumerate(re.finditer(r'\r(?=\n)', chunk))]
+    normalized = chunk.replace('\r\n', '\n').replace('\r', '\n')
+    blank = r'(\r?\n(?:[ \t]*\r?\n)+)'
+    cursor = 0
+    for match in FencedBlockPreprocessor.FENCED_BLOCK_RE.finditer(normalized):
+        start, end = match.span()
+        start += bisect_left(crlf, start)
+        end += bisect_left(crlf, end)
+        yield from re.split(blank, chunk[cursor:start])
+        yield chunk[start:end]
+        cursor = end
+    yield from re.split(blank, chunk[cursor:])
+
+
 def markdown_editor(raw, path, render):
     source = raw.decode('utf-8')
     meta, header_end = markdown_metadata(source)
@@ -316,7 +336,7 @@ def markdown_editor(raw, path, render):
     sources = defaultdict(list)
 
     def append_markdown(chunk):
-        for part in re.split(r'(\r?\n(?:[ \t]*\r?\n)+)', chunk):
+        for part in markdown_parts(chunk):
             index = len(parts)
             parts.append(part)
             if not part.strip():
