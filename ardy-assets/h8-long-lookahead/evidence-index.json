@@ -1,0 +1,179 @@
+{
+  "study": "H8 长前视与在线打断",
+  "new_videos": 7,
+  "archive_sha256": {
+    "h8-main": "0a751bd46e5f765479e16fb34b16dee986ceae94fc2d4b35ccb3198b3ceeb6ed",
+    "h8-outage": "e1eefe721b59bfd3efa0ab500b1664ebddfb3bdc1f7d115fd8ff99135d57c176"
+  },
+  "provenance": "Rendered from archived reference and replay samples",
+  "evidence": [
+    {
+      "title": "单独发出 STOP，C 与 D 何时停稳",
+      "what_to_watch": "种子 20261122。3.06 秒发出 STOP 后，先看新参考首播，再看 G1 达到停车判据。C 和 D 的实际停车达标分别晚于发令 960 ms 和 500 ms。 底部按每次提交累计被覆盖的预读拍数，本试次 C 为 0，D 为 74。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "h8l_stop_C_20261122",
+            "h8l_stop_D_20261122"
+          ],
+          "clip_on_sim_clock_s": [
+            2.55,
+            9.0
+          ]
+        }
+      ],
+      "file": "h8-stop.mp4",
+      "sha256": "e2270aacba7e89915138372e5071ea4c66b33986cabfd8337e41296935131f45",
+      "bytes": 167725,
+      "seconds": 6.44,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "先左转再右转，按序交付与保护重规划",
+      "what_to_watch": "种子 20261122。3.00 秒发左转，6.20 秒改右转。画面同时给出指令版本、参考首播和地面轨迹。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "h8l_turn_B_20261122",
+            "h8l_turn_C_20261122"
+          ],
+          "clip_on_sim_clock_s": [
+            2.55,
+            10.2
+          ]
+        }
+      ],
+      "file": "h8-turn.mp4",
+      "sha256": "bd03c6499010f47ff046dbd0ed03d73a05fa3001584e305131af91294b2cbf76",
+      "bytes": 324178,
+      "seconds": 7.64,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "停住以后向另一侧复走",
+      "what_to_watch": "种子 20261121。3.06 秒发 STOP，6.56 秒发复走。左为 C，右为 H8 起步后切 H52 的 E。观察停住的时段以及复走后的转向。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "h8l_stop_resume_C_20261121",
+            "h8l_stop_resume_E_20261121"
+          ],
+          "clip_on_sim_clock_s": [
+            2.55,
+            10.4
+          ]
+        }
+      ],
+      "file": "h8-stop-resume.mp4",
+      "sha256": "94bffcfb9fc9ef7dc593e151acf8a407f12a08a077d02ae15b9b7c2d9374e5be",
+      "bytes": 258361,
+      "seconds": 7.84,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "0.64 秒断流后，什么时候补齐输入",
+      "what_to_watch": "种子 20261121。C 在故障内仍有当前帧，复机后累计保持上一帧 60 ms。E 在这个试次没有出现当前帧欠载。输入端点和累计保持时长都在画面底部。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "h8l_short_outage_C_20261121",
+            "h8l_short_outage_E_20261121"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.4
+          ]
+        }
+      ],
+      "file": "h8-short-outage.mp4",
+      "sha256": "97cc6774ad9ea160091eb8785cfdec34d39e51a86aed43e78dd93c234778a26c",
+      "bytes": 336762,
+      "seconds": 8.4,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "2.56 秒断流，虚拟时钟与墙钟生产",
+      "what_to_watch": "两侧都是 D 组、种子 20261121。左侧生产调度用实测作业耗时推进虚拟时钟，右侧是在墙钟下生成和交付的记录。按控制拍折算的当前帧欠载分别为 0.48 和 0.92 秒。两侧机体画面都来自 MuJoCo 回放。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "h8l_outage_D_20261121",
+            "h8l_outage_D_20261121_wall"
+          ],
+          "clip_on_sim_clock_s": [
+            2.1,
+            8.65
+          ]
+        }
+      ],
+      "file": "h8-wall-recheck.mp4",
+      "sha256": "0cd77d53894a5cf9157cdf60a86f664218b545fd0cf4a7f380986e087112f4b6",
+      "bytes": 265293,
+      "seconds": 6.56,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "D 与 E 的起步接地",
+      "what_to_watch": "种子 20261122。前两秒里，D 和 E 同时出现参考根移动且两只参考脚离地的采样分别占 23% 和 1%。底部显示较低的参考脚底净空。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "h8l_long_D_20261122",
+            "h8l_long_E_20261122"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            3.2
+          ]
+        }
+      ],
+      "file": "h8-startup-support.mp4",
+      "sha256": "27a670bb7c4faf75d42955160dcfcd18ff811a3dbd82fce1e24110a6b1409dd2",
+      "bytes": 161551,
+      "seconds": 3.2,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "32 秒内参考走得准，机体能跟上吗",
+      "what_to_watch": "种子 20261121。D 的参考离共同目标更近，平均误差 3.2 cm，C 为 6.5 cm。实际机体误差在 D 组为 82.6 cm，C 组为 52.0 cm。底部两种误差各自独立计算。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "h8l_long_C_20261121",
+            "h8l_long_D_20261121"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            32.0
+          ]
+        }
+      ],
+      "file": "h8-tracking-drift.mp4",
+      "sha256": "1f1a988d12e1ecd6139bd5eea1bbef5ba13915eba4b79aba01b362731d4dbc75",
+      "bytes": 1269158,
+      "seconds": 32.0,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    }
+  ]
+}

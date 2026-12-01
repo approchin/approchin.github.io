@@ -1,0 +1,227 @@
+{
+  "study": "H52 冷启动与预热",
+  "new_videos": 7,
+  "archive_sha256": {
+    "h52-main": "3e2c179c1059f00b26ec5447db90b58b2c9edc59c3ed430132f74d54157198eb",
+    "h52-probe": "46d5e26c58371bcfbf45093a1166bacd337a31621b94689e13da51db2d60d9d3"
+  },
+  "provenance": "Rendered from archived reference and replay samples",
+  "evidence": [
+    {
+      "title": "正常速度与慢走，完整参考对照",
+      "what_to_watch": "种子 20261121。左侧 0.55 m/s，右侧 0.30 m/s。右侧的持续步态于 2.32 秒确认，2.36 秒可起播。脚底曲线和步态判据随参考时间推进。",
+      "kind": "generated_reference",
+      "parts": [
+        {
+          "scopes": [
+            "cold_straight_h52_path_20261121",
+            "cold_slow_h52_path_20261121"
+          ],
+          "clip_on_source_clock_s": [
+            0,
+            24.96
+          ]
+        }
+      ],
+      "file": "h52-speed-reference.mp4",
+      "sha256": "b123e490acc2165095a56be97d2f8644fb2fe1c90c301116c9ae150e8d742a81",
+      "bytes": 627446,
+      "seconds": 24.96,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "左转的步态到底何时恢复",
+      "what_to_watch": "种子 20261124 在 6.68 秒才凑齐确认所需的帧，6.72 秒才可起播。种子 20261123 到 22.36 秒确认，随后还有间断。两条参考都超过 6.24 秒预算。",
+      "kind": "generated_reference",
+      "parts": [
+        {
+          "scopes": [
+            "cold_left_h52_path_20261124",
+            "cold_left_h52_path_20261123"
+          ],
+          "clip_on_source_clock_s": [
+            0,
+            24.96
+          ]
+        }
+      ],
+      "file": "h52-turn-budget.mp4",
+      "sha256": "4e4269dcce388cf6b1603181beb32704739d7a4f4c3df5020851e8a4b7e5faa6",
+      "bytes": 753123,
+      "seconds": 24.96,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "同种子有路径与无路径生成",
+      "what_to_watch": "左侧给生成器 0.55 m/s 路径条件，右侧移除路径条件。灰线是统一的评分路径。观察支撑、参考前进速度以及是否出现交替迈步。",
+      "kind": "generated_reference",
+      "parts": [
+        {
+          "scopes": [
+            "cold_straight_h52_path_20261121",
+            "cold_straight_h52_free_20261121"
+          ],
+          "clip_on_source_clock_s": [
+            0,
+            24.96
+          ]
+        }
+      ],
+      "file": "h52-no-path-reference.mp4",
+      "sha256": "a03b977490e144f9f96483fe51df7e6bcb39af6c1d6ceddbc69a57f1b379c9e5",
+      "bytes": 436215,
+      "seconds": 24.96,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "七个固定裁剪点，逐组看 8 秒闭环",
+      "what_to_watch": "种子 20261121，来自同一条已连续解码的参考。0:00 看 0 和 0.64 秒，0:08 看 1.28 和 2.08 秒，0:16 看 2.72 和 4.16 秒，0:24 看原始与 6.24 秒。各段从相同机体初态接入。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "cold_straight_h52_path_20261121_fixed000_direct",
+            "cold_straight_h52_path_20261121_fixed016_direct"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.0
+          ],
+          "video_offset_s": 0.0
+        },
+        {
+          "scopes": [
+            "cold_straight_h52_path_20261121_fixed032_direct",
+            "cold_straight_h52_path_20261121_fixed052_direct"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.0
+          ],
+          "video_offset_s": 8.0
+        },
+        {
+          "scopes": [
+            "cold_straight_h52_path_20261121_fixed068_direct",
+            "cold_straight_h52_path_20261121_fixed104_direct"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.0
+          ],
+          "video_offset_s": 16.0
+        },
+        {
+          "scopes": [
+            "cold_straight_h52_path_20261121_fixed000_direct",
+            "cold_straight_h52_path_20261121_fixed156_direct"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.0
+          ],
+          "video_offset_s": 24.0
+        }
+      ],
+      "file": "h52-fixed-cuts.mp4",
+      "sha256": "6f126462ac7368223b8684d1930fab68114bbf268efca2cde98770bad7054531",
+      "bytes": 902921,
+      "seconds": 32.0,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "四帧站姿历史能改善什么",
+      "what_to_watch": "0:00 比较种子 20261121 的零历史与四帧站姿。0:08 换到种子 20261122，对照四帧站姿和 H8 起步。第二段能看到站姿组实际跌倒的样本。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "cold_straight_h52_path_20261121_fixed000_direct",
+            "cold_straight_h52_stance_20261121_control000_direct"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.0
+          ],
+          "video_offset_s": 0.0
+        },
+        {
+          "scopes": [
+            "cold_straight_h52_stance_20261122_control000_direct",
+            "cold_straight_hybrid_20261122_control000_direct"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.0
+          ],
+          "video_offset_s": 8.0
+        }
+      ],
+      "file": "h52-stance-history.mp4",
+      "sha256": "dc74ee41d376ddc6ab9a9a23cadd4773dc9498587ad3cf3bc746110970469602",
+      "bytes": 670149,
+      "seconds": 16.0,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "给路径与去掉路径，闭环各发生什么",
+      "what_to_watch": "种子 20261121，从相同站姿接入。左侧参考向前走、机体没有形成承重交替步态。右侧无路径约束，参考和机体以站立或微动为主。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "cold_straight_h52_path_20261121_fixed000_direct",
+            "cold_straight_h52_free_20261121_control000_direct"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.0
+          ],
+          "video_offset_s": 0.0
+        }
+      ],
+      "file": "h52-root-path-control.mp4",
+      "sha256": "cbd4b54211745861d0c4e89b20916708997ed15030509d65480e588b63229936",
+      "bytes": 193112,
+      "seconds": 8.0,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    },
+    {
+      "title": "同样通过慢走筛选，一次达标一次未达标",
+      "what_to_watch": "两个种子都从第 59 帧裁剪，并用 0.32 秒平滑接入。左侧机体在 3.60 秒开始满足承重交替步态的持续区间。右侧播完 8 秒也未满足。",
+      "kind": "closed_loop",
+      "parts": [
+        {
+          "scopes": [
+            "cold_slow_h52_path_20261121_adaptive059_smooth",
+            "cold_slow_h52_path_20261122_adaptive059_smooth"
+          ],
+          "clip_on_sim_clock_s": [
+            0.0,
+            8.0
+          ],
+          "video_offset_s": 0.0
+        }
+      ],
+      "file": "h52-slow-closed-loop.mp4",
+      "sha256": "38d2670a711e53df4a62086def559055500f25d4864d42366184886de11dafc6",
+      "bytes": 310353,
+      "seconds": 8.0,
+      "width": 1200,
+      "height": 706,
+      "codec": "h264"
+    }
+  ]
+}

@@ -382,6 +382,8 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
 
 <h2 id="h8-long-lookahead">专项 · H8 长前视与在线打断</h2>
 
+[本节视频索引](#h8-evidence-videos) · [逐段回放记录](assets/ardy/h8-long-lookahead/evidence-index.json)
+
 2026 年 12 月 1 日。五组在同一接地初态下完成 105 次闭环对照，另对快速改令及长断流做了 10 次墙钟生产复查。ARDY 每次仍只生成 8 帧，52 帧长前视提供的是路径条件。SONIC 预读的约 180 ms 动作和计算末项速度所需的额外端点单独核验。
 
 | 方案 | 机体平均路径误差 | 最终指令首播中位 | 2.56 秒断流平均欠载 |
@@ -394,24 +396,72 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
 
 长前视在 32 秒连续运动中把参考路径误差从 365.4 cm 降到 6.5 cm。加入保护重规划后，快速改令和停车复走的参考更早进入播放。H52 两组缓冲更深，主矩阵的新指令更早首播。运动中停车的机体达标中位是 H8 保护重规划 **1.42 秒**、H52 周期重规划 **0.53 秒**、H8 起步后切换 H52 **0.82 秒**。以上主对照使用实测 T4 生成时长推进虚拟时钟，再以实际送达的预览包做 MuJoCo 闭环。
 
-<figure>
+<figure id="watch-h8-burst-b-c">
   <video controls playsinline preload="none" aria-label="快速改令中的 H8 顺序交付与保护重规划" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/burst-b-c.mp4" type="video/mp4"></video>
   <figcaption>同种子快速改令。左为长前视顺序交付，右为长前视保护重规划。蓝色骨架是生成参考，实心 G1 是物理回放。可查看逐拍时序，比较接收 STOP、新参考生效和机体减速。</figcaption>
 </figure>
 
-<figure>
+<figure id="watch-h8-long-a-b">
   <video controls playsinline preload="none" aria-label="H8 短前视和长前视的 32 秒运动对照" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/long-a-b.mp4" type="video/mp4"></video>
   <figcaption>32 秒持续运动，两个 H8 检查点实例使用相同权重和种子。左侧前视 8 帧，右侧 52 帧。目标路径、骨架参考和 G1 轨迹共同显示。</figcaption>
 </figure>
 
-<figure>
+<figure id="watch-h8-outage-c-e">
   <video controls playsinline preload="none" aria-label="2.56 秒断流中 H8 长前视和 H8 起步后切换 H52 的比较" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/outage-c-e.mp4" type="video/mp4"></video>
   <figcaption>同一 2.56 秒断流。左侧 H8 参考更早耗尽，右侧 H52 能靠已交付的长参考继续播放更久。画面标出缺帧保持和恢复。</figcaption>
 </figure>
 
+<h3 id="h8-evidence-videos">H8 实验逐项视频</h3>
+
+先看长前视怎样改变路径，再按命令响应、断流和起步接地查看同种子回放。
+
+[快速改令](#watch-h8-burst-b-c) · [A/B 的 32 秒长程](#watch-h8-long-a-b) · [C/E 的 2.56 秒断流](#watch-h8-outage-c-e)
+
+<details id="h8-command-replays">
+<summary>停车、左右转、停后复走 · 3 段</summary>
+<figure id="watch-h8-stop">
+  <figcaption><strong>单独发出 STOP，C 与 D 何时停稳</strong><br>种子 20261122。3.06 秒发出 STOP 后，先看新参考首播，再看 G1 达到停车判据。C 和 D 的实际停车达标分别晚于发令 960 ms 和 500 ms。 底部按每次提交累计被覆盖的预读拍数，本试次 C 为 0，D 为 74。</figcaption>
+  <video controls playsinline preload="none" aria-label="单独发出 STOP，C 与 D 何时停稳" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/h8-stop.mp4" type="video/mp4"></video>
+</figure>
+<figure id="watch-h8-turn">
+  <figcaption><strong>先左转再右转，按序交付与保护重规划</strong><br>种子 20261122。3.00 秒发左转，6.20 秒改右转。画面同时给出指令版本、参考首播和地面轨迹。</figcaption>
+  <video controls playsinline preload="none" aria-label="先左转再右转，按序交付与保护重规划" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/h8-turn.mp4" type="video/mp4"></video>
+</figure>
+<figure id="watch-h8-stop-resume">
+  <figcaption><strong>停住以后向另一侧复走</strong><br>种子 20261121。3.06 秒发 STOP，6.56 秒发复走。左为 C，右为 H8 起步后切 H52 的 E。观察停住的时段以及复走后的转向。</figcaption>
+  <video controls playsinline preload="none" aria-label="停住以后向另一侧复走" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/h8-stop-resume.mp4" type="video/mp4"></video>
+</figure>
+</details>
+
+<details id="h8-outage-replays">
+<summary>短断流与墙钟复查 · 2 段</summary>
+<figure id="watch-h8-short-outage">
+  <figcaption><strong>0.64 秒断流后，什么时候补齐输入</strong><br>种子 20261121。C 在故障内仍有当前帧，复机后累计保持上一帧 60 ms。E 在这个试次没有出现当前帧欠载。输入端点和累计保持时长都在画面底部。</figcaption>
+  <video controls playsinline preload="none" aria-label="0.64 秒断流后，什么时候补齐输入" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/h8-short-outage.mp4" type="video/mp4"></video>
+</figure>
+<figure id="watch-h8-wall-recheck">
+  <figcaption><strong>2.56 秒断流，虚拟时钟与墙钟生产</strong><br>两侧都是 D 组、种子 20261121。左侧生产调度用实测作业耗时推进虚拟时钟，右侧是在墙钟下生成和交付的记录。按控制拍折算的当前帧欠载分别为 0.48 和 0.92 秒。两侧机体画面都来自 MuJoCo 回放。</figcaption>
+  <video controls playsinline preload="none" aria-label="2.56 秒断流，虚拟时钟与墙钟生产" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/h8-wall-recheck.mp4" type="video/mp4"></video>
+</figure>
+</details>
+
+<details id="h8-body-replays">
+<summary>起步接地与长程跟踪 · 2 段</summary>
+<figure id="watch-h8-startup-support">
+  <figcaption><strong>D 与 E 的起步接地</strong><br>种子 20261122。前两秒里，D 和 E 同时出现参考根移动且两只参考脚离地的采样分别占 23% 和 1%。底部显示较低的参考脚底净空。</figcaption>
+  <video controls playsinline preload="none" aria-label="D 与 E 的起步接地" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/h8-startup-support.mp4" type="video/mp4"></video>
+</figure>
+<figure id="watch-h8-tracking-drift">
+  <figcaption><strong>32 秒内参考走得准，机体能跟上吗</strong><br>种子 20261121。D 的参考离共同目标更近，平均误差 3.2 cm，C 为 6.5 cm。实际机体误差在 D 组为 82.6 cm，C 组为 52.0 cm。底部两种误差各自独立计算。</figcaption>
+  <video controls playsinline preload="none" aria-label="32 秒内参考走得准，机体能跟上吗" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/h8-tracking-drift.mp4" type="video/mp4"></video>
+</figure>
+</details>
+
 [完整实验报告](assets/ardy/h8-long-lookahead/report.md) · [逐次指标](assets/ardy/h8-long-lookahead/trials.csv) · [分场景汇总](assets/ardy/h8-long-lookahead/summary.csv) · [改令时序](assets/ardy/h8-long-lookahead/commands.csv) · [快改令时序图](assets/ardy/h8-long-lookahead/burst-b-c-timeline.png) · [调度日志](assets/ardy/h8-long-lookahead/study-logs.zip) · [复跑代码](assets/ardy/h8-long-lookahead/replay-kit.zip)
 
 <h2 id="h52-cold-warmup">专项 · H52 冷启动能不能等到步态恢复</h2>
+
+[本节视频索引](#h52-evidence-videos) · [逐段回放记录](assets/ardy/h52-cold-warmup/evidence-index.json)
 
 以六个种子连续生成 48 条各 24.96 秒参考，完成 78 次闭环回放。每次从相同接地站姿开始，分别看参考能否持续迈步、裁剪后能否接入、机体能否跟上。
 
@@ -423,20 +473,66 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
 
 直行中，裁掉第一个 2.08 秒窗口，甚至裁掉前 6.24 秒，闭环仍未达到承重交替步态。H8 起步后切换 H52，再用 0.32 秒平滑从站姿接入，三个直行种子都做出了合格承重交替，平均机体轨迹误差由原始 H52 的 **230.1 cm 降为 52.3 cm**。H52 慢走的自适应组通过了参考筛选，物理承重步态达到门槛的只有 **1/3**，直接和平滑均如此。
 
-<figure>
+<figure id="watch-h52-original-vs-hybrid">
   <video controls playsinline preload="none" aria-label="原始 H52 冷启动与 H8 后接 H52" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/original-vs-hybrid.mp4" type="video/mp4"></video>
   <figcaption>原始 H52 冷启动与 H8→H52，播放的前两秒。两组的机体初态完全一致，生成参考的脚底净空和实际物理接入分别显示。</figcaption>
 </figure>
 
-<figure>
+<figure id="watch-h52-slow-original-vs-adaptive">
   <video controls playsinline preload="none" aria-label="H52 慢走原始参考与自适应裁剪" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/slow-original-vs-adaptive.mp4" type="video/mp4"></video>
   <figcaption>慢走同种子。左侧从原参考开头接入，右侧从确认后的第 59 帧接入。源时间从 2.36 秒起，两个生成窗约 151 ms 就绪。</figcaption>
 </figure>
 
-<figure>
+<figure id="watch-h52-slow-adaptive-direct-vs-smooth">
   <video controls playsinline preload="none" aria-label="自适应裁剪后直接与平滑接入" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/slow-adaptive-direct-vs-smooth.mp4" type="video/mp4"></video>
   <figcaption>同一条慢走参考断点，比较直接接入与 0.32 秒平滑接入。机体均在相同站姿复位，视频标出首包实际 GPU 耗时和仿真中的移动时间。</figcaption>
 </figure>
+
+<h3 id="h52-evidence-videos">H52 实验逐项视频</h3>
+
+先看生成参考能否自行恢复，再对照相同站姿下的闭环回放。参考视频用 25 Hz 源时钟，闭环视频用仿真时钟。
+
+[原始与 H8 混合起步](#watch-h52-original-vs-hybrid) · [慢走自适应裁剪](#watch-h52-slow-original-vs-adaptive) · [直接与平滑接入](#watch-h52-slow-adaptive-direct-vs-smooth)
+
+<details id="h52-reference-replays">
+<summary>先看 24.96 秒参考轨迹 · 3 段</summary>
+<figure id="watch-h52-speed-reference">
+  <figcaption><strong>正常速度与慢走，完整参考对照</strong><br>种子 20261121。左侧 0.55 m/s，右侧 0.30 m/s。右侧的持续步态于 2.32 秒确认，2.36 秒可起播。脚底曲线和步态判据随参考时间推进。</figcaption>
+  <video controls playsinline preload="none" aria-label="正常速度与慢走，完整参考对照" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/h52-speed-reference.mp4" type="video/mp4"></video>
+</figure>
+<figure id="watch-h52-turn-budget">
+  <figcaption><strong>左转的步态到底何时恢复</strong><br>种子 20261124 在 6.68 秒才凑齐确认所需的帧，6.72 秒才可起播。种子 20261123 到 22.36 秒确认，随后还有间断。两条参考都超过 6.24 秒预算。</figcaption>
+  <video controls playsinline preload="none" aria-label="左转的步态到底何时恢复" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/h52-turn-budget.mp4" type="video/mp4"></video>
+</figure>
+<figure id="watch-h52-no-path-reference">
+  <figcaption><strong>同种子有路径与无路径生成</strong><br>左侧给生成器 0.55 m/s 路径条件，右侧移除路径条件。灰线是统一的评分路径。观察支撑、参考前进速度以及是否出现交替迈步。</figcaption>
+  <video controls playsinline preload="none" aria-label="同种子有路径与无路径生成" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/h52-no-path-reference.mp4" type="video/mp4"></video>
+</figure>
+</details>
+
+<details id="h52-cut-replays">
+<summary>七个固定裁剪点与四帧站姿 · 2 段</summary>
+<figure id="watch-h52-fixed-cuts">
+  <figcaption><strong>七个固定裁剪点，逐组看 8 秒闭环</strong><br>种子 20261121，来自同一条已连续解码的参考。0:00 看 0 和 0.64 秒，0:08 看 1.28 和 2.08 秒，0:16 看 2.72 和 4.16 秒，0:24 看原始与 6.24 秒。各段从相同机体初态接入。</figcaption>
+  <video controls playsinline preload="none" aria-label="七个固定裁剪点，逐组看 8 秒闭环" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/h52-fixed-cuts.mp4" type="video/mp4"></video>
+</figure>
+<figure id="watch-h52-stance-history">
+  <figcaption><strong>四帧站姿历史能改善什么</strong><br>0:00 比较种子 20261121 的零历史与四帧站姿。0:08 换到种子 20261122，对照四帧站姿和 H8 起步。第二段能看到站姿组实际跌倒的样本。</figcaption>
+  <video controls playsinline preload="none" aria-label="四帧站姿历史能改善什么" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/h52-stance-history.mp4" type="video/mp4"></video>
+</figure>
+</details>
+
+<details id="h52-physics-replays">
+<summary>参考通过筛选后的闭环验证 · 2 段</summary>
+<figure id="watch-h52-root-path-control">
+  <figcaption><strong>给路径与去掉路径，闭环各发生什么</strong><br>种子 20261121，从相同站姿接入。左侧参考向前走、机体没有形成承重交替步态。右侧无路径约束，参考和机体以站立或微动为主。</figcaption>
+  <video controls playsinline preload="none" aria-label="给路径与去掉路径，闭环各发生什么" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/h52-root-path-control.mp4" type="video/mp4"></video>
+</figure>
+<figure id="watch-h52-slow-closed-loop">
+  <figcaption><strong>同样通过慢走筛选，一次达标一次未达标</strong><br>两个种子都从第 59 帧裁剪，并用 0.32 秒平滑接入。左侧机体在 3.60 秒开始满足承重交替步态的持续区间。右侧播完 8 秒也未满足。</figcaption>
+  <video controls playsinline preload="none" aria-label="同样通过慢走筛选，一次达标一次未达标" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/h52-slow-closed-loop.mp4" type="video/mp4"></video>
+</figure>
+</details>
 
 [完整实验报告](assets/ardy/h52-cold-warmup/report.md) · [逐次运动学指标](assets/ardy/h52-cold-warmup/kinematic-trials.csv) · [逐次闭环指标](assets/ardy/h52-cold-warmup/physical-trials.csv) · [直行足底恢复图](assets/ardy/h52-cold-warmup/original-vs-hybrid-source.png) · [慢走因果起播图](assets/ardy/h52-cold-warmup/slow-original-vs-adaptive-source.png) · [固定裁剪与配对指标](assets/ardy/h52-cold-warmup/study-logs.zip) · [复跑代码](assets/ardy/h52-cold-warmup/replay-kit.zip)
 
