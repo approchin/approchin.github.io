@@ -174,7 +174,7 @@
       grip.type = 'button';
       grip.className = 'note-inline-grip';
       grip.dataset.gripFor = node.dataset.editPart ?? '';
-      const label = node.tagName === 'P' ? '拖动段落' : '拖动标题';
+      const label = node.tagName === 'P' ? '拖动段落' : node.matches('ol, ul') ? '拖动列表' : '拖动标题';
       grip.setAttribute('aria-label', label);
       grip.title = label + '，也可用上下方向键移动';
       grip.hidden = true;

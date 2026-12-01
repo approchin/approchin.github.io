@@ -19,8 +19,10 @@
       if (window.katex && !math.querySelector('.katex')) renderMath(math, info.tex, info.display, false);
     }
   }
-  initializeMath(story);
   const source = JSON.parse(metadata.textContent);
+  const publishedView = window.initSitePublishedView?.(story, source);
+  if (publishedView?.showCached()) return;
+  initializeMath(story);
   const file = source.path ?? 'ardy-notes.md';
   const records = [...story.querySelectorAll('[data-edit-part]')];
   const fields = [...story.querySelectorAll('[data-edit-field]')];
@@ -32,6 +34,7 @@
   const addParagraph = byId('note-edit-insert');
   const addHeading = byId('note-edit-heading');
   const headingDialog = byId('note-heading-dialog');
+  const listButtons = [...bar.querySelectorAll('[data-note-list]')];
   const addTable = byId('note-edit-table');
   const tableDialog = byId('note-table-dialog');
   const tableMarkdown = byId('note-table-markdown');
@@ -65,6 +68,12 @@
   });
   const deletedBlocks = [];
   const blockMoves = [];
+  const undoHistory = [];
+  const redoHistory = [];
+  let nativeEdit;
+  let compositionEdit;
+  let lastTyping;
+  let applyingEdit = false;
   let focused;
   let focusedHost;
   let focusedCell;
@@ -75,6 +84,7 @@
   let submitting = false;
   let accessToken = '';
   let dialogMode = 'unlock';
+  let publishViewport;
   let refreshSession;
   const refreshWindow = 120000;
   const waitingForPage = 'GitHub 源稿已更新。新版网页发布后会自动打开。';
@@ -104,11 +114,15 @@
       for (const math of copy.querySelectorAll('[' + formulaAction + ']')) setFormulaAction(math, false);
       html = copy.innerHTML;
     }
-    return item.table ? html.replace(/ contenteditable="true"/g, '') : html;
+    html = html.replace(/<br data-note-caret-pad="">/g, '');
+    return item.table || item.list ? html.replace(/ contenteditable="true"/g, '') : html;
   }
 
   function entry(group, node, text, saved, htmlFormat) {
-    const item = {group, node, text, saved, htmlFormat, table: node.tagName === 'TABLE', formula: node.matches('div.arithmatex')};
+    const item = {
+      group, node, text, saved, htmlFormat, table: node.tagName === 'TABLE',
+      list: node.matches('ol, ul'), formula: node.matches('div.arithmatex'),
+    };
     item.snapshot = snapshot(item);
     nodeEntries.set(node, item);
     return item;
@@ -136,8 +150,11 @@
   const blockNode = item => item.wrapper ?? item.node;
   const activeHost = target => target instanceof Element && target.closest('[contenteditable="true"]');
   function activeEntry(target) {
-    const host = activeHost(target);
-    return host && (nodeEntries.get(host) ?? nodeEntries.get(host.closest('table')));
+    for (let node = activeHost(target); node && node !== story; node = node.parentElement) {
+      const item = nodeEntries.get(node);
+      if (item) return item;
+    }
+    return null;
   }
   function formulaEntry(math) {
     const item = nodeEntries.get(math) ?? activeEntry(math);
@@ -153,23 +170,47 @@
   const acceptsBlock = item => item?.group && !item.table && item.node.tagName !== 'FIGCAPTION';
   const isParagraph = item => item?.group && item.node.tagName === 'P' && !item.deleted;
   const isSectionHeading = item => item?.group && /^H[2-6]$/.test(item.node.tagName) && !item.deleted;
-  const isMovableBlock = item => isParagraph(item) || isSectionHeading(item);
+  const isMovableBlock = item => isParagraph(item) || isSectionHeading(item) || (item?.group && item.list && !item.deleted);
   const isDeletableBlock = item => isMovableBlock(item) || (item?.group && item.table && !item.deleted);
-  const blockLabel = item => item.table ? '表格' : item.node.tagName === 'P' ? '段落' : '标题';
+  const blockLabel = item => item.table ? '表格' : item.list ? '列表' : item.node.tagName === 'P' ? '段落' : '标题';
   const currentParagraph = () => editing && isParagraph(focused) ? focused.node : null;
   function insertTarget() {
     const anchors = groups.flatMap(group => group.entries).filter(acceptsBlock);
     return focused ?? anchors.find(item => !item.deleted) ?? anchors[0];
   }
+  function contextualInsertTarget() {
+    const anchors = entries().filter(acceptsBlock);
+    const top = Math.min(innerHeight, Math.max(0, bar.getBoundingClientRect().bottom));
+    const middle = (top + innerHeight) / 2;
+    let closest;
+    let distance = Infinity;
+    for (const item of anchors) {
+      if (item.deleted || !item.node.isConnected) continue;
+      const rect = item.node.getBoundingClientRect();
+      if (!rect.height) continue;
+      if (item === focused && rect.bottom > top && rect.top < innerHeight) return item;
+      const gap = Math.max(rect.top - middle, middle - rect.bottom, 0);
+      if (gap < distance) {
+        closest = item;
+        distance = gap;
+      }
+    }
+    return closest ?? anchors.find(item => !item.deleted) ?? anchors[0];
+  }
   let formatting;
-  formatting = window.initSiteEditorFormatting?.({story, bar, isEditing: () => editing, onChange: updateButtons});
+  formatting = window.initSiteEditorFormatting?.({
+    story, bar, isEditing: () => editing, onChange: updateButtons,
+    runCommand: (execute, host) => withEditorHistory(execute, activeEntry(host)),
+  });
   const initBlockGrips = window.initSiteEditorBlockGrips ?? window.initSiteEditorParagraphGrips;
-  const blockDrag = initBlockGrips?.({story, bar, move: moveBlock});
+  const blockDrag = initBlockGrips?.({story, bar, move: (...args) => withEditorHistory(() => moveBlock(...args))});
   const legacyDragHandle = byId('note-drag-block');
   if (blockDrag && legacyDragHandle) legacyDragHandle.hidden = true;
   function updateButtons() {
     publish.disabled = submitting || !changed();
-    addParagraph.disabled = addHeading.disabled = addTable.disabled = !acceptsBlock(insertTarget());
+    addParagraph.disabled = addTable.disabled = !acceptsBlock(insertTarget());
+    addHeading.disabled = !editing || !entries().some(acceptsBlock);
+    for (const button of listButtons) button.disabled = addHeading.disabled;
     addFormula.disabled = !editing || !focused?.group || !focusedHost?.isContentEditable;
     const paragraph = currentParagraph();
     deleteBlock.disabled = !editing || !isDeletableBlock(focused);
@@ -195,6 +236,155 @@
     node.hidden = !text;
   }
 
+  function childPath(root, target) {
+    if (!target || !root.contains(target)) return null;
+    const path = [];
+    for (let node = target; node !== root; node = node.parentNode) {
+      path.unshift([...node.parentNode.childNodes].indexOf(node));
+    }
+    return path;
+  }
+
+  function childAt(root, path) {
+    return path?.reduce((node, index) => node?.childNodes[index], root);
+  }
+
+  function selectionState(preferred) {
+    const selection = window.getSelection();
+    let range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+    const start = range?.startContainer;
+    let host = activeHost(start?.nodeType === Node.ELEMENT_NODE ? start : start?.parentElement);
+    if (!host) {
+      const previous = formatting?.blockSelection?.();
+      host = previous?.host ?? focusedHost;
+      range = previous?.range ?? null;
+    }
+    const present = activeEntry(host);
+    const item = preferred ?? present ?? focused;
+    if (!item) return null;
+    return {
+      item, host: childPath(item.node, present === item ? host : item.node),
+      start: childPath(item.node, range?.startContainer), startOffset: range?.startOffset ?? 0,
+      end: childPath(item.node, range?.endContainer), endOffset: range?.endOffset ?? 0,
+    };
+  }
+
+  function captureEdit(item = null, preferred) {
+    return {
+      layout: item ? null : groups.map(group => [...group.entries]),
+      values: (item ? [item] : entries()).map(entry => ({entry, value: snapshot(entry), deleted: Boolean(entry.deleted)})),
+      deleted: item ? null : [...deletedBlocks], moved: item ? null : [...blockMoves],
+      selection: selectionState(preferred), scrollX: window.scrollX, scrollY: window.scrollY,
+      notice: notice.hidden ? '' : notice.textContent,
+    };
+  }
+
+  const sameItems = (first, second) => first.length === second.length && first.every((item, index) => item === second[index]);
+  const sameValue = ({entry, value, deleted}) => Boolean(entry.deleted) === deleted && snapshot(entry) === value;
+  function caretKey(caret) {
+    return caret && JSON.stringify([caret.host, caret.start, caret.startOffset, caret.end, caret.endOffset]);
+  }
+
+  function rememberEdit(state, inputType) {
+    const reordered = state.layout?.some((order, index) => !sameItems(order, groups[index].entries));
+    if (!reordered && state.values.every(sameValue)) return;
+    const item = state.values[0]?.entry;
+    const now = performance.now();
+    const groupTyping = ['insertText', 'deleteContentBackward', 'deleteContentForward'].includes(inputType);
+    const joinsLast = groupTyping && lastTyping?.item === item && lastTyping.inputType === inputType &&
+      now - lastTyping.time < 750 && lastTyping.after === caretKey(state.selection);
+    if (!joinsLast) undoHistory.push(state);
+    if (undoHistory.length > 80) undoHistory.shift();
+    redoHistory.length = 0;
+    lastTyping = groupTyping ? {item, inputType, time: now, after: caretKey(selectionState())} : undefined;
+  }
+
+  function withEditorHistory(operation, item = null, preferred) {
+    if (!editing || applyingEdit) return operation();
+    const state = captureEdit(item, preferred);
+    applyingEdit = true;
+    let result;
+    try { result = operation(); }
+    finally { applyingEdit = false; }
+    rememberEdit(state);
+    return result;
+  }
+
+  function restoreEdit(state) {
+    if (state.layout) {
+      const included = new Set(state.layout.flat());
+      for (const item of entries()) if (item.group && !included.has(item)) blockNode(item).remove();
+      for (const [index, order] of state.layout.entries()) {
+        const group = groups[index];
+        if (!sameItems(group.entries, order)) group.anchor.after(...order.map(blockNode));
+        group.entries = [...order];
+        for (const item of order) item.group = group;
+      }
+      deletedBlocks.splice(0, deletedBlocks.length, ...state.deleted);
+      blockMoves.splice(0, blockMoves.length, ...state.moved);
+    }
+    for (const record of state.values) {
+      const {entry: item, value, deleted} = record;
+      if (snapshot(item) !== value) {
+        if (item.formula) writeFormula(item.node, {...content.mathInfo(item.node), tex: value}, false);
+        else item.node.innerHTML = value;
+      }
+      item.deleted = deleted;
+      setBlockHidden(item, deleted);
+      setEditable(item, !deleted);
+    }
+    focused = undefined;
+    focusedHost = undefined;
+    focusedCell = null;
+    const saved = state.selection;
+    if (saved?.item.node.isConnected && !saved.item.deleted) {
+      const host = childAt(saved.item.node, saved.host) ?? saved.item.node;
+      host.focus?.({preventScroll: true});
+      if (host.isContentEditable) remember(host);
+      const start = childAt(saved.item.node, saved.start);
+      const end = childAt(saved.item.node, saved.end);
+      if (start && end) {
+        const range = document.createRange();
+        const length = node => node.nodeType === Node.TEXT_NODE ? node.length : node.childNodes.length;
+        range.setStart(start, Math.min(saved.startOffset, length(start)));
+        range.setEnd(end, Math.min(saved.endOffset, length(end)));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    }
+    show(notice, state.notice);
+    window.scrollTo({left: state.scrollX, top: state.scrollY, behavior: 'instant'});
+    updateButtons();
+  }
+
+  function undoEdit(redo = false) {
+    const sourceHistory = redo ? redoHistory : undoHistory;
+    const destination = redo ? undoHistory : redoHistory;
+    const state = sourceHistory.pop();
+    if (!state) return;
+    blockDrag?.cancel();
+    lastTyping = undefined;
+    nativeEdit = undefined;
+    destination.push(captureEdit(state.layout ? null : state.values[0].entry));
+    restoreEdit(state);
+  }
+
+  function clearEditHistory() {
+    undoHistory.length = 0;
+    redoHistory.length = 0;
+    nativeEdit = compositionEdit = lastTyping = undefined;
+  }
+
+  window.addEventListener('keydown', event => {
+    if (!editing || event.defaultPrevented || event.isComposing || event.altKey ||
+        !(event.metaKey || event.ctrlKey) || document.querySelector('dialog[open]')) return;
+    const key = event.key.toLowerCase();
+    if (key !== 'z' && !(key === 'y' && event.ctrlKey)) return;
+    event.preventDefault();
+    undoEdit(event.shiftKey || key === 'y');
+  });
+
   function setEditing(active) {
     if (!active) blockDrag?.cancel();
     editing = active;
@@ -211,10 +401,13 @@
 
   function setEditable(item, active) {
     if (item.formula) return;
-    const targets = item.table ? item.node.querySelectorAll('th, td, caption') : [item.node];
+    const targets = item.table ? item.node.querySelectorAll('th, td, caption')
+      : item.list ? item.node.querySelectorAll('li') : [item.node];
     for (const node of targets) {
       if (active) node.contentEditable = 'true';
       else node.removeAttribute('contenteditable');
+      if (active) repairTrailingLine(node);
+      else node.querySelectorAll('br[data-note-caret-pad]').forEach(pad => pad.remove());
     }
   }
 
@@ -227,7 +420,9 @@
     for (const group of groups) {
       for (const item of group.entries) {
         if (!item.saved) blockNode(item).remove();
-        else if (snapshot(item) !== item.snapshot) {
+      }
+      for (const item of group.savedEntries) {
+        if (snapshot(item) !== item.snapshot) {
           if (item.formula) writeFormula(item.node, {...content.mathInfo(item.node), tex: item.snapshot}, false);
           else item.node.innerHTML = item.snapshot;
         }
@@ -244,17 +439,18 @@
     focusedHost = undefined;
     focusedCell = null;
     accessToken = '';
+    clearEditHistory();
     setEditing(false);
     show(notice, '');
     toggle.focus({preventScroll: true});
   }
 
-  function insert(after, tag = 'p', preparedTable) {
+  function insert(after, tag = 'p', preparedNode) {
     if (!acceptsBlock(after)) return;
-    const element = tag === 'table' ? (preparedTable ?? content.createTable()) : document.createElement(tag);
+    const element = preparedNode ?? (tag === 'table' ? content.createTable() : document.createElement(tag));
     if (tag === 'table') initializeMath(element);
-    if (tag !== 'table') element.className = tag === 'p' ? 'note-new-paragraph' : 'note-new-heading';
-    const htmlFormat = source.style === 'html' ? [`<${tag}>`, `</${tag}>`] : undefined;
+    if (!preparedNode && tag !== 'table') element.className = tag === 'p' ? 'note-new-paragraph' : 'note-new-heading';
+    const htmlFormat = source.style === 'html' && !element.matches('ul, ol') ? [`<${tag}>`, `</${tag}>`] : undefined;
     const item = entry(after.group, element, '', false, htmlFormat);
     if (item.table) {
       const wrapper = document.createElement('div');
@@ -267,7 +463,7 @@
     setEditable(item, true);
     focused = item;
     focusedCell = item.table ? element.querySelector('th, td') : null;
-    focusedHost = focusedCell ?? element;
+    focusedHost = focusedCell ?? (item.list ? element.querySelector('li') : element);
     focusedHost.focus();
     updateButtons();
     return item;
@@ -302,7 +498,7 @@
     item.deleted = false;
     setBlockHidden(item, false);
     setEditable(item, true);
-    const cell = item.table && item.node.querySelector('caption, th, td');
+    const cell = item.table ? item.node.querySelector('caption, th, td') : item.list && item.node.querySelector('li');
     (cell || item.node).focus();
     show(notice, '已恢复' + blockLabel(item) + '。');
     updateButtons();
@@ -361,6 +557,96 @@
       ancestor = ancestor.parentElement;
     }
     return fragment;
+  }
+
+  function placeCaret(host) {
+    host.focus();
+    const range = document.createRange();
+    range.selectNodeContents(host);
+    range.collapse(true);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  function replaceEntry(item, node, htmlFormat) {
+    const group = item.group;
+    const replacement = entry(group, node, '', false, htmlFormat);
+    item.node.replaceWith(node);
+    group.entries[group.entries.indexOf(item)] = replacement;
+    setEditable(replacement, true);
+    return replacement;
+  }
+
+  function listWithItem(tag, start = 1) {
+    const list = document.createElement(tag);
+    if (tag === 'ol' && start !== 1) list.start = start;
+    list.append(document.createElement('li'));
+    list.firstElementChild.append(document.createElement('br'));
+    return list;
+  }
+
+  function convertToList(item, tag, start = 1, from) {
+    const range = document.createRange();
+    range.selectNodeContents(item.node);
+    if (from) range.setStart(from.startContainer, from.startOffset);
+    const list = listWithItem(tag, start);
+    if (!range.collapsed) {
+      const fragment = copyParagraphFragment(range, item.node);
+      if (fragment.lastChild) list.firstElementChild.replaceChildren(fragment);
+    }
+    replaceEntry(item, list);
+    placeCaret(list.firstElementChild);
+    updateButtons();
+  }
+
+  function listShortcut(item) {
+    const selection = window.getSelection();
+    if (!isParagraph(item) || !selection?.isCollapsed || !selection.rangeCount) return null;
+    const caret = selection.getRangeAt(0);
+    if (!item.node.contains(caret.startContainer)) return null;
+    const before = caret.cloneRange();
+    before.setStart(item.node, 0);
+    const marker = before.toString();
+    if (/^[-*+·•]$/.test(marker)) return {tag: 'ul', start: 1, caret};
+    const number = /^(\d{1,9})[.)]$/.exec(marker);
+    return number ? {tag: 'ol', start: Number(number[1]), caret} : null;
+  }
+
+  function continueList(item, line) {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || line.tagName !== 'LI') return;
+    const range = selection.getRangeAt(0);
+    if (!line.contains(range.startContainer) || !line.contains(range.endContainer)) return;
+    if (line.parentElement === item.node && !line.nextElementSibling && !line.textContent.trim() &&
+        !line.querySelector('img, .arithmatex, ul, ol')) {
+      if (line.previousElementSibling) {
+        line.remove();
+        placeCaret(insert(item).node);
+      } else {
+        const paragraph = document.createElement('p');
+        paragraph.className = 'note-new-paragraph';
+        replaceEntry(item, paragraph, source.style === 'html' ? ['<p>', '</p>'] : undefined);
+        placeCaret(paragraph);
+      }
+      updateButtons();
+      return;
+    }
+    const before = range.cloneRange();
+    before.setStart(line, 0);
+    before.setEnd(range.startContainer, range.startOffset);
+    const after = range.cloneRange();
+    after.setStart(range.endContainer, range.endOffset);
+    after.setEnd(line, line.childNodes.length);
+    const left = copyParagraphFragment(before, line);
+    const right = copyParagraphFragment(after, line);
+    const next = document.createElement('li');
+    line.replaceChildren(left.lastChild ? left : document.createElement('br'));
+    next.append(right.lastChild ? right : document.createElement('br'));
+    line.after(next);
+    setEditable(item, true);
+    placeCaret(next);
+    updateButtons();
   }
 
   function isolateParagraphBlock() {
@@ -492,7 +778,7 @@
     const {item, host, range, formula: existing} = formulaTarget;
     if (existing) {
       if (formulaEntry(existing) !== item) return;
-      if (content.mathInfo(existing)?.tex.trim() !== info.tex) writeFormula(existing, info);
+      if (content.mathInfo(existing)?.tex.trim() !== info.tex) withEditorHistory(() => writeFormula(existing, info), item);
       mathDialog.close();
       updateButtons();
       return;
@@ -502,15 +788,17 @@
     formula.className = 'arithmatex';
     writeFormula(formula, info);
     mathDialog.close();
-    if (info.display) {
-      const paragraph = insert(item).node;
-      const paragraphRange = document.createRange();
-      paragraphRange.selectNodeContents(paragraph);
-      replaceRange(paragraphRange, formula);
-    } else {
-      host.focus({preventScroll: true});
-      replaceRange(range, formula);
-    }
+    withEditorHistory(() => {
+      if (info.display) {
+        const paragraph = insert(item).node;
+        const paragraphRange = document.createRange();
+        paragraphRange.selectNodeContents(paragraph);
+        replaceRange(paragraphRange, formula);
+      } else {
+        host.focus({preventScroll: true});
+        replaceRange(range, formula);
+      }
+    }, info.display ? null : item);
   });
   mathInput.addEventListener('input', previewMath);
   mathLayout.addEventListener('change', previewMath);
@@ -522,29 +810,49 @@
     openDialog('unlock');
   });
   byId('note-edit-exit').addEventListener('click', leave);
-  addParagraph.addEventListener('click', () => insert(insertTarget()));
+  addParagraph.addEventListener('click', () => withEditorHistory(() => insert(insertTarget())));
   addHeading.hidden = false;
+  for (const button of [addHeading, ...listButtons]) {
+    button.addEventListener('pointerdown', event => event.preventDefault());
+  }
   addHeading.addEventListener('click', () => {
-    const target = insertTarget();
+    const target = contextualInsertTarget();
     if (!editing || !acceptsBlock(target)) return;
     if (!headingDialog) {
-      insert(target, 'h2');
+      withEditorHistory(() => insert(target, 'h2'), null, target);
       return;
     }
     headingTarget = target;
+    const placement = byId('note-heading-placement');
+    if (placement) {
+      const excerpt = target.node.textContent.trim().replace(/\s+/g, ' ');
+      const preview = excerpt.length > 32 ? excerpt.slice(0, 32) + '…' : excerpt;
+      show(placement, preview ? '插在「' + preview + '」后面。' : '插在当前块后面。');
+    }
     headingDialog.returnValue = '';
     headingDialog.showModal();
   });
   headingDialog?.addEventListener('close', () => {
     const target = headingTarget;
     headingTarget = undefined;
-    if (editing && target && /^h[2-6]$/.test(headingDialog.returnValue)) insert(target, headingDialog.returnValue);
+    if (editing && target && /^h[2-6]$/.test(headingDialog.returnValue)) {
+      withEditorHistory(() => insert(target, headingDialog.returnValue), null, target);
+    }
+  });
+  for (const button of listButtons) button.addEventListener('click', () => {
+    const target = contextualInsertTarget();
+    if (!editing || !target) return;
+    const tag = button.dataset.noteList;
+    withEditorHistory(() => {
+      if (target === focused && isParagraph(target)) convertToList(target, tag);
+      else insert(target, tag, listWithItem(tag));
+    }, null, target);
   });
   addTable.addEventListener('click', () => {
     const target = insertTarget();
     if (!editing || !acceptsBlock(target)) return;
     if (!tableDialog) {
-      insert(target, 'table');
+      withEditorHistory(() => insert(target, 'table'), null, target);
       return;
     }
     tableTarget = target;
@@ -562,11 +870,11 @@
   byId('note-table-empty')?.addEventListener('click', () => finishTable());
   byId('note-table-cancel')?.addEventListener('click', () => tableDialog.close());
   tableDialog?.addEventListener('close', () => { tableTarget = undefined; });
-  deleteBlock.addEventListener('click', removeCurrentBlock);
-  undoDelete.addEventListener('click', restoreDeletedBlock);
+  deleteBlock.addEventListener('click', () => withEditorHistory(removeCurrentBlock));
+  undoDelete.addEventListener('click', () => withEditorHistory(restoreDeletedBlock));
   splitBlock?.addEventListener('pointerdown', event => event.preventDefault());
-  splitBlock?.addEventListener('click', isolateParagraphBlock);
-  undoMove?.addEventListener('click', restoreBlockPosition);
+  splitBlock?.addEventListener('click', () => withEditorHistory(isolateParagraphBlock));
+  undoMove?.addEventListener('click', () => withEditorHistory(restoreBlockPosition));
   addFormula.addEventListener('pointerdown', event => event.preventDefault());
   addFormula.addEventListener('click', openFormulaDialog);
   for (const control of tableButtons) {
@@ -574,11 +882,13 @@
       if (!editing || !focused?.table || control.disabled) return;
       const action = control.dataset.tableAction;
       if (action.startsWith('remove-') && !window.confirm('删除所选的' + (action === 'remove-row' ? '一行' : '一列') + '？')) return;
-      const target = content.editTable(focused.node, focusedCell, action);
-      setEditable(focused, true);
-      target?.focus();
-      if (target) remember(target);
-      updateButtons();
+      withEditorHistory(() => {
+        const target = content.editTable(focused.node, focusedCell, action);
+        setEditable(focused, true);
+        target?.focus();
+        if (target) remember(target);
+        updateButtons();
+      }, focused);
     });
   }
   story.addEventListener('focusin', event => {
@@ -587,8 +897,26 @@
     updateButtons();
   });
   story.addEventListener('input', event => {
-    if (editing) remember(event.target);
+    if (editing) {
+      remember(event.target);
+      const host = activeHost(event.target);
+      if (host) repairTrailingLine(host);
+      if (!applyingEdit && !event.isComposing && !compositionEdit && nativeEdit) {
+        const state = nativeEdit;
+        nativeEdit = undefined;
+        rememberEdit(state, event.inputType);
+      }
+    }
     updateButtons();
+  });
+  story.addEventListener('compositionstart', event => {
+    const item = editing && activeEntry(event.target);
+    if (item) compositionEdit = captureEdit(item);
+  });
+  story.addEventListener('compositionend', () => {
+    const state = compositionEdit;
+    nativeEdit = compositionEdit = undefined;
+    if (state) rememberEdit(state);
   });
   story.addEventListener('click', event => {
     if (event.target instanceof Element && editFormula(event.target.closest('[' + formulaAction + ']'))) {
@@ -598,6 +926,7 @@
     const item = editing && activeEntry(event.target);
     if (!item) return;
     remember(event.target);
+    if (event.detail === 1) placeOnBlankLine(event, item);
     updateButtons();
     if (event.target.closest('a')) event.preventDefault();
   });
@@ -610,13 +939,37 @@
   });
   story.addEventListener('beforeinput', event => {
     const item = editing && activeEntry(event.target);
-    if (!item || event.isComposing) return;
+    if (!item || event.isComposing || compositionEdit || applyingEdit) return;
+    if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+      event.preventDefault();
+      undoEdit(event.inputType === 'historyRedo');
+      return;
+    }
+    if (event.inputType === 'insertText' && event.data === ' ') {
+      const shortcut = listShortcut(item);
+      if (shortcut) {
+        event.preventDefault();
+        withEditorHistory(() => convertToList(item, shortcut.tag, shortcut.start, shortcut.caret));
+        return;
+      }
+    }
     if (event.inputType === 'insertParagraph') {
       event.preventDefault();
-      if (item.table) insertPlain(activeHost(event.target), '\n', true);
-      else insert(item);
+      withEditorHistory(() => {
+        if (item.table) insertPlain(activeHost(event.target), '\n', true);
+        else if (item.list) continueList(item, activeHost(event.target));
+        else insert(item);
+      }, item.table ? item : null);
+      return;
     }
-    if (event.inputType === 'insertLineBreak' && !item.table && item.node.tagName !== 'P') event.preventDefault();
+    if (event.inputType === 'insertLineBreak') {
+      event.preventDefault();
+      if (item.table || item.list || item.node.tagName === 'P') {
+        withEditorHistory(() => insertPlain(activeHost(event.target), '\n', true), item);
+      }
+      return;
+    }
+    nativeEdit = captureEdit(item);
   });
   story.addEventListener('paste', event => {
     const item = editing && activeEntry(event.target);
@@ -625,11 +978,11 @@
     const text = event.clipboardData.getData('text/plain');
     const table = isParagraph(item) && content.parseMarkdownTable?.(text);
     if (table) {
-      insert(item, 'table', table);
+      withEditorHistory(() => insert(item, 'table', table));
       show(notice, '已从 Markdown 插入表格。');
       return;
     }
-    insertPlain(activeHost(event.target), text, item.table || item.node.tagName === 'P');
+    withEditorHistory(() => insertPlain(activeHost(event.target), text, item.table || item.list || item.node.tagName === 'P'), item);
   });
 
   function insertPlain(host, value, multiline) {
@@ -642,12 +995,12 @@
     const content = document.createDocumentFragment();
     lines.forEach((line, index) => {
       if (index) content.append(document.createElement('br'));
-      content.append(document.createTextNode(line));
+      if (line) content.append(document.createTextNode(line));
     });
-    replaceRange(range, content);
+    if (content.lastChild) replaceRange(range, content, host);
   }
 
-  function replaceRange(range, node) {
+  function replaceRange(range, node, host) {
     const last = node.nodeType === Node.DOCUMENT_FRAGMENT_NODE ? node.lastChild : node;
     range.deleteContents();
     range.insertNode(node);
@@ -656,7 +1009,60 @@
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
+    if (host) repairTrailingLine(host);
     updateButtons();
+  }
+
+  function repairTrailingLine(host) {
+    if (!host.matches('p, li, td, th')) return;
+    const pad = host.querySelector(':scope > br[data-note-caret-pad]');
+    let last = [...host.childNodes].reverse().find(node => node !== pad && (node.nodeType !== Node.TEXT_NODE || node.length));
+    while (last instanceof Element && !last.matches('br, ul, ol, .arithmatex') && last.lastChild) last = last.lastChild;
+    const trailingBreak = last instanceof Element && last.matches('br') &&
+      (host.textContent.trim() || host.querySelector('img, .arithmatex') ||
+        host.querySelectorAll('br:not([data-note-caret-pad])').length > 1);
+    if (!trailingBreak) {
+      pad?.remove();
+      return;
+    }
+    if (pad) {
+      if (host.lastChild !== pad) host.append(pad);
+      return;
+    }
+    const continuation = document.createElement('br');
+    continuation.setAttribute('data-note-caret-pad', '');
+    host.append(continuation);
+  }
+
+  function placeOnBlankLine(event, item) {
+    const host = activeHost(event.target);
+    if (!host || event.target !== host || !host.matches('p, li, td, th')) return;
+    const pad = host.querySelector(':scope > br[data-note-caret-pad]');
+    const range = document.createRange();
+    if (pad) {
+      range.setStartBefore(pad);
+      range.collapse(true);
+      const lastLine = pad.getBoundingClientRect();
+      if (event.clientY < lastLine.top - 2 || event.clientY > lastLine.bottom + 2) return;
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      return;
+    }
+    if (!isParagraph(item) || !host.textContent.trim()) return;
+    range.selectNodeContents(host);
+    range.collapse(false);
+    const end = range.getBoundingClientRect();
+    const gap = host.getBoundingClientRect().bottom - end.bottom;
+    const lineHeight = parseFloat(getComputedStyle(host).lineHeight) || end.height;
+    if (end.height && gap >= lineHeight * .6 && event.clientY > end.bottom + 2) {
+      withEditorHistory(() => {
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        insertPlain(host, '\n', true);
+      }, item);
+    }
   }
 
   function previewMarkdownTable() {
@@ -676,7 +1082,7 @@
     if (!editing || !tableTarget) return;
     const target = tableTarget;
     tableDialog.close();
-    insert(target, 'table', table);
+    withEditorHistory(() => insert(target, 'table', table), null, target);
   }
 
   function sourceText(item) {
@@ -694,6 +1100,11 @@
       const table = content.serializeTable(node, {markdownSource});
       if (item.wrapper && !markdownSource) return '<div class="table-scroll">' + table + '</div>';
       return table + (text.match(/(?:\r?\n)+$/)?.[0] ?? '');
+    }
+    if (item.list) {
+      if (!node.textContent.trim() && !node.querySelector('img, .arithmatex')) return '';
+      const list = content.serializeList(node, {markdownSource, bodyOnly: Boolean(htmlFormat)});
+      return htmlFormat ? htmlFormat[0] + list + htmlFormat[1] : list + (text.match(/(?:\r?\n)+$/)?.[0] ?? '');
     }
     if (htmlFormat) {
       if (!node.textContent.trim()) {
@@ -858,7 +1269,12 @@
     (mode === 'unlock' ? tokenField : submit).focus();
   }
 
-  publish.addEventListener('click', () => openDialog(accessToken ? 'publish' : 'unlock'));
+  publish.addEventListener('pointerdown', event => event.preventDefault());
+  publish.addEventListener('click', () => {
+    const anchor = contextualInsertTarget()?.node;
+    publishViewport = {anchor, top: anchor?.getBoundingClientRect().top, y: window.scrollY, x: window.scrollX};
+    openDialog(accessToken ? 'publish' : 'unlock');
+  });
   returnToEdit.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     tokenField.value = '';
@@ -899,6 +1315,7 @@
         return;
       }
       const article = draft();
+      const previousSha = source.sha;
       source.sha = await saveToGitHub(token, article.text);
       savedMeta = article.meta;
       savedHeader = article.header;
@@ -909,9 +1326,20 @@
         item.node.replaceChildren();
         item.snapshot = '';
       }
+      const position = publishViewport;
+      publishViewport = undefined;
       dialog.close();
-      show(notice, '已保存到 GitHub，可以接着编辑。网页会在后台发布新版。');
-      notice.scrollIntoView({block: 'nearest'});
+      accessToken = '';
+      clearEditHistory();
+      setEditing(false);
+      show(notice, '已保存，页面已更新。');
+      if (position) {
+        const {anchor, top, y, x} = position;
+        const readingY = anchor?.isConnected && !anchor.hidden && top !== undefined
+          ? window.scrollY + anchor.getBoundingClientRect().top - top : y;
+        window.scrollTo({top: readingY, left: x, behavior: 'instant'});
+      }
+      publishedView?.remember(previousSha);
     } catch (error) {
       if (unlock && !editing && error.sourceSha) {
         setDialogMode('refresh');

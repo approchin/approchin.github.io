@@ -8,12 +8,15 @@ import re
 from urllib.parse import quote, urlsplit
 
 
-EDITOR_SCRIPTS = ('markdown-it.min.js', 'editor-content.js', 'editor-formatting.js', 'editor-blocks.js', 'note-editor.js')
+EDITOR_SCRIPTS = ('markdown-it.min.js', 'editor-content.js', 'editor-formatting.js', 'editor-blocks.js',
+                  'editor-published.js', 'note-editor.js')
 TEXT_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'figcaption'}
+LIST_TAGS = {'ol', 'ul'}
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
              'meta', 'param', 'source', 'track', 'wbr'}
 EXCLUDED_PARENTS = {'nav', 'table', 'form', 'pre', 'code', 'svg', 'math', 'script', 'style', 'template'}
 COMPLEX_TEXT = re.compile(r'<(?:script|style|video|audio|picture|img|svg|button|form|input|iframe|div|figure|figcaption|table|details|ol|ul|section|p|h[1-6])\b', re.I)
+COMPLEX_LIST = re.compile(r'<(?:script|style|video|audio|picture|svg|button|form|input|iframe|div|figure|figcaption|table|details|section|h[1-6])\b', re.I)
 MARKER = re.compile(r'\{\{[A-Z_]+\}\}')
 META_HEADER = re.compile(r'\A<!-- site-editor-meta (\{[^\r\n]*\}) -->[ \t]*(?:\r?\n(?:[ \t]*\r?\n)?|\Z)')
 FIELD_ELEMENT = re.compile(r'(<(?P<tag>h1|p)\b[^>]*? data-edit-field="(?P<key>title|subtitle)"[^>]*>)(.*?)</(?P=tag)>', re.S)
@@ -59,6 +62,9 @@ class TextBlocks(HTMLParser):
         self.unwrapped_tables = []
         self.feed(html)
         self.close()
+        lists = [block for block in self.blocks if block.tag in LIST_TAGS]
+        self.blocks = [block for block in self.blocks
+                       if not any(parent.start < block.start and block.end < parent.end for parent in lists)]
 
     def position(self):
         line, column = self.getpos()
@@ -94,14 +100,15 @@ class TextBlocks(HTMLParser):
             return
         opening = self.stack[closer]
         del self.stack[closer:]
-        if not opening.eligible or (tag not in TEXT_TAGS | {'table'} and not opening.math_block):
+        if not opening.eligible or (tag not in TEXT_TAGS | LIST_TAGS | {'table'} and not opening.math_block):
             return
         close_start = self.position()
         end = self.html.index('>', close_start) + 1
         inner = self.html[opening.open_end:close_start]
         if MARKER.search(inner):
             return
-        if tag != 'table' and (COMPLEX_TEXT.search(inner) or (not inner.strip() and tag != 'figcaption')):
+        complex_content = COMPLEX_LIST if tag in LIST_TAGS else COMPLEX_TEXT
+        if tag != 'table' and (complex_content.search(inner) or (not inner.strip() and tag != 'figcaption')):
             return
         block = TextBlock(tag, opening.start, opening.open_end, close_start, end)
         self.blocks.append(block)

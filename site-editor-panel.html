@@ -32,6 +32,8 @@
         <button type="button" id="note-edit-delete" title="删除当前段落" disabled>删除段落</button>
         <button type="button" id="note-edit-restore" hidden>撤销删除</button>
         <button type="button" id="note-split-block" title="选中文字成块，或者从光标位置拆开段落" disabled>独立成块</button>
+        <button type="button" data-note-list="ul" aria-label="项目符号列表" title="项目符号列表。段首也可以输入 - 再按空格">• 列表</button>
+        <button type="button" data-note-list="ol" aria-label="编号列表" title="编号列表。段首也可以输入 1. 再按空格">1. 列表</button>
         <button type="button" id="note-undo-move" hidden>撤销移动</button>
       </div>
       <div id="note-edit-table-tools" class="note-edit-table-tools" role="group" aria-label="表格操作" hidden>
@@ -63,6 +65,7 @@
   <dialog class="note-publish-dialog" id="note-heading-dialog" aria-labelledby="note-heading-title">
     <form method="dialog">
       <h2 id="note-heading-title">选择标题层级</h2>
+      <p id="note-heading-placement" class="note-token-help" hidden></p>
       <div class="note-heading-options" role="group" aria-label="标题层级">
         <button type="submit" value="h2"><span>二级标题</span><code>H2</code></button>
         <button type="submit" value="h3"><span>三级标题</span><code>H3</code></button>

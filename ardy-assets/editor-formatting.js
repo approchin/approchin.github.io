@@ -1,6 +1,6 @@
 (() => {
   // Kept separate from the page editor so the same controls work on every article.
-  window.initSiteEditorFormatting = ({story, bar, isEditing, onChange}) => {
+  window.initSiteEditorFormatting = ({story, bar, isEditing, onChange, runCommand}) => {
     const buttons = [...bar.querySelectorAll('[data-format-command], [data-format-color]')];
     const protectedSelector = '[data-note-tex], .arithmatex, .katex, [contenteditable="false"]';
     let saved = null;
@@ -80,7 +80,8 @@
       const command = button.dataset.formatColor ? 'foreColor' : button.dataset.formatCommand;
       const value = button.dataset.formatColor || null;
       let applied = false;
-      try { applied = document.execCommand(command, false, value); }
+      const execute = () => document.execCommand(command, false, value);
+      try { applied = runCommand ? runCommand(execute, current.host) : execute(); }
       catch { /* The browser may not support a particular formatting command. */ }
       capture();
       if (applied && typeof onChange === 'function') onChange();

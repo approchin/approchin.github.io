@@ -121,15 +121,16 @@
       return options.markdownSource ? escaped.replaceAll('\r', '&#13;').replaceAll('\n', '&#10;') : escaped;
     }
     if (node.nodeType !== Node.ELEMENT_NODE || node.namespaceURI !== 'http://www.w3.org/1999/xhtml' || blockedTags.has(node.tagName)) return '';
+    if (node.hasAttribute('data-note-caret-pad')) return '';
     const math = mathSource(node, options);
     if (math !== undefined) return math;
-    if (options.tableCell && node.tagName === 'TABLE') return tableNode(node, options);
+    if (options.allowBlocks && node.tagName === 'TABLE') return tableNode(node, options);
 
     const tag = {B: 'STRONG', I: 'EM', STRIKE: 'S', FONT: 'SPAN'}[node.tagName] ?? node.tagName;
     const content = inlineChildren(node, options);
-    if (!inlineTags.has(tag) && !(options.tableCell && cellTags.has(tag))) return content;
+    if (!inlineTags.has(tag) && !(options.allowBlocks && cellTags.has(tag))) return content;
     const attrs = commonAttributes(node);
-    textStyles(node, attrs, options.tableCell);
+    textStyles(node, attrs, options.allowBlocks);
     if (tag === 'A') {
       const href = safeURL(node.getAttribute('href'), options.markdownSource);
       if (href !== undefined) {
@@ -147,6 +148,8 @@
       attrs.src = src;
       copyAttributes(node, attrs, ['alt', 'width', 'height', 'loading', 'decoding']);
     }
+    if (tag === 'OL') copyAttributes(node, attrs, ['start', 'reversed', 'type']);
+    if (tag === 'LI') copyAttributes(node, attrs, ['value']);
     if (['DEL', 'INS', 'TIME'].includes(tag)) copyAttributes(node, attrs, ['datetime']);
     return elementHTML(tag, attrs, content);
   }
@@ -189,7 +192,12 @@
   }
 
   function serializeTable(table, {markdownSource = false, bodyOnly = false} = {}) {
-    return table?.tagName === 'TABLE' ? tableNode(table, {markdownSource, bodyOnly, tableCell: true}) : '';
+    return table?.tagName === 'TABLE' ? tableNode(table, {markdownSource, bodyOnly, allowBlocks: true}) : '';
+  }
+
+  function serializeList(list, {markdownSource = false, bodyOnly = false} = {}) {
+    const options = {markdownSource, allowBlocks: true};
+    return bodyOnly ? inlineChildren(list, options) : inlineNode(list, options);
   }
 
   let markdownTableRenderer;
@@ -314,7 +322,7 @@
   }
 
   window.siteEditorContent = {
-    inlineHTML, toMarkdown, serializeTable, editTable, createTable, canChangeTable,
+    inlineHTML, toMarkdown, serializeTable, serializeList, editTable, createTable, canChangeTable,
     mathInfo, delimitedMathHTML, parseMarkdownTable,
   };
 })();
