@@ -21,7 +21,7 @@
         <div class="note-insert-group" role="group" aria-label="插入内容">
           <button type="button" id="note-edit-insert" aria-label="在下方加一段"><span class="note-label-full">加段落</span><span class="note-label-compact" aria-hidden="true">段落</span></button>
           <button type="button" id="note-edit-heading" aria-haspopup="dialog" aria-controls="note-heading-dialog" aria-label="加标题" hidden>加标题</button>
-          <button type="button" id="note-edit-table" aria-label="插入表格"><span class="note-label-full">插入表格</span><span class="note-label-compact" aria-hidden="true">表格</span></button>
+          <button type="button" id="note-edit-table" aria-haspopup="dialog" aria-controls="note-table-dialog" aria-label="插入表格"><span class="note-label-full">插入表格</span><span class="note-label-compact" aria-hidden="true">表格</span></button>
         </div>
         <button type="button" id="note-edit-publish" class="note-primary" aria-label="发布更改" disabled><span class="note-label-full">发布更改</span><span class="note-label-compact" aria-hidden="true">发布</span></button>
         <button type="button" id="note-edit-exit">退出</button>
@@ -73,13 +73,27 @@
       <div class="note-edit-actions"><button type="submit" value="">取消</button></div>
     </form>
   </dialog>
+  <dialog class="note-publish-dialog note-table-dialog" id="note-table-dialog" aria-labelledby="note-table-title">
+    <form id="note-table-form" method="dialog">
+      <h2 id="note-table-title">插入表格</h2>
+      <label for="note-table-markdown">Markdown 表格</label>
+      <textarea id="note-table-markdown" rows="5" placeholder="| 字段 | 说明 |&#10;| --- | --- |&#10;| History | 已有动作 |" spellcheck="false" autocapitalize="off"></textarea>
+      <div id="note-table-preview" class="note-table-preview" role="region" aria-label="表格预览" tabindex="0" hidden></div>
+      <p class="note-publish-message" id="note-table-error" role="status" hidden></p>
+      <div class="note-edit-actions">
+        <button id="note-table-empty" type="button">空表格</button>
+        <button id="note-table-cancel" type="button">取消</button>
+        <button id="note-table-submit" class="note-primary" type="submit" disabled>插入表格</button>
+      </div>
+    </form>
+  </dialog>
   <dialog class="note-publish-dialog note-math-dialog" id="note-math-dialog" aria-labelledby="note-math-title">
     <form id="note-math-form" method="dialog" autocomplete="off">
       <h2 id="note-math-title">插入公式</h2>
       <label for="note-math-layout">显示方式</label>
       <select id="note-math-layout">
         <option value="inline">行内公式</option>
-        <option value="block" id="note-math-block">独立一行（放在当前段落下方）</option>
+        <option value="block" id="note-math-block">独立一行</option>
       </select>
       <label for="note-math-input">LaTeX</label>
       <textarea id="note-math-input" rows="3" placeholder="\hat{x}_0 = f_\theta(x_k, k)" spellcheck="false" autocapitalize="off" required></textarea>

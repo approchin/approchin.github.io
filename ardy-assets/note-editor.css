@@ -107,7 +107,7 @@
 .note-edit-source { padding: .4rem; white-space: nowrap; }
 .note-edit-notice { margin-block: 0; padding-block: .65rem; color: var(--muted); }
 .note-editing .article-nav { position: static; }
-.note-editing :is([data-edit-part], .note-new-paragraph, .note-new-heading)[hidden] { display: none !important; }
+.note-editing :is([data-edit-part], .note-new-paragraph, .note-new-heading, .table-scroll)[hidden] { display: none !important; }
 .note-editing [contenteditable="true"] { outline: 1px dashed var(--rule); outline-offset: .35rem; border-radius: .12rem; scroll-margin-top: 7.5rem; }
 .note-editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); }
 .note-editing :is(th, td)[contenteditable="true"] { outline-offset: -1px; }
@@ -170,7 +170,7 @@
 }
 .note-heading-options button:hover, .note-heading-options button:focus-visible { border-color: var(--accent); }
 .note-heading-options code { color: var(--muted); font-size: .85em; }
-.note-math-dialog :is(select, textarea) {
+.note-math-dialog :is(select, textarea), .note-table-dialog textarea {
   box-sizing: border-box;
   width: 100%;
   margin: .25rem 0 .75rem;
@@ -182,8 +182,23 @@
   font: inherit;
 }
 .note-math-dialog select { min-height: 44px; }
-.note-math-dialog textarea { font-family: ui-monospace, monospace; resize: vertical; }
+:is(.note-math-dialog, .note-table-dialog) textarea { font-family: ui-monospace, monospace; resize: vertical; }
+.note-table-dialog { width: min(44rem, calc(100% - 2rem)); }
+.note-table-dialog .note-edit-actions { flex-wrap: wrap; }
+.note-table-dialog #note-table-empty { margin-inline-end: auto; }
+.note-table-preview { margin-bottom: .8rem; max-height: min(40vh, 18rem); overflow: auto; }
+.note-table-preview table { width: 100%; border-collapse: collapse; }
+.note-table-preview :is(th, td) { padding: .4rem .55rem; border: 1px solid var(--rule); text-align: start; }
+.note-table-preview th { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); }
 .note-math-preview { margin-bottom: .8rem; padding: .55rem; border: 1px solid var(--rule); border-radius: .35rem; overflow-x: auto; }
+.note-editing [data-note-formula-action] { cursor: pointer; border-radius: .2rem; }
+.note-editing span[data-note-formula-action] { display: inline-block; }
+.note-editing span[data-note-formula-action][data-note-display] { display: block; }
+.note-editing [data-note-formula-action]:is(:hover, :focus-visible) {
+  outline: 1px solid var(--accent);
+  outline-offset: .18rem;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
 .arithmatex > .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 800px) {
   .note-edit-row { gap: .2rem; }

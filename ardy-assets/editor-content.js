@@ -95,6 +95,11 @@
     };
   }
 
+  function delimitedMathHTML({tex, display}, markdown = false) {
+    const delimited = display ? `\\[${tex}\\]` : `\\(${tex}\\)`;
+    return escapeText(delimited, markdown).replaceAll('\r', '&#13;').replaceAll('\n', '&#10;');
+  }
+
   function mathSource(node, options) {
     if (node.tagName !== 'SPAN') return undefined;
     const info = mathInfo(node);
@@ -102,9 +107,7 @@
     const {tex, display} = info;
     if (options.markdown && !display && tex === tex.trim() && !tex.includes('{{') &&
         /^(?:\\.|[^\\$\u0000-\u001f\u007f])+$/.test(tex)) return `$${tex}$`;
-    const delimited = display ? `\\[${tex}\\]` : `\\(${tex}\\)`;
-    const source = escapeText(delimited, options.markdown);
-    return elementHTML('SPAN', {class: 'arithmatex'}, source.replaceAll('\r', '&#13;').replaceAll('\n', '&#10;'));
+    return elementHTML('SPAN', {class: 'arithmatex'}, delimitedMathHTML(info, options.markdown));
   }
 
   function inlineChildren(node, options) {
@@ -189,6 +192,45 @@
     return table?.tagName === 'TABLE' ? tableNode(table, {markdownSource, bodyOnly, tableCell: true}) : '';
   }
 
+  let markdownTableRenderer;
+
+  function inlineFormulaRule(state, silent) {
+    const dollar = state.src[state.pos] === '$';
+    const left = dollar ? '$' : '\\(';
+    const right = dollar ? '$' : '\\)';
+    if (!state.src.startsWith(left, state.pos)) return false;
+    const start = state.pos + left.length;
+    if (dollar && /[\s$]/.test(state.src[start] ?? ' ')) return false;
+    let end = start;
+    while (end < state.posMax && !state.src.startsWith(right, end)) {
+      end += state.src[end] === '\\' ? 2 : 1;
+    }
+    if (end + right.length > state.posMax) return false;
+    const tex = state.src.slice(start, end);
+    if (!tex.trim() || /[\r\n]/.test(tex) ||
+        (dollar && (/\s$/.test(tex) || /[\d$]/.test(state.src[end + 1] ?? '')))) return false;
+    if (!silent) state.push('editor_inline_math', 'span', 0).content = tex;
+    state.pos = end + right.length;
+    return true;
+  }
+
+  function parseMarkdownTable(input) {
+    const source = input.trim();
+    if (!source.includes('|') || !source.includes('\n') || !window.markdownit) return null;
+    if (!markdownTableRenderer) {
+      markdownTableRenderer = new window.markdownit({html: false});
+      markdownTableRenderer.inline.ruler.before('escape', 'editor_inline_math', inlineFormulaRule);
+      markdownTableRenderer.renderer.rules.editor_inline_math = (tokens, index) => elementHTML(
+        'SPAN', {class: 'arithmatex'}, delimitedMathHTML({tex: tokens[index].content, display: false}),
+      );
+    }
+    const fenced = source.match(/^```(?:markdown|md|gfm)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i);
+    const template = document.createElement('template');
+    template.innerHTML = markdownTableRenderer.render(fenced?.[1] ?? source);
+    const table = template.content.firstElementChild;
+    return template.content.children.length === 1 && table?.tagName === 'TABLE' ? table : null;
+  }
+
   function isHeaderRow(row) {
     return row.parentElement.tagName === 'THEAD' || [...row.cells].every(cell =>
       cell.tagName === 'TH' && cell.scope !== 'row' && cell.scope !== 'rowgroup');
@@ -271,5 +313,8 @@
     return table;
   }
 
-  window.siteEditorContent = {inlineHTML, toMarkdown, serializeTable, editTable, createTable, canChangeTable, mathInfo};
+  window.siteEditorContent = {
+    inlineHTML, toMarkdown, serializeTable, editTable, createTable, canChangeTable,
+    mathInfo, delimitedMathHTML, parseMarkdownTable,
+  };
 })();

@@ -8,7 +8,7 @@ import re
 from urllib.parse import quote, urlsplit
 
 
-EDITOR_SCRIPTS = ('editor-content.js', 'editor-formatting.js', 'editor-blocks.js', 'note-editor.js')
+EDITOR_SCRIPTS = ('markdown-it.min.js', 'editor-content.js', 'editor-formatting.js', 'editor-blocks.js', 'note-editor.js')
 TEXT_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'figcaption'}
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
              'meta', 'param', 'source', 'track', 'wbr'}
@@ -43,6 +43,7 @@ class OpenElement:
     eligible: bool
     ignored: bool
     table_scroll: bool
+    math_block: bool
 
 
 class TextBlocks(HTMLParser):
@@ -80,8 +81,9 @@ class TextBlocks(HTMLParser):
             eligible = False
         wrapped = ('table-scroll' in (attrs.get('class') or '').split()
                    or bool(self.stack and self.stack[-1].table_scroll))
+        math_block = tag == 'div' and 'arithmatex' in (attrs.get('class') or '').split()
         start = self.position()
-        self.stack.append(OpenElement(tag, start, start + len(self.get_starttag_text()), eligible, ignored, wrapped))
+        self.stack.append(OpenElement(tag, start, start + len(self.get_starttag_text()), eligible, ignored, wrapped, math_block))
 
     def handle_startendtag(self, tag, attrs):
         pass
@@ -92,7 +94,7 @@ class TextBlocks(HTMLParser):
             return
         opening = self.stack[closer]
         del self.stack[closer:]
-        if not opening.eligible or tag not in TEXT_TAGS | {'table'}:
+        if not opening.eligible or (tag not in TEXT_TAGS | {'table'} and not opening.math_block):
             return
         close_start = self.position()
         end = self.html.index('>', close_start) + 1

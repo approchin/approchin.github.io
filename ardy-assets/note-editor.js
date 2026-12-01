@@ -9,14 +9,17 @@
   const renderMath = (node, tex, display, throwOnError) => window.katex.render(tex, node, {
     displayMode: display, throwOnError, trust: false,
   });
-  for (const math of story.querySelectorAll('.arithmatex')) {
-    const info = content.mathInfo(math);
-    if (!info) continue;
-    math.dataset.noteTex = info.tex;
-    if (info.display) math.dataset.noteDisplay = 'true';
-    math.contentEditable = 'false';
-    if (window.katex && !math.querySelector('.katex')) renderMath(math, info.tex, info.display, false);
+  function initializeMath(root) {
+    for (const math of root.querySelectorAll('.arithmatex')) {
+      const info = content.mathInfo(math);
+      if (!info) continue;
+      math.dataset.noteTex = info.tex;
+      if (info.display) math.dataset.noteDisplay = 'true';
+      math.contentEditable = 'false';
+      if (window.katex && !math.querySelector('.katex')) renderMath(math, info.tex, info.display, false);
+    }
   }
+  initializeMath(story);
   const source = JSON.parse(metadata.textContent);
   const file = source.path ?? 'ardy-notes.md';
   const records = [...story.querySelectorAll('[data-edit-part]')];
@@ -30,6 +33,11 @@
   const addHeading = byId('note-edit-heading');
   const headingDialog = byId('note-heading-dialog');
   const addTable = byId('note-edit-table');
+  const tableDialog = byId('note-table-dialog');
+  const tableMarkdown = byId('note-table-markdown');
+  const tablePreview = byId('note-table-preview');
+  const tableSubmit = byId('note-table-submit');
+  const tableError = byId('note-table-error');
   const deleteBlock = byId('note-edit-delete');
   const undoDelete = byId('note-edit-restore');
   const splitBlock = byId('note-split-block');
@@ -51,12 +59,17 @@
   const message = byId('note-publish-message');
   const articlePath = '/repos/approchin/approchin.github.io/contents/' + file.split('/').map(encodeURIComponent).join('/');
   const nodeEntries = new WeakMap();
+  const formulaAction = 'data-note-formula-action';
+  const formulaActionAttributes = Object.entries({
+    role: 'button', tabindex: '0', title: '编辑 LaTeX 公式', 'aria-label': '编辑公式',
+  });
   const deletedBlocks = [];
   const blockMoves = [];
   let focused;
   let focusedHost;
   let focusedCell;
   let headingTarget;
+  let tableTarget;
   let formulaTarget;
   let editing = false;
   let submitting = false;
@@ -68,14 +81,35 @@
   let savedMeta = {...source.meta};
   let savedHeader = source.metaPart == null ? '' : source.parts[source.metaPart];
 
+  function setFormulaAction(math, enabled) {
+    const previous = math.getAttribute(formulaAction);
+    if (enabled && previous === null) {
+      math.setAttribute(formulaAction, JSON.stringify(formulaActionAttributes.map(([name]) => math.getAttribute(name))));
+      for (const [name, value] of formulaActionAttributes) math.setAttribute(name, value);
+    } else if (!enabled && previous !== null) {
+      const original = JSON.parse(previous);
+      for (const [index, [name]] of formulaActionAttributes.entries()) {
+        if (original[index] == null) math.removeAttribute(name);
+        else math.setAttribute(name, original[index]);
+      }
+      math.removeAttribute(formulaAction);
+    }
+  }
+
   function snapshot(item) {
-    const html = item.node.innerHTML;
+    if (item.formula) return item.node.dataset.noteTex ?? '';
+    let html = item.node.innerHTML;
+    if (html.includes(' ' + formulaAction + '=')) {
+      const copy = item.node.cloneNode(true);
+      for (const math of copy.querySelectorAll('[' + formulaAction + ']')) setFormulaAction(math, false);
+      html = copy.innerHTML;
+    }
     return item.table ? html.replace(/ contenteditable="true"/g, '') : html;
   }
 
   function entry(group, node, text, saved, htmlFormat) {
-    const item = {group, node, text, saved, htmlFormat, table: node.tagName === 'TABLE'};
-    item.html = snapshot(item);
+    const item = {group, node, text, saved, htmlFormat, table: node.tagName === 'TABLE', formula: node.matches('div.arithmatex')};
+    item.snapshot = snapshot(item);
     nodeEntries.set(node, item);
     return item;
   }
@@ -93,7 +127,7 @@
     .filter(node => ['title', 'subtitle'].includes(node.dataset.editField))
     .map(node => entry(null, node, node.innerHTML, true));
   const entries = () => [...headerEntries, ...groups.flatMap(group => group.entries)];
-  const isChanged = item => item.deleted ? Boolean(item.text) : (item.table && !item.saved) || snapshot(item) !== item.html;
+  const isChanged = item => item.deleted ? Boolean(item.text) : (item.table && !item.saved) || snapshot(item) !== item.snapshot;
   function layoutChanged(group) {
     const saved = group.entries.filter(item => item.saved);
     return saved.length !== group.savedEntries.length || saved.some((item, index) => item !== group.savedEntries[index]);
@@ -104,6 +138,10 @@
   function activeEntry(target) {
     const host = activeHost(target);
     return host && (nodeEntries.get(host) ?? nodeEntries.get(host.closest('table')));
+  }
+  function formulaEntry(math) {
+    const item = nodeEntries.get(math) ?? activeEntry(math);
+    return item?.group && !item.deleted ? item : null;
   }
   function remember(target) {
     const item = activeEntry(target);
@@ -116,7 +154,8 @@
   const isParagraph = item => item?.group && item.node.tagName === 'P' && !item.deleted;
   const isSectionHeading = item => item?.group && /^H[2-6]$/.test(item.node.tagName) && !item.deleted;
   const isMovableBlock = item => isParagraph(item) || isSectionHeading(item);
-  const blockLabel = item => item?.node.tagName === 'P' ? '段落' : '标题';
+  const isDeletableBlock = item => isMovableBlock(item) || (item?.group && item.table && !item.deleted);
+  const blockLabel = item => item.table ? '表格' : item.node.tagName === 'P' ? '段落' : '标题';
   const currentParagraph = () => editing && isParagraph(focused) ? focused.node : null;
   function insertTarget() {
     const anchors = groups.flatMap(group => group.entries).filter(acceptsBlock);
@@ -133,14 +172,17 @@
     addParagraph.disabled = addHeading.disabled = addTable.disabled = !acceptsBlock(insertTarget());
     addFormula.disabled = !editing || !focused?.group || !focusedHost?.isContentEditable;
     const paragraph = currentParagraph();
-    deleteBlock.disabled = !editing || !isMovableBlock(focused);
-    const deleteLabel = isSectionHeading(focused) ? '标题' : '段落';
+    deleteBlock.disabled = !editing || !isDeletableBlock(focused);
+    const deleteLabel = isDeletableBlock(focused) ? blockLabel(focused) : '段落';
     deleteBlock.textContent = '删除' + deleteLabel;
     deleteBlock.title = '删除当前' + deleteLabel;
     if (splitBlock) splitBlock.disabled = !paragraph;
     blockDrag?.update(editing ? entries().filter(isMovableBlock).map(item => item.node) : []);
     undoDelete.hidden = !deletedBlocks.length;
     if (undoMove) undoMove.hidden = !blockMoves.length;
+    for (const math of story.querySelectorAll('.arithmatex[data-note-tex]')) {
+      setFormulaAction(math, Boolean(editing && formulaEntry(math)));
+    }
     tableTools.hidden = !(editing && focused?.table);
     for (const control of tableButtons) {
       control.disabled = tableTools.hidden || !content.canChangeTable(focused.node, focusedCell, control.dataset.tableAction);
@@ -168,6 +210,7 @@
   }
 
   function setEditable(item, active) {
+    if (item.formula) return;
     const targets = item.table ? item.node.querySelectorAll('th, td, caption') : [item.node];
     for (const node of targets) {
       if (active) node.contentEditable = 'true';
@@ -177,11 +220,17 @@
 
   function leave() {
     if (changed() && !window.confirm('放弃这次未发布的修改？')) return;
-    for (const item of deletedBlocks.splice(0)) item.deleted = false;
+    for (const item of deletedBlocks.splice(0)) {
+      item.deleted = false;
+      setBlockHidden(item, false);
+    }
     for (const group of groups) {
       for (const item of group.entries) {
         if (!item.saved) blockNode(item).remove();
-        else if (snapshot(item) !== item.html) item.node.innerHTML = item.html;
+        else if (snapshot(item) !== item.snapshot) {
+          if (item.formula) writeFormula(item.node, {...content.mathInfo(item.node), tex: item.snapshot}, false);
+          else item.node.innerHTML = item.snapshot;
+        }
       }
     }
     for (const group of groups) {
@@ -190,7 +239,7 @@
       for (const item of group.entries) item.group = group;
     }
     blockMoves.length = 0;
-    for (const item of headerEntries) if (snapshot(item) !== item.html) item.node.innerHTML = item.html;
+    for (const item of headerEntries) if (snapshot(item) !== item.snapshot) item.node.innerHTML = item.snapshot;
     focused = undefined;
     focusedHost = undefined;
     focusedCell = null;
@@ -200,9 +249,10 @@
     toggle.focus({preventScroll: true});
   }
 
-  function insert(after, tag = 'p') {
+  function insert(after, tag = 'p', preparedTable) {
     if (!acceptsBlock(after)) return;
-    const element = tag === 'table' ? content.createTable() : document.createElement(tag);
+    const element = tag === 'table' ? (preparedTable ?? content.createTable()) : document.createElement(tag);
+    if (tag === 'table') initializeMath(element);
     if (tag !== 'table') element.className = tag === 'p' ? 'note-new-paragraph' : 'note-new-heading';
     const htmlFormat = source.style === 'html' ? [`<${tag}>`, `</${tag}>`] : undefined;
     const item = entry(after.group, element, '', false, htmlFormat);
@@ -223,11 +273,19 @@
     return item;
   }
 
+  function setBlockHidden(item, hidden) {
+    const parent = item.table && item.node.parentElement;
+    const tableContainer = parent && parent.matches('.table-scroll') && parent.children.length === 1
+      && ![...parent.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    const visibleBlock = tableContainer ? parent : blockNode(item);
+    visibleBlock.hidden = hidden;
+  }
+
   function removeCurrentBlock() {
-    if (!editing || !isMovableBlock(focused)) return;
+    if (!editing || !isDeletableBlock(focused)) return;
     const item = focused;
     item.deleted = true;
-    item.node.hidden = true;
+    setBlockHidden(item, true);
     setEditable(item, false);
     deletedBlocks.push(item);
     focused = undefined;
@@ -242,9 +300,10 @@
     const item = deletedBlocks.pop();
     if (!editing || !item) return;
     item.deleted = false;
-    item.node.hidden = false;
+    setBlockHidden(item, false);
     setEditable(item, true);
-    item.node.focus();
+    const cell = item.table && item.node.querySelector('caption, th, td');
+    (cell || item.node).focus();
     show(notice, '已恢复' + blockLabel(item) + '。');
     updateButtons();
   }
@@ -384,6 +443,36 @@
     return {tex, display};
   }
 
+  function writeFormula(formula, info, throwOnError = true) {
+    renderMath(formula, info.tex, info.display, throwOnError);
+    formula.dataset.noteTex = info.tex;
+    if (info.display) formula.dataset.noteDisplay = 'true';
+    else delete formula.dataset.noteDisplay;
+    formula.contentEditable = 'false';
+  }
+
+  function showFormulaDialog(target) {
+    formulaTarget = target;
+    const info = target.formula && content.mathInfo(target.formula);
+    byId('note-math-title').textContent = info ? '编辑公式' : '插入公式';
+    mathSubmit.textContent = info ? '应用更改' : '插入';
+    byId('note-math-block').disabled = !info && !isParagraph(target.item);
+    mathLayout.value = info?.display ? 'block' : 'inline';
+    mathLayout.disabled = Boolean(info);
+    mathInput.value = info?.tex ?? '';
+    previewMath();
+    mathDialog.showModal();
+    mathInput.focus();
+  }
+
+  function editFormula(formula) {
+    if (!editing || !formula || mathDialog.open) return false;
+    const item = formulaEntry(formula);
+    if (!item || !content.mathInfo(formula)) return false;
+    showFormulaDialog({item, formula});
+    return true;
+  }
+
   function openFormulaDialog() {
     if (addFormula.disabled) return;
     const selection = formatting?.selection();
@@ -392,13 +481,7 @@
       range.selectNodeContents(focusedHost);
       range.collapse(false);
     }
-    formulaTarget = {item: focused, host: focusedHost, range};
-    byId('note-math-block').disabled = !isParagraph(formulaTarget.item);
-    mathLayout.value = 'inline';
-    mathInput.value = '';
-    previewMath();
-    mathDialog.showModal();
-    mathInput.focus();
+    showFormulaDialog({item: focused, host: focusedHost, range});
   }
 
   byId('note-math-form').addEventListener('submit', event => {
@@ -406,14 +489,18 @@
     if (!editing || !formulaTarget) return;
     const info = previewMath();
     if (!info) return;
-    const {item, host, range} = formulaTarget;
+    const {item, host, range, formula: existing} = formulaTarget;
+    if (existing) {
+      if (formulaEntry(existing) !== item) return;
+      if (content.mathInfo(existing)?.tex.trim() !== info.tex) writeFormula(existing, info);
+      mathDialog.close();
+      updateButtons();
+      return;
+    }
     if (!host.isConnected || !host.isContentEditable || !host.contains(range.commonAncestorContainer)) return;
     const formula = document.createElement('span');
     formula.className = 'arithmatex';
-    formula.dataset.noteTex = info.tex;
-    if (info.display) formula.dataset.noteDisplay = 'true';
-    formula.contentEditable = 'false';
-    renderMath(formula, info.tex, info.display, true);
+    writeFormula(formula, info);
     mathDialog.close();
     if (info.display) {
       const paragraph = insert(item).node;
@@ -453,7 +540,28 @@
     headingTarget = undefined;
     if (editing && target && /^h[2-6]$/.test(headingDialog.returnValue)) insert(target, headingDialog.returnValue);
   });
-  addTable.addEventListener('click', () => insert(insertTarget(), 'table'));
+  addTable.addEventListener('click', () => {
+    const target = insertTarget();
+    if (!editing || !acceptsBlock(target)) return;
+    if (!tableDialog) {
+      insert(target, 'table');
+      return;
+    }
+    tableTarget = target;
+    tableMarkdown.value = '';
+    previewMarkdownTable();
+    tableDialog.showModal();
+    tableMarkdown.focus();
+  });
+  tableMarkdown?.addEventListener('input', previewMarkdownTable);
+  byId('note-table-form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const table = tablePreview.querySelector('table');
+    if (table) finishTable(table);
+  });
+  byId('note-table-empty')?.addEventListener('click', () => finishTable());
+  byId('note-table-cancel')?.addEventListener('click', () => tableDialog.close());
+  tableDialog?.addEventListener('close', () => { tableTarget = undefined; });
   deleteBlock.addEventListener('click', removeCurrentBlock);
   undoDelete.addEventListener('click', restoreDeletedBlock);
   splitBlock?.addEventListener('pointerdown', event => event.preventDefault());
@@ -483,11 +591,19 @@
     updateButtons();
   });
   story.addEventListener('click', event => {
+    if (event.target instanceof Element && editFormula(event.target.closest('[' + formulaAction + ']'))) {
+      event.preventDefault();
+      return;
+    }
     const item = editing && activeEntry(event.target);
     if (!item) return;
     remember(event.target);
     updateButtons();
     if (event.target.closest('a')) event.preventDefault();
+  });
+  story.addEventListener('keydown', event => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target instanceof Element &&
+        editFormula(event.target.closest('[' + formulaAction + ']'))) event.preventDefault();
   });
   story.addEventListener('drop', event => {
     if (editing && activeEntry(event.target)) event.preventDefault();
@@ -506,7 +622,14 @@
     const item = editing && activeEntry(event.target);
     if (!item) return;
     event.preventDefault();
-    insertPlain(activeHost(event.target), event.clipboardData.getData('text/plain'), item.table || item.node.tagName === 'P');
+    const text = event.clipboardData.getData('text/plain');
+    const table = isParagraph(item) && content.parseMarkdownTable?.(text);
+    if (table) {
+      insert(item, 'table', table);
+      show(notice, '已从 Markdown 插入表格。');
+      return;
+    }
+    insertPlain(activeHost(event.target), text, item.table || item.node.tagName === 'P');
   });
 
   function insertPlain(host, value, multiline) {
@@ -536,11 +659,36 @@
     updateButtons();
   }
 
+  function previewMarkdownTable() {
+    const input = tableMarkdown.value;
+    const table = content.parseMarkdownTable?.(input);
+    tablePreview.replaceChildren();
+    tablePreview.hidden = !table;
+    tableSubmit.disabled = !table;
+    show(tableError, input.trim() && !table ? '请粘贴包含表头和分隔线的 Markdown 表格。' : '');
+    if (table) {
+      initializeMath(table);
+      tablePreview.append(table);
+    }
+  }
+
+  function finishTable(table) {
+    if (!editing || !tableTarget) return;
+    const target = tableTarget;
+    tableDialog.close();
+    insert(target, 'table', table);
+  }
+
   function sourceText(item) {
     const {node, text, htmlFormat} = item;
     if (item.deleted) return '';
     if (!isChanged(item)) return text;
     const markdownSource = source.style !== 'html';
+    if (item.formula) {
+      const inner = content.delimitedMathHTML(content.mathInfo(node), markdownSource);
+      const [opening, closing] = htmlFormat ?? ['<div class="arithmatex">', '</div>'];
+      return opening + inner + closing + (htmlFormat ? '' : text.match(/(?:\r?\n)+$/)?.[0] ?? '');
+    }
     if (item.table) {
       if (htmlFormat && !item.wrapper) return htmlFormat[0] + content.serializeTable(node, {markdownSource, bodyOnly: true}) + htmlFormat[1];
       const table = content.serializeTable(node, {markdownSource});
@@ -754,12 +902,12 @@
       source.sha = await saveToGitHub(token, article.text);
       savedMeta = article.meta;
       savedHeader = article.header;
-      for (const [item, text] of article.written) Object.assign(item, {text, html: snapshot(item), saved: true});
+      for (const [item, text] of article.written) Object.assign(item, {text, snapshot: snapshot(item), saved: true});
       for (const group of groups) group.savedEntries = [...group.entries];
       blockMoves.length = 0;
       for (const item of deletedBlocks.splice(0)) {
         item.node.replaceChildren();
-        item.html = '';
+        item.snapshot = '';
       }
       dialog.close();
       show(notice, '已保存到 GitHub，可以接着编辑。网页会在后台发布新版。');
