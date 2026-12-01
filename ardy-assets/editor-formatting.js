@@ -16,14 +16,12 @@
       return editable && story.contains(editable) ? editable : null;
     }
 
-    function validRange(range) {
+    function validRange(range, allowWholeAtoms = false) {
       const host = editableFor(range.startContainer);
       if (!host || host !== editableFor(range.endContainer)) return null;
       // Formatting a selection that crosses a rendered formula could alter its
       // generated markup. Leave the formula and its underlying TeX untouched.
-      for (const protectedNode of host.querySelectorAll(protectedSelector)) {
-        if (range.intersectsNode(protectedNode)) return null;
-      }
+      if (!allowWholeAtoms && [...host.querySelectorAll(protectedSelector)].some(node => range.intersectsNode(node))) return null;
       return {host, range: range.cloneRange()};
     }
 
@@ -45,8 +43,8 @@
 
     function update() {
       if (!isEditing()) saved = null;
-      if (saved && (!saved.host.isConnected || !validRange(saved.range))) saved = null;
-      const available = Boolean(saved);
+      if (saved && (!saved.host.isConnected || !validRange(saved.range, true))) saved = null;
+      const available = Boolean(saved && validRange(saved.range));
       const color = available ? queryColor() : '';
       for (const button of buttons) {
         button.disabled = !available;
@@ -63,7 +61,7 @@
       const selection = window.getSelection();
       if (selection?.rangeCount) {
         const range = selection.getRangeAt(0);
-        const current = validRange(range);
+        const current = validRange(range, true);
         if (current) saved = current;
         else if (story.contains(range.startContainer) || story.contains(range.endContainer)) saved = null;
       }
@@ -97,6 +95,10 @@
     story.addEventListener('input', capture);
     story.addEventListener('focusin', capture);
     update();
-    return {update, selection: () => saved && validRange(saved.range)};
+    return {
+      update,
+      selection: () => saved && validRange(saved.range),
+      blockSelection: () => saved && validRange(saved.range, true),
+    };
   };
 })();

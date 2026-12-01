@@ -27,6 +27,13 @@
 }
 .note-edit-row, .note-edit-actions, .note-edit-format, .note-format-group, .note-insert-group, .note-edit-table-tools { display: flex; align-items: center; gap: .35rem; }
 .note-edit-row { flex-wrap: wrap; justify-content: space-between; padding-block: .4rem; color: var(--muted); font-size: .9rem; }
+.note-paragraph-actions { flex-wrap: wrap; }
+.note-edit-actions .note-block-grip { gap: .3em; touch-action: none; }
+.note-edit-actions .note-block-grip span { line-height: 1; font-size: 1.1em; }
+.note-edit-actions .note-block-grip:enabled { cursor: grab; }
+.note-edit-actions .note-block-grip.is-dragging { cursor: grabbing; }
+.note-editing [data-note-block-drop="before"] { box-shadow: 0 -3px 0 var(--accent); }
+.note-editing [data-note-block-drop="after"] { box-shadow: 0 3px 0 var(--accent); }
 .note-edit-format, .note-edit-main-actions, .note-edit-table-tools { min-width: 0; }
 .note-format-group, .note-insert-group { flex: 0 0 auto; }
 .note-colors { padding-left: .4rem; border-left: 1px solid var(--rule); }

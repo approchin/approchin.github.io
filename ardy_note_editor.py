@@ -8,7 +8,7 @@ import re
 from urllib.parse import quote, urlsplit
 
 
-EDITOR_SCRIPTS = ('editor-content.js', 'editor-formatting.js', 'note-editor.js')
+EDITOR_SCRIPTS = ('editor-content.js', 'editor-formatting.js', 'editor-blocks.js', 'note-editor.js')
 TEXT_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'figcaption'}
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
              'meta', 'param', 'source', 'track', 'wbr'}

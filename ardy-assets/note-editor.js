@@ -31,6 +31,9 @@
   const addTable = byId('note-edit-table');
   const deleteParagraph = byId('note-edit-delete');
   const undoDelete = byId('note-edit-restore');
+  const splitBlock = byId('note-split-block');
+  const dragHandle = byId('note-drag-block');
+  const undoMove = byId('note-undo-move');
   const addFormula = byId('note-edit-formula');
   const mathDialog = byId('note-math-dialog');
   const mathInput = byId('note-math-input');
@@ -49,6 +52,7 @@
   const articlePath = '/repos/approchin/approchin.github.io/contents/' + file.split('/').map(encodeURIComponent).join('/');
   const nodeEntries = new WeakMap();
   const deletedParagraphs = [];
+  const blockMoves = [];
   let focused;
   let focusedHost;
   let focusedCell;
@@ -74,8 +78,11 @@
 
   const groups = records.map(node => {
     const index = Number(node.dataset.editPart);
-    const group = {index, entries: []};
+    const anchor = document.createComment('Editor source position');
+    node.before(anchor);
+    const group = {index, anchor, entries: []};
     group.entries.push(entry(group, node, source.parts[index], true, source.htmlParts?.[index]));
+    group.savedEntries = [...group.entries];
     return group;
   });
   const headerEntries = fields
@@ -83,7 +90,12 @@
     .map(node => entry(null, node, node.innerHTML, true));
   const entries = () => [...headerEntries, ...groups.flatMap(group => group.entries)];
   const isChanged = item => item.deleted ? Boolean(item.text) : (item.table && !item.saved) || snapshot(item) !== item.html;
-  const changed = () => entries().some(isChanged);
+  function layoutChanged(group) {
+    const saved = group.entries.filter(item => item.saved);
+    return saved.length !== group.savedEntries.length || saved.some((item, index) => item !== group.savedEntries[index]);
+  }
+  const changed = () => entries().some(isChanged) || groups.some(layoutChanged);
+  const blockNode = item => item.wrapper ?? item.node;
   const activeHost = target => target instanceof Element && target.closest('[contenteditable="true"]');
   function activeEntry(target) {
     const host = activeHost(target);
@@ -98,18 +110,27 @@
   }
   const acceptsBlock = item => item?.group && !item.table && item.node.tagName !== 'FIGCAPTION';
   const isParagraph = item => item?.group && item.node.tagName === 'P' && !item.deleted;
+  const currentParagraph = () => editing && isParagraph(focused) ? focused.node : null;
   function insertTarget() {
     const anchors = groups.flatMap(group => group.entries).filter(acceptsBlock);
     return focused ?? anchors.find(item => !item.deleted) ?? anchors[0];
   }
   let formatting;
   formatting = window.initSiteEditorFormatting?.({story, bar, isEditing: () => editing, onChange: updateButtons});
+  const blockDrag = dragHandle && window.initSiteEditorBlockDrag?.({handle: dragHandle, bar, current: currentParagraph, move: moveParagraph});
   function updateButtons() {
     publish.disabled = submitting || !changed();
     addParagraph.disabled = addHeading.disabled = addTable.disabled = !acceptsBlock(insertTarget());
     addFormula.disabled = !editing || !focused?.group || !focusedHost?.isContentEditable;
-    deleteParagraph.disabled = !editing || !isParagraph(focused);
+    const paragraph = currentParagraph();
+    deleteParagraph.disabled = !paragraph;
+    if (splitBlock) splitBlock.disabled = !paragraph;
+    if (dragHandle) {
+      dragHandle.disabled = !blockDrag || !paragraph ||
+        paragraph.parentElement.querySelectorAll(':scope > p[contenteditable="true"]:not([hidden])').length < 2;
+    }
     undoDelete.hidden = !deletedParagraphs.length;
+    if (undoMove) undoMove.hidden = !blockMoves.length;
     tableTools.hidden = !(editing && focused?.table);
     for (const control of tableButtons) {
       control.disabled = tableTools.hidden || !content.canChangeTable(focused.node, focusedCell, control.dataset.tableAction);
@@ -123,6 +144,7 @@
   }
 
   function setEditing(active) {
+    if (!active) blockDrag?.cancel();
     editing = active;
     bar.hidden = !active;
     document.body.classList.toggle('note-editing', active);
@@ -148,11 +170,16 @@
     for (const item of deletedParagraphs.splice(0)) item.deleted = false;
     for (const group of groups) {
       for (const item of group.entries) {
-        if (!item.saved) (item.wrapper ?? item.node).remove();
+        if (!item.saved) blockNode(item).remove();
         else if (snapshot(item) !== item.html) item.node.innerHTML = item.html;
       }
-      group.entries = group.entries.filter(item => item.saved);
     }
+    for (const group of groups) {
+      if (layoutChanged(group)) group.anchor.after(...group.savedEntries.map(blockNode));
+      group.entries = [...group.savedEntries];
+      for (const item of group.entries) item.group = group;
+    }
+    blockMoves.length = 0;
     for (const item of headerEntries) if (snapshot(item) !== item.html) item.node.innerHTML = item.html;
     focused = undefined;
     focusedHost = undefined;
@@ -209,6 +236,108 @@
     setEditable(item, true);
     item.node.focus();
     show(notice, '已恢复段落。');
+    updateButtons();
+  }
+
+  function positionBlock(item, group, index) {
+    const origin = item.group.entries;
+    origin.splice(origin.indexOf(item), 1);
+    const offset = Math.min(index, group.entries.length);
+    const previous = group.entries[offset - 1];
+    (previous ? blockNode(previous) : group.anchor).after(item.node);
+    group.entries.splice(offset, 0, item);
+    item.group = group;
+  }
+
+  function moveParagraph(node, target, after) {
+    const item = nodeEntries.get(node);
+    const reference = nodeEntries.get(target);
+    if (!editing || !isParagraph(item) || !isParagraph(reference) || node === target || node.parentElement !== target.parentElement) return false;
+    if ((after ? target.nextElementSibling : target.previousElementSibling) === node) return false;
+    const group = item.group;
+    const index = group.entries.indexOf(item);
+    const dest = reference.group;
+    let offset = dest.entries.indexOf(reference) + Number(after);
+    if (dest === group && index < offset) offset -= 1;
+    blockMoves.push({item, group, index, previous: group.entries[index - 1], next: group.entries[index + 1]});
+    positionBlock(item, dest, offset);
+    show(notice, '已移动段落。发布前可以撤销移动。');
+    updateButtons();
+    return true;
+  }
+
+  function restoreBlockPosition() {
+    const previous = blockMoves.pop();
+    if (!editing || !previous) return;
+    const {item, group, index} = previous;
+    const neighbors = group.entries.filter(other => other !== item);
+    const before = neighbors.indexOf(previous.next);
+    const after = neighbors.indexOf(previous.previous);
+    positionBlock(item, group, before >= 0 ? before : after >= 0 ? after + 1 : index);
+    show(notice, '已撤销移动。');
+    updateButtons();
+    if (undoMove.hidden) dragHandle.focus({preventScroll: true});
+  }
+
+  function copyParagraphFragment(range, paragraph) {
+    let fragment = range.cloneContents();
+    let ancestor = range.commonAncestorContainer;
+    if (ancestor.nodeType !== Node.ELEMENT_NODE) ancestor = ancestor.parentElement;
+    while (ancestor !== paragraph) {
+      const wrapper = ancestor.cloneNode(false);
+      wrapper.append(fragment);
+      fragment = document.createDocumentFragment();
+      fragment.append(wrapper);
+      ancestor = ancestor.parentElement;
+    }
+    return fragment;
+  }
+
+  function isolateParagraphBlock() {
+    const paragraph = currentParagraph();
+    if (!paragraph) return;
+    const selection = formatting?.blockSelection?.();
+    if (selection?.host !== paragraph) {
+      show(notice, '选中要拆出的文字，或把光标放在分段处。');
+      return;
+    }
+    const {range} = selection;
+    const head = range.cloneRange();
+    head.setStart(paragraph, 0);
+    head.setEnd(range.startContainer, range.startOffset);
+    const tail = range.cloneRange();
+    tail.setStart(range.endContainer, range.endOffset);
+    tail.setEnd(paragraph, paragraph.childNodes.length);
+    const before = copyParagraphFragment(head, paragraph);
+    const after = copyParagraphFragment(tail, paragraph);
+    const selected = range.collapsed ? after : copyParagraphFragment(range, paragraph);
+    const parts = (range.collapsed ? [before, after] : [before, selected, after])
+      .filter(fragment => fragment.textContent.trim());
+    if (parts.length < 2 || !parts.includes(selected)) {
+      show(notice, '这一段已经是独立块。要拆出其中一部分，可以先选中文字。');
+      return;
+    }
+    const ids = new Set();
+    let item = focused;
+    let isolated;
+    for (const [index, fragment] of parts.entries()) {
+      for (const child of fragment.querySelectorAll('[id]')) {
+        if (ids.has(child.id)) child.removeAttribute('id');
+        else ids.add(child.id);
+      }
+      if (index > 0) item = insert(item);
+      item.node.replaceChildren(fragment);
+      if (fragment === selected) isolated = item;
+    }
+    isolated.node.focus({preventScroll: true});
+    remember(isolated.node);
+    const cursor = document.createRange();
+    cursor.selectNodeContents(isolated.node);
+    cursor.collapse(true);
+    const caret = window.getSelection();
+    caret.removeAllRanges();
+    caret.addRange(cursor);
+    show(notice, '已拆成独立段落块。');
     updateButtons();
   }
 
@@ -301,6 +430,9 @@
   addTable.addEventListener('click', () => insert(insertTarget(), 'table'));
   deleteParagraph.addEventListener('click', removeCurrentParagraph);
   undoDelete.addEventListener('click', restoreParagraph);
+  splitBlock?.addEventListener('pointerdown', event => event.preventDefault());
+  splitBlock?.addEventListener('click', isolateParagraphBlock);
+  undoMove?.addEventListener('click', restoreBlockPosition);
   addFormula.addEventListener('pointerdown', event => event.preventDefault());
   addFormula.addEventListener('click', openFormulaDialog);
   for (const control of tableButtons) {
@@ -570,6 +702,8 @@
       savedMeta = article.meta;
       savedHeader = article.header;
       for (const [item, text] of article.written) Object.assign(item, {text, html: snapshot(item), saved: true});
+      for (const group of groups) group.savedEntries = [...group.entries];
+      blockMoves.length = 0;
       for (const item of deletedParagraphs.splice(0)) {
         item.node.replaceChildren();
         item.html = '';

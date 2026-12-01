@@ -27,10 +27,13 @@
         <button type="button" id="note-edit-exit">退出</button>
         <a class="note-edit-source" href="{{SOURCE_URL}}" target="_blank" rel="noopener noreferrer">源稿</a>
       </div>
-      <div class="note-edit-actions" role="group" aria-label="正文编辑">
+      <div class="note-edit-actions note-paragraph-actions" role="group" aria-label="正文编辑">
         <button type="button" id="note-edit-formula" title="把光标放进正文后插入公式" disabled>插入公式</button>
         <button type="button" id="note-edit-delete" title="删除当前段落" disabled>删除段落</button>
         <button type="button" id="note-edit-restore" hidden>撤销删除</button>
+        <button type="button" id="note-split-block" title="选中文字成块，或者从光标位置拆开段落" disabled>独立成块</button>
+        <button type="button" id="note-drag-block" class="note-block-grip" title="拖到新位置，也可用方向键上移或下移" disabled><span aria-hidden="true">⠿</span> 拖动块</button>
+        <button type="button" id="note-undo-move" hidden>撤销移动</button>
       </div>
       <div id="note-edit-table-tools" class="note-edit-table-tools" role="group" aria-label="表格操作" hidden>
         <span class="note-format-label">表格</span>
