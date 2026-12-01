@@ -57,33 +57,73 @@ ARDY 的 Motion Tokenizer 采用非对称的条件自编码器架构，<span sty
 
 1\.  经过transformer的因果训练使得整体生成的编码能够具备自回归流式推理的latent形式<br>2. 训练的decoder可以用于后期的自回归流式数据解码<br>3. encoder-decoder联合训练可以使得整体编码得到的数据大融合每一帧之间的关系 密度更高 下面的网络结构也更容易捕捉到这些信息与映射关系，在后期更容易和具体的动作联系起来 提升训练效果<a href="https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/autoencoder/transformer.py#L106-L141"></a>
 
-<strong>FSQ：对 latent 空间施加离散约束</strong>
+### FSQ：对 latent 空间施加离散约束
 
-## <br>
+<strong>FSQ（Finite Scalar Quantization，有限标量量化）本质上是一种对 latent 空间施加离散约束的方法</strong>。传统 VQ 通过学习向量码本，将 Encoder 输出映射到距离最近的码字；FSQ 则直接限制每个潜变量的取值范围，使其只能落在预设的有限刻度上，因此不需要学习显式码本或进行向量最近邻搜索。<br>
 
-FSQ（有限标量量化）给每个潜变量设定可取的刻度。G1 H8 的 128 个坐标各用 64 级，训练时用直通估计传过取整操作。它省去了学习向量码本和查找最近码字的步骤。论文观察到普通 AE 在较长生成窗上的训练容易不稳，采用了 FSQ。扩散在连续的归一化数值向量上加噪和去噪。最终解码前，预测的 Body latent 会反归一化，再裁剪并按刻度取整。[FSQ 原论文](https://arxiv.org/abs/2309.15505) · [ARDY 的 Tokenizer 消融](https://arxiv.org/html/2607.08741#S5.SS3) · [量化与解码实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/autoencoder/fsq.py#L191-L254)
+在 ARDY 中，128 维 Body latent 的<span style="color: rgb(180, 35, 24)">每个坐标具有 64 个量化级别</span>。量化过程不改变 latent 的维度，而是限制其取值。<br>
 
-**Encoder与Decoder的重建损失：**这种重建损失实际上在Sonic中也有呈现 也就是说encoder进行编码 下面会紧跟着一个decoder进行解码 解码完了之后会返回来和encoder进行比较计算一个损失函数再对中间的数据进行参数更新 这种处理方式我们称之为重建损失。实际上encoder所学习出来的表达方式并无法直接被下面的网络立刻学会 这个地方是非常反直觉的一件事情 也就是说encoder最终的输出实际上只有在训练时候的decoder能够完整的理解 那为什么还会有损失函数这种东西？
+由于取整操作的梯度几乎处处为零(round函数)，FSQ 使用直通估计（Straight-Through Estimator，STE），在前向传播中执行真实量化(对round函数进行变形 但是本质上仍是round 唯一的改动就是使之反向梯度成为1从而能够做到保留近似梯度的作用)，而在反向传播中近似保留梯度，使 Encoder 能够继续接受重建损失的监督。<br>
 
-==&gt; 放入decoder重建公式
+<span class="arithmatex">&#92;&#91;z&#95;q=z+&#92;operatorname&#123;sg&#125;(&#92;operatorname&#123;round&#125;(z)-z)&#92;&#93;</span>
+
+论文的消融实验表明，<span style="color: rgb(180, 35, 24)">相较普通Autoencoder，FSQ 有助于改善较长生成窗口下扩散模型的训练稳定性。需要注意的是，Stage 2 仍然在连续的数值空间中进行扩散生成，最终解码时才将预测的 Body latent 恢复到量化刻度上。</span>
+
+### 为什么 Motion Tokenizer 需要重建损失？
+
+Encoder 将高维动作压缩为低维 latent，但我们并不知道什么样的 latent 才能够有效表示动作。因此，ARDY 引入 Decoder，通过恢复原始身体动作来监督 Encoder 的表征学习。训练时，将重建动作与真实动作进行比较，利用重建误差同时优化 Encoder 和 Decoder，使有限维度的 latent 尽可能保留恢复原始动作所需的信息。ARDY 还额外引入脚滑损失，约束处于接触状态的足部速度。
+
+重建损失的价值在于为表征学习提供明确的监督目标，而低维瓶颈与 FSQ 则共同限制 latent 的容量和取值方式。经过训练后，Stage 2 不再直接生成高维显式身体动作，而是在这一预先学习好的紧凑动作空间中进行扩散生成。
+
+
+
+
+
+
+
+这种重建损失实际上在Sonic中也有呈现 也就是说encoder进行编码 下面会紧跟着一个decoder进行解码 解码完了之后会返回来和encoder进行比较计算一个损失函数再对中间的数据进行参数更新 这种处理方式我们称之为重建损失。实际上encoder所学习出来的表达方式并无法直接被下面的网络立刻学会 这个地方是非常反直觉的一件事情 也就是说encoder最终的输出实际上只有在训练时候的decoder能够完整的理解 那为什么还会有损失函数这种东西？<br>下面的公式Q是FSQ量化 D是decoder
+
+<span class="arithmatex">&#92;&#91;z=Q(E(b))&#10;&#92;&#92;&#10;&#10;&#10;&#92;hat b=D(z,r&#95;&#123;&#92;mathrm&#123;local&#125;&#125;)&#10;&#10;&#92;&#92;&#10;&#10;&#92;mathcal L&#95;&#123;&#92;mathrm&#123;rec&#125;&#125;&#10;=&#92;operatorname&#123;Loss&#125;(&#92;hat b,b)&#92;&#93;</span>
+
+
 
 原因在于在两者重建的时候 encoder在不断的重建损失下 他所学会的表达更有规律性 直观来理解一下就是encoder在经过若干次重建损失之后 他的表达更加便于后面的神经网络提取特征 后面跟的神经网络很有可能在没有经过重建损失的对照下 需要很长时间才能学习到每个位置的含义还有位之间的关系 但是经过重建之后 这个信息载体变得更加紧凑 从而更容易被下面的网络学习
 
-### 为什么要进行 Global→Local 转换
+### Global→Local：引入运动学归纳偏置
 
-Global Root 保留绝对位置与航向，便于模型接受路径和路点等空间约束。但对于身体动作的生成，根节点的运动速度比绝对位置更有意义。例如行走时，支撑脚需要通过相对于骨盆的反向运动抵消根节点的平移，否则就会出现脚滑。<br>因此，ARDY 在 Body Transformer 和 Motion Decoder 的条件输入中，将 Global Root 转换为 Local Root：<br><a href="https://arxiv.org/html/2607.08741#S5.T2"></a>
+Global Root 保留根节点的绝对位置与航向，适合接受路径、路点等空间约束。但对于身体动作的生成，根节点的移动速度、转向速度和高度与关节运动之间的关联更加直接。
+
+例如机器人向前行走时，支撑腿需要通过相对于骨盆的反向运动抵消根节点的平移，否则就会出现脚滑。因此，ARDY 在 Body Transformer 和 Motion Decoder 中，将 Global Root 转换为包含航向角速度、水平线速度及根高度的 Local Root，如下公式所示。
 
 <span class="arithmatex">&#92;&#91;&#91;x,y,z,&#92;cos&#92;psi,&#92;sin&#92;psi&#93;&#10;&#92;rightarrow&#10;&#91;&#92;dot&#92;psi,v&#95;x,v&#95;z,y&#93;&#92;&#93;</span>
 
-SONIC 的训练里也有用重建约束动作表示的解码头。SONIC 部署时的控制 Decoder 读取 Token 与本体状态，给出这一拍的关节目标。ARDY 的动作 Decoder 交付的是一段参考，这段参考还可以送给下游跟踪器执行。[SONIC §3.2](<https://arxiv.org/html/2511.07820#S3.SS2>)  此段删掉 完全没意义
+<strong>这种转换可以理解为人为引入了一种有利于学习的归纳偏置</strong>（Inductive Bias）：论文表 2 的消融实验验证了这一设计的有效性。采用 Local Root 作为 Decoder 的条件输入，可以明显减少生成动作中的脚滑现象。<span style="color: rgb(33, 107, 79)">将已知的运动学关系直接体现在数据表征中，而不是让网络自行从绝对位置序列中学习这些关系。</span><br>
 
-### 为什么这个模型用四帧一格
+### 为什么选择四帧作为一个 Patch？
 
-Patch Size 决定了动作序列的压缩粒度。较小的 Patch 会增加 Transformer 的序列长度，而较大的 Patch 会在固定的 latent 容量下损失更多细粒度动作信息。<br>论文表 3 对比了 1、4、8 帧三种 Patch Size。单帧 Patch 存在训练不稳定的问题，8 帧 Patch 虽然取得了更低的 FID，但脚滑和空间约束误差均有所增加。因此，ARDY 选择四帧作为一个 Patch，在动作生成质量、空间控制精度和计算效率之间取得平衡。<a href="https://arxiv.org/html/2607.08741#S5.T3"></a>
+Patch Size 决定了动作表征的时间粒度。较小的 Patch 能够保留更细粒度的动作信息，但会增加 Transformer 的序列长度；较大的 Patch 虽然能够减少 Token 数量，却会在固定 latent 容量下增加动作压缩难度。<a href="https://arxiv.org/html/2607.08741#S5.T3"></a>
+
+论文表 3 对比了 1、4、8 帧三种 Patch Size。单帧 Patch 存在训练不稳定的问题，而 8 帧 Patch 虽然取得了更低的 FID，但脚滑和空间约束误差有所增加。因此，ARDY 选择四帧作为一个 Patch，在生成质量、控制精度和计算效率之间取得平衡。
 
 这里的 FID 沿用 Fréchet Inception Distance 的算法(↓)。<br>这个指标起初用于图像生成，得分由真实样本和生成样本两批特征的均值与协方差决定。ARDY 的 Rigplay 实验用基于 TMR 的动作评估器提取动作特征，FID 越低表示两批动作在该特征空间里的分布越接近。“纯文本”指生成时只给文字条件。表 3 中 4 帧与 8 帧 Patch 的纯文本 FID 分别是 0.027 和 0.022。
 
 ## 3. 同一个路点怎样跨过生成窗 {#conditioning}
+
+### 模型权重与生成窗口
+
+ARDY 针对不同骨架、动作采样频率和生成窗口长度训练了多种模型权重。模型名称中的 Horizon 表示单次生成的动作帧数（current），而不是历史长度（history）或目标前视范围（current + future）。<br>
+
+其中 Core 是包含 27 个节点的通用人体骨架，G1 和 SOMA 则分别对应宇树 G1 机器人及 SOMA 人体模型。不同 FPS 决定了动作的时间采样粒度，而生成窗口决定了模型单次能够生成多长的动作。<br>本文以 G1 H8 为例分析模型结构，其单次生成窗口为 8 帧，即两枚 Hybrid Token。
+
+<table>
+<thead>
+<tr><th scope="col">列 1</th><th scope="col">列 2</th></tr>
+</thead>
+<tbody>
+<tr><td></td><td></td></tr>
+<tr><td></td><td></td></tr>
+</tbody>
+</table>
 
 <figure class="note-figure">
   <a href="assets/ardy/notes/03-history-current-future.svg" aria-label="打开图 3 原图"><img src="assets/ardy/notes/03-history-current-future.svg" width="1728" height="972" loading="lazy" decoding="async" alt="History、Current、Future 原始宽度分别为 148、3440、3312，各自投影到 1024，和 Text、Step 沿 Token 轴排成序列"></a>
@@ -106,11 +146,13 @@ $$
 
 Body Goal 保留完整的显式槽位，能明确指定“第 5 帧右手的位置”。公开位置约束接口在同一帧取得 Root 的 $x,z$，把右手水平坐标写成相对根的偏移，保留手的高度，并标记这组三维位置。128 维 Body latent 共同表示四帧身体动作，很难挑出一个坐标专门给那只手。于是模型读取带噪 Body latent、显式 Body Goal 和 Mask，再估计这一窗的干净 Body。[约束坐标构造](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/motion_rep/reps/ardy_motionrep.py#L345-L379) · [Overwrite 与拼接](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/auto_latent_twostage_denoiser.py#L201-L255)
 
-三路 Linear 各自从原始宽度投影到 1024，Token 的枚数仍由对应窗长决定。图中取 100 帧历史，所以 $H=25$。8 帧当前窗给出 $C=2$。这个调用保留 52 帧路径前视，扣掉当前的 8 帧，窗外 44 帧给出 $F=11$。如果互动界面按最远目标缩到第 20 帧，窗外就只需要 3 枚槽位，该目标仍在第三枚。图示的 Text 和 Step 给出 $25+2+11+2=40$ 枚。G1 H8 配置还加入 Initial Heading，补齐前的逻辑形状是 $B\times41\times1024$，这里的 $B$ 表示 batch size。TensorRT 会按引擎容量补齐动作轴，空槽由注意力 Mask 处理。[三路投影](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/auto_latent_twostage_denoiser.py#L76-L106) · [前缀](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/backbone.py#L279-L379) · [窗口预算](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/scripts/interactive_demo/window_budget.py#L35-L50) · [TensorRT 补齐](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/trt.py#L203-L239)
+ARDY 将网络输入分为 History、Current 和 Future 三部分。History 提供已知的历史动作，Current 是本次需要生成的动作窗口，Future 则提供生成窗口之外的空间约束。Future 不参与扩散生成，而是用于引导当前动作，使模型能够提前考虑远处的运动目标。<br>
 
-**Step $k$ 占一枚 1024 维前缀 Token。** 它表示当前计算进行到哪个噪声级。采样器设置跑 4 步或 10 步，决定会选哪些噪声级。两枚动作 Token 则对应机器人要播放的那 8 帧。[Step 嵌入](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/backbone.py#L279-L334)
+生成窗口与前视窗口相互独立。例如 G1 H8 每次只生成 8 帧动作，但可以接收未来第 52 帧的目标约束。此时 Current 包含 2 枚 Token，Future 最多包含 11 枚窗外目标 Token。如果没有指定空间约束，对应的 Goal Mask 为零，无有效约束的 Future Token 将被注意力 Mask 屏蔽。<a href="https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/backbone.py#L279-L334"></a>
 
-G1 H8 采样时还会把文本条件、空间条件和无条件三个版本组成同一个 batch，再组合三份预测。[Classifier-free guidance 实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/cfg.py#L74-L149)
+三种 Token 分别通过线性层投影至 1024 维，再与文本、扩散时间步及初始航向条件拼接后送入 Transformer。扩散时间步用于指示当前噪声程度，Classifier-Free Guidance 则用于调节文本和空间条件对生成结果的影响。<br>
+
+<span class="arithmatex">&#92;&#91;&#92;begin&#123;aligned&#125;&#10;N&#95;&#123;&#92;mathrm&#123;generation&#125;&#125;&amp;=4C&#92;&#92;&#10;N&#95;&#123;&#92;mathrm&#123;lookahead&#125;&#125;&amp;=4(C+F)&#10;&#92;end&#123;aligned&#125;&#92;&#93;</span>
 
 ## 4. 一次去噪中，Root 和 Body 怎样配合 {#denoising}
 
@@ -119,15 +161,43 @@ G1 H8 采样时还会把文本条件、空间条件和无条件三个版本组�
   <figcaption><strong>图 4</strong>　同一步里 Root 先给出干净估计，Body 在 Local Root 条件下估计姿态。DDIM 更新两枚 Token，跑完采样步后还原 8 帧。</figcaption>
 </figure>
 
-一次去噪里，两路 Transformer 都按 History、Current、Future 和前缀组织输入。Root Transformer 先读这一轮的带噪 Body 与处理过的 Root，输出干净的 Global Root 估计。预测根与已知的历史根接起来做差分，转换成 Local Root 后交给 Body Transformer。每个 Patch 的 Root 条件由 20 维换成 16 维，Body 分支的 History 和 Current 输入宽度因此变成 144 和 3436，Future 沿用 3312 维输入。Body 估计当前窗的干净姿态 latent，两路再合成 $2\times148$ 的干净动作估计 $\hat x_0$。DDIM 更新后，下一轮 Root 又会读到更新过的 Body。[论文图 3](https://arxiv.org/html/2607.08741#S3.F3) · [两路预测实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/auto_latent_twostage_denoiser.py#L201-L399)
+### Root 与 Body 的交替去噪
 
-我喜欢这处设计，因为全局根轨迹和身体姿态可以用不同的表示来预测，又能在去噪迭代里继续配合。训练时，Global→Local→Body 这条条件边会截断梯度。比如某一拍膝盖弯得不够，Body Transformer 需要靠自己的预测来修这个弯曲。这条条件边的梯度在 Local Root 停止，Root 仍有自己的监督信号。[条件边的实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/auto_latent_twostage_denoiser.py#L290-L335) · [训练目标](https://arxiv.org/html/2607.08741#S3.E11)
+在每一次扩散迭代中，ARDY 都会根据当前带噪状态重新构造 Current Token，并与 History、Future 及前缀条件共同送入去噪网络。<br>
 
-**迈得像，也可能走到别处。** 把整段根轨迹沿 $x$ 平移一米，每一步的速度、转速和关节角都可以保持，绝对位置会整体偏一米。所以在实验里，我会同时看路点误差和身体姿态。[论文表 2](https://arxiv.org/html/2607.08741#S5.T2)
+Root Transformer 首先预测干净的 Global Root，再通过 Global→Local 转换，提供的local信息为Body Transformer提供根运动条件。Body Transformer在此基础上预测干净的Body latent，两者拼接为完整的干净动作估计。<br>
 
-### DDIM 每轮改的是同一窗动作
+DDIM根据当前带噪状态与干净动作估计计算下一噪声级的状态，需要注意的是 这个地方去噪网络预测的不是噪声 而是干净动作 ddim按比例调配干净动作和噪声获得下一阶段的动作输入（如果去噪步数没有用完）。下一轮迭代重新执行 Root 约束覆盖、输入拼接及双 Transformer 预测。History 和 Future 作为条件保持不变，只有 Current 中的扩散状态随着迭代不断更新。<br>
 
-动作时间和扩散时间分开看。$x_k$ 里的两枚 Token 始终对应同一组 8 帧。$k$ 表示这组动作当前所处的噪声级。DDPM 和 DDIM 都可以用预测噪声或预测干净样本的参数化。ARDY 直接估计 $\hat x_0$。记累积保留系数为 $\bar\alpha_k=\prod_{\ell=1}^{k}\alpha_\ell$，前向加噪式给出干净估计与噪声方向之间的换算。
+经过 4 次或 10 次去噪后，最终生成的 Hybrid Token 由 Stage 1 的 Motion Decoder 恢复为显式动作。<a href="https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/model/auto_latent_twostage_denoiser.py#L201-L399"></a>
+
+这处<span style="color: rgb(154, 103, 0)">设计非常，因为全局根轨迹和身体姿态可以用不同的表示来预测，又能在去噪迭代里继续配合。训练时，Global→Local→Body 这条条件边会截断梯度。比如某一拍膝盖弯得不够，Body Transformer 需要靠自己的预测来修这个弯曲。这条条件边的梯度在 Local Root 停止，Root 仍有自己的监督信号。</span>
+
+### Stage 2 的训练与推理
+
+训练阶段，ARDY 从真实动作序列中随机截取固定长度的生成窗口，以窗口之前的真实动作作为 History，并从当前窗口及后续动作中采样空间约束。当前窗口经过预训练的 Motion Tokenizer 得到真实 Hybrid Token，再随机加入不同程度的高斯噪声。
+
+网络根据带噪动作、历史、文本、空间约束和扩散时间步预测干净的 Hybrid Token，并通过真实动作提供的监督信号更新模型参数。<br>
+
+推理阶段不存在当前窗口的真实动作，因此模型从高斯噪声开始，通过双 Transformer 和 DDIM 反复更新当前窗口，最终生成干净动作。已经生成并保留下来的动作继续作为下一窗口的 History，实现自回归流式生成。<br>
+
+两者的核心区别在于：训练时学习不同噪声程度下恢复真实动作的能力，推理时利用这一能力将随机噪声逐步转换为新的动作。
+
+### 去噪器的训练目标
+
+ARDY 使用四项损失共同训练去噪器：<br>Hybrid Loss：约束预测的 Hybrid Token 与真实 Token 一致。<br>Decoded Body Loss：约束解码后的显式身体动作与真实动作一致。<br>Goal Loss：对 Mask 标记的目标分量进行额外监督，提高空间控制精度。<br>Consistency Loss：约束直接预测的关节位置与通过关节旋转执行正向运动学（FK）得到的位置一致。
+
+这些损失分别从<strong>潜在表征、显式动作、目标控制及运动学一致性</strong>四个层面监督模型。但运动学一致性并不等同于动力学可行性，因此 ARDY 生成的动作仍可能出现悬空、穿透或不合理的接触状态。用于真实机器人时，还需要下游物理运动跟踪控制器。
+
+<span class="arithmatex">&#92;&#91;&#92;mathcal L=&#92;mathcal L&#95;&#123;&#92;mathrm&#123;hybrid&#125;&#125;&#10;+&#92;mathcal L&#95;&#123;&#92;mathrm&#123;dec&#125;&#125;&#10;+&#92;mathcal L&#95;&#123;&#92;mathrm&#123;goal&#125;&#125;&#10;+&#92;mathcal L&#95;&#123;&#92;mathrm&#123;consist&#125;&#125;&#92;&#93;</span>
+
+### DDIM 数学原理
+
+
+
+
+
+ARDY 使用四项损失共同训练去噪器：动作时间和扩散时间分开看。$x_k$ 里的两枚 Token 始终对应同一组 8 帧。$k$ 表示这组动作当前所处的噪声级。DDPM 和 DDIM 都可以用预测噪声或预测干净样本的参数化。ARDY 直接估计 $\hat x_0$。记累积保留系数为 $\bar\alpha_k=\prod_{\ell=1}^{k}\alpha_\ell$，前向加噪式给出干净估计与噪声方向之间的换算。
 
 $$
 \begin{aligned}
@@ -157,6 +227,12 @@ ARDY 的采样取 $\eta=0$，所以 $\sigma_{k\to j}=0$，每一步的更新由�
   <figcaption><strong>图 5</strong>　上面是参考播放，下面是后台生成。新参考从缓冲尾的下一帧接上。示例生成窗为 8 帧，路径前视为 52 帧。</figcaption>
 </figure>
 
-我更关心接缝上的这一拍。假设机器人播放到第 $i=100$ 帧时收到新指令。生成线程空闲，旧参考足以承诺接下来 $B=4$ 帧。前台继续播放 101–104，后台用截至 104 的参考历史计算新窗。结果赶上接缝时，105–112 就播新生成的 8 帧。路径前视从 105 算到 156，当前窗之后还有 44 帧目标。[论文图 5](https://arxiv.org/html/2607.08741#S4.F5) · [接缝实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/scripts/interactive_demo/generation.py#L353-L401)
+<span style="color: rgb(180, 35, 24)">较短的生成窗口例如H8(C+F = 8)能够提高模型对新指令的响应能力，但也意味着更频繁的自回归接续，使生成误差存在持续累积的风险。较长的生成窗口例如H52(C+F = 52)则有利于模型在更长时间范围内协调身体动作，提高动作的整体一致性。</span>
+
+对于语音控制人形机器人，应该是更倾向于将生成窗口与重规划周期解耦。例如使用 G1 H52 每次生成 2.08 秒的参考动作，同时采用较短的周期进行重规划，并在新指令到达时优先触发生成任务。通过保护已经提交给控制器的动作前缀、替换尚未执行的参考后缀，可以避免机器人必须等待整个生成窗口播放结束才能响应新指令。这样利用了长窗口不容易漂移的优点 也有了短窗口容易重新规划的优点。（H8 容易漂移）<br>
+
+在已有 G1 仿真实验中，周期性重规划结合新指令优先机制，<strong>将连续改令场景中的停止参考切换延迟从 1120 ms 降低至 240 ms</strong>。此外，针对 H52 冷启动时的足底悬空问题，采用 H8 生成初始动作，再切换至 H52 的方式，也取得了更好的闭环跟踪效果。<br>
+
+这种方案将冷启动、长窗口动作生成和实时响应分别处理，为进一步研究语音交互中的动作连续性、指令打断与恢复提供了基础。<br><a href="https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/scripts/interactive_demo/generation.py#L353-L401"></a>
 
 25 Hz 下每帧 40 ms，4 帧给后台约 160 ms。结果晚于新首帧的播放时刻，就错过了预定接缝。旧参考还有可用后缀时可以继续播，缓冲真正耗尽时才发生欠载。可以分别记按时接缝的比例、实际欠载次数和机器人走到接缝时偏离参考的程度。这样回头看 G1 跟踪视频时，就能追到走偏究竟发生在参考生成、交付还是执行。[G1 复现与跟踪记录](../)
