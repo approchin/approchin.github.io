@@ -411,6 +411,35 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
 
 [完整实验报告](assets/ardy/h8-long-lookahead/report.md) · [逐次指标](assets/ardy/h8-long-lookahead/trials.csv) · [分场景汇总](assets/ardy/h8-long-lookahead/summary.csv) · [改令时序](assets/ardy/h8-long-lookahead/commands.csv) · [快改令时序图](assets/ardy/h8-long-lookahead/burst-b-c-timeline.png) · [调度日志](assets/ardy/h8-long-lookahead/study-logs.zip) · [复跑代码](assets/ardy/h8-long-lookahead/replay-kit.zip)
 
+<h2 id="h52-cold-warmup">专项 · H52 冷启动能不能等到步态恢复</h2>
+
+以六个种子连续生成 48 条各 24.96 秒参考，完成 78 次闭环回放。每次从相同接地站姿开始，分别看参考能否持续迈步、裁剪后能否接入、机体能否跟上。
+
+| 零历史 H52 的路径条件 | 24.96 秒内参考通过持续步态 | 6.24 秒预算内允许起播 |
+| --- | ---: | ---: |
+| 0.55 m/s 直行 | 0/6 | 0/6 |
+| 先直走再左转 | 2/6 | 0/6 |
+| 0.30 m/s 慢走 | 6/6 | 6/6 |
+
+直行中，裁掉第一个 2.08 秒窗口，甚至裁掉前 6.24 秒，闭环仍未达到承重交替步态。H8 起步后切换 H52，再用 0.32 秒平滑从站姿接入，三个直行种子都做出了合格承重交替，平均机体轨迹误差由原始 H52 的 **230.1 cm 降为 52.3 cm**。H52 慢走的自适应组通过了参考筛选，物理承重步态达到门槛的只有 **1/3**，直接和平滑均如此。
+
+<figure>
+  <video controls playsinline preload="none" aria-label="原始 H52 冷启动与 H8 后接 H52" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/original-vs-hybrid.mp4" type="video/mp4"></video>
+  <figcaption>原始 H52 冷启动与 H8→H52，播放的前两秒。两组的机体初态完全一致，生成参考的脚底净空和实际物理接入分别显示。</figcaption>
+</figure>
+
+<figure>
+  <video controls playsinline preload="none" aria-label="H52 慢走原始参考与自适应裁剪" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/slow-original-vs-adaptive.mp4" type="video/mp4"></video>
+  <figcaption>慢走同种子。左侧从原参考开头接入，右侧从确认后的第 59 帧接入。源时间从 2.36 秒起，两个生成窗约 151 ms 就绪。</figcaption>
+</figure>
+
+<figure>
+  <video controls playsinline preload="none" aria-label="自适应裁剪后直接与平滑接入" width="1200" height="706"><source src="assets/ardy/h52-cold-warmup/slow-adaptive-direct-vs-smooth.mp4" type="video/mp4"></video>
+  <figcaption>同一条慢走参考断点，比较直接接入与 0.32 秒平滑接入。机体均在相同站姿复位，视频标出首包实际 GPU 耗时和仿真中的移动时间。</figcaption>
+</figure>
+
+[完整实验报告](assets/ardy/h52-cold-warmup/report.md) · [逐次运动学指标](assets/ardy/h52-cold-warmup/kinematic-trials.csv) · [逐次闭环指标](assets/ardy/h52-cold-warmup/physical-trials.csv) · [直行足底恢复图](assets/ardy/h52-cold-warmup/original-vs-hybrid-source.png) · [慢走因果起播图](assets/ardy/h52-cold-warmup/slow-original-vs-adaptive-source.png) · [固定裁剪与配对指标](assets/ardy/h52-cold-warmup/study-logs.zip) · [复跑代码](assets/ardy/h52-cold-warmup/replay-kit.zip)
+
 <h2 id="record">复跑与实验数据</h2>
 
 [打开 Colab 复跑笔记本](https://colab.research.google.com/github/approchin/approchin.github.io/blob/main/ardy-assets/ardy-reproduce.ipynb) · [逐次实验指标](assets/ardy/study-data.json) · [代表性轨迹与关节数据](assets/ardy/representative-trajectories.zip)
