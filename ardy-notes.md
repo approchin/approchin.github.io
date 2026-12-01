@@ -51,7 +51,9 @@ FSQ（有限标量量化）给每个潜变量设定可取的刻度。G1 H8 的 1
 
 ### 为什么要进行 Global→Local 转换
 
-Global Root 保留绝对位置与航向，便于模型接受路径和路点等空间约束。但对于身体动作的生成，根节点的运动速度比绝对位置更有意义。例如行走时，支撑脚需要通过相对于骨盆的反向运动抵消根节点的平移，否则就会出现脚滑。<br><br>因此，ARDY 在 Body Transformer 和 Motion Decoder 的条件输入中，将 Global Root 转换为 Local Root：<br>&#36;&#36;<br>&#92;&#91;<br>&#91;x,y,z,&#92;cos&#92;psi,&#92;sin&#92;psi&#93;<br>&#92;rightarrow<br>&#91;&#92;dot&#92;psi,v&#95;x,v&#95;z,y&#93;<br>&#92;&#93;<br>&#36;&#36;<br>即航向角速度、水平线速度和根高度。这样的表示使网络可以直接学习根运动与身体姿态之间的关系，而不必额外从绝对轨迹中推断速度信息。论文表 2 的消融实验也表明，该转换能够有效减少脚滑。<a href="https://arxiv.org/html/2607.08741#S5.T2"></a>
+Global Root 保留绝对位置与航向，便于模型接受路径和路点等空间约束。但对于身体动作的生成，根节点的运动速度比绝对位置更有意义。例如行走时，支撑脚需要通过相对于骨盆的反向运动抵消根节点的平移，否则就会出现脚滑。<br>因此，ARDY 在 Body Transformer 和 Motion Decoder 的条件输入中，将 Global Root 转换为 Local Root：<br><a href="https://arxiv.org/html/2607.08741#S5.T2"></a>
+
+<span class="arithmatex">&#92;&#91;&#91;x,y,z,&#92;cos&#92;psi,&#92;sin&#92;psi&#93;&#10;&#92;rightarrow&#10;&#91;&#92;dot&#92;psi,v&#95;x,v&#95;z,y&#93;&#92;&#93;</span>
 
 SONIC 的训练里也有用重建约束动作表示的解码头。SONIC 部署时的控制 Decoder 读取 Token 与本体状态，给出这一拍的关节目标。ARDY 的动作 Decoder 交付的是一段参考，这段参考还可以送给下游跟踪器执行。[SONIC §3.2](<https://arxiv.org/html/2511.07820#S3.SS2>)  此段删掉 完全没意义
 
