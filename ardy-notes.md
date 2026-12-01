@@ -22,13 +22,18 @@
 
 G1 的这套动作骨架有 34 个节点，其中包括骨盆根、29 个驱动关节和 4 个末端节点。409 是每帧 Body 的特征数。最终转成 MuJoCo 的 `qpos` 时，根位置占 3 维，根姿态四元数占 4 维，加上 29 个关节角共 36 维。[动作特征定义](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/motion_rep/reps/ardy_motionrep.py#L49-L69) · [G1 骨架](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/skeleton/definitions.py#L286-L345) · [MuJoCo 导出](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/exports/mujoco.py#L186-L204)
 
-| Body 特征 | 每帧组成 | 维数 |
-| --- | --- | ---: |
-| 非根节点位置 | 33 个节点的三维位置，减去根的水平平移 | 99 |
-| 全局旋转 | 34 个节点 × 6D 旋转表示 | 204 |
-| 全局线速度 | 34 个节点 × 三维速度 | 102 |
-| 足部接触 | 左右脚各两处 | 4 |
-| **合计** | | **409** |
+<table>
+<thead>
+<tr><th>Body 特征</th><th>每帧组成</th><th style="text-align: right">维数</th></tr>
+</thead>
+<tbody>
+<tr><td>非根节点位置</td><td>33 个节点的三维位置，减去根的水平平移</td><td style="text-align: right">99</td></tr>
+<tr><td>全局旋转</td><td>34 个节点 × 6D 旋转表示</td><td style="text-align: right">204</td></tr>
+<tr><td>全局线速度</td><td>34 个节点 × 三维速度</td><td style="text-align: right">102</td></tr>
+<tr><td>足部接触</td><td>左右脚各两处</td><td style="text-align: right">4</td></tr>
+<tr><td><strong>合计</strong></td><td></td><td style="text-align: right"><strong>409</strong></td></tr>
+</tbody>
+</table>
 
 Global Root 每帧保留 $[x,y,z,\cos\psi,\sin\psi]$ (全局根坐标中的sin和cos我们称之为航向角，并不是用来表示位置 而是用于表示机器人朝向的 本质上是一种人为设计 且 具有周期连续性的角度表征) 加上 Body 一帧共 414 维。四帧打包时，Global Root 的 20 维直接保留，Body 的 $4\times409=1636$ 维经 Encoder 变成 128 维。两路沿特征轴拼接，得到 $20+128=148$ 维 Hybrid Token。
 
@@ -44,17 +49,17 @@ FSQ（有限标量量化）给每个潜变量设定可取的刻度。G1 H8 的 1
 
 原因在于在两者重建的时候 encoder在不断的重建损失下 他所学会的表达更有规律性 直观来理解一下就是encoder在经过若干次重建损失之后 他的表达更加便于后面的神经网络提取特征 后面跟的神经网络很有可能在没有经过重建损失的对照下 需要很长时间才能学习到每个位置的含义还有位之间的关系 但是经过重建之后 这个信息载体变得更加紧凑 从而更容易被下面的网络学习
 
-### 腿怎么迈，取决于根这一拍怎么走
+### 为什么要进行 Global→Local 转换
 
-同一套步法搬到地图另一边，迈腿的方式可以照旧。走得更快、开始转身或骨盆压低时，手脚就得换一种配合。ARDY 在这条条件边上把 Global Root 转成每帧 4 维的 $[\dot\psi,v_x,v_z,y]$，即航向角速度、场景坐标下的水平速度和根高度。25 Hz 下，相邻两帧的 $x$ 从 0.40 m 变到 0.44 m，对应 $v_x=1$ m/s。Decoder 和 Body Transformer 都能直接读这组运动量。Global Root 仍负责放回绝对位置和航向。[Global→Local 实现](https://github.com/nv-tlabs/ardy/blob/e706e27acc88070918308a10922b8f7174d0825e/ardy/motion_rep/reps/base.py#L140-L183) · [论文表 2](https://arxiv.org/html/2607.08741#S5.T2)
+Global Root 保留绝对位置与航向，便于模型接受路径和路点等空间约束。但对于身体动作的生成，根节点的运动速度比绝对位置更有意义。例如行走时，支撑脚需要通过相对于骨盆的反向运动抵消根节点的平移，否则就会出现脚滑。<br><br>因此，ARDY 在 Body Transformer 和 Motion Decoder 的条件输入中，将 Global Root 转换为 Local Root：<br>&#36;&#36;<br>&#92;&#91;<br>&#91;x,y,z,&#92;cos&#92;psi,&#92;sin&#92;psi&#93;<br>&#92;rightarrow<br>&#91;&#92;dot&#92;psi,v&#95;x,v&#95;z,y&#93;<br>&#92;&#93;<br>&#36;&#36;<br>即航向角速度、水平线速度和根高度。这样的表示使网络可以直接学习根运动与身体姿态之间的关系，而不必额外从绝对轨迹中推断速度信息。论文表 2 的消融实验也表明，该转换能够有效减少脚滑。<a href="https://arxiv.org/html/2607.08741#S5.T2"></a>
 
 SONIC 的训练里也有用重建约束动作表示的解码头。SONIC 部署时的控制 Decoder 读取 Token 与本体状态，给出这一拍的关节目标。ARDY 的动作 Decoder 交付的是一段参考，这段参考还可以送给下游跟踪器执行。[SONIC §3.2](<https://arxiv.org/html/2511.07820#S3.SS2>)  此段删掉 完全没意义
 
 ### 为什么这个模型用四帧一格
 
-论文表 3 的 Rigplay 消融固定 40 帧生成窗、10 步去噪和 128 维 Body latent，对比了 1、4 和 8 帧 Patch。8 帧的纯文本 FID 更低，4 帧在脚滑和空间控制指标上更好。比如 4 帧和 8 帧的末端位置误差分别为 2.5 cm 和 7.0 cm。对 ARDY 的实时空间控制目标，四帧是一个折中。[论文表 3](https://arxiv.org/html/2607.08741#S5.T3)
+Patch Size 决定了动作序列的压缩粒度。较小的 Patch 会增加 Transformer 的序列长度，而较大的 Patch 会在固定的 latent 容量下损失更多细粒度动作信息。<br>论文表 3 对比了 1、4、8 帧三种 Patch Size。单帧 Patch 存在训练不稳定的问题，8 帧 Patch 虽然取得了更低的 FID，但脚滑和空间约束误差均有所增加。因此，ARDY 选择四帧作为一个 Patch，在动作生成质量、空间控制精度和计算效率之间取得平衡。<a href="https://arxiv.org/html/2607.08741#S5.T3"></a>
 
-这里的 FID 沿用 Fréchet Inception Distance 的算法。这个指标起初用于图像生成，得分由真实样本和生成样本两批特征的均值与协方差决定。ARDY 的 Rigplay 实验用基于 TMR 的动作评估器提取动作特征，FID 越低表示两批动作在该特征空间里的分布越接近。“纯文本”指生成时只给文字条件。表 3 中 4 帧与 8 帧 Patch 的纯文本 FID 分别是 0.027 和 0.022。[FID 原论文](https://arxiv.org/abs/1706.08500) · [ARDY 评估指标](https://arxiv.org/html/2607.08741#S5.SS1)
+这里的 FID 沿用 Fréchet Inception Distance 的算法(↓)。<br>这个指标起初用于图像生成，得分由真实样本和生成样本两批特征的均值与协方差决定。ARDY 的 Rigplay 实验用基于 TMR 的动作评估器提取动作特征，FID 越低表示两批动作在该特征空间里的分布越接近。“纯文本”指生成时只给文字条件。表 3 中 4 帧与 8 帧 Patch 的纯文本 FID 分别是 0.027 和 0.022。
 
 ## 3. 同一个路点怎样跨过生成窗 {#conditioning}
 
