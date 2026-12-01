@@ -380,6 +380,37 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
 
 [实验报告](assets/ardy/r3/r3-report.md) · [逐次指标 JSON](assets/ardy/r3/r3-summary.json) · [逐次指标 CSV](assets/ardy/r3/r3-trials.csv) · [指令时序 CSV](assets/ardy/r3/r3-events.csv) · [复跑代码](assets/ardy/r3/r3-code.zip) · [旧 H52 足底几何](assets/ardy/r3/r3-prior-geometry.json)
 
+<h2 id="h8-long-lookahead">专项 · H8 长前视与在线打断</h2>
+
+2026 年 12 月 1 日。五组在同一接地初态下完成 105 次闭环对照，另对快速改令及长断流做了 10 次墙钟生产复查。ARDY 每次仍只生成 8 帧，52 帧长前视提供的是路径条件。SONIC 预读的约 180 ms 动作和计算末项速度所需的额外端点单独核验。
+
+| 方案 | 机体平均路径误差 | 最终指令首播中位 | 2.56 秒断流平均欠载 |
+| --- | ---: | ---: | ---: |
+| H8 · 短前视整窗 | 253.8 cm | 480 ms | 2.313 s |
+| H8 · 长前视整窗 | 41.1 cm | 480 ms | 2.340 s |
+| H8 · 长前视保护重规划 | **30.1 cm** | 400 ms | 2.007 s |
+| H52 · 周期重规划 | 44.7 cm | **260 ms** | **0.480 s** |
+| H8 起步 → H52 | 50.6 cm | **260 ms** | **0.480 s** |
+
+长前视在 32 秒连续运动中把参考路径误差从 365.4 cm 降到 6.5 cm。加入保护重规划后，快速改令和停车复走的参考更早进入播放。H52 两组缓冲更深，主矩阵的新指令更早首播。运动中停车的机体达标中位是 H8 保护重规划 **1.42 秒**、H52 周期重规划 **0.53 秒**、H8 起步后切换 H52 **0.82 秒**。以上主对照使用实测 T4 生成时长推进虚拟时钟，再以实际送达的预览包做 MuJoCo 闭环。
+
+<figure>
+  <video controls playsinline preload="none" aria-label="快速改令中的 H8 顺序交付与保护重规划" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/burst-b-c.mp4" type="video/mp4"></video>
+  <figcaption>同种子快速改令。左为长前视顺序交付，右为长前视保护重规划。蓝色骨架是生成参考，实心 G1 是物理回放。可查看逐拍时序，比较接收 STOP、新参考生效和机体减速。</figcaption>
+</figure>
+
+<figure>
+  <video controls playsinline preload="none" aria-label="H8 短前视和长前视的 32 秒运动对照" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/long-a-b.mp4" type="video/mp4"></video>
+  <figcaption>32 秒持续运动，两个 H8 检查点实例使用相同权重和种子。左侧前视 8 帧，右侧 52 帧。目标路径、骨架参考和 G1 轨迹共同显示。</figcaption>
+</figure>
+
+<figure>
+  <video controls playsinline preload="none" aria-label="2.56 秒断流中 H8 长前视和 H8 起步后切换 H52 的比较" width="1200" height="706"><source src="assets/ardy/h8-long-lookahead/outage-c-e.mp4" type="video/mp4"></video>
+  <figcaption>同一 2.56 秒断流。左侧 H8 参考更早耗尽，右侧 H52 能靠已交付的长参考继续播放更久。画面标出缺帧保持和恢复。</figcaption>
+</figure>
+
+[完整实验报告](assets/ardy/h8-long-lookahead/report.md) · [逐次指标](assets/ardy/h8-long-lookahead/trials.csv) · [分场景汇总](assets/ardy/h8-long-lookahead/summary.csv) · [改令时序](assets/ardy/h8-long-lookahead/commands.csv) · [快改令时序图](assets/ardy/h8-long-lookahead/burst-b-c-timeline.png) · [调度日志](assets/ardy/h8-long-lookahead/study-logs.zip) · [复跑代码](assets/ardy/h8-long-lookahead/replay-kit.zip)
+
 <h2 id="record">复跑与实验数据</h2>
 
 [打开 Colab 复跑笔记本](https://colab.research.google.com/github/approchin/approchin.github.io/blob/main/ardy-assets/ardy-reproduce.ipynb) · [逐次实验指标](assets/ardy/study-data.json) · [代表性轨迹与关节数据](assets/ardy/representative-trajectories.zip)
