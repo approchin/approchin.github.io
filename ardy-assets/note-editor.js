@@ -61,6 +61,9 @@
   let submitting = false;
   let accessToken = '';
   let dialogMode = 'unlock';
+  let refreshSession;
+  const refreshWindow = 120000;
+  const waitingForPage = 'GitHub 源稿已更新。新版网页发布后会自动打开。';
   let savedMeta = {...source.meta};
   let savedHeader = source.metaPart == null ? '' : source.parts[source.metaPart];
 
@@ -619,8 +622,19 @@
     return saved.content.sha;
   }
 
-  async function refreshPublishedPage(expectedSha) {
-    show(message, '正在检查新版网页…');
+  function stopPageRefresh() {
+    window.clearTimeout(refreshSession?.timer);
+    refreshSession = undefined;
+  }
+
+  function refreshIsActive(session) {
+    return session && refreshSession === session && dialog.open && dialogMode === 'refresh' && !editing;
+  }
+
+  async function refreshPublishedPage(session) {
+    if (!refreshIsActive(session) || session.checking) return;
+    window.clearTimeout(session.timer);
+    session.checking = true;
     const url = new URL(window.location.href);
     url.searchParams.set('edit-version', String(Date.now()));
     try {
@@ -630,17 +644,26 @@
       page.innerHTML = await response.text();
       const version = page.content.querySelector('#note-editor-data');
       const fresh = version && JSON.parse(version.textContent);
-      if (fresh?.path === file && /^[0-9a-f]{40}$/.test(fresh.sha) && fresh.sha !== source.sha) {
-        const current = fresh.sha === expectedSha || fresh.sha === (await github(null, articlePath + '?ref=main')).sha;
-        if (current) {
+      if (refreshIsActive(session) && fresh?.path === file && /^[0-9a-f]{40}$/.test(fresh.sha) && fresh.sha !== source.sha) {
+        const current = fresh.sha === session.expectedSha || fresh.sha === (await github(null, articlePath + '?ref=main')).sha;
+        if (current && refreshIsActive(session)) {
           show(message, '新版已就绪，正在打开…');
           window.location.replace(url.href);
+          stopPageRefresh();
           return;
         }
       }
-      show(message, 'GitHub 源稿已更新，网页还在等新版。稍后可点「检查新版」。');
     } catch {
-      show(message, '暂时无法读取新版网页。可以点「检查新版」重试。');
+      // A failed read can retry on the next scheduled check.
+    }
+    session.checking = false;
+    if (!refreshIsActive(session)) return;
+    const remaining = session.until - Date.now();
+    if (remaining > 0) {
+      if (message.textContent !== waitingForPage) show(message, waitingForPage);
+      session.timer = window.setTimeout(() => refreshPublishedPage(session), Math.min(6000, remaining));
+    } else {
+      show(message, '网页还在等待发布。点「检查新版」可继续自动等待。');
     }
   }
 
@@ -657,6 +680,7 @@
   }
 
   function openDialog(mode) {
+    stopPageRefresh();
     setDialogMode(mode);
     show(message, '');
     dialog.showModal();
@@ -665,16 +689,26 @@
 
   publish.addEventListener('click', () => openDialog(accessToken ? 'publish' : 'unlock'));
   returnToEdit.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => { tokenField.value = ''; });
+  dialog.addEventListener('close', () => {
+    tokenField.value = '';
+    stopPageRefresh();
+  });
   dialog.addEventListener('cancel', event => { if (submitting) event.preventDefault(); });
   byId('note-publish-form').addEventListener('submit', async event => {
     event.preventDefault();
     if (submitting) return;
+    if (dialogMode === 'refresh') {
+      if (refreshIsActive(refreshSession)) {
+        refreshSession.until = Date.now() + refreshWindow;
+        show(message, waitingForPage);
+        refreshPublishedPage(refreshSession);
+      }
+      return;
+    }
     const unlock = dialogMode === 'unlock';
-    const refresh = dialogMode === 'refresh';
     const token = unlock ? tokenField.value.trim() : accessToken;
     tokenField.value = '';
-    if (!refresh && !token.startsWith('github_pat_')) {
+    if (!token.startsWith('github_pat_')) {
       show(message, '请填写 GitHub 细粒度访问令牌。');
       tokenField.focus();
       return;
@@ -682,10 +716,6 @@
     submitting = true;
     submit.disabled = returnToEdit.disabled = tokenField.disabled = true;
     try {
-      if (refresh) {
-        await refreshPublishedPage();
-        return;
-      }
       show(message, unlock ? '正在核对 GitHub 账号…' : '正在提交到 GitHub…');
       if (unlock) {
         const user = await github(token, '/user');
@@ -709,12 +739,14 @@
         item.html = '';
       }
       dialog.close();
-      show(notice, '已提交到 GitHub。站点构建完成后，访客会看到新版。');
+      show(notice, '已保存到 GitHub，可以接着编辑。网页会在后台发布新版。');
       notice.scrollIntoView({block: 'nearest'});
     } catch (error) {
       if (unlock && !editing && error.sourceSha) {
         setDialogMode('refresh');
-        await refreshPublishedPage(error.sourceSha);
+        refreshSession = {expectedSha: error.sourceSha, until: Date.now() + refreshWindow};
+        show(message, waitingForPage);
+        refreshPublishedPage(refreshSession);
       } else if (!unlock && [401, 403, 404].includes(error.status)) {
         accessToken = '';
         setDialogMode('unlock');
