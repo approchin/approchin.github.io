@@ -71,13 +71,19 @@
         clearCache();
         return false;
       }
+      const headerFields = fields();
+      const heading = headerFields.find(field => field.dataset.editField === 'title');
+      const initialHeading = heading?.innerText;
       body.innerHTML = cached.html;
-      for (const field of fields()) {
+      for (const field of headerFields) {
         const entry = cached.fields?.[field.dataset.editField];
         if (typeof entry?.html !== 'string') continue;
         field.innerHTML = entry.html;
         field.hidden = Boolean(entry.hidden);
       }
+      const title = typeof cached.title === 'string' ? cached.title
+        : heading && initialHeading !== heading.innerText ? heading.innerText.replace(/\s+/g, ' ').trim() : '';
+      if (title) document.title = title;
       if (toggle) {
         toggle.textContent = '正在同步…';
         toggle.disabled = true;
@@ -101,7 +107,7 @@
       try {
         localStorage.setItem(key, JSON.stringify({
           sha: source.sha, bases: [...new Set([initialSha, previousSha, ...ancestors])],
-          savedAt: Date.now(), html: body.innerHTML, fields: header,
+          savedAt: Date.now(), html: body.innerHTML, fields: header, title: document.title,
         }));
       } catch { /* The current reading view is already updated. */ }
     }

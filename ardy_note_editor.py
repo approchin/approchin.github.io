@@ -20,6 +20,7 @@ COMPLEX_LIST = re.compile(r'<(?:script|style|video|audio|picture|svg|button|form
 MARKER = re.compile(r'\{\{[A-Z_]+\}\}')
 META_HEADER = re.compile(r'\A<!-- site-editor-meta (\{[^\r\n]*\}) -->[ \t]*(?:\r?\n(?:[ \t]*\r?\n)?|\Z)')
 FIELD_ELEMENT = re.compile(r'(<(?P<tag>h1|p)\b[^>]*? data-edit-field="(?P<key>title|subtitle)"[^>]*>)(.*?)</(?P=tag)>', re.S)
+TAB_TITLE_ELEMENT = re.compile(r'(<title\b[^>]*>).*?(</title>)', re.I | re.S)
 
 
 @dataclass(frozen=True)
@@ -199,12 +200,15 @@ class SafeInline(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.stack = []
         self.output = []
+        self.text = []
 
     def handle_starttag(self, tag, attrs):
         hidden = tag in HIDE_CONTENT or bool(self.stack and self.stack[-1][1])
         if not hidden and tag in INLINE_TAGS:
             attributes = inline_attrs(tag, {key: value or '' for key, value in attrs})
             self.output.append(f'<{tag}{attributes}>')
+            if tag == 'br':
+                self.text.append(' ')
         if tag not in VOID_TAGS:
             self.stack.append((tag, hidden))
 
@@ -222,6 +226,7 @@ class SafeInline(HTMLParser):
     def handle_data(self, data):
         if not self.stack or not self.stack[-1][1]:
             self.output.append(escape(data, quote=False))
+            self.text.append(data)
 
     def sanitized(self, fragment):
         self.feed(fragment)
@@ -234,12 +239,17 @@ def render_header_fields(page, meta):
     if not meta:
         return page
     pending = {key: value for key, value in meta.items() if key in {'title', 'subtitle'} and isinstance(value, str)}
+    title = ''
 
     def replace(match):
+        nonlocal title
         key = match['key']
         if key not in pending:
             return match[0]
-        value = SafeInline().sanitized(pending.pop(key))
+        inline = SafeInline()
+        value = inline.sanitized(pending.pop(key))
+        if key == 'title':
+            title = ' '.join(''.join(inline.text).split())
         opening = match[1]
         if key == 'subtitle':
             opening = re.sub(r' hidden(?=[ >])', '', opening)
@@ -247,7 +257,10 @@ def render_header_fields(page, meta):
                 opening = opening[:-1] + ' hidden>'
         return f"{opening}{value}</{match['tag']}>"
 
-    return FIELD_ELEMENT.sub(replace, page)
+    page = FIELD_ELEMENT.sub(replace, page)
+    if title:
+        page = TAB_TITLE_ELEMENT.sub(lambda match: match[1] + escape(title, quote=False) + match[2], page, count=1)
+    return page
 
 
 def editor_data(raw, path, parts, html_parts, default_style, meta=None, meta_part=None):

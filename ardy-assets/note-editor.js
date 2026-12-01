@@ -20,12 +20,19 @@
     }
   }
   const source = JSON.parse(metadata.textContent);
+  const fields = [...story.querySelectorAll('[data-edit-field]')];
+  const titleField = fields.find(field => field.dataset.editField === 'title');
+  function syncTabTitle(meta) {
+    if (!titleField || typeof meta?.title !== 'string') return;
+    const title = titleField.innerText.replace(/\s+/g, ' ').trim();
+    if (title) document.title = title;
+  }
+  syncTabTitle(source.meta);
   const publishedView = window.initSitePublishedView?.(story, source);
   if (publishedView?.showCached()) return;
   initializeMath(story);
   const file = source.path ?? 'ardy-notes.md';
   const records = [...story.querySelectorAll('[data-edit-part]')];
-  const fields = [...story.querySelectorAll('[data-edit-field]')];
   if ((!records.length && !fields.length) || !/^[0-9a-f]{40}$/.test(source.sha) ||
       !/^(?:[a-z][a-z\d-]*\.md|home\.html|(?:streamtalk|g1-contact-study|agentic-robot|lingbot-wsp|wsp)\/index\.html)$/.test(file)) return;
   const toggle = byId('note-edit-toggle');
@@ -1318,6 +1325,7 @@
       const previousSha = source.sha;
       source.sha = await saveToGitHub(token, article.text);
       savedMeta = article.meta;
+      syncTabTitle(savedMeta);
       savedHeader = article.header;
       for (const [item, text] of article.written) Object.assign(item, {text, snapshot: snapshot(item), saved: true});
       for (const group of groups) group.savedEntries = [...group.entries];
