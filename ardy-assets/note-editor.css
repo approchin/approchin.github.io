@@ -118,6 +118,69 @@
 .note-label-compact { display: none; }
 .note-edit-source { padding: .4rem; white-space: nowrap; }
 .note-edit-notice { margin-block: 0; padding-block: .65rem; color: var(--muted); }
+.floating-contents {
+  position: fixed;
+  z-index: 8;
+  inset-inline-end: clamp(.85rem, 3vw, 1.5rem);
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+  color: var(--ink, #17292f);
+}
+.floating-contents summary {
+  display: grid;
+  place-items: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border: 1px solid var(--steel, #23363d);
+  border-radius: 50%;
+  background: var(--steel, #23363d);
+  color: #fff;
+  font-size: .84rem;
+  line-height: 1;
+  list-style: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #17292f25;
+}
+.floating-contents summary::-webkit-details-marker { display: none; }
+.floating-contents-panel {
+  position: absolute;
+  box-sizing: border-box;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + .55rem);
+  inline-size: min(24rem, calc(100vw - 2rem));
+  max-block-size: min(66vh, 29rem);
+  max-block-size: min(66dvh, 29rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .35rem;
+  border: 1px solid var(--rule, #bfcdd0);
+  border-radius: .55rem;
+  background: var(--paper, #f3f6f5);
+  box-shadow: 0 8px 24px #17292f24;
+}
+.floating-contents-panel ul { margin: 0; padding: 0; list-style: none; }
+.floating-contents-panel a {
+  display: flex;
+  align-items: center;
+  min-block-size: 42px;
+  padding: .36rem .55rem;
+  border-radius: .3rem;
+  color: inherit;
+  font-size: .88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.floating-contents-panel a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--accent, #923d26);
+  background: var(--surface, #e7edec);
+}
+.floating-contents :is(summary, a):focus-visible {
+  outline: 2px solid var(--accent, #923d26);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .floating-contents-panel a { min-block-size: 44px; }
+}
 .note-catalog-help { display: none; margin: 0; }
 .note-catalog-bar .note-catalog-help { display: block; }
 .note-catalog-bar :is(.note-edit-format, .note-insert-group, .note-paragraph-actions, .note-edit-source) { display: none; }

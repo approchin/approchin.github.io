@@ -17,27 +17,6 @@
     .ardy-page .study-facts div { border-top: 1px solid #a8bbb3; padding-top: .6rem; }
     .ardy-page .study-facts dt { font-size: .86rem; color: #4e645c; }
     .ardy-page .study-facts dd { margin: .23rem 0 0; font-size: 1.22rem; font-weight: 650; }
-    .ardy-page .article-nav { position: static; }
-    .ardy-page .article-nav-inner {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-      max-width: none;
-      gap: .25rem 1rem;
-      padding-block: .4rem;
-    }
-    .ardy-page .article-nav-inner > a {
-      min-inline-size: 0;
-      min-block-size: 2.5rem;
-      padding-block: .2rem;
-      line-height: 1.4;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      text-wrap: balance;
-    }
-    @media (max-width: 600px) {
-      .ardy-page .article-nav-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .75rem; }
-      .ardy-page .article-nav-inner > a { min-block-size: 44px; }
-    }
     @media(max-width: 520px) { .ardy-page .study-facts { gap: .6rem; } .ardy-page .study-facts dd { font-size: 1rem; } }
   </style>
 </head>

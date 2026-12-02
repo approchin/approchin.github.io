@@ -11,7 +11,7 @@ from markdown.extensions.fenced_code import FencedBlockPreprocessor
 
 
 EDITOR_SCRIPTS = ('markdown-it.min.js', 'editor-content.js', 'editor-formatting.js', 'editor-blocks.js',
-                  'editor-catalog.js', 'editor-published.js', 'note-editor.js')
+                  'editor-catalog.js', 'editor-published.js', 'note-editor.js', 'editor-floating-contents.js')
 TEXT_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'figcaption'}
 LIST_TAGS = {'ol', 'ul'}
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
@@ -23,6 +23,9 @@ MARKER = re.compile(r'\{\{[A-Z_]+\}\}')
 META_HEADER = re.compile(r'\A<!-- site-editor-meta (\{[^\r\n]*\}) -->[ \t]*(?:\r?\n(?:[ \t]*\r?\n)?|\Z)')
 FIELD_ELEMENT = re.compile(r'(<(?P<tag>h1|p)\b[^>]*? data-edit-field="(?P<key>title|subtitle)"[^>]*>)(.*?)</(?P=tag)>', re.S)
 TAB_TITLE_ELEMENT = re.compile(r'(<title\b[^>]*>).*?(</title>)', re.I | re.S)
+NAV_ELEMENT = re.compile(r'<nav\b(?P<attrs>[^>]*)>(?P<body>.*?)</nav>', re.I | re.S)
+CONTENTS_LABEL = re.compile(r"""\baria-label\s*=\s*["'](?:本文目录|本页目录|实验目录|项目导航)["']""")
+NAV_LINK = re.compile(r'<a\b[^>]*>.*?</a>', re.I | re.S)
 
 
 @dataclass(frozen=True)
@@ -410,9 +413,32 @@ def catalog_editor(raw, path):
     return {**editor_data(raw, path, parts, {}, 'catalog'), 'catalog': rows}
 
 
+def move_page_contents(page):
+    for nav in NAV_ELEMENT.finditer(page):
+        if not CONTENTS_LABEL.search(nav['attrs']):
+            continue
+        links = NAV_LINK.findall(nav['body'])
+        if not links:
+            continue
+        items = '\n'.join(f'      <li>{link}</li>' for link in links)
+        panel = (
+            '<details class="floating-contents">\n'
+            '  <summary>目录</summary>\n'
+            '  <nav class="floating-contents-panel" aria-label="章节目录">\n'
+            f'    <ul>\n{items}\n    </ul>\n'
+            '  </nav>\n'
+            '</details>\n'
+        )
+        return page[:nav.start()] + page[nav.end():], panel
+    return page, ''
+
+
 def attach_editor(page, data, base, panel, revision):
     source_url = 'https://github.com/approchin/approchin.github.io/edit/main/' + quote(data['path'])
     catalog = data['style'] == 'catalog'
+    floating = ''
+    if not catalog and data['path'] != 'essays.md':
+        page, floating = move_page_contents(page)
     edit_label = '调整卡片' if catalog else '编辑页面'
     control = (
         '<span class="site-edit-entry">'
@@ -432,12 +458,13 @@ def attach_editor(page, data, base, panel, revision):
         head += (f'  <link rel="stylesheet" href="{base}assets/katex/katex.min.css">\n'
                  f'  <script defer src="{base}assets/katex/katex.min.js"></script>\n')
     scripts = ('editor-catalog.js', 'editor-published.js', 'note-editor.js') if catalog else tuple(
-        script for script in EDITOR_SCRIPTS if script != 'editor-catalog.js')
+        script for script in EDITOR_SCRIPTS
+        if script != 'editor-catalog.js' and (floating or script != 'editor-floating-contents.js'))
     head += ''.join(f'  <script defer src="{base}assets/ardy/{script}?v={revision}"></script>\n'
                     for script in scripts)
     payload = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     panel = panel.replace('{{SOURCE_URL}}', escape(source_url, quote=True))
-    tail = f'{panel}\n  <script type="application/json" id="note-editor-data">{payload}</script>\n'
+    tail = f'{panel}\n{floating}  <script type="application/json" id="note-editor-data">{payload}</script>\n'
     marker = '<!-- site-editor-control -->'
     if page.count(marker) != 1:
         raise ValueError(f'Missing editor control in {data["path"]}')
