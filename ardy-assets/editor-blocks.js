@@ -1,5 +1,5 @@
 (() => {
-  window.initSiteEditorBlockGrips = ({story, bar, move}) => {
+  window.initSiteEditorBlockGrips = ({story, bar, move, onSelectionChange}) => {
     const layer = document.createElement('div');
     layer.className = 'note-block-grips';
     layer.setAttribute('role', 'group');
@@ -35,9 +35,11 @@
     }
 
     function clearSelection() {
+      const hadSelection = selected.size > 0;
       selected.clear();
       selectionAnchor = undefined;
       showSelection();
+      if (hadSelection) onSelectionChange?.();
     }
 
     function toggleSelected(node, range = false) {
@@ -54,6 +56,7 @@
         selectionAnchor = node;
       }
       showSelection();
+      onSelectionChange?.();
     }
 
     selectionButton?.addEventListener('click', () => {
@@ -329,6 +332,10 @@
 
     return {
       update,
+      selection: () => {
+        const first = selected.values().next().value;
+        return first ? selectedWith(first) : [];
+      },
       cancel: () => finish(),
       focus: node => grips.get(node)?.focus({preventScroll: true}),
     };

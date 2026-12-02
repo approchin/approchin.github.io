@@ -78,7 +78,7 @@
   const formulaActionAttributes = Object.entries({
     role: 'button', tabindex: '0', title: '编辑 LaTeX 公式', 'aria-label': '编辑公式',
   });
-  const deletedBlocks = [];
+  const deletedBatches = [];
   const blockMoves = [];
   const undoHistory = [];
   const redoHistory = [];
@@ -234,9 +234,30 @@
     runCommand: (execute, host) => withEditorHistory(execute, activeEntry(host)),
   });
   const initBlockGrips = window.initSiteEditorBlockGrips ?? window.initSiteEditorParagraphGrips;
-  const blockDrag = initBlockGrips?.({story, bar, move: (...args) => withEditorHistory(() => moveBlock(...args))});
+  const blockDrag = initBlockGrips?.({
+    story, bar, onSelectionChange: updateDeleteButton,
+    move: (...args) => withEditorHistory(() => moveBlock(...args)),
+  });
   const legacyDragHandle = byId('note-drag-block');
   if (blockDrag && legacyDragHandle) legacyDragHandle.hidden = true;
+  function deletionTargets() {
+    const nodes = blockDrag?.selection?.() ?? [];
+    if (nodes.length) {
+      const items = nodes.map(node => nodeEntries.get(node));
+      return {items: items.every(isMovableBlock) ? items : [], count: nodes.length};
+    }
+    return {items: isDeletableBlock(focused) ? [focused] : [], count: 0};
+  }
+
+  function updateDeleteButton() {
+    const {items, count} = deletionTargets();
+    const label = items.length === 1 ? blockLabel(items[0]) : '段落';
+    const selectionLabel = count ? '删除所选 ' + count + ' 块' : '';
+    deleteBlock.disabled = !editing || !items.length;
+    deleteBlock.textContent = selectionLabel || '删除' + label;
+    deleteBlock.title = selectionLabel || '删除当前' + label;
+  }
+
   function updateButtons() {
     publish.disabled = submitting || !changed();
     if (catalog) return;
@@ -247,13 +268,10 @@
     addFormula.disabled = !editing || !focused?.group || (!formulaBlock && !focusedHost?.isContentEditable);
     addFormula.title = formulaBlock ? '在当前公式下方插入独立公式' : '在正文中插入公式';
     const paragraph = currentParagraph();
-    deleteBlock.disabled = !editing || !isDeletableBlock(focused);
-    const deleteLabel = isDeletableBlock(focused) ? blockLabel(focused) : '段落';
-    deleteBlock.textContent = '删除' + deleteLabel;
-    deleteBlock.title = '删除当前' + deleteLabel;
     if (splitBlock) splitBlock.disabled = !paragraph;
     blockDrag?.update(editing ? entries().filter(isMovableBlock).map(item => item.node) : []);
-    undoDelete.hidden = !deletedBlocks.length;
+    updateDeleteButton();
+    undoDelete.hidden = !deletedBatches.length;
     if (undoMove) undoMove.hidden = !blockMoves.length;
     for (const math of story.querySelectorAll('.arithmatex[data-note-tex]')) {
       setFormulaAction(math, Boolean(editing && formulaEntry(math)));
@@ -307,7 +325,7 @@
     return {
       layout: item ? null : groups.map(group => [...group.entries]),
       values: (item ? [item] : entries()).map(entry => ({entry, value: snapshot(entry), deleted: Boolean(entry.deleted)})),
-      deleted: item ? null : [...deletedBlocks], moved: item ? null : [...blockMoves],
+      deleted: item ? null : [...deletedBatches], moved: item ? null : [...blockMoves],
       selection: selectionState(preferred), scrollX: window.scrollX, scrollY: window.scrollY,
       notice: notice.hidden ? '' : notice.textContent,
     };
@@ -354,7 +372,7 @@
         group.entries = [...order];
         for (const item of order) item.group = group;
       }
-      deletedBlocks.splice(0, deletedBlocks.length, ...state.deleted);
+      deletedBatches.splice(0, deletedBatches.length, ...state.deleted);
       blockMoves.splice(0, blockMoves.length, ...state.moved);
     }
     for (const record of state.values) {
@@ -457,7 +475,7 @@
   function leave() {
     if (changed() && !window.confirm('放弃这次未发布的修改？')) return;
     catalog?.restore();
-    for (const item of deletedBlocks.splice(0)) {
+    for (const item of deletedBatches.splice(0).flat()) {
       item.deleted = false;
       setBlockHidden(item, false);
     }
@@ -522,30 +540,40 @@
     visibleBlock.hidden = hidden;
   }
 
-  function removeBlock(item) {
-    if (!editing || !isDeletableBlock(item)) return;
-    item.deleted = true;
-    setBlockHidden(item, true);
-    setEditable(item, false);
-    deletedBlocks.push(item);
+  const deletedBatchLabel = items => items.length === 1 ? blockLabel(items[0]) : ' ' + items.length + ' 块';
+
+  function removeBlocks(items) {
+    if (!editing || !items.length) return;
+    for (const item of items) {
+      item.deleted = true;
+      setBlockHidden(item, true);
+      setEditable(item, false);
+    }
+    deletedBatches.push(items);
     focused = undefined;
     focusedHost = undefined;
     focusedCell = null;
     updateButtons();
     undoDelete.focus({preventScroll: true});
-    show(notice, '已删除' + blockLabel(item) + '，可在发布前撤销。');
+    show(notice, '已删除' + deletedBatchLabel(items) + '，可在发布前撤销。');
   }
 
-  function restoreDeletedBlock() {
-    const item = deletedBlocks.pop();
-    if (!editing || !item) return;
-    item.deleted = false;
-    setBlockHidden(item, false);
-    setEditable(item, true);
-    const cell = item.table ? item.node.querySelector('caption, th, td') : item.list && item.node.querySelector('li');
-    (cell || item.node).focus();
-    show(notice, '已恢复' + blockLabel(item) + '。');
+  function restoreDeletedBatch() {
+    if (!editing || !deletedBatches.length) return;
+    const items = deletedBatches.pop();
+    for (const item of items) {
+      item.deleted = false;
+      setBlockHidden(item, false);
+      setEditable(item, true);
+    }
+    show(notice, '已恢复' + deletedBatchLabel(items) + '。');
     updateButtons();
+    const [first] = items;
+    if (first.code) blockDrag?.focus(first.node);
+    else {
+      const cell = first.table ? first.node.querySelector('caption, th, td') : first.list && first.node.querySelector('li');
+      (cell || first.node).focus();
+    }
   }
 
   function unlinkBlock(item) {
@@ -874,7 +902,7 @@
     const whole = item.formula || (isFormulaBlock(item) && item.node.querySelectorAll('.arithmatex[data-note-tex]').length === 1);
     mathDialog.close();
     if (whole) {
-      withEditorHistory(() => removeBlock(item), null, item);
+      withEditorHistory(() => removeBlocks([item]), null, item);
       return;
     }
     withEditorHistory(() => {
@@ -961,8 +989,11 @@
   byId('note-table-empty')?.addEventListener('click', () => finishTable());
   byId('note-table-cancel')?.addEventListener('click', () => tableDialog.close());
   tableDialog?.addEventListener('close', () => { tableTarget = undefined; });
-  deleteBlock.addEventListener('click', () => withEditorHistory(() => removeBlock(focused)));
-  undoDelete.addEventListener('click', () => withEditorHistory(restoreDeletedBlock));
+  deleteBlock.addEventListener('click', () => {
+    const {items} = deletionTargets();
+    if (items.length) withEditorHistory(() => removeBlocks(items));
+  });
+  undoDelete.addEventListener('click', () => withEditorHistory(restoreDeletedBatch));
   splitBlock?.addEventListener('pointerdown', event => event.preventDefault());
   splitBlock?.addEventListener('click', () => withEditorHistory(isolateParagraphBlock));
   undoMove?.addEventListener('click', () => withEditorHistory(restoreBlockPosition));
@@ -1426,7 +1457,7 @@
       for (const [item, text] of article.written) Object.assign(item, {text, snapshot: snapshot(item), saved: true});
       for (const group of groups) group.savedEntries = [...group.entries];
       blockMoves.length = 0;
-      for (const item of deletedBlocks.splice(0)) {
+      for (const item of deletedBatches.splice(0).flat()) {
         item.node.replaceChildren();
         item.snapshot = '';
       }
