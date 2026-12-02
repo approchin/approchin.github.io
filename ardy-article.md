@@ -9,6 +9,11 @@
   <figcaption>Core H40，4 步 DDIM，20 FPS，共 6 秒。左侧为生成的人体骨架，右侧为目标路径与生成轨迹。</figcaption>
 </figure>
 
+<figure id="core-h40-ddim10">
+  <video controls playsinline preload="metadata" width="1160" height="580" aria-label="Core H40 的 10 步 DDIM 语音动作回放"><source src="assets/ardy/voice-path-10step.mp4" type="video/mp4"></video>
+  <figcaption>Core H40，10 步 DDIM，20 FPS，共 6 秒。按原设置复跑，沿用上方视频的三条口令音轨。</figcaption>
+</figure>
+
 ### 实验方法
 
 本实验采用官方<strong>Core H40预训练权重</strong>，动作采样频率为20Hz，每次生成40帧即2秒的运动参考。<br>
