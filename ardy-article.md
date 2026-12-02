@@ -97,6 +97,11 @@ H52 每次生成 52 帧（2.08 s），但不必完整使用整个窗口。当新
 
 晚到停止样例的重规划参考把生成端的停令排队降到 44 ms。SONIC 跟踪这段参考时，根位置的平均误差仍为 **1.33 m**。这一步把语音响应问题和机器人轨迹跟踪问题区分开。
 
+<figure id="sonic-mujoco-body">
+  <video controls playsinline preload="metadata" width="1120" height="472" aria-label="G1 在 MuJoCo 中的参考动作与 SONIC 闭环回放"><source src="assets/ardy/sonic-closed-loop-mujoco.mp4" type="video/mp4"></video>
+  <figcaption>整块播放的晚到停止样例。左侧为 ARDY 参考动作，右侧为 SONIC 控制的 MuJoCo G1。两侧使用同一视角和时间轴回放，下面的轨迹图对应同一次试验。</figcaption>
+</figure>
+
 <figure>
   <video controls playsinline preload="metadata" width="768" height="360" aria-label="SONIC 闭环仿真的参考路径、实际路径和误差"><source src="assets/ardy/sonic-tracking.mp4" type="video/mp4"></video>
   <figcaption>整块播放的晚到停止样例。蓝线为参考，橙线为 SONIC 在 MuJoCo 的实际轨迹。右图同步显示两者的平面距离。</figcaption>
