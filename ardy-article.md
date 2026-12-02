@@ -78,16 +78,16 @@
 
 H52 每次生成 52 帧（2.08 s），但不必完整使用整个窗口。当新指令到达时，可以在最近的 Patch 边界截断旧参考，将保留的动作作为 History，丢弃剩余后缀并重新生成。实验表明，这种方式能够显著减少等待旧窗口播放完毕的时间，但生成帧数与播放帧数的比例也由 1.08 提高至 1.30，增加了计算开销（因为数据在denoiser中是并行生成的 ardy核心就是内部并行外部串行自回归 丢弃掉一些token就意味着模型推理所作出的工作很大一部分被浪费了）。<br><br>需要注意，本实验采用离线时间轴拼接，推理过程中播放时间暂停。因此表中的排队时间并不代表实际系统响应延迟。真实部署仍需通过异步推理和保护缓冲实现新旧动作的连续接续，下面的实验有这种异步推理+缓存保护的实现。<br>此外，本实验采用无历史冷启动，针对于冷启动相关研究下面会有详细介绍。
 
-<h2 id="simulation">实验3：G1 动作参考的 SONIC 仿真跟踪</h2>
+<h2 id="simulation">实验3：ARDY与SONIC的动力学闭环验证</h2>
 
-用 ARDY 官方转换器导出 25 Hz 的 G1 qpos，逐帧核验 6 段代表轨迹。公开社区适配器把其中一段转换为 **554 帧、50 Hz** 的 SONIC 参考。36 列 qpos 由根位置、WXYZ 四元数和 29 个关节角组成。晚到停止样例有 **72/240** 帧超出至少一个关节限位，最大超限约 **0.048 rad**，出现在左踝横滚关节。
+使用 ARDY 官方转换器将 G1 动作转换为 36 维 qpos，其中包括 3 维根位置、4 维根姿态四元数和 29 维关节角。由于sonic是50hz频率，因此<strong>通过线性插值与四元数 SLERP 插值，将参考动作从 25 Hz 转换至 50 Hz。</strong>
 
 <figure>
   <video controls playsinline preload="metadata" width="640" height="360" aria-label="ARDY G1 的运动学回放"><source src="assets/ardy/g1-playback.mp4" type="video/mp4"></video>
   <figcaption>晚到停止样例。MuJoCo 按 ARDY 导出的 qpos 逐帧显示 G1 参考动作。</figcaption>
 </figure>
 
-用 HumanTracker 的 MuJoCo 后端运行 NVIDIA SONIC 的 CPU ONNX 策略。三组整块播放参考和三组重规划参考都跑了 479 个控制帧，控制 50 Hz，物理步长 1 ms。
+利用 HumanTracker 提供的 SONIC 仿真接口，加载官方预训练 ONNX 权重，完成观测构造、关节映射、策略推理和 PD 控制（这些动作都是humantracker做的 实际上仿真核心后端还是使用的mujoco官方）。SONIC 控制频率为 50 Hz，MuJoCo 物理步长为 1 ms。
 
 | 场景 | 整块播放参考的根位置误差 | 重规划参考的根位置误差 | 整块播放参考的关节 MAE | 重规划参考的关节 MAE |
 | --- | ---: | ---: | ---: | ---: |
@@ -95,7 +95,7 @@ H52 每次生成 52 帧（2.08 s），但不必完整使用整个窗口。当新
 | 刚错过边界 | 1.35 m | 1.33 m | 6.80° | 8.49° |
 | 连续改令 | 1.82 m | 1.44 m | 7.48° | 9.39° |
 
-晚到停止样例的重规划参考把生成端的停令排队降到 44 ms。SONIC 跟踪这段参考时，根位置的平均误差仍为 **1.33 m**。这一步把语音响应问题和机器人轨迹跟踪问题区分开。
+实验沿用实验 2 中 H52 整窗生成与 Patch 重规划的参考动作，共进行六次闭环跟踪。ARDY 采用无历史冷启动，MuJoCo 直接使用参考首帧作为初始姿态，初始速度为零。<br>实验发现，虽然 ARDY 的根路径生成误差达到厘米级，但接入 SONIC 后，实际根轨迹跟踪误差达到米级。
 
 <figure id="sonic-mujoco-body">
   <video controls playsinline preload="metadata" width="1120" height="472" aria-label="G1 在 MuJoCo 中的参考动作与 SONIC 闭环回放"><source src="assets/ardy/sonic-closed-loop-mujoco.mp4" type="video/mp4"></video>
@@ -106,6 +106,8 @@ H52 每次生成 52 帧（2.08 s），但不必完整使用整个窗口。当新
   <video controls playsinline preload="metadata" width="768" height="360" aria-label="SONIC 闭环仿真的参考路径、实际路径和误差"><source src="assets/ardy/sonic-tracking.mp4" type="video/mp4"></video>
   <figcaption>整块播放的晚到停止样例。蓝线为参考，橙线为 SONIC 在 MuJoCo 的实际轨迹。右图同步显示两者的平面距离。</figcaption>
 </figure>
+
+SONIC 的 G1 跟踪模式接收参考关节角、关节速度、相对根姿态以及本体状态历史，但不直接接收全局 Root XY 目标位置。因此，机器人只能通过跟踪身体运动间接实现全局移动。<br><br>当 ARDY 生成的根轨迹与身体动作不协调，例如出现悬空、滑步等现象时，SONIC 难以在物理环境中复现参考轨迹。本试验冷启动ardy就出现了这种情况，前期悬空，详细见视频。<br><br>这一实验说明，<strong>上游动作生成精度并不能直接保证下游运动跟踪精度。</strong>生成端的接地合理性与 Root、Body 的运动协调性同样重要。
 
 <h2 id="sonic-latency">实验4：SONIC 默认与低延迟模式对照</h2>
 
