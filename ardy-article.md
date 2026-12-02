@@ -1,9 +1,3 @@
-<dl class="study-facts">
-  <div><dt>语音 Demo</dt><dd>120 帧</dd></div>
-  <div><dt>G1 动作生成</dt><dd>36 段</dd></div>
-  <div><dt>SONIC 追加对照</dt><dd>108 次</dd></div>
-</dl>
-
 <h2 id="demo">实验1：语音口令驱动连续动作</h2>
 
 ### 实验目的

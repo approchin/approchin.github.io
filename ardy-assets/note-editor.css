@@ -121,10 +121,15 @@
 .floating-contents {
   position: fixed;
   z-index: 8;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   inset-inline-end: clamp(.85rem, 3vw, 1.5rem);
   inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
   color: var(--ink, #17292f);
 }
+.floating-contents[data-positioned] { inset: var(--contents-top) auto auto var(--contents-left); }
 .floating-contents summary {
   display: grid;
   place-items: center;
@@ -137,10 +142,13 @@
   font-size: .84rem;
   line-height: 1;
   list-style: none;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   box-shadow: 0 4px 14px #17292f25;
 }
 .floating-contents summary::-webkit-details-marker { display: none; }
+.floating-contents[data-dragging] summary { cursor: grabbing; }
 .floating-contents-panel {
   position: absolute;
   box-sizing: border-box;
@@ -156,6 +164,11 @@
   border-radius: .55rem;
   background: var(--paper, #f3f6f5);
   box-shadow: 0 8px 24px #17292f24;
+}
+.floating-contents-panel[data-positioned] {
+  position: fixed;
+  inset: var(--contents-panel-y) auto auto var(--contents-panel-x);
+  max-block-size: min(var(--contents-panel-room), 29rem);
 }
 .floating-contents-panel ul { margin: 0; padding: 0; list-style: none; }
 .floating-contents-panel a {
