@@ -4,7 +4,7 @@
   <div><dt>SONIC 追加对照</dt><dd>108 次</dd></div>
 </dl>
 
-<h2 id="demo">Demo · 三条口令，一段连续动作</h2>
+<h2 id="demo">实验1：语音口令驱动连续动作</h2>
 
 Whisper tiny.en 转写三条合成英文口令，程序把前进、转向和停止映射到地面路径。ARDY 使用上一块动作作为历史，逐块生成 27 关节人体骨架。
 
@@ -15,7 +15,7 @@ Whisper tiny.en 转写三条合成英文口令，程序把前进、转向和停�
 
 同一个种子下，语音转写和手填指令映射到同一路径，4 步推理生成的骨架坐标完全一致。4 步与 10 步的根节点平均路径误差分别是 **3.67 cm** 和 **4.33 cm**。首窗之后，生成一个 2 秒动作块分别用 **131 ms** 和 **259 ms**。4 步动作模型峰值分配显存约 **890 MiB**。
 
-<h2 id="interruption">进阶 · G1 在动作中途接到新口令</h2>
+<h2 id="interruption">实验2：G1 中途改令与路径前视</h2>
 
 三种指令到达时机覆盖边界前、刚错过边界和快速连续改令。每种条件跑 3 个种子，每段 9.6 秒、25 FPS。H8 每次生成 8 帧（0.32 秒），H52 每次生成 52 帧（2.08 秒）。路径前视沿当前指令外推，语音转写到达后再更新。
 
@@ -36,7 +36,7 @@ Whisper tiny.en 转写三条合成英文口令，程序把前进、转向和停�
 
 对 6 条合成语音各测干净、10 dB 和 0 dB 白噪声。三条支持的行走口令依次通过 **3/3、2/3、1/3**。0 dB 时，`Stop.` 被转写成 `Oh.`，白名单拒绝这条输入。干净录音里的 `Bow down and stand up.` 被转写成 `I'll now extend up.`。
 
-<h2 id="simulation">社区 · G1 参考接到 SONIC</h2>
+<h2 id="simulation">实验3：G1 动作参考的 SONIC 仿真跟踪</h2>
 
 用 ARDY 官方转换器导出 25 Hz 的 G1 qpos，逐帧核验 6 段代表轨迹。公开社区适配器把其中一段转换为 **554 帧、50 Hz** 的 SONIC 参考。36 列 qpos 由根位置、WXYZ 四元数和 29 个关节角组成。晚到停止样例有 **72/240** 帧超出至少一个关节限位，最大超限约 **0.048 rad**，出现在左踝横滚关节。
 
@@ -60,7 +60,7 @@ Whisper tiny.en 转写三条合成英文口令，程序把前进、转向和停�
   <figcaption>整块播放的晚到停止样例。蓝线为参考，橙线为 SONIC 在 MuJoCo 的实际轨迹。右图同步显示两者的平面距离。</figcaption>
 </figure>
 
-<h2 id="sonic-latency">追加实验 · SONIC Default 与 Low latency</h2>
+<h2 id="sonic-latency">实验4：SONIC 默认与低延迟模式对照</h2>
 
 **H8 配 Low latency 的主要收益是少补参考帧、关节跟得更准。** H8 保留 52 帧路径前视并按块送入时，9 对样例的缺帧率从 **89.0% 降到 36.7%**，关节 MAE 从 **6.68° 降到 5.14°**。目标路径 MAE 从 **0.551 m 降到 0.525 m**，6/9 段有所改善。
 
@@ -104,7 +104,7 @@ H52 的两组参考在前 2 秒较低一侧的脚底标记高度中位数约为 
 
 [全部逐次指标](assets/ardy/sonic-latency-study.json) · [H8 晚到停止轨迹 CSV](assets/ardy/sonic-latency-h8-trace.csv) · [闭环对照代码](assets/ardy/sonic-latency-replay.py)
 
-<h2 id="round2-llm2vec">第二轮 · LLM2Vec 原句驱动的 G1 动作</h2>
+<h2 id="round2-llm2vec">实验5：LLM2Vec 文本驱动 G1 动作</h2>
 
 六条英文指令分别跑三种输入和三个种子，完成 **54 次主闭环**。另加 **3 次语音闭环**。C 组用上真实文本后，ARDY 的平均目标路径误差仍为 **1.09 cm**。上肢语义的表现随指令而变，其中停走加挥手和双臂抬举给出了不同的结果。
 
@@ -249,7 +249,7 @@ C 组的窗边界关节转角步长 P95 为 4.15°，窗内为 3.92°。三组�
 
 官方版本为 ARDY G1 H8、Meta Llama 3 8B Instruct 和其两级 McGill LLM2Vec 适配器，以及 GEAR-SONIC G1 Low-Latency ONNX。Built with Meta Llama 3. [ARDY 固定版本](https://github.com/nv-tlabs/ardy/tree/e706e27acc88070918308a10922b8f7174d0825e) · [LLM2Vec](https://github.com/McGill-NLP/llm2vec) · [SONIC 低延迟权重](https://huggingface.co/nvidia/GEAR-SONIC/tree/6733128a3d8a523b1418b06bca3cdf61c8b0987f/low_latency)
 
-<h2 id="round3-buffer-grounding">第三轮 · 打断恢复与足部接地</h2>
+<h2 id="round3-buffer-grounding">实验6：H52 打断恢复与起步接地</h2>
 
 在相同的 ARDY H52 长窗下，定期重规划和指令版本保护把连发急停的参考切换从 **1.12 秒**缩短到 **0.24 秒**。起步用短窗生成接地步态，再交给长窗，解决了旧视频中根在移动而双脚无支撑的问题。
 
@@ -380,7 +380,7 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
 
 [实验报告](assets/ardy/r3/r3-report.md) · [逐次指标 JSON](assets/ardy/r3/r3-summary.json) · [逐次指标 CSV](assets/ardy/r3/r3-trials.csv) · [指令时序 CSV](assets/ardy/r3/r3-events.csv) · [复跑代码](assets/ardy/r3/r3-code.zip) · [旧 H52 足底几何](assets/ardy/r3/r3-prior-geometry.json)
 
-<h2 id="h8-long-lookahead">专项 · H8 长前视与在线打断</h2>
+<h2 id="h8-long-lookahead">实验7：H8 长前视与在线打断</h2>
 
 [本节视频索引](#h8-evidence-videos) · [逐段回放记录](assets/ardy/h8-long-lookahead/evidence-index.json)
 
@@ -411,7 +411,7 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
   <figcaption>同一 2.56 秒断流。左侧 H8 参考更早耗尽，右侧 H52 能靠已交付的长参考继续播放更久。画面标出缺帧保持和恢复。</figcaption>
 </figure>
 
-<h3 id="h8-evidence-videos">H8 实验逐项视频</h3>
+<h3 id="h8-evidence-videos">实验7视频索引</h3>
 
 先看长前视怎样改变路径，再按命令响应、断流和起步接地查看同种子回放。
 
@@ -459,7 +459,7 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
 
 [完整实验报告](assets/ardy/h8-long-lookahead/report.md) · [逐次指标](assets/ardy/h8-long-lookahead/trials.csv) · [分场景汇总](assets/ardy/h8-long-lookahead/summary.csv) · [改令时序](assets/ardy/h8-long-lookahead/commands.csv) · [快改令时序图](assets/ardy/h8-long-lookahead/burst-b-c-timeline.png) · [调度日志](assets/ardy/h8-long-lookahead/study-logs.zip) · [复跑代码](assets/ardy/h8-long-lookahead/replay-kit.zip)
 
-<h2 id="h52-cold-warmup">专项 · H52 冷启动能不能等到步态恢复</h2>
+<h2 id="h52-cold-warmup">实验8：H52 冷启动与生成预热</h2>
 
 [本节视频索引](#h52-evidence-videos) · [逐段回放记录](assets/ardy/h52-cold-warmup/evidence-index.json)
 
@@ -488,7 +488,7 @@ T4 峰值张量分配为 1.75 GiB。CPU 两行使用每次运行分位数的中�
   <figcaption>同一条慢走参考断点，比较直接接入与 0.32 秒平滑接入。机体均在相同站姿复位，视频标出首包实际 GPU 耗时和仿真中的移动时间。</figcaption>
 </figure>
 
-<h3 id="h52-evidence-videos">H52 实验逐项视频</h3>
+<h3 id="h52-evidence-videos">实验8视频索引</h3>
 
 先看生成参考能否自行恢复，再对照相同站姿下的闭环回放。参考视频用 25 Hz 源时钟，闭环视频用仿真时钟。
 
