@@ -6,14 +6,44 @@
 
 <h2 id="demo">实验1：语音口令驱动连续动作</h2>
 
-Whisper tiny.en 转写三条合成英文口令，程序把前进、转向和停止映射到地面路径。ARDY 使用上一块动作作为历史，逐块生成 27 关节人体骨架。
+### 实验目的
+
+跑通语音识别、空间约束构造及 ARDY 自回归动作生成的完整链路，并对比不同 DDIM 采样步数对生成速度和路径精度的影响。
 
 <figure>
   <video controls playsinline preload="metadata" width="1160" height="580" aria-label="三条语音口令驱动 ARDY 连续骨架"><source src="assets/ardy/voice-path.mp4" type="video/mp4"></video>
-  <figcaption>6 秒，20 FPS。左边是骨架，右边是目标路径与生成轨迹。可打开声音听三条测试口令。初版左转口令的路径实际向右，追加实验校正了这个方向。</figcaption>
+  <figcaption>Core H40，4 步 DDIM，20 FPS，共 6 秒。左侧为生成的人体骨架，右侧为目标路径与生成轨迹。</figcaption>
 </figure>
 
-同一个种子下，语音转写和手填指令映射到同一路径，4 步推理生成的骨架坐标完全一致。4 步与 10 步的根节点平均路径误差分别是 **3.67 cm** 和 **4.33 cm**。首窗之后，生成一个 2 秒动作块分别用 **131 ms** 和 **259 ms**。4 步动作模型峰值分配显存约 **890 MiB**。
+### 实验方法
+
+本实验采用官方<strong>Core H40预训练权重</strong>，动作采样频率为20Hz，每次生成40帧即2秒的运动参考。<br>
+
+首先使用 Whisper tiny.en 对三条合成语音口令进行转写，再通过人为定义的规则，将前进、转向和停止指令转换为对应的水平目标路径，之后进行程序化注入（注入到current中 也就是使用ardy的overwrite操作进行信息注入）。<br>
+
+例如前进口令对应0.65 m/s的目标移动速度，程序根据采样频率计算每一帧的目标位置，再通过 ARDY 官方空间约束接口构造 Goal 与 Mask，将其作为 Current 窗口的根位置约束。<br>
+
+需要注意的是，<strong>本实验没有使用 LLM2Vec 文本编码器</strong>，ARDY 的文本条件为空（text为空的情况是通过mask实现的）。因此，这一阶段主要用于基础实验复现，而非模型对自然语言的语义理解能力。模型每次生成的动作作为下一窗口的历史条件，最终连续生成 120 帧、共 6 秒的人体骨架动作。
+
+### DDIM 采样步数对照
+
+在相同权重、输入指令和随机种子下，分别采用 4 步与 10 步 DDIM 进行生成。
+
+<table>
+<thead>
+<tr><th>指标</th><th style="text-align: right">4 步 DDIM</th><th style="text-align: right">10 步 DDIM</th></tr>
+</thead>
+<tbody>
+<tr><td>生成帧数</td><td style="text-align: right">120</td><td style="text-align: right">120</td></tr>
+<tr><td>根路径平均误差</td><td style="text-align: right"><strong>3.67 cm</strong></td><td style="text-align: right">4.33 cm</td></tr>
+<tr><td>首窗后单窗生成耗时中位数</td><td style="text-align: right"><strong>131 ms</strong></td><td style="text-align: right">259 ms</td></tr>
+<tr><td>峰值分配显存</td><td style="text-align: right">约 890 MiB</td><td style="text-align: right">约 890 MiB</td></tr>
+</tbody>
+</table>
+
+### 实验结论
+
+在本次测试条件下，4 步 DDIM 已经能够生成较准确的参考路径，同时将后续窗口的生成耗时降低约 49.4%。因此，后续 G1 实验主要采用 4 步采样。<br><br>本实验完成了 ARDY 空间约束生成与自回归接续的基础验证。由于实验只使用一个随机种子，尚不能据此判断 4 步采样的整体动作质量优于 10 步采样。
 
 <h2 id="interruption">实验2：G1 中途改令与路径前视</h2>
 
