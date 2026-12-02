@@ -134,6 +134,11 @@ SONIC 的 G1 跟踪模式接收参考关节角、关节速度、相对根姿态�
 
 H8 的**路径前视**决定了给下游的动作质量。在 8 帧路径前视组，两套 SONIC 的目标路径误差都在 1.5 米左右。路径前视增加到 52 帧后，ARDY 自身每次仍只生成 8 帧，实际闭环目标路径误差降到约 0.5 米。
 
+<figure id="sonic-latency-body">
+  <video controls playsinline preload="metadata" width="1120" height="514" aria-label="SONIC 默认与低延迟控制器的 MuJoCo 机体对照"><source src="assets/ardy/sonic-latency-mujoco.mp4" type="video/mp4"></video>
+  <figcaption>晚到停止的配对复跑。按原口令时序重生成 H8 参考，保留 52 帧路径前视。左为 Default，右为 Low-Latency，两侧从相同初态开始并按块接收同一条参考。绿格为已收到的未来参考，橙格为补帧，灰格为片尾之外的请求。</figcaption>
+</figure>
+
 <figure>
   <img src="assets/ardy/sonic-latency-comparison.png" width="1464" height="1000" loading="lazy" alt="H8晚到停止样例的默认与低延迟轨迹和误差，以及四组配对的未来缺帧率和目标路径误差变化">
   <figcaption>上图是 H8 的晚到停止样例，这一段 Default 走得更贴近路径。下图给出四组汇总，右下柱低于零表示 Low latency 降低了目标路径误差。</figcaption>
