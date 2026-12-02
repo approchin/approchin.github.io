@@ -109,21 +109,19 @@ H52 每次生成 52 帧（2.08 s），但不必完整使用整个窗口。当新
 
 SONIC 的 G1 跟踪模式接收参考关节角、关节速度、相对根姿态以及本体状态历史，但不直接接收全局 Root XY 目标位置。因此，机器人只能通过跟踪身体运动间接实现全局移动。<br><br>当 ARDY 生成的根轨迹与身体动作不协调，例如出现悬空、滑步等现象时，SONIC 难以在物理环境中复现参考轨迹。本试验冷启动ardy就出现了这种情况，前期悬空，详细见视频。<br><br>这一实验说明，<strong>上游动作生成精度并不能直接保证下游运动跟踪精度。</strong>生成端的接地合理性与 Root、Body 的运动协调性同样重要。
 
-<h2 id="sonic-latency">实验4：SONIC 默认与低延迟模式对照</h2>
+<h2 id="sonic-latency">实验4：SONIC 预读窗口与参考动作供给</h2>
 
-**H8 配 Low latency 的主要收益是少补参考帧、关节跟得更准。** H8 保留 52 帧路径前视并按块送入时，9 对样例的缺帧率从 **89.0% 降到 36.7%**，关节 MAE 从 **6.68° 降到 5.14°**。目标路径 MAE 从 **0.551 m 降到 0.525 m**，6/9 段有所改善。
+<strong></strong>SONIC Default 与 Low-Latency 均采用 50 Hz 控制频率，每次读取 10 个参考姿态，但由于频率的不同，预读时间跨度分别为 900 ms 和 180 ms。因此，Low-Latency 对未来参考动作的依赖更小，更容易适配短窗口动作生成模型。
 
-两套 SONIC 使用各自公开的 ONNX 编解码器和 G1 观测配置。两套都取 10 个参考样本。Default 每隔五个 50 Hz 控制帧取一次，最远读到当前后 **900 ms**。Low latency 每个控制帧取一次，最远读到 **180 ms**。H8 一块生成 320 ms，这给了两套控制器不同的可用参考范围。 [Default 配置](https://huggingface.co/nvidia/GEAR-SONIC/blob/6733128a3d8a523b1418b06bca3cdf61c8b0987f/observation_config.yaml) · [Low latency 配置](https://huggingface.co/nvidia/GEAR-SONIC/blob/6733128a3d8a523b1418b06bca3cdf61c8b0987f/low_latency/observation_config.yaml) · [取帧实现](https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp#L759)
+沿用实验 2 的四种 ARDY 配置，分别采用<strong>完整参考、按块交付和基于 T4 实测耗时</strong>的模拟交付方式，共完成 108 次闭环仿真。按块交付时，随着当前窗口的动作不断被消费，剩余参考逐渐无法满足 SONIC 的预读需求。对于尚未交付的未来参考，采用末帧姿态填充、关节速度置零的方式处理。<a href="https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp#L759"></a>
 
-沿用三种口令时序和三个种子，按正确的 G1 左转方向重生成 36 条参考。两套控制器使用同一初始姿态、同一成功送达的参考和同一 1 ms MuJoCo 物理步长。控制频率为 50 Hz，记录控制前状态与同一时刻的参考。 [仿真后端](https://github.com/GalaxyGeneralRobotics/HumanTracker/blob/492f128dc903d1c859d2ff535c549c149f9adda8/src/humantracker/eval/backends/sonic.py)
+实验发现，Low-Latency 能够减少未来参考缺失，并在按块交付条件下降低关节跟踪误差，但其 CPU 推理耗时中位数由 Default 的 17.7 ms 增加至 31.5 ms。但是由于本实验仍采用无历史冷启动和离线参考交付，尤其是 H52 存在起步悬空问题，因此这边的数据与下面的表格实际上意义不大。<a href="https://github.com/GalaxyGeneralRobotics/HumanTracker/blob/492f128dc903d1c859d2ff535c549c149f9adda8/src/humantracker/eval/backends/sonic.py"></a>
 
-- **按块送入**在播放边界交付一块 ARDY 动作。缺少未来帧时保持最后收到的姿态，填充帧的参考关节速度置零。
-- **完整参考**提前提供整条同一轨迹，用于检查两套策略在参考充足时的跟踪。
-- **按 T4 计时送入**用逐块实测耗时和口令可用时刻计算送达时间，在虚拟 50 Hz 控制时钟上回放。CPU 编解码耗时单独测量。
 
-表里的路径误差以口令规划的地面路径为目标，关节误差以 ARDY 输出的参考关节角为基准。缺帧率只统计仍位于原始轨迹范围内的未来采样请求。
 
-36 条参考按块送入，另有 12 条完整参考和 6 条按 T4 计时送入的对照。每条都跑 Default 和 Low latency，共 **108 次闭环仿真**。表内箭头从 Default 指向 Low latency。
+
+
+
 
 | ARDY 参考 | 未来缺帧率 | 目标路径 MAE | 关节 MAE |
 | --- | ---: | ---: | ---: |
@@ -132,7 +130,7 @@ SONIC 的 G1 跟踪模式接收参考关节角、关节速度、相对根姿态�
 | H52，整块 | 22.9% → 5.1% | 1.413 m → 1.532 m | 8.11° → 5.67° |
 | H52，4 帧边界重规划 | 25.1% → 6.3% | 1.232 m → 1.351 m | 7.87° → 5.31° |
 
-H8 的**路径前视**决定了给下游的动作质量。在 8 帧路径前视组，两套 SONIC 的目标路径误差都在 1.5 米左右。路径前视增加到 52 帧后，ARDY 自身每次仍只生成 8 帧，实际闭环目标路径误差降到约 0.5 米。
+
 
 <figure id="sonic-latency-body">
   <video controls playsinline preload="metadata" width="1120" height="514" aria-label="SONIC 默认与低延迟控制器的 MuJoCo 机体对照"><source src="assets/ardy/sonic-latency-mujoco.mp4" type="video/mp4"></video>
@@ -150,13 +148,15 @@ H8 的**路径前视**决定了给下游的动作质量。在 8 帧路径前视�
 | 按块送入 | 9 | 0.551 m → 0.525 m | 89.0% → 36.7% |
 | 按 T4 计时送入 | 3 | 0.551 m → 0.470 m | 13.8% → 1.9% |
 
-按 T4 实测时序预生成部分未来动作时，H8 的 Default 也能拿到更多参考。该组 Low latency 的缺帧率从 13.8% 降到 1.9%，目标路径误差从 0.551 m 降到 0.470 m。
 
-同一台 Colab CPU 上，H8 按块送入组的 ONNX 单步中位数为 **17.7 ms → 31.5 ms**，P95 为 **30.1 ms → 52.7 ms**。G1 的 50 Hz 控制周期为 20 ms，Low latency 在这台 CPU 上的单步中位数超过了该周期。上述 900 ms、180 ms 是控制器读取参考的时间跨度。
 
-H52 的两组参考在前 2 秒较低一侧的脚底标记高度中位数约为 17.8 厘米，H8 的 52 帧路径前视组约为 0.2 厘米。两套 G1 策略以关节位置、关节速度和相对根朝向为输入，仿真实际走过的根轨迹另行评分。
 
-[全部逐次指标](assets/ardy/sonic-latency-study.json) · [H8 晚到停止轨迹 CSV](assets/ardy/sonic-latency-h8-trace.csv) · [闭环对照代码](assets/ardy/sonic-latency-replay.py)
+
+
+
+
+
+本实验最重要的工程启发是：为了保证动作连续接续，生成端的有效生产能力应高于消费端的消费速率，同时需要合理控制缓冲深度，避免过度生成造成指令响应延迟与计算浪费。 后续实验将进一步研究异步生产消费、缓冲保护与动态重规划机制。
 
 <h2 id="round2-llm2vec">实验5：LLM2Vec 文本驱动 G1 动作</h2>
 
