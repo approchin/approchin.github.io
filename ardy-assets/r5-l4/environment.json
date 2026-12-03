@@ -1,0 +1,254 @@
+{
+  "gpu": "NVIDIA L4",
+  "torch": "2.8.0+cu126",
+  "cuda": "12.6",
+  "python": "3.12.3",
+  "pypi": {
+    "mujoco": "4.0.1",
+    "onnxruntime-gpu": "1.32.0",
+    "numpy": "1.26.4",
+    "scipy": "1.16.3",
+    "transformers": "5.8.1",
+    "peft": "0.22.0"
+  },
+  "memory": {
+    "start": {
+      "device_total_mib": 23034.0,
+      "device_used_mib": 473.75,
+      "torch_allocated_mib": 0.0,
+      "torch_reserved_mib": 0.0,
+      "torch_peak_allocated_mib": 0.0
+    },
+    "after_llm2vec": {
+      "device_total_mib": 23034.0,
+      "device_used_mib": 473.75,
+      "torch_allocated_mib": 0.0,
+      "torch_reserved_mib": 0.0,
+      "torch_peak_allocated_mib": 0.0
+    },
+    "after_ardy": {
+      "device_total_mib": 23034.0,
+      "device_used_mib": 1610.875,
+      "torch_allocated_mib": 890.740234375,
+      "torch_reserved_mib": 906.0,
+      "torch_peak_allocated_mib": 890.7802734375
+    },
+    "after_sonic": {
+      "device_total_mib": 23034.0,
+      "device_used_mib": 1860.875,
+      "torch_allocated_mib": 890.740234375,
+      "torch_reserved_mib": 906.0,
+      "torch_peak_allocated_mib": 890.7802734375
+    },
+    "end": {
+      "device_total_mib": 23034.0,
+      "device_used_mib": 1890.875,
+      "torch_allocated_mib": 890.7802734375,
+      "torch_reserved_mib": 918.0,
+      "torch_peak_allocated_mib": 903.73583984375
+    }
+  },
+  "sonic_providers": {
+    "encoder": [
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Add",
+        "n": 90
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Cast",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Concat",
+        "n": 75
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Div",
+        "n": 45
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Gemm",
+        "n": 225
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Mul",
+        "n": 60
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "QuickGelu",
+        "n": 180
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "ReduceSum",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Reshape",
+        "n": 285
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Round",
+        "n": 45
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "ScatterND",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Slice",
+        "n": 135
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Split",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Squeeze",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Sub",
+        "n": 90
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Tanh",
+        "n": 45
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Transpose",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Unsqueeze",
+        "n": 60
+      }
+    ],
+    "decoder": [
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Concat",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Gemm",
+        "n": 135
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "QuickGelu",
+        "n": 120
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Reshape",
+        "n": 270
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Slice",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Split",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Squeeze",
+        "n": 15
+      },
+      {
+        "provider": "CUDAExecutionProvider",
+        "op": "Unsqueeze",
+        "n": 30
+      }
+    ]
+  },
+  "asr_smoke": null,
+  "physics": {
+    "reset_qpos_sha256": "c64d168a19d68552100d16d5879cc2f6d99bb1f5560e08388c5aee77fb8d254a",
+    "initial_ground_clearance_m": [
+      0.002000000000000054,
+      0.002000000000000054
+    ],
+    "initial_pelvis_m": 0.7589677540949866,
+    "controller_hz": 50,
+    "physics_dt_s": 0.001,
+    "anchor_slice": [
+      590,
+      650
+    ]
+  },
+  "config": {
+    "seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "horizon": 8,
+    "patch": 4,
+    "path_preview_total_frames": 52,
+    "source_fps": 25,
+    "control_hz": 50,
+    "sim_dt": 0.001,
+    "history_cap": 100,
+    "history_initial_frames": 4,
+    "ddim_steps": 4,
+    "cfg_text_path": [
+      2,
+      2
+    ],
+    "duration_s": 9.6,
+    "tasks": {
+      "slow": {
+        "prompt": "Walk forward slowly.",
+        "speed": 0.32
+      },
+      "walk_wave": {
+        "prompt": "Walk forward while waving your right hand.",
+        "speed": 0.5
+      },
+      "stop_wave": {
+        "prompt": "Walk forward, then stop and wave your right hand.",
+        "speed": 0.5,
+        "stop_s": 4,
+        "brake_s": 0.48
+      }
+    },
+    "scoring": {
+      "slow_speed_abs_tolerance_mps": 0.08,
+      "slow_direction_tolerance_deg": 25,
+      "slow_within_speed_band_min_fraction": 0.7,
+      "walking_forward_min_mps": 0.14,
+      "standing_speed_max_mps": 0.08,
+      "walking_min_s": 0.7,
+      "stop_confirmation_s": 0.48,
+      "wave_min_peak_to_peak_m": 0.08,
+      "wave_min_reversals": 2,
+      "wave_shoulder_clearance_min_m": -0.15,
+      "wave_forearm_min_excursion_deg": 20,
+      "lower_pelvis_fall_threshold_m": 0.35
+    }
+  },
+  "command_text_encoder": "archived"
+}
