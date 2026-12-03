@@ -464,7 +464,17 @@ def attach_editor(page, data, base, panel, revision):
                     for script in scripts)
     payload = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     panel = panel.replace('{{SOURCE_URL}}', escape(source_url, quote=True))
-    tail = f'{panel}\n{floating}  <script type="application/json" id="note-editor-data">{payload}</script>\n'
+    tools = ''
+    if not catalog:
+        with_contents = ' data-with-contents' if floating else ''
+        tools = (
+            f'<div class="note-page-tools"{with_contents}>\n'
+            f'{floating}'
+            '  <button class="note-edit-shortcut" id="note-edit-shortcut" type="button" '
+            'aria-label="编辑页面" aria-haspopup="dialog" aria-controls="note-publish-dialog" hidden>编辑</button>\n'
+            '</div>\n'
+        )
+    tail = f'{panel}\n{tools}  <script type="application/json" id="note-editor-data">{payload}</script>\n'
     marker = '<!-- site-editor-control -->'
     if page.count(marker) != 1:
         raise ValueError(f'Missing editor control in {data["path"]}')

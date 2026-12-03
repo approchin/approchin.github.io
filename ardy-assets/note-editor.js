@@ -38,6 +38,7 @@
   if (!/^[0-9a-f]{40}$/.test(source.sha) ||
       (!catalogPage && ((!records.length && !fields.length) || !articlePathAllowed))) return;
   const toggle = byId('note-edit-toggle');
+  const shortcut = byId('note-edit-shortcut');
   const bar = byId('note-edit-bar');
   const notice = byId('note-edit-notice');
   const catalog = catalogPage ? window.initSiteCatalogEditor?.({story, bar, source, onChange: updateButtons}) : null;
@@ -96,6 +97,7 @@
   let submitting = false;
   let accessToken = '';
   let dialogMode = 'unlock';
+  let editViewport;
   let publishViewport;
   let refreshSession;
   const refreshWindow = 120000;
@@ -472,8 +474,22 @@
     }
   }
 
+  function readingPosition() {
+    const anchor = contextualInsertTarget()?.node;
+    return {anchor, top: anchor?.getBoundingClientRect().top, x: window.scrollX, y: window.scrollY};
+  }
+
+  function restoreReadingPosition(position) {
+    if (!position) return;
+    const {anchor, top, x, y} = position;
+    const readingY = anchor?.isConnected && !anchor.hidden && top !== undefined
+      ? window.scrollY + anchor.getBoundingClientRect().top - top : y;
+    window.scrollTo({top: readingY, left: x, behavior: 'instant'});
+  }
+
   function leave() {
     if (changed() && !window.confirm('放弃这次未发布的修改？')) return;
+    const position = !catalog && window.scrollY > 0 ? readingPosition() : undefined;
     catalog?.restore();
     for (const item of deletedBatches.splice(0).flat()) {
       item.deleted = false;
@@ -504,7 +520,8 @@
     clearEditHistory();
     setEditing(false);
     show(notice, '');
-    toggle.focus({preventScroll: true});
+    restoreReadingPosition(position);
+    (shortcut && !shortcut.hidden ? shortcut : toggle).focus({preventScroll: true});
   }
 
   function insert(after, tag = 'p', preparedNode) {
@@ -924,10 +941,13 @@
     if (!mathDialog.open) formulaTarget = undefined;
   });
 
-  toggle.addEventListener('click', () => {
+  function toggleEditing(event) {
     if (editing) { leave(); return; }
+    editViewport = event.currentTarget === shortcut ? readingPosition() : undefined;
     openDialog('unlock');
-  });
+  }
+  toggle.addEventListener('click', toggleEditing);
+  shortcut?.addEventListener('click', toggleEditing);
   byId('note-edit-exit').addEventListener('click', leave);
   addParagraph.addEventListener('click', () => withEditorHistory(() => insert(insertTarget())));
   addHeading.hidden = false;
@@ -1404,13 +1424,14 @@
 
   publish.addEventListener('pointerdown', event => event.preventDefault());
   publish.addEventListener('click', () => {
-    const anchor = contextualInsertTarget()?.node;
-    publishViewport = {anchor, top: anchor?.getBoundingClientRect().top, y: window.scrollY, x: window.scrollX};
+    publishViewport = readingPosition();
     openDialog(accessToken ? 'publish' : 'unlock');
   });
   returnToEdit.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     tokenField.value = '';
+    editViewport = undefined;
     stopPageRefresh();
   });
   dialog.addEventListener('cancel', event => { if (submitting) event.preventDefault(); });
@@ -1442,9 +1463,11 @@
         if (user.login?.toLowerCase() !== 'approchin') throw new Error('请使用 approchin 账号签发的令牌。');
         await checkVersion(token);
         accessToken = token;
+        const position = editViewport;
         dialog.close();
         show(notice, '');
         setEditing(true);
+        restoreReadingPosition(position);
         return;
       }
       const article = draft();
@@ -1468,12 +1491,7 @@
       clearEditHistory();
       setEditing(false);
       show(notice, '已保存，页面已更新。');
-      if (position) {
-        const {anchor, top, y, x} = position;
-        const readingY = anchor?.isConnected && !anchor.hidden && top !== undefined
-          ? window.scrollY + anchor.getBoundingClientRect().top - top : y;
-        window.scrollTo({top: readingY, left: x, behavior: 'instant'});
-      }
+      restoreReadingPosition(position);
       publishedView?.remember(previousSha);
     } catch (error) {
       if (unlock && !editing && error.sourceSha) {
@@ -1503,6 +1521,12 @@
   story.before(bar, notice);
   byId('note-source-link').hidden = true;
   toggle.hidden = false;
+  if (shortcut) {
+    const observer = new IntersectionObserver(([entry]) => {
+      shortcut.hidden = entry.isIntersecting;
+    });
+    observer.observe(toggle);
+  }
   window.addEventListener('beforeunload', event => {
     if (editing && changed()) event.preventDefault();
   });

@@ -118,18 +118,47 @@
 .note-label-compact { display: none; }
 .note-edit-source { padding: .4rem; white-space: nowrap; }
 .note-edit-notice { margin-block: 0; padding-block: .65rem; color: var(--muted); }
-.floating-contents {
+:is(.note-page-tools, body > .floating-contents) {
   position: fixed;
   z-index: 8;
+  inset-inline-end: clamp(.85rem, 3vw, 1.5rem);
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+:is(.note-page-tools, .floating-contents)[data-positioned] { inset: var(--contents-top) auto auto var(--contents-left); }
+.note-edit-shortcut {
+  box-sizing: border-box;
+  min-inline-size: 3.25rem;
+  min-block-size: 44px;
+  padding-inline: .75rem;
+  border: 1px solid var(--steel, #23363d);
+  border-radius: 99px;
+  background: var(--paper, #f3f6f5);
+  color: var(--ink, #17292f);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #17292f25;
+}
+.note-page-tools[data-with-contents] .note-edit-shortcut {
+  position: absolute;
+  inset-inline-end: calc(100% + .5rem);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+.note-page-tools[data-contents-at-start] .note-edit-shortcut {
+  inset-inline: calc(100% + .5rem) auto;
+}
+.note-edit-shortcut[hidden], .note-editing .note-edit-shortcut { display: none; }
+.note-edit-shortcut:hover { background: var(--surface, #e7edec); }
+.floating-contents {
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
-  inset-inline-end: clamp(.85rem, 3vw, 1.5rem);
-  inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
   color: var(--ink, #17292f);
 }
-.floating-contents[data-positioned] { inset: var(--contents-top) auto auto var(--contents-left); }
 .floating-contents summary {
   display: grid;
   place-items: center;
@@ -187,7 +216,7 @@
   color: var(--accent, #923d26);
   background: var(--surface, #e7edec);
 }
-.floating-contents :is(summary, a):focus-visible {
+.floating-contents :is(summary, a):focus-visible, .note-edit-shortcut:focus-visible {
   outline: 2px solid var(--accent, #923d26);
   outline-offset: 2px;
 }

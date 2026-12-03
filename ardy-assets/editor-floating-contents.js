@@ -1,6 +1,7 @@
 (() => {
   const contents = document.querySelector('.floating-contents');
   if (!contents) return;
+  const tools = contents.closest('.note-page-tools') ?? contents;
   const toggle = contents.querySelector('summary');
   const panel = contents.querySelector('.floating-contents-panel');
   const links = [...contents.querySelectorAll('a[href]')];
@@ -30,9 +31,10 @@
   function positionToggle() {
     if (!position) return;
     const room = movementSpace();
-    contents.style.setProperty('--contents-left', Math.round(edge + position.x * room.x) + 'px');
-    contents.style.setProperty('--contents-top', Math.round(edge + position.y * room.y) + 'px');
-    contents.setAttribute('data-positioned', '');
+    tools.style.setProperty('--contents-left', Math.round(edge + position.x * room.x) + 'px');
+    tools.style.setProperty('--contents-top', Math.round(edge + position.y * room.y) + 'px');
+    tools.setAttribute('data-positioned', '');
+    tools.toggleAttribute('data-contents-at-start', position.x < 0.5);
   }
 
   function positionPanel() {
