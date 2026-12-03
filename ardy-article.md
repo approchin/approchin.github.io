@@ -247,9 +247,85 @@ SONIC 的 G1 跟踪模式接收参考关节角、关节速度、相对根姿态�
 
 [逐次指标](assets/ardy/r5-l4/trial-metrics.csv) · [对照汇总](assets/ardy/r5-l4/comparison-summary.json) · [运行配置](assets/ardy/r5-l4/environment.json) · [旧版实验五归档](assets/ardy/r5-l4/legacy-experiment-5.md)
 
-### 二、同一 L4 上的实时语音
+<details>
+<summary>补充小样 · 短句复验</summary>
 
-Whisper 已在 L4 上完成设备与转写检查。同会话语音闭环的墙钟实测进行中。上面的九段视频使用同一仿真时钟对齐参考动作与 G1 跟踪结果。
+> Walk forward, then stop completely. Once you are standing still, wave your right hand.
+
+在同一路径、接地初态及三个种子下复验。原句和短句采用相同的现场 CUDA 编码配置，原句记录经过向量指纹复核。原句与短句在同一官方编码配置下的停稳次数均为 3/3，完整先停后挥均为 0/3。种子 20261122 的短句在 4.40 秒停稳，较原句提前 1.46 秒。第一次合格挥动出现在 0.30 秒，动作顺序仍未通过。
+
+| 种子 | 原句停稳 | 短句停稳 | 短句首次合格挥动 |
+|---|---:|---:|---:|
+| 20261121 | 4.74 s | 4.56 s | — |
+| 20261122 | 5.86 s | 4.40 s | 0.30 s |
+| 20261123 | 4.58 s | 4.52 s | — |
+
+<figure>
+  <video controls playsinline preload="metadata" aria-label="短句复验，种子 20261122。左为参考，右为 MuJoCo 机体。" width="800" height="356"><source src="assets/ardy/r5-l4/short-g1.mp4" type="video/mp4"></video>
+  <figcaption>短句复验，种子 20261122。左为参考，右为 MuJoCo 机体。</figcaption>
+</figure>
+
+[短句逐种子结果](assets/ardy/r5-l4/short-wording.json)
+</details>
+
+### 二、同一 L4 上的实时语音闭环
+
+同一张 Colab L4 同时运行 Whisper tiny.en（GPU FP16）、官方 Llama 3 8B 与 LLM2Vec（GPU BF16）、ARDY H8 和 SONIC Low-Latency CUDA。MuJoCo 物理由 CPU 执行。两段测试把合成英语录音按原速送入识别器，G1 控制目标周期为 20 ms。记录分别覆盖正常下令和连续改令。
+
+`2.8.0+cu126` · ONNX Runtime GPU `1.32.0` · NVIDIA L4
+
+| 项目 | 常规指令 | 连续改令 |
+|---|---:|---:|
+| 场景墙钟时长 | 21.41 s | 17.35 s |
+| 进入当拍控制的指令 | 4/4 | 5/6 |
+| 机体达到响应条件 | 4 次 | 4 次 |
+| 20 ms 控制周期超期率 | 0.65% | 1.04% |
+| 当前帧欠载率 | 0.00% | 0.00% |
+| 未来预读位缺失率 | 0.26% | 0.77% |
+| 被丢弃的过期生成 | 2 次 | 3 次 |
+| GPU 显存采样峰值 | 16.18 GiB | 16.24 GiB |
+
+常规场景的四条指令都进入控制并达到速度或方向响应条件。连续改令中，重复的“停止”被合并，右转进入控制以后未达到机体响应门槛。两场的当前参考帧均可用，预读范围有少量缺失。上面的机体响应按速度、方向和持续时长计算，完整“先停后挥”仍使用第一部分的动作顺序判据。
+
+#### 各环节的墙钟耗时
+
+单位为毫秒。每格给出 P50 / P95，括号内为样本数。
+
+| 项目 | 常规指令 | 连续改令 |
+|---|---:|---:|
+| Whisper 转写 | 85.9 / 143.8 (4) | 58.5 / 159.9 (6) |
+| 指令解析 | 0.12 / 0.20 (4) | 0.05 / 0.07 (6) |
+| LLM2Vec 新文本编码 | 168.6 / 205.4 (4) | 178.6 / 187.7 (2) |
+| LLM2Vec 已缓存文本 | — (0) | 0.14 / 0.29 (3) |
+| 路径规划 | 0.10 / 0.54 (63) | 0.08 / 0.50 (52) |
+| ARDY 生成一块 8 帧参考 | 97.4 / 136.4 (63) | 96.4 / 113.5 (52) |
+| SONIC ONNX | 1.8 / 2.5 (1071) | 1.7 / 2.1 (868) |
+| MuJoCo CPU 物理步 | 2.0 / 4.5 (1071) | 2.0 / 2.7 (868) |
+| 整拍控制耗时 | 5.9 / 10.8 (1071) | 5.9 / 7.8 (868) |
+
+#### 从语音结束到机体动作
+
+以最后一个音频块送达为起点，单位为秒。每格给出 P50 / P95，括号内为样本数。
+
+| 项目 | 常规指令 | 连续改令 |
+|---|---:|---:|
+| 首块参考就绪 | 0.366 / 0.468 (4) | 0.230 / 0.466 (5) |
+| SONIC 首次读到新参考 | 0.390 / 0.483 (4) | 0.357 / 0.474 (5) |
+| 新参考进入当拍控制 | 0.576 / 0.591 (4) | 0.511 / 0.576 (5) |
+| 机体开始达到响应条件 | 1.459 / 1.889 (4) | 0.952 / 1.294 (4) |
+| 机体响应持续达标 | 1.679 / 2.313 (4) | 1.292 / 1.754 (4) |
+
+<figure>
+  <video controls playsinline preload="metadata" aria-label="常规语音闭环。录音按原速播放，画面显示实际 G1、控制可见的参考版本和两条时钟。" width="800" height="356"><source src="assets/ardy/r5-l4/voice-normal.mp4" type="video/mp4"></video>
+  <figcaption>常规语音闭环。录音按原速播放，画面显示实际 G1、控制可见的参考版本和两条时钟。</figcaption>
+</figure>
+
+<figure>
+  <video controls playsinline preload="metadata" aria-label="连续改令。录音包含转向、快速停止和重复停止。画面按实测墙钟回放。" width="800" height="356"><source src="assets/ardy/r5-l4/voice-revisions.mp4" type="video/mp4"></video>
+  <figcaption>连续改令。录音包含转向、快速停止和重复停止。画面按实测墙钟回放。</figcaption>
+</figure>
+
+[常规指令逐次日志](assets/ardy/r5-l4/voice-normal.json) · [连续改令逐次日志](assets/ardy/r5-l4/voice-revisions.json) · [同卡运行环境](assets/ardy/r5-l4/live-environment.json)
 
 <h2 id="round3-buffer-grounding">实验6：H52 打断恢复与起步接地</h2>
 

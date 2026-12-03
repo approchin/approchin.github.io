@@ -1,0 +1,142 @@
+{
+  "prompt": "Walk forward, then stop completely. Once you are standing still, wave your right hand.",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "reused_matching_controls": true,
+  "pairs": [
+    {
+      "seed": 20261121,
+      "original": {
+        "seed": 20261121,
+        "reference_stop_confirmed_s": 4.46,
+        "robot_stop_confirmed_s": 4.74,
+        "reference_task_pass": false,
+        "robot_task_pass": false,
+        "robot_walking_onset_s": 3.1,
+        "robot_first_qualified_wave_s": null,
+        "robot_post_stop_wave_s": null,
+        "robot_early_waves": 0,
+        "robot_final_one_second_mean_speed_mps": 0.016811154351646443,
+        "robot_drift_after_confirmed_stop_m": 0.017694488506455133,
+        "robot_fell": false,
+        "failure_reasons": [
+          "no_qualified_right_forearm_wave"
+        ],
+        "target_sha256": "e37439d7cc551a5d38b131dd33c2db60ac582d205002550ec5127ef658b230ec",
+        "history_sha256": "96564f0b13825e3a66ca9cc46d5d2b0bb19801f9747599ee40711e7c5c7dfd96",
+        "text_feature_sha256": "3919a61d538177fa2d793147534e954516e832932d0e7e63513812791cdb4882"
+      },
+      "concise": {
+        "seed": 20261121,
+        "reference_stop_confirmed_s": 4.44,
+        "robot_stop_confirmed_s": 4.56,
+        "reference_task_pass": false,
+        "robot_task_pass": false,
+        "robot_walking_onset_s": 2.32,
+        "robot_first_qualified_wave_s": null,
+        "robot_post_stop_wave_s": null,
+        "robot_early_waves": 0,
+        "robot_final_one_second_mean_speed_mps": 0.012407633648109437,
+        "robot_drift_after_confirmed_stop_m": 0.005580788504151111,
+        "robot_fell": false,
+        "failure_reasons": [
+          "no_qualified_right_forearm_wave"
+        ],
+        "target_sha256": "e37439d7cc551a5d38b131dd33c2db60ac582d205002550ec5127ef658b230ec",
+        "history_sha256": "96564f0b13825e3a66ca9cc46d5d2b0bb19801f9747599ee40711e7c5c7dfd96",
+        "text_feature_sha256": "8ebef8b06d03ff30579e68e1df0d78d8611e4f8e8a248c11b61603bda9ed3fa2"
+      }
+    },
+    {
+      "seed": 20261122,
+      "original": {
+        "seed": 20261122,
+        "reference_stop_confirmed_s": 4.44,
+        "robot_stop_confirmed_s": 5.86,
+        "reference_task_pass": false,
+        "robot_task_pass": false,
+        "robot_walking_onset_s": 0.8,
+        "robot_first_qualified_wave_s": null,
+        "robot_post_stop_wave_s": null,
+        "robot_early_waves": 0,
+        "robot_final_one_second_mean_speed_mps": 0.0017633644973369753,
+        "robot_drift_after_confirmed_stop_m": 0.0533185892174961,
+        "robot_fell": false,
+        "failure_reasons": [
+          "no_qualified_right_forearm_wave"
+        ],
+        "target_sha256": "e37439d7cc551a5d38b131dd33c2db60ac582d205002550ec5127ef658b230ec",
+        "history_sha256": "96564f0b13825e3a66ca9cc46d5d2b0bb19801f9747599ee40711e7c5c7dfd96",
+        "text_feature_sha256": "3919a61d538177fa2d793147534e954516e832932d0e7e63513812791cdb4882"
+      },
+      "concise": {
+        "seed": 20261122,
+        "reference_stop_confirmed_s": 4.4,
+        "robot_stop_confirmed_s": 4.4,
+        "reference_task_pass": false,
+        "robot_task_pass": false,
+        "robot_walking_onset_s": 0.18,
+        "robot_first_qualified_wave_s": 0.3,
+        "robot_post_stop_wave_s": null,
+        "robot_early_waves": 2,
+        "robot_final_one_second_mean_speed_mps": 0.00929890786857754,
+        "robot_drift_after_confirmed_stop_m": 0.016127779072734716,
+        "robot_fell": false,
+        "failure_reasons": [
+          "wave_not_after_sustained_stop",
+          "wave_precedes_stop"
+        ],
+        "target_sha256": "e37439d7cc551a5d38b131dd33c2db60ac582d205002550ec5127ef658b230ec",
+        "history_sha256": "96564f0b13825e3a66ca9cc46d5d2b0bb19801f9747599ee40711e7c5c7dfd96",
+        "text_feature_sha256": "8ebef8b06d03ff30579e68e1df0d78d8611e4f8e8a248c11b61603bda9ed3fa2"
+      }
+    },
+    {
+      "seed": 20261123,
+      "original": {
+        "seed": 20261123,
+        "reference_stop_confirmed_s": 4.38,
+        "robot_stop_confirmed_s": 4.58,
+        "reference_task_pass": false,
+        "robot_task_pass": false,
+        "robot_walking_onset_s": 3.18,
+        "robot_first_qualified_wave_s": 1.22,
+        "robot_post_stop_wave_s": null,
+        "robot_early_waves": 1,
+        "robot_final_one_second_mean_speed_mps": 0.009123298422587852,
+        "robot_drift_after_confirmed_stop_m": 0.012708562280521054,
+        "robot_fell": false,
+        "failure_reasons": [
+          "wave_not_after_sustained_stop",
+          "wave_precedes_stop"
+        ],
+        "target_sha256": "e37439d7cc551a5d38b131dd33c2db60ac582d205002550ec5127ef658b230ec",
+        "history_sha256": "96564f0b13825e3a66ca9cc46d5d2b0bb19801f9747599ee40711e7c5c7dfd96",
+        "text_feature_sha256": "3919a61d538177fa2d793147534e954516e832932d0e7e63513812791cdb4882"
+      },
+      "concise": {
+        "seed": 20261123,
+        "reference_stop_confirmed_s": 4.38,
+        "robot_stop_confirmed_s": 4.52,
+        "reference_task_pass": false,
+        "robot_task_pass": false,
+        "robot_walking_onset_s": 3.18,
+        "robot_first_qualified_wave_s": null,
+        "robot_post_stop_wave_s": null,
+        "robot_early_waves": 0,
+        "robot_final_one_second_mean_speed_mps": 0.0036285754790851086,
+        "robot_drift_after_confirmed_stop_m": 0.005931382933145853,
+        "robot_fell": false,
+        "failure_reasons": [
+          "no_qualified_right_forearm_wave"
+        ],
+        "target_sha256": "e37439d7cc551a5d38b131dd33c2db60ac582d205002550ec5127ef658b230ec",
+        "history_sha256": "96564f0b13825e3a66ca9cc46d5d2b0bb19801f9747599ee40711e7c5c7dfd96",
+        "text_feature_sha256": "8ebef8b06d03ff30579e68e1df0d78d8611e4f8e8a248c11b61603bda9ed3fa2"
+      }
+    }
+  ]
+}
