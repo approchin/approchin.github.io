@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#17292F" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#126C61"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#C85028"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#4D458A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#245585"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#4B6065"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <text x="40" y="48" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="23" font-weight="700" fill="#17292F">流匹配训练、SAM 八路掩码与稀疏提示</text>
+  <rect x="794" y="24" width="446" height="30" rx="15" fill="#F6F9F8" stroke="#CFDAD7" stroke-width="1"/>
+  <text x="1017.0" y="43" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12.5" font-weight="600" fill="#4B6065">Flow Matching · 8-Slice SAM · 5-Term Loss</text>
+  <line x1="40" y1="68" x2="1240" y2="68" stroke="#D6E0DF" stroke-width="1.2"/>
+  <rect x="40" y="82" width="696" height="352" rx="12" fill="#F6F9F8" stroke="#CFDAD7" stroke-width="1.2"/>
+  <rect x="56" y="95" width="24" height="22" rx="11.0" fill="#1E313B" stroke="#1E313B" stroke-width="1.1"/>
+  <text x="68.0" y="110.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#FFFFFF">A</text>
+  <text x="88" y="111" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="15" font-weight="700" fill="#17292F">训练：x₁ 预测流匹配 + SAM 八路批切分</text>
+  <text x="720" y="111" text-anchor="end" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">B ≥ 32 · 每批均分 8 份</text>
+  <rect x="56" y="126" width="664" height="52" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="68" y="138" width="136" height="28" rx="14.0" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="136.0" y="156.0" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="700" fill="#126C61">真值 x₁ + 噪声 x₀</text>
+  <line x1="208" y1="152" x2="226" y2="152" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="232" y="138" width="174" height="28" rx="14.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="319.0" y="156.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#4D458A">x_t = (1−t)x₀ + t x₁</text>
+  <line x1="410" y1="152" x2="428" y2="152" stroke="#4D458A" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <rect x="434" y="138" width="134" height="28" rx="14.0" fill="#ECF4FB" stroke="#A9CBE8" stroke-width="1.1"/>
+  <text x="501.0" y="156.2" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="700" fill="#245585">三路 DiT f_θ</text>
+  <line x1="572" y1="152" x2="590" y2="152" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="596" y="138" width="112" height="28" rx="14.0" fill="#126C61" stroke="#126C61" stroke-width="1.1"/>
+  <text x="652.0" y="156.2" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="700" fill="#FFFFFF">预测干净 x̂₁</text>
+  <rect x="56" y="188" width="664" height="234" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2"/>
+  <text x="232.0" y="205" text-anchor="start" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.5" font-weight="500" fill="#4B6065">1</text>
+  <text x="294.6666666666667" y="205" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.5" font-weight="500" fill="#4B6065">8</text>
+  <text x="467.0" y="205" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.5" font-weight="500" fill="#4B6065">30</text>
+  <text x="639.3333333333334" y="205" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.5" font-weight="500" fill="#4B6065">52</text>
+  <text x="702.0" y="205" text-anchor="end" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.5" font-weight="500" fill="#4B6065">60 帧</text>
+  <text x="70" y="224" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#17292F">Slice 1 · 前 8 帧</text>
+  <rect x="232" y="214" width="470" height="11" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="232.0" y="214" width="62.7" height="11" rx="2" fill="#126C61"/>
+  <text x="70" y="245" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#17292F">Slice 2 · 前 4 帧</text>
+  <rect x="232" y="235" width="470" height="11" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="232.0" y="235" width="31.3" height="11" rx="2" fill="#126C61"/>
+  <text x="70" y="266" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#17292F">Slice 3 · 首 4 + 尾 4</text>
+  <rect x="232" y="256" width="470" height="11" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="232.0" y="256" width="31.3" height="11" rx="2" fill="#126C61"/>
+  <rect x="670.7" y="256" width="31.3" height="11" rx="2" fill="#4D458A"/>
+  <rect x="64" y="273" width="648" height="19" rx="5" fill="#FDF1EB" stroke="#E4B39E" stroke-width="1"/>
+  <text x="70" y="287" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#A84A28">Slice 4 · 前 8 + 尾随机 1 ★</text>
+  <rect x="232" y="277" width="470" height="11" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="232.0" y="277" width="62.7" height="11" rx="2" fill="#126C61"/>
+  <rect x="662.8" y="276" width="7.8" height="13" rx="2.5" fill="#C85028"/>
+  <text x="70" y="308" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#17292F">Slice 5 · 前 4 + 尾随机 1</text>
+  <rect x="232" y="298" width="470" height="11" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="232.0" y="298" width="31.3" height="11" rx="2" fill="#126C61"/>
+  <rect x="678.5" y="297" width="7.8" height="13" rx="2.5" fill="#4D458A"/>
+  <text x="70" y="329" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#17292F">Slice 6 · 首 2 + 尾 2</text>
+  <rect x="232" y="319" width="470" height="11" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="232.0" y="319" width="15.7" height="11" rx="2" fill="#126C61"/>
+  <rect x="686.3" y="319" width="15.7" height="11" rx="2" fill="#4D458A"/>
+  <text x="70" y="350" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#17292F">Slice 7 · 前 8 + 中段随机 1</text>
+  <rect x="232" y="340" width="470" height="11" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="232.0" y="340" width="62.7" height="11" rx="2" fill="#126C61"/>
+  <rect x="459.2" y="339" width="7.8" height="13" rx="2.5" fill="#4D458A"/>
+  <text x="70" y="371" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#17292F">Slice 8 · 随机 20%–50%</text>
+  <rect x="232" y="361" width="470" height="11" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="247.7" y="361" width="15.7" height="11" rx="2" fill="#4D458A"/>
+  <rect x="302.5" y="361" width="23.5" height="11" rx="2" fill="#4D458A"/>
+  <rect x="365.2" y="361" width="15.7" height="11" rx="2" fill="#4D458A"/>
+  <rect x="420.0" y="361" width="23.5" height="11" rx="2" fill="#4D458A"/>
+  <rect x="506.2" y="361" width="23.5" height="11" rx="2" fill="#4D458A"/>
+  <rect x="576.7" y="361" width="23.5" height="11" rx="2" fill="#4D458A"/>
+  <rect x="647.2" y="361" width="15.7" height="11" rx="2" fill="#4D458A"/>
+  <line x1="68" y1="386" x2="708" y2="386" stroke="#D6E0DF" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="70" y="405" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#245585">trans_mask · 全批固定前 8</text>
+  <rect x="232" y="395" width="470" height="12" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="232.0" y="395" width="62.7" height="12" rx="2" fill="#245585"/>
+  <text x="702" y="418" text-anchor="end" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5" font-weight="600" fill="#A84A28">★ Slice 4 与 SPG 推理提示完全同构（False=可见，灰=屏蔽）</text>
+  <rect x="754" y="82" width="486" height="352" rx="12" fill="#F6F9F8" stroke="#CFDAD7" stroke-width="1.2"/>
+  <rect x="770" y="95" width="24" height="22" rx="11.0" fill="#126C61" stroke="#126C61" stroke-width="1.1"/>
+  <text x="782.0" y="110.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#FFFFFF">B</text>
+  <text x="802" y="111" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="15" font-weight="700" fill="#17292F">源码五项训练损失（直接作用在 x̂₁）</text>
+  <rect x="770" y="126" width="454" height="51" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="782" y="139" width="24" height="24" rx="12.0" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="794.0" y="155.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#126C61">1</text>
+  <text x="816" y="148" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#126C61">PosesReconsLoss（日志名 mse_loss）</text>
+  <text x="816" y="167" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#4B6065">‖R_gt R_predᵀ − I₃‖₁ + ‖T̂ − T‖₁（非 6D 向量 MSE）</text>
+  <rect x="770" y="185" width="454" height="51" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="782" y="198" width="24" height="24" rx="12.0" fill="#ECF4FB" stroke="#A9CBE8" stroke-width="1.1"/>
+  <text x="794.0" y="214.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#245585">2</text>
+  <text x="816" y="207" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#245585">385 点 GFK 几何损失（防骨轴纯扭转）</text>
+  <text x="816" y="226" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#4B6065">SmoothL1(V) + 10·[SmoothL1(ΔV) + SmoothL1(Δ²V)]，β=0.02</text>
+  <rect x="770" y="244" width="454" height="51" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="782" y="257" width="24" height="24" rx="12.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="794.0" y="273.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#4D458A">3</text>
+  <text x="816" y="266" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#4D458A">骨向量余弦结构损失（SimilarityStructure）</text>
+  <text x="816" y="285" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#4B6065">每帧 54 条归一化父子骨向量 54×54 内积矩阵 L1</text>
+  <rect x="770" y="303" width="454" height="51" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="782" y="316" width="24" height="24" rx="12.0" fill="#FDF1EB" stroke="#E4B39E" stroke-width="1.1"/>
+  <text x="794.0" y="332.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#A84A28">4</text>
+  <text x="816" y="325" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#A84A28">Pose Prompt 测地线损失 × 0.1</text>
+  <text x="816" y="344" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#4B6065">arccos((tr(R_pred R_gtᵀ) − 1) / 2)，仅在 ~prompt_mask</text>
+  <rect x="770" y="362" width="454" height="51" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="782" y="375" width="24" height="24" rx="12.0" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="1.1"/>
+  <text x="794.0" y="391.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#4B6065">5</text>
+  <text x="816" y="384" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#4B6065">Trans Prompt 损失 × 0.1</text>
+  <text x="816" y="403" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#4B6065">仅在前 8 帧可见根平移位（~trans_mask）算 L1</text>
+  <rect x="40" y="450" width="1200" height="248" rx="12" fill="#F6F9F8" stroke="#CFDAD7" stroke-width="1.2"/>
+  <rect x="56" y="463" width="24" height="22" rx="11.0" fill="#4D458A" stroke="#4D458A" stroke-width="1.1"/>
+  <text x="68.0" y="478.2" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#FFFFFF">C</text>
+  <text x="88" y="479" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="15" font-weight="700" fill="#17292F">推理阶段：非对称稀疏提示布局（交叉注意力输入）</text>
+  <text x="1224" y="479" text-anchor="end" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="500" fill="#4B6065">Scott e0946 · 60 帧 = 2.00 s</text>
+  <rect x="230.0" y="494" width="128.2" height="24" rx="6" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1"/>
+  <text x="294.1" y="510" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="600" fill="#126C61">1–8 帧 · 历史</text>
+  <rect x="361.2" y="494" width="718.6" height="24" rx="6" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1"/>
+  <text x="720.5" y="510" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="600" fill="#4B6065">9–52 帧 · 自由生成区（提示全部屏蔽 True）</text>
+  <rect x="1082.8" y="494" width="128.2" height="24" rx="6" fill="#FDF1EB" stroke="#E4B39E" stroke-width="1"/>
+  <text x="1146.8999999999999" y="510" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="600" fill="#A84A28">53–60 · 尾锚区</text>
+  <text x="58" y="548" text-anchor="start" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="13" font-weight="700" fill="#17292F">Pose Prompt</text>
+  <text x="58" y="565" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#4B6065">330 维 (Hands+Body)</text>
+  <rect x="230" y="532" width="984" height="34" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="230.0" y="532" width="131.2" height="34" rx="2" fill="#126C61"/>
+  <rect x="1132.0" y="531" width="16.4" height="36" rx="2.5" fill="#C85028"/>
+  <text x="295.6" y="553" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="700" fill="#FFFFFF">历史 1–8</text>
+  <text x="722.0" y="553" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">key_padding_mask = True（屏蔽，靠流匹配自由去噪补全）</text>
+  <circle cx="1140.2" cy="549" r="5" fill="#FFFFFF"/>
+  <text x="1140.1999999999998" y="581" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#A84A28">▲ 第 k* 帧尾锚（False 可见）</text>
+  <text x="58" y="608" text-anchor="start" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="13" font-weight="700" fill="#17292F">Trans Prompt</text>
+  <text x="58" y="625" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#4B6065">3 维全局根平移</text>
+  <rect x="230" y="594" width="984" height="30" rx="3" fill="#EAEFEF" stroke="#CBD7D9" stroke-width="0.9"/>
+  <rect x="230.0" y="594" width="131.2" height="30" rx="2" fill="#245585"/>
+  <text x="295.6" y="613" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="700" fill="#FFFFFF">历史 1–8</text>
+  <text x="787.5999999999999" y="613" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">9–60 帧全部屏蔽 True（不跨片段借用全局根位置，避免瞬移）</text>
+  <rect x="56" y="642" width="1168" height="42" rx="8" fill="#1E313B" stroke="#1E313B" stroke-width="1.2"/>
+  <text x="76" y="668" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.2" font-weight="500" fill="#F1F6F7">源码核实结论：推理精修时整窗 60 帧带噪状态 xt_list[5] 不被硬覆写，尾锚 100% 经 CrossAttn 软引导；预测 x̂₁ 使几何/骨向/测地线损失得以在单步内端到端反传。</text>
+</svg>

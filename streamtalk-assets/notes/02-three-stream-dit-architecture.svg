@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#17292F" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#126C61"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#C85028"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#4D458A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#245585"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#4B6065"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <text x="40" y="48" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="23" font-weight="700" fill="#17292F">三路 Part-Aware DiT 架构与条件融合</text>
+  <rect x="914" y="24" width="326" height="30" rx="15" fill="#F6F9F8" stroke="#CFDAD7" stroke-width="1"/>
+  <text x="1077.0" y="43" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12.5" font-weight="600" fill="#4B6065">6 层 DiT · d = 384 · 5× 跨部位注意力</text>
+  <line x1="40" y1="68" x2="1240" y2="68" stroke="#D6E0DF" stroke-width="1.2"/>
+  <rect x="40" y="84" width="376" height="82" rx="10" fill="#ECF4FB" stroke="#A9CBE8" stroke-width="1.2"/>
+  <rect x="54" y="96" width="108" height="22" rx="11.0" fill="#245585" stroke="#245585" stroke-width="1.1"/>
+  <text x="108.0" y="111.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11.5" font-weight="700" fill="#FFFFFF">WavLM-Large</text>
+  <text x="172" y="112" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="13.5" font-weight="700" fill="#17292F">声学特征编码（冻结）</text>
+  <text x="54" y="137" text-anchor="start" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="500" fill="#245585">16 kHz / 2.0 s → 插值 60×1024 → MLP 投影 60×384</text>
+  <text x="54" y="156" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">仅直连双手与身体分支（根平移不拼接 WavLM）</text>
+  <rect x="432" y="84" width="412" height="82" rx="10" fill="#ECF4FB" stroke="#A9CBE8" stroke-width="1.2"/>
+  <rect x="446" y="96" width="142" height="22" rx="11.0" fill="#245585" stroke="#245585" stroke-width="1.1"/>
+  <text x="517.0" y="111.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11.5" font-weight="700" fill="#FFFFFF">SimpleSpeechModel</text>
+  <text x="598" y="112" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="13.5" font-weight="700" fill="#17292F">语音预测面部表情</text>
+  <text x="446" y="137" text-anchor="start" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="500" fill="#245585">WavLM(1024) + PID(64) → 4 层 Decoder → 60×100</text>
+  <text x="446" y="156" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">CFG 仅对声学与表情置空（稀疏提示保留）</text>
+  <rect x="860" y="84" width="380" height="82" rx="10" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.2"/>
+  <rect x="874" y="96" width="118" height="22" rx="11.0" fill="#4D458A" stroke="#4D458A" stroke-width="1.1"/>
+  <text x="933.0" y="111.0" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="700" fill="#FFFFFF">全局上下文 x_exp</text>
+  <text x="1002" y="112" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="13.5" font-weight="700" fill="#17292F">整窗状态 + 表情</text>
+  <text x="874" y="137" text-anchor="start" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="500" fill="#4D458A">带噪 x_t (333) + 表情 (100) = 433 → 各路投影 384</text>
+  <text x="874" y="156" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">让每个局部分支先看到全身当前态势与情绪</text>
+  <rect x="40" y="182" width="1200" height="380" rx="12" fill="#F6F9F8" stroke="#CFDAD7" stroke-width="1.2"/>
+  <text x="114" y="206" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#4B6065">① 局部输入切片</text>
+  <text x="320" y="206" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#4B6065">② 逐帧特征拼接 → 线性投影</text>
+  <text x="518" y="206" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#4B6065">③ 拼接位置编码</text>
+  <text x="788" y="206" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#4B6065">④ 6 层 DiTBlock2PostNorm + 5× 跨部位融合</text>
+  <text x="1140" y="206" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#4B6065">⑤ 输出头与重组</text>
+  <rect x="582" y="220" width="412" height="326" rx="12" fill="#FFFFFF" stroke="#9ECFC5" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="647" y="242" width="10" height="264" rx="5" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1"/>
+  <rect x="709" y="242" width="10" height="264" rx="5" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1"/>
+  <rect x="771" y="242" width="10" height="264" rx="5" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1"/>
+  <rect x="833" y="242" width="10" height="264" rx="5" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1"/>
+  <rect x="895" y="242" width="10" height="264" rx="5" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1"/>
+  <text x="788" y="536" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="10.8" font-weight="600" fill="#126C61">前 5 层后做 MultiModalFusion2 (384→512→384)；第 6 层不融合</text>
+  <rect x="480" y="224" width="76" height="312" rx="10" fill="#FFFFFF" stroke="#C5BEE6" stroke-width="1.2"/>
+  <text x="518" y="244" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12" font-weight="700" fill="#4D458A">PosEnc</text>
+  <text x="518" y="526" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.8" font-weight="500" fill="#4B6065">3T = 180</text>
+  <rect x="1118" y="304" width="108" height="152" rx="10" fill="#EAF5F2" stroke="#126C61" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="1172" y="344" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="13" font-weight="700" fill="#126C61">预测干净动作</text>
+  <text x="1172" y="376" text-anchor="middle" font-family='"Times New Roman", "STIX Two Text", Georgia, serif' font-size="22" font-weight="700" fill="#17292F">x̂₁</text>
+  <text x="1172" y="404" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="13.5" font-weight="700" fill="#126C61">60 × 333</text>
+  <text x="1172" y="426" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="500" fill="#4B6065">整窗一步输出</text>
+  <text x="1172" y="444" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5" font-weight="500" fill="#4B6065">+ 6D 正交化</text>
+  <rect x="56" y="230" width="118" height="80" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="115" y="260" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="14" font-weight="700" fill="#17292F">双手 Hands</text>
+  <text x="115" y="282" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">30 关节 × 6D = 180</text>
+  <text x="115" y="300" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="500" fill="#126C61">Linear → 384</text>
+  <line x1="176" y1="270.0" x2="194" y2="270.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="198" y="230" width="260" height="80" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="208" y="242" width="68" height="24" rx="12.0" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="242.0" y="257.9" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#126C61">手部 384</text>
+  <rect x="282" y="242" width="84" height="24" rx="12.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="324.0" y="257.9" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#4D458A">全身+表情 384</text>
+  <rect x="372" y="242" width="74" height="24" rx="12.0" fill="#ECF4FB" stroke="#A9CBE8" stroke-width="1.1"/>
+  <text x="409.0" y="257.9" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#245585">WavLM 384</text>
+  <text x="328" y="293" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12.5" font-weight="700" fill="#17292F">Linear: 1152 → 384</text>
+  <line x1="460" y1="270.0" x2="477" y2="270.0" stroke="#4D458A" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <rect x="486" y="258.0" width="64" height="24" rx="12.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="518.0" y="273.7" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.5" font-weight="700" fill="#4D458A">[0..59]</text>
+  <line x1="558" y1="270.0" x2="604" y2="270.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="608" y1="270.0" x2="964" y2="270.0" stroke="#126C61" stroke-width="2"/>
+  <rect x="608" y="253.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="624" y="274.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L1</text>
+  <rect x="670" y="253.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="686" y="274.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L2</text>
+  <rect x="732" y="253.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="748" y="274.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L3</text>
+  <rect x="794" y="253.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="810" y="274.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L4</text>
+  <rect x="856" y="253.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="872" y="274.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L5</text>
+  <rect x="926" y="253.0" width="32" height="34" rx="6" fill="#126C61" stroke="#126C61" stroke-width="1.5"/>
+  <text x="942" y="274.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#FFFFFF">L6</text>
+  <line x1="964" y1="270.0" x2="1014" y2="270.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="1018" y="255.0" width="72" height="30" rx="15.0" fill="#FFFFFF" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="1054.0" y="274.4" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#17292F">180 维</text>
+  <path d="M1092,270.0 L1104,270.0 L1104,380 L1115,380" fill="none" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="56" y="340" width="118" height="80" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="115" y="370" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="14" font-weight="700" fill="#17292F">身体 Body</text>
+  <text x="115" y="392" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">25 关节 × 6D = 150</text>
+  <text x="115" y="410" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="500" fill="#126C61">Linear → 384</text>
+  <line x1="176" y1="380.0" x2="194" y2="380.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="198" y="340" width="260" height="80" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="208" y="352" width="68" height="24" rx="12.0" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="242.0" y="367.9" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#126C61">身体 384</text>
+  <rect x="282" y="352" width="84" height="24" rx="12.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="324.0" y="367.9" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#4D458A">全身+表情 384</text>
+  <rect x="372" y="352" width="74" height="24" rx="12.0" fill="#ECF4FB" stroke="#A9CBE8" stroke-width="1.1"/>
+  <text x="409.0" y="367.9" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#245585">WavLM 384</text>
+  <text x="328" y="403" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12.5" font-weight="700" fill="#17292F">Linear: 1152 → 384</text>
+  <line x1="460" y1="380.0" x2="477" y2="380.0" stroke="#4D458A" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <rect x="486" y="368.0" width="64" height="24" rx="12.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="518.0" y="383.7" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.5" font-weight="700" fill="#4D458A">[60..119]</text>
+  <line x1="558" y1="380.0" x2="604" y2="380.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="608" y1="380.0" x2="964" y2="380.0" stroke="#126C61" stroke-width="2"/>
+  <rect x="608" y="363.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="624" y="384.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L1</text>
+  <rect x="670" y="363.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="686" y="384.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L2</text>
+  <rect x="732" y="363.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="748" y="384.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L3</text>
+  <rect x="794" y="363.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="810" y="384.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L4</text>
+  <rect x="856" y="363.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="872" y="384.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L5</text>
+  <rect x="926" y="363.0" width="32" height="34" rx="6" fill="#126C61" stroke="#126C61" stroke-width="1.5"/>
+  <text x="942" y="384.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#FFFFFF">L6</text>
+  <line x1="964" y1="380.0" x2="1014" y2="380.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="1018" y="365.0" width="72" height="30" rx="15.0" fill="#FFFFFF" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="1054.0" y="384.4" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#17292F">150 维</text>
+  <path d="M1092,380.0 L1104,380.0 L1104,380 L1115,380" fill="none" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="56" y="450" width="118" height="80" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="115" y="480" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="14" font-weight="700" fill="#17292F">根平移 Trans</text>
+  <text x="115" y="502" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">3 维根坐标 [x, y, z]</text>
+  <text x="115" y="520" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="500" fill="#126C61">Linear → 384</text>
+  <line x1="176" y1="490.0" x2="194" y2="490.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="198" y="450" width="260" height="80" rx="8" fill="#FFFFFF" stroke="#D3DFDD" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="208" y="462" width="68" height="24" rx="12.0" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="242.0" y="477.9" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#126C61">平移 384</text>
+  <rect x="282" y="462" width="84" height="24" rx="12.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="324.0" y="477.9" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11" font-weight="700" fill="#4D458A">全身+表情 384</text>
+  <rect x="372" y="462" width="84" height="24" rx="12" fill="#EAEFEF" stroke="#E4B39E" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="414" y="478" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="10.5" font-weight="600" fill="#A84A28">无直连语音</text>
+  <text x="328" y="513" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="12.5" font-weight="700" fill="#17292F">Linear: 768 → 384</text>
+  <line x1="460" y1="490.0" x2="477" y2="490.0" stroke="#4D458A" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <rect x="486" y="478.0" width="64" height="24" rx="12.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="518.0" y="493.7" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="10.5" font-weight="700" fill="#4D458A">[120..179]</text>
+  <line x1="558" y1="490.0" x2="604" y2="490.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="608" y1="490.0" x2="964" y2="490.0" stroke="#126C61" stroke-width="2"/>
+  <rect x="608" y="473.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="624" y="494.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L1</text>
+  <rect x="670" y="473.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="686" y="494.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L2</text>
+  <rect x="732" y="473.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="748" y="494.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L3</text>
+  <rect x="794" y="473.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="810" y="494.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L4</text>
+  <rect x="856" y="473.0" width="32" height="34" rx="6" fill="#FFFFFF" stroke="#126C61" stroke-width="1.5"/>
+  <text x="872" y="494.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#126C61">L5</text>
+  <rect x="926" y="473.0" width="32" height="34" rx="6" fill="#126C61" stroke="#126C61" stroke-width="1.5"/>
+  <text x="942" y="494.0" text-anchor="middle" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11" font-weight="700" fill="#FFFFFF">L6</text>
+  <line x1="964" y1="490.0" x2="1014" y2="490.0" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="1018" y="475.0" width="72" height="30" rx="15.0" fill="#FFFFFF" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="1054.0" y="494.4" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12.5" font-weight="700" fill="#17292F">3 维</text>
+  <path d="M1092,490.0 L1104,490.0 L1104,380 L1115,380" fill="none" stroke="#126C61" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="40" y="576" width="404" height="120" rx="10" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.2"/>
+  <text x="58" y="602" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="14" font-weight="700" fill="#4D458A">稀疏提示交叉注意力（每层入口）</text>
+  <text x="58" y="628" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="500" fill="#17292F">• poses_prompt (180 / 150) → 分别注入 Hands 与 Body 分支</text>
+  <text x="58" y="650" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="500" fill="#17292F">• trans_prompt (3) → 仅注入 Trans 分支（只含前 8 帧）</text>
+  <text x="58" y="674" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">• key_padding_mask：False = 可见锚帧，True = 屏蔽帧</text>
+  <path d="M242,576 L242,568 L646,568 L646,550" fill="none" stroke="#4D458A" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-indigo)"/>
+  <rect x="464" y="576" width="412" height="120" rx="10" fill="#FFFFFF" stroke="#CFDAD7" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="482" y="602" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="13.5" font-weight="700" fill="#17292F">单层 DiTBlock2PostNorm 内部顺序</text>
+  <rect x="482" y="618" width="122" height="32" rx="16.0" fill="#F1EFFA" stroke="#C5BEE6" stroke-width="1.1"/>
+  <text x="543.0" y="638.0" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="700" fill="#4D458A">① 提示 CrossAttn</text>
+  <line x1="606" y1="634" x2="620" y2="634" stroke="#4B6065" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="624" y="618" width="114" height="32" rx="16.0" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="681.0" y="638.0" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="700" fill="#126C61">② 时序 SelfAttn</text>
+  <line x1="740" y1="634" x2="754" y2="634" stroke="#4B6065" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="758" y="618" width="102" height="32" rx="16.0" fill="#EAF5F2" stroke="#9ECFC5" stroke-width="1.1"/>
+  <text x="809.0" y="638.0" text-anchor="middle" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="700" fill="#126C61">③ 残差 FFN</text>
+  <text x="482" y="674" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#4B6065">SelfAttn 与 FFN 均采用 Post-Norm + 零初始化 AdaLN 门控</text>
+  <rect x="896" y="576" width="344" height="120" rx="10" fill="#1E313B" stroke="#1E313B" stroke-width="1.2"/>
+  <text x="914" y="602" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="14" font-weight="700" fill="#A9D9D0">时间 t + 说话人 ID 联合调制</text>
+  <text x="914" y="628" text-anchor="start" font-family='"IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' font-size="11.5" font-weight="500" fill="#F1F6F7">time_embed (1→384→320) + PID one-hot (31→64)</text>
+  <text x="914" y="650" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="12" font-weight="500" fill="#F4C7B2">拼接 384 维 → 9 组 AdaLN (α, γ, β × 3)</text>
+  <text x="914" y="674" text-anchor="start" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif' font-size="11.5" font-weight="500" fill="#B9CDD1">同步调制提示分支、自注意力与 FFN（三路共享）</text>
+  <path d="M960,576 L960,550" fill="none" stroke="#C85028" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-terra)"/>
+</svg>

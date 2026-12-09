@@ -200,6 +200,13 @@ def write_page(path, fields, *, template="page.html", source=None, catalog_sourc
     print(f"Built {path.relative_to(ROOT)}")
 
 
+def build_streamtalk():
+    copy_html_project("streamtalk")
+    shutil.copytree(ROOT / "streamtalk-assets", DIST / "assets" / "streamtalk", dirs_exist_ok=True)
+    write_page(DIST / "streamtalk" / "notes" / "index.html", {}, template="streamtalk-notes-page.html",
+               source="streamtalk-notes.md", table_label="StreamTalk 结构与模块参数", base="../../")
+
+
 def build_ardy():
     shutil.copytree(ROOT / "ardy-assets", DIST / "assets" / "ardy", dirs_exist_ok=True)
     write_page(DIST / "ardy" / "index.html", {}, template="ardy-page.html",
@@ -281,7 +288,7 @@ def build():
     build_supermimic()
     build_sonic()
     build_navrl()
-    copy_html_project("streamtalk")
+    build_streamtalk()
     copy_html_project("g1-contact-study")
     build_ardy()
     write_page(DIST / "essays" / "index.html", {}, template="essays.html", source="essays.md", base="../")

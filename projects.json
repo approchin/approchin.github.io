@@ -9,6 +9,14 @@
   },
   {
     "section": "notes",
+    "slug": "streamtalk/notes",
+    "title": "StreamTalk 技术笔记",
+    "description": "三路 DiT、SAM 掩码与 SPG 尾锚流式续写",
+    "cover": "assets/streamtalk/notes/02-three-stream-dit-architecture.svg",
+    "alt": "StreamTalk 三路 DiT 架构图：手部、身体和根平移分支与 WavLM、稀疏提示融合流程"
+  },
+  {
+    "section": "notes",
     "slug": "supermimic-pm01/notes",
     "title": "SuperMimic-PM01 技术笔记",
     "description": "世界模型训练、TD/GAE 与关节目标",

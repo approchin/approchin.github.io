@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用五张原理图读懂 StreamTalk。以 Scott e0946（30 FPS、60 帧滑窗）为贯穿例子，拆解三路 DiT、Flow Matching 与 SAM 八路掩码、SPG 尾锚检索精修和 60 帧滑窗接续。">
+  <meta name="theme-color" content="#f3f6f5">
+  <title>StreamTalk 技术笔记 · 怎样用尾锚和流匹配续写手势</title>
+  <link rel="canonical" href="https://approchin.github.io/streamtalk/notes/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    .streamtalk-notes .article-open { padding-block: clamp(1.95rem, 4.1vw, 3.5rem) clamp(1.25rem, 2.7vw, 2.45rem); }
+    .streamtalk-notes .article-open h1 { max-width: 19em; font-size: clamp(2.05rem, 4.35vw, 3.75rem); line-height: 1.16; letter-spacing: -.018em; text-wrap: balance; }
+    .streamtalk-notes #anchor-loop { margin-top: clamp(1.65rem, 4.2vw, 3rem); }
+    .streamtalk-notes .story > .note-figure { grid-column: 1 / -1; margin: 1.2rem 0 1.65rem; }
+    .streamtalk-notes .note-figure a { display: block; border: 1px solid #cfdad4; border-radius: .4rem; overflow: hidden; }
+    .streamtalk-notes .note-figure a:focus-visible { outline: 3px solid #246954; outline-offset: 4px; }
+    .streamtalk-notes .note-figure img { display: block; width: 100%; height: auto; background: #fff; }
+    .streamtalk-notes .note-figure figcaption { margin-top: .55rem; color: #3d514a; font-size: .97rem; line-height: 1.68; }
+    .streamtalk-notes .note-figure figcaption strong { white-space: nowrap; color: #172b25; }
+    .streamtalk-notes .story .arithmatex { max-width: 100%; }
+    .streamtalk-notes .story div.arithmatex { overflow-x: auto; }
+    .streamtalk-notes .story :is(th, td):nth-child(2) { text-align: left; white-space: normal; }
+    .streamtalk-notes .article-nav { position: static; }
+    .streamtalk-notes .article-nav-inner { display: flex; flex-wrap: wrap; }
+    .streamtalk-notes .page-end { padding-bottom: 5.5rem; }
+    @media (max-width: 600px) {
+      .streamtalk-notes .article-open h1 { letter-spacing: normal; }
+      .streamtalk-notes .note-figure figcaption { font-size: .95rem; }
+    }
+  </style>
+</head>
+<body class="streamtalk-notes">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a href="../" class="site-id" aria-label="返回 StreamTalk 实验页">
+        <img class="site-mark" src="../../assets/mark.svg" width="26" height="26" alt="">
+        StreamTalk 实验页
+      </a>
+      <div class="masthead-links">
+        <a class="masthead-link" href="../../">首页</a>
+        <!-- site-editor-control -->
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <article>
+      <header class="article-open frame" id="top">
+        <h1 data-edit-field="title">StreamTalk 怎样用尾锚和流匹配续写手势</h1>
+        <p class="article-deck" data-edit-field="subtitle">技术笔记 · Scott e0946（30 FPS · 60 帧滑窗）</p>
+      </header>
+      <nav class="article-nav" aria-label="本文目录">
+        <div class="frame article-nav-inner">
+          <a href="#anchor-loop">漂移与尾锚</a>
+          <a href="#three-stream-dit">三路 DiT</a>
+          <a href="#flow-sam-loss">流匹配与 SAM</a>
+          <a href="#spg-refinement">SPG 精修</a>
+          <a href="#streaming-window">滑窗与实时边界</a>
+        </div>
+      </nav>
+      <div class="frame story" id="note-story">
+        {{ARTICLE}}
+      </div>
+    </article>
+  </main>
+  <footer class="frame page-end">
+    <p><a href="../">StreamTalk 复现、静音门与 EMAGE 对照实验</a></p>
+    <p><a href="https://arxiv.org/abs/2608.01643">arXiv 论文</a><span class="foot-dot"> · </span><a href="https://github.com/Xiangyue-Zhang/StreamTalk">官方源码</a></p>
+  </footer>
+</body>
+</html>
