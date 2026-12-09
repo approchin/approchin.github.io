@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#B45309"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 4 · 弧面物体释放失稳机理与 V0 → V1-R → R2 控制器演进</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">大模型权重、提示词与工具合约全程冻结 ｜ 仅靠三层本地物理控制把独立单物放置从 3/10 提到 10/10</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-6" x="44.0" y="118.0" width="566.0" height="560.0" rx="12" fill="#FDF7F6" stroke="#E5A59E" stroke-width="1.6"/>
+  <text id="t-7" x="64.0" y="152.0" fill="#991B1B" font-family="PingFang SC" font-size="16.5" font-weight="700" text-anchor="start">V0 释放失稳物理链（2 ms 轨迹逐帧取证）</text>
+  <line id="l-8" x1="64.0" y1="166.0" x2="590.0" y2="166.0" stroke="#F1C7C2" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-9" x="64.0" y="184.0" width="526.0" height="134.0" rx="10" fill="#FFFFFF" stroke="#E5A59E" stroke-width="1.5"/>
+  <rect id="r-10" x="64.0" y="184.0" width="526.0" height="34.0" rx="10" fill="#B9382C"/>
+  <rect id="r-11" x="64.0" y="204.0" width="526.0" height="14.0" rx="0" fill="#B9382C"/>
+  <text id="t-12" x="78.0" y="207.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">失效 1 · 过夹挤高（−2.5 N·m 硬压刚性弧面）</text>
+  <text id="t-13" x="576.0" y="206.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Over-Squeeze</text>
+  <text id="t-14" x="78.0" y="242.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">V0 直接命令 grip = −0.055 rad，夹力达 24–26 N</text>
+  <text id="t-15" x="78.0" y="262.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">球/椭球被沿斜指面向上挤高 15.06–20.46 mm（TCP 仅变 −0.1 mm）</text>
+  <text id="t-16" x="78.0" y="282.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">spatial-03：指尖贴桌时 15 mm 橙球底面仍悬空 22.18 mm</text>
+  <line id="l-17" x1="327.0" y1="318.0" x2="327.0" y2="335.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-18" points="327.0,344.0 331.3,335.0 322.7,335.0" fill="#B9382C"/>
+  <rect id="r-19" x="64.0" y="344.0" width="526.0" height="134.0" rx="10" fill="#FFFFFF" stroke="#E5A59E" stroke-width="1.5"/>
+  <rect id="r-20" x="64.0" y="344.0" width="526.0" height="34.0" rx="10" fill="#B9382C"/>
+  <rect id="r-21" x="64.0" y="364.0" width="526.0" height="14.0" rx="0" fill="#B9382C"/>
+  <text id="t-22" x="78.0" y="367.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">失效 2 · 静止开爪二次撞击固定指</text>
+  <text id="t-23" x="576.0" y="366.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Re-Impact</text>
+  <text id="t-24" x="78.0" y="402.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">开爪期间 TCP 原地不动（水平仅移 0.04–0.09 mm）</text>
+  <text id="t-25" x="78.0" y="422.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">物体脱离活动指下坠、触桌前二次撞击固定指</text>
+  <text id="t-26" x="78.0" y="442.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">角速度峰值瞬间飙升至 11.33–16.51 rad/s</text>
+  <line id="l-27" x1="327.0" y1="478.0" x2="327.0" y2="495.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-28" points="327.0,504.0 331.3,495.0 322.7,495.0" fill="#B9382C"/>
+  <rect id="r-29" x="64.0" y="504.0" width="526.0" height="154.0" rx="10" fill="#FDF0EE" stroke="#B9382C" stroke-width="1.5"/>
+  <rect id="r-30" x="64.0" y="504.0" width="526.0" height="34.0" rx="10" fill="#991B1B"/>
+  <rect id="r-31" x="64.0" y="524.0" width="526.0" height="14.0" rx="0" fill="#991B1B"/>
+  <text id="t-32" x="78.0" y="527.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">结果 · 入区悬停却滚出目标边界</text>
+  <text id="t-33" x="576.0" y="526.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">3/10 Pass</text>
+  <text id="t-34" x="78.0" y="562.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• unseen-03 球体：滚移 40.00 mm（ω 峰 13.16 rad/s）</text>
+  <text id="t-35" x="78.0" y="582.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• spatial-03 球体：滚移 34.25 mm（足迹越界 13.82 mm）</text>
+  <text id="t-36" x="78.0" y="602.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• unseen-04 椭球：滚移 28.88 mm（ω 峰 11.33 rad/s）</text>
+  <text id="t-37" x="78.0" y="622.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">根因在底层接触与开爪运动学，而非大模型看错坐标</text>
+  <rect id="r-38" x="646.0" y="118.0" width="590.0" height="560.0" rx="12" fill="#F5FBF8" stroke="#95CBB8" stroke-width="1.6"/>
+  <text id="t-39" x="666.0" y="152.0" fill="#145044" font-family="PingFang SC" font-size="16.5" font-weight="700" text-anchor="start">三层无改权本地控制器演进（V0 → V1-R → R2）</text>
+  <line id="l-40" x1="666.0" y1="166.0" x2="1216.0" y2="166.0" stroke="#CBE5D9" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-41" x="666.0" y="184.0" width="550.0" height="144.0" rx="10" fill="#FFFFFF" stroke="#95CBB8" stroke-width="1.5"/>
+  <rect id="r-42" x="666.0" y="184.0" width="550.0" height="34.0" rx="10" fill="#1E6B52"/>
+  <rect id="r-43" x="666.0" y="204.0" width="550.0" height="14.0" rx="0" fill="#1E6B52"/>
+  <text id="t-44" x="680.0" y="207.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">V1-R 第 1 层 · 双指平衡后限力夹持</text>
+  <text id="t-45" x="1202.0" y="206.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">0.08 N·m</text>
+  <text id="t-46" x="680.0" y="242.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">触发：min(F) &gt; max(0.25, 0.78·max(F)) 时锁定轻捏</text>
+  <text id="t-47" x="680.0" y="262.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">钳制指令：q_grip,cmd ← max(q_grip,cmd, q₅ − 0.08/18)</text>
+  <text id="t-48" x="680.0" y="282.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">闭合弹簧力矩封顶 0.08 N·m（约 1.0–1.3 N 替代 25 N）</text>
+  <text id="t-49" x="680.0" y="302.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">从源头消除弧面物体沿指面被挤高</text>
+  <line id="l-50" x1="941.0" y1="328.0" x2="941.0" y2="343.0" stroke="#1E6B52" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-51" points="941.0,352.0 945.3,343.0 936.7,343.0" fill="#1E6B52"/>
+  <rect id="r-52" x="666.0" y="352.0" width="550.0" height="154.0" rx="10" fill="#FFFFFF" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-53" x="666.0" y="352.0" width="550.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-54" x="666.0" y="372.0" width="550.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-55" x="680.0" y="375.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">V1-R 第 2 层 · 编码器同步清指（重放 2/5 → 4/5）</text>
+  <text id="t-56" x="1202.0" y="374.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Clear Path</text>
+  <text id="t-57" x="680.0" y="410.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">开爪同步沿 −0.060·aperture·e_x 退腕，随 (q₅−q₅(0))/aperture 插值</text>
+  <text id="t-58" x="680.0" y="430.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">开爪到位后再用 0.16 s 五次多项式微退 3 mm 清离活动指</text>
+  <text id="t-59" x="680.0" y="450.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">新布局盲测 V1-R 却仅 0/2：两物虽稳入区（滚移缩至 12.5/1.4 mm）</text>
+  <text id="t-60" x="680.0" y="470.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">但 1.448 s 停步时仍在 0.232 / 0.141 rad/s 慢转（&gt; 0.12 阈值）</text>
+  <line id="l-61" x1="941.0" y1="506.0" x2="941.0" y2="521.0" stroke="#1E6B52" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-62" points="941.0,530.0 945.3,521.0 936.7,521.0" fill="#1E6B52"/>
+  <rect id="r-63" x="666.0" y="530.0" width="550.0" height="128.0" rx="10" fill="#DEF7EC" stroke="#1E6B52" stroke-width="1.5"/>
+  <rect id="r-64" x="666.0" y="530.0" width="550.0" height="34.0" rx="10" fill="#145044"/>
+  <rect id="r-65" x="666.0" y="550.0" width="550.0" height="14.0" rx="0" fill="#145044"/>
+  <text id="t-66" x="680.0" y="553.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">R2 第 3 层 · 负载开爪后 4 秒静置保持（10/10）</text>
+  <text id="t-67" x="1202.0" y="552.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Frozen R2</text>
+  <text id="t-68" x="680.0" y="588.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">完整继承 V1-R，只在有负载开爪末（724 步后）保持当前关节目标</text>
+  <text id="t-69" x="680.0" y="608.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">继续真实推进 2,000 物理步 = 4.0 s（总 2,724 步 = 5.448 s）</text>
+  <text id="t-70" x="680.0" y="628.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">让区内残余低速转动衰减至 &lt; 0.12 rad/s，连续静稳 ≥ 0.20 s</text>
+</svg>

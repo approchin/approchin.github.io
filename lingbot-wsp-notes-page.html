@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用五张原理图读懂 LingBot-VLA 定向权重空间编程：双流 MoT 架构、按铃悬停阶段隔离、第 35 层静默单元 SwiGLU 分解触发、雅可比约束岭回归读出，以及 540 局因果对照与串扰边界。">
+  <meta name="theme-color" content="#f3f6f9">
+  <title>LingBot-VLA 技术笔记 · 怎样用两个神经元修好悬停按铃</title>
+  <link rel="canonical" href="https://approchin.github.io/lingbot-wsp/notes/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    .lingbot-notes .article-open { padding-block: clamp(1.95rem, 4.1vw, 3.5rem) clamp(1.25rem, 2.7vw, 2.45rem); }
+    .lingbot-notes .article-open h1 { max-width: 19em; font-size: clamp(2.05rem, 4.35vw, 3.75rem); line-height: 1.16; letter-spacing: -.018em; text-wrap: balance; }
+    .lingbot-notes #architecture { margin-top: clamp(1.65rem, 4.2vw, 3rem); }
+    .lingbot-notes .story > .note-figure { grid-column: 1 / -1; margin: 1.2rem 0 1.65rem; }
+    .lingbot-notes .note-figure a { display: block; border: 1px solid #cbd6e2; border-radius: .4rem; overflow: hidden; }
+    .lingbot-notes .note-figure a:focus-visible { outline: 3px solid #1e6b5c; outline-offset: 4px; }
+    .lingbot-notes .note-figure img { display: block; width: 100%; height: auto; background: #fff; }
+    .lingbot-notes .note-figure figcaption { margin-top: .55rem; color: #3b4f60; font-size: .97rem; line-height: 1.68; }
+    .lingbot-notes .note-figure figcaption strong { white-space: nowrap; color: #142538; }
+    .lingbot-notes .story .arithmatex { max-width: 100%; }
+    .lingbot-notes .story div.arithmatex { overflow-x: auto; }
+    .lingbot-notes .story :is(th, td):nth-child(2) { text-align: left; white-space: normal; }
+    .lingbot-notes .article-nav { position: static; }
+    .lingbot-notes .article-nav-inner { display: flex; flex-wrap: wrap; }
+    .lingbot-notes .page-end { padding-bottom: 5.5rem; }
+    @media (max-width: 600px) {
+      .lingbot-notes .article-open h1 { letter-spacing: normal; }
+      .lingbot-notes .note-figure figcaption { font-size: .95rem; }
+    }
+  </style>
+</head>
+<body class="lingbot-notes">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a href="../" class="site-id" aria-label="返回 LingBot-VLA 实验页">
+        <img class="site-mark" src="../../assets/mark.svg" width="26" height="26" alt="">
+        LingBot-VLA 实验页
+      </a>
+      <div class="masthead-links">
+        <a class="masthead-link" href="../../">首页</a>
+        <!-- site-editor-control -->
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <article>
+      <header class="article-open frame" id="top">
+        <h1 data-edit-field="title">LingBot-VLA 怎样用两个神经元修好悬停按铃</h1>
+        <p class="article-deck" data-edit-field="subtitle">技术笔记 · Action Expert 第 35 层 SwiGLU 分解触发与雅可比校准读出</p>
+      </header>
+      <nav class="article-nav" aria-label="本文目录">
+        <div class="frame article-nav-inner">
+          <a href="#architecture">MoT 与流匹配</a>
+          <a href="#hover-failure">悬停与阶段隔离</a>
+          <a href="#factorized-trigger">静默单元与分解门控</a>
+          <a href="#jacobian-readout">雅可比读出</a>
+          <a href="#controls-boundary">因果对照与串扰边界</a>
+        </div>
+      </nav>
+      <div class="frame story" id="note-story">
+        {{ARTICLE}}
+      </div>
+    </article>
+  </main>
+  <footer class="frame page-end">
+    <p><a href="../">LingBot-VLA 按铃 540 局闭环评测与 50 任务原版图谱</a></p>
+    <p><a href="https://arxiv.org/abs/2601.18692">LingBot-VLA 论文</a><span class="foot-dot"> · </span><a href="https://arxiv.org/abs/2611.31715">WSP 论文</a><span class="foot-dot"> · </span><a href="https://github.com/Robbyant/lingbot-vla">官方仓库</a></p>
+  </footer>
+</body>
+</html>

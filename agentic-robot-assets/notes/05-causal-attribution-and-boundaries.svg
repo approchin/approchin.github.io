@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#1E6B52"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 5 · 因果归因阶梯、长程截断与慢闭环/VLA 工程边界</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">左：等时消融与两批独立配对证明 V1-R 与 4 s 静置缺一不可 ｜ 右：四物体迁移截断与 VLA 互补定位</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-6" x="44.0" y="118.0" width="608.0" height="560.0" rx="12" fill="#F8FAFC" stroke="#CBD5D1" stroke-width="1.5"/>
+  <text id="t-7" x="64.0" y="152.0" fill="#142538" font-family="PingFang SC" font-size="16.5" font-weight="700" text-anchor="start">因果归因阶梯（严格物理判分通过率）</text>
+  <line id="l-8" x1="64.0" y1="166.0" x2="632.0" y2="166.0" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round"/>
+  <text id="t-9" x="64.0" y="196.0" fill="#334155" font-family="PingFang SC" font-size="13.5" font-weight="700" text-anchor="start">① 4 案例等时同动作分叉（总物理步严格一致）</text>
+  <text id="t-10" x="238.0" y="227.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">V0 + 退腕后 4 s</text>
+  <rect id="r-11" x="250.0" y="210.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-12" x="250.0" y="210.0" width="72.5" height="22.0" rx="5" fill="#B9382C"/>
+  <text id="t-13" x="550.0" y="226.0" fill="#B9382C" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">1/4 (25%)</text>
+  <text id="t-14" x="238.0" y="261.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">R2 (开爪末 4 s)</text>
+  <rect id="r-15" x="250.0" y="244.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-16" x="250.0" y="244.0" width="217.5" height="22.0" rx="5" fill="#255C99"/>
+  <text id="t-17" x="550.0" y="260.0" fill="#255C99" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">3/4 (75%)</text>
+  <text id="t-18" x="238.0" y="295.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="end">V1-R + 退腕后 4 s</text>
+  <rect id="r-19" x="250.0" y="278.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-20" x="250.0" y="278.0" width="290.0" height="22.0" rx="5" fill="#1E6B52"/>
+  <text id="t-21" x="550.0" y="294.0" fill="#1E6B52" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">4/4 (100%)</text>
+  <text id="t-22" x="64.0" y="354.0" fill="#334155" font-family="PingFang SC" font-size="13.5" font-weight="700" text-anchor="start">② Round-2 旧轨迹 5 局等时重放</text>
+  <text id="t-23" x="238.0" y="385.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">原版 V0</text>
+  <rect id="r-24" x="250.0" y="368.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-25" x="250.0" y="368.0" width="116.0" height="22.0" rx="5" fill="#64748B"/>
+  <text id="t-26" x="550.0" y="384.0" fill="#64748B" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">2/5 (40%)</text>
+  <text id="t-27" x="238.0" y="419.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">V0 原指令 + 4 s</text>
+  <rect id="r-28" x="250.0" y="402.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-29" x="250.0" y="402.0" width="174.0" height="22.0" rx="5" fill="#D97706"/>
+  <text id="t-30" x="550.0" y="418.0" fill="#D97706" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">3/5 (60%)</text>
+  <text id="t-31" x="238.0" y="453.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="end">R2 整套控制器</text>
+  <rect id="r-32" x="250.0" y="436.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-33" x="250.0" y="436.0" width="290.0" height="22.0" rx="5" fill="#1E6B52"/>
+  <text id="t-34" x="550.0" y="452.0" fill="#1E6B52" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">5/5 (100%)</text>
+  <text id="t-35" x="64.0" y="512.0" fill="#334155" font-family="PingFang SC" font-size="13.5" font-weight="700" text-anchor="start">③ 两批独立新布局盲测配对（每批 4 弧面 + 1 方块）</text>
+  <text id="t-36" x="238.0" y="543.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">批 1 + 批 2 · V0</text>
+  <rect id="r-37" x="250.0" y="526.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-38" x="250.0" y="526.0" width="87.0" height="22.0" rx="5" fill="#B9382C"/>
+  <text id="t-39" x="550.0" y="542.0" fill="#B9382C" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">3/10 (30%)</text>
+  <text id="t-40" x="238.0" y="577.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="end">批 1 · R2（新布局）</text>
+  <rect id="r-41" x="250.0" y="560.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-42" x="250.0" y="560.0" width="290.0" height="22.0" rx="5" fill="#1E6B52"/>
+  <text id="t-43" x="550.0" y="576.0" fill="#1E6B52" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">5/5 (100%)</text>
+  <text id="t-44" x="238.0" y="611.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="end">批 2 · R2（新布局）</text>
+  <rect id="r-45" x="250.0" y="594.0" width="290.0" height="22.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-46" x="250.0" y="594.0" width="290.0" height="22.0" rx="5" fill="#145044"/>
+  <text id="t-47" x="550.0" y="610.0" fill="#145044" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">5/5 (100%)</text>
+  <rect id="r-48" x="676.0" y="118.0" width="560.0" height="266.0" rx="10" fill="#FDF0EE" stroke="#E5A59E" stroke-width="1.5"/>
+  <rect id="r-49" x="676.0" y="118.0" width="560.0" height="34.0" rx="10" fill="#B9382C"/>
+  <rect id="r-50" x="676.0" y="138.0" width="560.0" height="14.0" rx="0" fill="#B9382C"/>
+  <text id="t-51" x="690.0" y="141.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">长程边界 · 四物体 V0/R2 迁移因额度截断</text>
+  <text id="t-52" x="1222.0" y="140.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Incomplete</text>
+  <text id="t-53" x="690.0" y="176.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 5 新布局逐字节配对，共得 287 次有效回执（141 V0 / 146 R2）</text>
+  <text id="t-54" x="690.0" y="199.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 全部 10 条轨迹在第 23–35 步触发 HTTP 429 credit_balance_exhausted</text>
+  <text id="t-55" x="690.0" y="222.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 到达终点：V0 0/5、R2 0/5（无完整成功率分母，暂不宣称迁移收益）</text>
+  <text id="t-56" x="690.0" y="245.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 截断快照合格物体：V0 6/20 ｜ R2 8/20；扰动恢复：1/2 vs 0/2</text>
+  <text id="t-57" x="690.0" y="268.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">  （第 5 布局 R2 已重抬紫块 51.05 mm，但在开爪前被额度截断）</text>
+  <text id="t-58" x="690.0" y="291.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 总仿真时间：144.38 s vs 196.97 s（含 12×4 s = 48 s 保持）</text>
+  <text id="t-59" x="690.0" y="314.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 离线逐字节复核全部 169,074 物理步一致，待额度恢复续跑</text>
+  <rect id="r-60" x="676.0" y="408.0" width="560.0" height="270.0" rx="10" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-61" x="676.0" y="408.0" width="560.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-62" x="676.0" y="428.0" width="560.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-63" x="690.0" y="431.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">系统定位 · 慢工具闭环 vs 端到端 VLA（互补分工）</text>
+  <text id="t-64" x="1222.0" y="430.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Architecture</text>
+  <text id="t-65" x="690.0" y="466.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">【大模型工具闭环（如本 SO-101 方案）】</text>
+  <text id="t-66" x="690.0" y="488.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 强项：零样本任务组合（清障+重抓）、无需采集、决策可审计</text>
+  <text id="t-67" x="690.0" y="510.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 瓶颈：约 0.5–1 Hz 同步等待，强依赖底层物理控制器（R2）与标定</text>
+  <text id="t-68" x="690.0" y="532.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start"></text>
+  <text id="t-69" x="690.0" y="554.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">【流匹配端到端 VLA（如 LingBot-VLA / π₀.₅）】</text>
+  <text id="t-70" x="690.0" y="576.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 强项：约 15 Hz 连续动作块、直接处理高频接触与双臂协调</text>
+  <text id="t-71" x="690.0" y="598.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 瓶颈：需高算力 GPU 与示范数据，卡死故障仍需定向修补</text>
+  <text id="t-72" x="690.0" y="620.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start"></text>
+  <text id="t-73" x="690.0" y="642.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">当前限制：纯 CPU 仿真与理想接触力，未验真机回差与视觉噪声</text>
+</svg>

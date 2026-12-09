@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#255C99"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 2 · 9 维有界 IK 伺服链路与五关严格物理判分</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">上：高层世界坐标到 500 Hz 关节力矩的确定性翻译 ｜ 下：暴露桌面推移与未静稳的五关物理门槛</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-6" x="44.0" y="118.0" width="380.0" height="210.0" rx="10" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-7" x="44.0" y="118.0" width="380.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-8" x="44.0" y="138.0" width="380.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-9" x="58.0" y="141.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">① 9 维有界 TRF 逆运动学</text>
+  <text id="t-10" x="410.0" y="140.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">IK Solve</text>
+  <text id="t-11" x="58.0" y="176.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">工作空间钳制：[0.12,0.295]×[±0.10]×[0.013,0.155] m</text>
+  <text id="t-12" x="58.0" y="196.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">scipy.optimize.least_squares（max_nfev = 55）：</text>
+  <text id="t-13" x="58.0" y="216.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start">  r(q) = [ p_site − p_tgt,</text>
+  <text id="t-14" x="58.0" y="236.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">           0.095·(R[:,2]−[0,0,1]ᵀ), 0.06·(R[:,0]−[1,0,0]ᵀ) ]</text>
+  <text id="t-15" x="58.0" y="256.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">保持竖直顶抓 + 活动指对齐 +X，误差 ≤ 4 mm 放行</text>
+  <rect id="r-16" x="452.0" y="118.0" width="380.0" height="210.0" rx="10" fill="#EDF7F2" stroke="#95CBB8" stroke-width="1.5"/>
+  <rect id="r-17" x="452.0" y="118.0" width="380.0" height="34.0" rx="10" fill="#1E6B52"/>
+  <rect id="r-18" x="452.0" y="138.0" width="380.0" height="14.0" rx="0" fill="#1E6B52"/>
+  <text id="t-19" x="466.0" y="141.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">② 五次最小急动插值与稳态</text>
+  <text id="t-20" x="818.0" y="140.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Min-Jerk</text>
+  <text id="t-21" x="466.0" y="176.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">限速 1.35 rad/s 计算斜坡步数 n（≥ 200 步）：</text>
+  <text id="t-22" x="466.0" y="196.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">  w(u) = u³(10 − 15u + 6u²)，q_cmd = q₀ + w(u)(q₁−q₀)</text>
+  <text id="t-23" x="466.0" y="216.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">追加稳态保持步：move_tcp +180 步 (0.36 s)</text>
+  <text id="t-24" x="466.0" y="236.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">               set_gripper +240 步 (0.48 s)</text>
+  <text id="t-25" x="466.0" y="256.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">完整 0.64 → −0.055 rad 闭爪：484 + 240 = 724 步</text>
+  <rect id="r-26" x="860.0" y="118.0" width="376.0" height="210.0" rx="10" fill="#FEF6E7" stroke="#D97706" stroke-width="1.5"/>
+  <rect id="r-27" x="860.0" y="118.0" width="376.0" height="34.0" rx="10" fill="#B45309"/>
+  <rect id="r-28" x="860.0" y="138.0" width="376.0" height="14.0" rx="0" fill="#B45309"/>
+  <text id="t-29" x="874.0" y="141.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">③ 重力前馈位置伺服</text>
+  <text id="t-30" x="1222.0" y="140.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">500 Hz</text>
+  <text id="t-31" x="874.0" y="176.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">每 2 ms 叠加重力与科氏力偏置补偿：</text>
+  <text id="t-32" x="874.0" y="196.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">  ctrl = q_cmd + τ_bias[0:6] / K_p</text>
+  <text id="t-33" x="874.0" y="216.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">位置增益 K_p = [100, 130, 115, 70, 45, 18] N·m/rad</text>
+  <text id="t-34" x="874.0" y="236.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">速度阻尼 K_v = [2.5, 3.2, 2.5, 1.4, 0.7, 0.30]</text>
+  <text id="t-35" x="874.0" y="256.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">力矩限幅：臂关节 ±1.9 N·m ｜ 夹爪 ±2.5 N·m</text>
+  <line id="l-36" x1="424.0" y1="222.0" x2="443.0" y2="222.0" stroke="#334E68" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-37" points="452.0,222.0 443.0,217.7 443.0,226.3" fill="#334E68"/>
+  <line id="l-38" x1="832.0" y1="222.0" x2="851.0" y2="222.0" stroke="#334E68" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-39" points="860.0,222.0 851.0,217.7 851.0,226.3" fill="#334E68"/>
+  <rect id="r-40" x="44.0" y="358.0" width="1192.0" height="318.0" rx="12" fill="#F8FAFC" stroke="#CBD5D1" stroke-width="1.6"/>
+  <text id="t-41" x="64.0" y="392.0" fill="#142538" font-family="PingFang SC" font-size="16.5" font-weight="700" text-anchor="start">五关严格物理判分流水线（全部连续满足且保持至回合终点才算通过）</text>
+  <line id="l-42" x1="64.0" y1="406.0" x2="1216.0" y2="406.0" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-43" x="64.0" y="424.0" width="214.0" height="152.0" rx="10" fill="#EDF7F2" stroke="#1E6B52" stroke-width="1.5"/>
+  <rect id="r-44" x="64.0" y="424.0" width="214.0" height="34.0" rx="10" fill="#1E6B52"/>
+  <rect id="r-45" x="64.0" y="444.0" width="214.0" height="14.0" rx="0" fill="#1E6B52"/>
+  <text id="t-46" x="78.0" y="447.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">关 1 · 双指夹持</text>
+  <text id="t-47" x="78.0" y="482.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">固定指与活动指</text>
+  <text id="t-48" x="78.0" y="504.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">同时 &gt; 0.01 N</text>
+  <text id="t-49" x="78.0" y="526.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start">min(F) &gt; 0.01 N</text>
+  <line id="l-50" x1="278.0" y1="500.0" x2="290.5" y2="500.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-51" points="298.0,500.0 290.5,496.4 290.5,503.6" fill="#475569"/>
+  <rect id="r-52" x="298.0" y="424.0" width="214.0" height="152.0" rx="10" fill="#EEF4FB" stroke="#255C99" stroke-width="1.5"/>
+  <rect id="r-53" x="298.0" y="424.0" width="214.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-54" x="298.0" y="444.0" width="214.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-55" x="312.0" y="447.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">关 2 · 离台抬升</text>
+  <text id="t-56" x="312.0" y="482.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">闭合双指且无桌面</text>
+  <text id="t-57" x="312.0" y="504.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">及他物接触下</text>
+  <text id="t-58" x="312.0" y="526.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start">Δz_held ≥ 25 mm</text>
+  <line id="l-59" x1="512.0" y1="500.0" x2="524.5" y2="500.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-60" points="532.0,500.0 524.5,496.4 524.5,503.6" fill="#475569"/>
+  <rect id="r-61" x="532.0" y="424.0" width="214.0" height="152.0" rx="10" fill="#F5F0FC" stroke="#6B46C1" stroke-width="1.5"/>
+  <rect id="r-62" x="532.0" y="424.0" width="214.0" height="34.0" rx="10" fill="#6B46C1"/>
+  <rect id="r-63" x="532.0" y="444.0" width="214.0" height="14.0" rx="0" fill="#6B46C1"/>
+  <text id="t-64" x="546.0" y="447.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">关 3 · 合格释放</text>
+  <text id="t-65" x="546.0" y="482.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">已达 ≥25 mm 抬升</text>
+  <text id="t-66" x="546.0" y="504.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">且仍双指夹持时</text>
+  <text id="t-67" x="546.0" y="526.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">发出 open 指令</text>
+  <line id="l-68" x1="746.0" y1="500.0" x2="758.5" y2="500.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-69" points="766.0,500.0 758.5,496.4 758.5,503.6" fill="#475569"/>
+  <rect id="r-70" x="766.0" y="424.0" width="214.0" height="152.0" rx="10" fill="#FEF6E7" stroke="#B45309" stroke-width="1.5"/>
+  <rect id="r-71" x="766.0" y="424.0" width="214.0" height="34.0" rx="10" fill="#B45309"/>
+  <rect id="r-72" x="766.0" y="444.0" width="214.0" height="14.0" rx="0" fill="#B45309"/>
+  <text id="t-73" x="780.0" y="447.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">关 4 · 投影入区</text>
+  <text id="t-74" x="780.0" y="482.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">旋转后完整投影</text>
+  <text id="t-75" x="780.0" y="504.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start">|xy−g| + e ≤ h</text>
+  <text id="t-76" x="780.0" y="526.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">桌面支撑且脱臂</text>
+  <line id="l-77" x1="980.0" y1="500.0" x2="992.5" y2="500.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-78" points="1000.0,500.0 992.5,496.4 992.5,503.6" fill="#475569"/>
+  <rect id="r-79" x="1000.0" y="424.0" width="214.0" height="152.0" rx="10" fill="#FDF0EE" stroke="#B9382C" stroke-width="1.5"/>
+  <rect id="r-80" x="1000.0" y="424.0" width="214.0" height="34.0" rx="10" fill="#B9382C"/>
+  <rect id="r-81" x="1000.0" y="444.0" width="214.0" height="14.0" rx="0" fill="#B9382C"/>
+  <text id="t-82" x="1014.0" y="447.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">关 5 · 连续静稳</text>
+  <text id="t-83" x="1014.0" y="482.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start">‖v‖₂ &lt; 6 mm/s</text>
+  <text id="t-84" x="1014.0" y="504.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start">‖ω‖₂ &lt; 0.12 rad/s</text>
+  <text id="t-85" x="1014.0" y="526.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">连续 ≥ 0.20 s 至末</text>
+  <rect id="r-86" x="64.0" y="594.0" width="1152.0" height="64.0" rx="8" fill="#FDF0EE" stroke="#E5A59E" stroke-width="1.4"/>
+  <rect id="r-87" x="78.0" y="608.0" width="168.0" height="36.0" rx="18.0" fill="#B9382C" stroke="#B9382C" stroke-width="1.3"/>
+  <text id="t-88" x="162.0" y="630.7" fill="#FFFFFF" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="middle">为什么分列两套口径</text>
+  <text id="t-89" x="262.0" y="620.0" fill="#7F1D1D" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">四物体长程 long-02：事后几何口径 4/4（全部停在色区），但严格抓放仅 2/4——红块靠桌面推移（0 mm 抬升）、</text>
+  <text id="t-90" x="262.0" y="640.0" fill="#7F1D1D" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">橙块仅抬 23.45 mm 且无合格释放。分列口径才能如实暴露“推过去”与“夹起放稳”的差别。</text>
+</svg>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#1E6B5C"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 5 · 540 局因果对照与“零地址重叠却功能串扰”边界</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">左：共同 40 场景八组对照（随机组严格对齐 4,608 支撑与 1644.78 L₂ 范数） ｜ 右：多任务补丁交互审计</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-6" x="44.0" y="118.0" width="610.0" height="560.0" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text id="t-7" x="64.0" y="152.0" fill="#142538" font-family="PingFang SC" font-size="16.5" font-weight="700" text-anchor="start">共同 40 场景八组因果对照（成功率 / 40）</text>
+  <line id="l-8" x1="64.0" y1="166.0" x2="634.0" y2="166.0" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round"/>
+  <line id="l-9" x1="447.0" y1="180.0" x2="447.0" y2="185.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-10" x1="447.0" y1="189.0" x2="447.0" y2="194.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-11" x1="447.0" y1="198.0" x2="447.0" y2="203.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-12" x1="447.0" y1="207.0" x2="447.0" y2="212.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-13" x1="447.0" y1="216.0" x2="447.0" y2="221.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-14" x1="447.0" y1="225.0" x2="447.0" y2="230.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-15" x1="447.0" y1="234.0" x2="447.0" y2="239.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-16" x1="447.0" y1="243.0" x2="447.0" y2="248.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-17" x1="447.0" y1="252.0" x2="447.0" y2="257.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-18" x1="447.0" y1="261.0" x2="447.0" y2="266.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-19" x1="447.0" y1="270.0" x2="447.0" y2="275.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-20" x1="447.0" y1="279.0" x2="447.0" y2="284.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-21" x1="447.0" y1="288.0" x2="447.0" y2="293.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-22" x1="447.0" y1="297.0" x2="447.0" y2="302.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-23" x1="447.0" y1="306.0" x2="447.0" y2="311.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-24" x1="447.0" y1="315.0" x2="447.0" y2="320.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-25" x1="447.0" y1="324.0" x2="447.0" y2="329.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-26" x1="447.0" y1="333.0" x2="447.0" y2="338.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-27" x1="447.0" y1="342.0" x2="447.0" y2="347.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-28" x1="447.0" y1="351.0" x2="447.0" y2="356.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-29" x1="447.0" y1="360.0" x2="447.0" y2="365.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-30" x1="447.0" y1="369.0" x2="447.0" y2="374.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-31" x1="447.0" y1="378.0" x2="447.0" y2="383.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-32" x1="447.0" y1="387.0" x2="447.0" y2="392.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-33" x1="447.0" y1="396.0" x2="447.0" y2="401.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-34" x1="447.0" y1="405.0" x2="447.0" y2="410.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-35" x1="447.0" y1="414.0" x2="447.0" y2="419.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-36" x1="447.0" y1="423.0" x2="447.0" y2="428.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-37" x1="447.0" y1="432.0" x2="447.0" y2="437.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-38" x1="447.0" y1="441.0" x2="447.0" y2="446.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-39" x1="447.0" y1="450.0" x2="447.0" y2="455.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-40" x1="447.0" y1="459.0" x2="447.0" y2="464.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-41" x1="447.0" y1="468.0" x2="447.0" y2="473.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-42" x1="447.0" y1="477.0" x2="447.0" y2="482.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <line id="l-43" x1="447.0" y1="486.0" x2="447.0" y2="488.0" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <text id="t-44" x="447.0" y="504.0" fill="#475569" font-family="PingFang SC" font-size="11.5" font-weight="700" text-anchor="middle">原版 30/40</text>
+  <text id="t-45" x="230.0" y="206.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="end">双侧编辑 proposed</text>
+  <rect id="r-46" x="240.0" y="188.0" width="276.0" height="24.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-47" x="240.0" y="188.0" width="269.1" height="24.0" rx="5" fill="#1E6B5C"/>
+  <text id="t-48" x="526.0" y="205.0" fill="#1E6B5C" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">39/40 (97.5%)</text>
+  <text id="t-49" x="230.0" y="244.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">仅右臂 right_only</text>
+  <rect id="r-50" x="240.0" y="226.0" width="276.0" height="24.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-51" x="240.0" y="226.0" width="248.4" height="24.0" rx="5" fill="#2E8B78"/>
+  <text id="t-52" x="526.0" y="243.0" fill="#2E8B78" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">36/40 (90.0%)</text>
+  <text id="t-53" x="230.0" y="282.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">仅左臂 left_only</text>
+  <rect id="r-54" x="240.0" y="264.0" width="276.0" height="24.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-55" x="240.0" y="264.0" width="220.8" height="24.0" rx="5" fill="#255C99"/>
+  <text id="t-56" x="526.0" y="281.0" fill="#255C99" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">32/40 (80.0%)</text>
+  <text id="t-57" x="230.0" y="320.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="end">官方原版 original</text>
+  <rect id="r-58" x="240.0" y="302.0" width="276.0" height="24.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-59" x="240.0" y="302.0" width="207.0" height="24.0" rx="5" fill="#64748B"/>
+  <text id="t-60" x="526.0" y="319.0" fill="#64748B" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">30/40 (75.0%)</text>
+  <text id="t-61" x="230.0" y="358.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">随机对照 random_29</text>
+  <rect id="r-62" x="240.0" y="340.0" width="276.0" height="24.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-63" x="240.0" y="340.0" width="200.1" height="24.0" rx="5" fill="#D97706"/>
+  <text id="t-64" x="526.0" y="357.0" fill="#D97706" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">29/40 (72.5%)</text>
+  <text id="t-65" x="230.0" y="396.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">反向读出 reverse</text>
+  <rect id="r-66" x="240.0" y="378.0" width="276.0" height="24.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-67" x="240.0" y="378.0" width="193.2" height="24.0" rx="5" fill="#C05621"/>
+  <text id="t-68" x="526.0" y="395.0" fill="#C05621" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">28/40 (70.0%)</text>
+  <text id="t-69" x="230.0" y="434.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">随机对照 random_13</text>
+  <rect id="r-70" x="240.0" y="416.0" width="276.0" height="24.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-71" x="240.0" y="416.0" width="186.3" height="24.0" rx="5" fill="#DC6B5A"/>
+  <text id="t-72" x="526.0" y="433.0" fill="#DC6B5A" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">27/40 (67.5%)</text>
+  <text id="t-73" x="230.0" y="472.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="end">随机对照 random_47</text>
+  <rect id="r-74" x="240.0" y="454.0" width="276.0" height="24.0" rx="5" fill="#E2E8F0"/>
+  <rect id="r-75" x="240.0" y="454.0" width="172.5" height="24.0" rx="5" fill="#B9382C"/>
+  <text id="t-76" x="526.0" y="471.0" fill="#B9382C" font-family="Arial" font-size="12.5" font-weight="700" text-anchor="start">25/40 (62.5%)</text>
+  <rect id="r-77" x="64.0" y="524.0" width="570.0" height="134.0" rx="10" fill="#EDF7F4" stroke="#1E6B5C" stroke-width="1.6"/>
+  <text id="t-78" x="80.0" y="550.0" fill="#145044" font-family="PingFang SC" font-size="14" font-weight="700" text-anchor="start">主评测 · 150 独立配对场景（BF16 初噪逐字节对齐 351 次查询）</text>
+  <text id="t-79" x="80.0" y="576.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 原版 120/150 (80.0%) → 双侧 144/150 (96.0%)，+16.0 pp（p = 1.19×10⁻⁷）</text>
+  <text id="t-80" x="80.0" y="600.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 修复 24 / 退步 0：右臂 19/19 全修，左臂 5/11（余 6 局均在左臂）</text>
+  <text id="t-81" x="80.0" y="624.0" fill="#1E293B" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 51 对接触前 Q1 腕高 ΔZ 中位 −1.16 mm；原成功 120 对首触步差中位 0</text>
+  <rect id="r-82" x="678.0" y="118.0" width="558.0" height="560.0" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text id="t-83" x="698.0" y="152.0" fill="#142538" font-family="PingFang SC" font-size="16.5" font-weight="700" text-anchor="start">多任务串扰审计与真实工程边界</text>
+  <line id="l-84" x1="698.0" y1="166.0" x2="1216.0" y2="166.0" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-85" x="698.0" y="184.0" width="518.0" height="132.0" rx="10" fill="#FDF0EE" stroke="#E5A59E" stroke-width="1.5"/>
+  <rect id="r-86" x="698.0" y="184.0" width="518.0" height="34.0" rx="10" fill="#B9382C"/>
+  <rect id="r-87" x="698.0" y="204.0" width="518.0" height="14.0" rx="0" fill="#B9382C"/>
+  <text id="t-88" x="712.0" y="207.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">边界 A · 存储地址碰撞（100% 重叠）</text>
+  <text id="t-89" x="1202.0" y="206.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Address Clash</text>
+  <text id="t-90" x="712.0" y="242.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">bell_bilateral vs hammer / bottle_v1 / bottle_v2：</text>
+  <text id="t-91" x="712.0" y="262.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">全部争夺 Layer 35 单元 1906（2,304 个共享 FP32 词）</text>
+  <text id="t-92" x="712.0" y="282.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">直接叠加会互相覆盖，必须分离单元位址</text>
+  <rect id="r-93" x="698.0" y="336.0" width="518.0" height="156.0" rx="10" fill="#FEF6E7" stroke="#D97706" stroke-width="1.5"/>
+  <rect id="r-94" x="698.0" y="336.0" width="518.0" height="34.0" rx="10" fill="#B45309"/>
+  <rect id="r-95" x="698.0" y="356.0" width="518.0" height="14.0" rx="0" fill="#B45309"/>
+  <text id="t-96" x="712.0" y="359.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">边界 B · 零地址重叠，但仍存在功能串扰</text>
+  <text id="t-97" x="1202.0" y="358.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">0 Overlap ≠ Safe</text>
+  <text id="t-98" x="712.0" y="394.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">bell_bilateral (Layer 35 MLP) vs mug_only (action_out_proj)：</text>
+  <text id="t-99" x="712.0" y="414.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">共享参数地址 = 0 个，属于完全不交张量</text>
+  <text id="t-100" x="712.0" y="434.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">但在 21 个原版固定态回放上，mug_only 通过共享残差流</text>
+  <text id="t-101" x="712.0" y="454.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">仍把按铃 Q1 有效腕部推偏 8.39 mm（Q0 达 12.13 mm）</text>
+  <rect id="r-102" x="698.0" y="512.0" width="518.0" height="146.0" rx="10" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-103" x="698.0" y="512.0" width="518.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-104" x="698.0" y="532.0" width="518.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-105" x="712.0" y="535.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">边界 C · 负结果与尚未闭环的待测项</text>
+  <text id="t-106" x="1202.0" y="534.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Honest Scope</text>
+  <text id="t-107" x="712.0" y="570.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• 非按铃开发：闹钟 V6 仅修 1/6，双瓶 0/7，锤击 0/1</text>
+  <text id="t-108" x="712.0" y="590.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• 4 任务 64 局跨任务回归与独立挂杯四组闭环已登记待测</text>
+  <text id="t-109" x="712.0" y="610.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• 结论限定：RoboTwin 2.0 单任务卡死定点修复，非通用自改</text>
+</svg>

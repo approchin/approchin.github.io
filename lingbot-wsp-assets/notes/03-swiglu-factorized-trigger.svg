@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#6B46C1"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 3 · 第 35 层静默单元的 SwiGLU 分解门控触发（1906 / 1648）</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">双 HiGHS L∞ 线性规划分别写入 gate_proj 与 up_proj，靠 SwiGLU 逐元素乘法构成软与门</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-6" x="44.0" y="124.0" width="290.0" height="260.0" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect id="r-7" x="44.0" y="124.0" width="290.0" height="34.0" rx="10" fill="#334E68"/>
+  <rect id="r-8" x="44.0" y="144.0" width="290.0" height="14.0" rx="0" fill="#334E68"/>
+  <text id="t-9" x="58.0" y="147.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">① 静默单元筛选</text>
+  <text id="t-10" x="320.0" y="146.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">2 / 2752</text>
+  <text id="t-11" x="58.0" y="182.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">Layer 35 共 2,752 个 MLP 单元</text>
+  <text id="t-12" x="58.0" y="202.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">按原版探针最大贡献升序打分：</text>
+  <text id="t-13" x="58.0" y="222.0" fill="#142538" font-family="Arial" font-size="13.5" font-weight="400" text-anchor="start">score(u) = max_case RMS(z_u)</text>
+  <text id="t-14" x="58.0" y="242.0" fill="#142538" font-family="Arial" font-size="13.5" font-weight="400" text-anchor="start">           × ‖bf16(W_down[:,u])‖₂</text>
+  <text id="t-15" x="58.0" y="262.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• 右臂选最低单元：u = 1906</text>
+  <text id="t-16" x="58.0" y="282.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• 左臂排除 1906 选：u = 1648</text>
+  <text id="t-17" x="58.0" y="302.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">原版激活 RMS ≈ 10⁻⁵（近乎休眠）</text>
+  <rect id="r-18" x="44.0" y="424.0" width="290.0" height="96.0" rx="10" fill="#EEF4FB" stroke="#255C99" stroke-width="1.8"/>
+  <text id="t-19" x="189.0" y="458.0" fill="#1E3A5F" font-family="PingFang SC" font-size="15.5" font-weight="700" text-anchor="middle">Layer 35 输入隐藏态</text>
+  <text id="t-20" x="189.0" y="488.0" fill="#334155" font-family="PingFang SC" font-size="14" font-weight="400" text-anchor="middle">h ∈ R⁷⁶⁸（每个去噪步 × token）</text>
+  <rect id="r-21" x="396.0" y="124.0" width="412.0" height="184.0" rx="10" fill="#FEF6E7" stroke="#D97706" stroke-width="1.5"/>
+  <rect id="r-22" x="396.0" y="124.0" width="412.0" height="34.0" rx="10" fill="#B45309"/>
+  <rect id="r-23" x="396.0" y="144.0" width="412.0" height="14.0" rx="0" fill="#B45309"/>
+  <text id="t-24" x="410.0" y="147.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">② 上支路 gate_proj[u, :]（阶段分离）</text>
+  <text id="t-25" x="794.0" y="146.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Phase Gate</text>
+  <text id="t-26" x="410.0" y="182.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">HiGHS 最小化 L∞ 线性规划求解 w_phase：</text>
+  <text id="t-27" x="410.0" y="202.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  wᵀx ≥ +1 (悬停 X_target) | wᵀx ≤ −1 (Q0/Q1)</text>
+  <text id="t-28" x="410.0" y="222.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">写入：W_gate[u,:] = bf16(4 · w_phase)</text>
+  <text id="t-29" x="410.0" y="242.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">前激活 a = bf16(h · g_u) → 经 SiLU(a) 门控：</text>
+  <text id="t-30" x="410.0" y="262.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  目标悬停 a ≥ +4 ⇒ SiLU(4) ≈ 3.93（放行）</text>
+  <text id="t-31" x="410.0" y="282.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  早段/正常 a ≤ −4 ⇒ SiLU(−4) ≈ −0.072（按死）</text>
+  <rect id="r-32" x="396.0" y="344.0" width="412.0" height="184.0" rx="10" fill="#F5F0FC" stroke="#A78BFA" stroke-width="1.5"/>
+  <rect id="r-33" x="396.0" y="344.0" width="412.0" height="34.0" rx="10" fill="#6B46C1"/>
+  <rect id="r-34" x="396.0" y="364.0" width="412.0" height="14.0" rx="0" fill="#6B46C1"/>
+  <text id="t-35" x="410.0" y="367.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">③ 下支路 up_proj[u, :]（任务静音）</text>
+  <text id="t-36" x="794.0" y="366.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Context Gate</text>
+  <text id="t-37" x="410.0" y="402.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">HiGHS 最小化 L∞ 线性规划求解 w_ctx：</text>
+  <text id="t-38" x="410.0" y="422.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  wᵀx ≥ +1 (悬停 X_target) | |wᵀx| ≤ 0.15 (他任务)</text>
+  <text id="t-39" x="410.0" y="442.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">写入：W_up[u,:] = bf16(4 · w_ctx)</text>
+  <text id="t-40" x="410.0" y="462.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">前激活 b = bf16(h · u_u) 充当上下文幅值：</text>
+  <text id="t-41" x="410.0" y="482.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  目标悬停 b ≥ +4（全幅开启）</text>
+  <text id="t-42" x="410.0" y="502.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  其他任务 |b| ≤ 0.60（即使 a &gt; 0 也大幅衰减）</text>
+  <line id="l-43" x1="334.0" y1="472.0" x2="364.0" y2="472.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-44" x1="364.0" y1="472.0" x2="364.0" y2="216.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-45" x1="364.0" y1="216.0" x2="387.0" y2="216.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-46" points="396.0,216.0 387.0,211.7 387.0,220.3" fill="#B45309"/>
+  <line id="l-47" x1="334.0" y1="472.0" x2="364.0" y2="472.0" stroke="#6B46C1" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-48" x1="364.0" y1="472.0" x2="364.0" y2="436.0" stroke="#6B46C1" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-49" x1="364.0" y1="436.0" x2="387.0" y2="436.0" stroke="#6B46C1" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-50" points="396.0,436.0 387.0,431.7 387.0,440.3" fill="#6B46C1"/>
+  <line id="l-51" x1="189.0" y1="384.0" x2="189.0" y2="415.0" stroke="#334E68" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-52" points="189.0,424.0 193.3,415.0 184.7,415.0" fill="#334E68"/>
+  <circle id="c-53" cx="874.0" cy="326.0" r="30.0" fill="#EDF7F4" stroke="#1E6B5C" stroke-width="2.4"/>
+  <text id="t-54" x="874.0" y="336.0" fill="#1E6B5C" font-family="Arial" font-size="30" font-weight="700" text-anchor="middle">×</text>
+  <line id="l-55" x1="808.0" y1="216.0" x2="874.0" y2="216.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-56" x1="874.0" y1="216.0" x2="874.0" y2="287.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-57" points="874.0,296.0 878.3,287.0 869.7,287.0" fill="#B45309"/>
+  <line id="l-58" x1="808.0" y1="436.0" x2="874.0" y2="436.0" stroke="#6B46C1" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-59" x1="874.0" y1="436.0" x2="874.0" y2="365.0" stroke="#6B46C1" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-60" points="874.0,356.0 869.7,365.0 878.3,365.0" fill="#6B46C1"/>
+  <rect id="r-61" x="940.0" y="124.0" width="296.0" height="404.0" rx="10" fill="#EDF7F4" stroke="#1E6B5C" stroke-width="1.5"/>
+  <rect id="r-62" x="940.0" y="124.0" width="296.0" height="34.0" rx="10" fill="#1E6B5C"/>
+  <rect id="r-63" x="940.0" y="144.0" width="296.0" height="14.0" rx="0" fill="#1E6B5C"/>
+  <text id="t-64" x="954.0" y="147.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">④ SwiGLU 软与门输出 z_u</text>
+  <text id="t-65" x="1222.0" y="146.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Soft AND</text>
+  <text id="t-66" x="954.0" y="182.0" fill="#142538" font-family="Arial" font-size="13.2" font-weight="400" text-anchor="start">z_u(h) = bf16(SiLU(a) · b)</text>
+  <text id="t-67" x="954.0" y="203.0" fill="#142538" font-family="Arial" font-size="13.2" font-weight="400" text-anchor="start"></text>
+  <text id="t-68" x="954.0" y="224.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">【情形 A · 目标悬停 Q2】</text>
+  <text id="t-69" x="954.0" y="245.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">a ≥ +4, b ≥ +4 ⇒ z_u ≥ 15.7</text>
+  <text id="t-70" x="954.0" y="266.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">实测目标段 RMS ≈ 13–15</text>
+  <text id="t-71" x="954.0" y="287.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">固定态下压：−10.5 ~ −11.3 mm</text>
+  <text id="t-72" x="954.0" y="308.0" fill="#142538" font-family="Arial" font-size="13.2" font-weight="400" text-anchor="start"></text>
+  <text id="t-73" x="954.0" y="329.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">【情形 B · 正常 Q0 / Q1】</text>
+  <text id="t-74" x="954.0" y="350.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">a ≤ −4 ⇒ SiLU(a) ≈ −0.072</text>
+  <text id="t-75" x="954.0" y="371.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">Q0 漂移 0.0000 mm</text>
+  <text id="t-76" x="954.0" y="392.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">Q1 漂移 +0.015 ~ +0.066 mm</text>
+  <text id="t-77" x="954.0" y="413.0" fill="#142538" font-family="Arial" font-size="13.2" font-weight="400" text-anchor="start"></text>
+  <text id="t-78" x="954.0" y="434.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">【情形 C · 其他任务】</text>
+  <text id="t-79" x="954.0" y="455.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">|b| ≤ 0.60 压低跨任务响应</text>
+  <text id="t-80" x="954.0" y="476.0" fill="#142538" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">open_laptop Q2：0.0000 mm</text>
+  <line id="l-81" x1="904.0" y1="326.0" x2="931.0" y2="326.0" stroke="#1E6B5C" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-82" points="940.0,326.0 931.0,321.7 931.0,330.3" fill="#1E6B5C"/>
+  <rect id="r-83" x="44.0" y="566.0" width="1192.0" height="110.0" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect id="r-84" x="62.0" y="598.0" width="134.0" height="44.0" rx="22.0" fill="#F5F0FC" stroke="#6B46C1" stroke-width="1.3"/>
+  <text id="t-85" x="129.0" y="625.0" fill="#553C9A" font-family="PingFang SC" font-size="14" font-weight="700" text-anchor="middle">为什么拆两路</text>
+  <text id="t-86" x="216.0" y="606.0" fill="#1E293B" font-family="PingFang SC" font-size="14.2" font-weight="400" text-anchor="start">如果把“区分早晚阶段”和“区分不同任务”塞进同一个线性超平面，768 维空间里约束互相挤占，很容易误伤其他任务；</text>
+  <text id="t-87" x="216.0" y="632.0" fill="#1E293B" font-family="PingFang SC" font-size="14.2" font-weight="400" text-anchor="start">拆成 gate_proj（管时序阶段）× up_proj（管任务身份）后，两个线性规划各自只需处理更干净的分离边界，再由 SwiGLU 乘法自动取交集。</text>
+</svg>

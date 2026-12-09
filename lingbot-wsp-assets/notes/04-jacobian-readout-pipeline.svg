@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#B45309"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 4 · down_proj 雅可比约束岭回归读出（零反传 CPU 编译）</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">沿末层残差流 → RMSNorm → action_out_proj → 10 步 Euler → 末端雅可比一次解析求解列向量 d_u</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-6" x="44.0" y="126.0" width="266.0" height="210.0" rx="10" fill="#FEF6E7" stroke="#D97706" stroke-width="1.5"/>
+  <rect id="r-7" x="44.0" y="126.0" width="266.0" height="34.0" rx="10" fill="#B45309"/>
+  <rect id="r-8" x="44.0" y="146.0" width="266.0" height="14.0" rx="0" fill="#B45309"/>
+  <text id="t-9" x="58.0" y="149.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">① 物理垂降目标</text>
+  <text id="t-10" x="296.0" y="148.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Target</text>
+  <text id="t-11" x="58.0" y="184.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">同型号铃体遥测高度差：</text>
+  <text id="t-12" x="58.0" y="204.0" fill="#142538" font-family="Arial" font-size="12.8" font-weight="400" text-anchor="start">Δz ∈ [−50, 0) mm</text>
+  <text id="t-13" x="58.0" y="224.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">按斜坡摊到动作块各步：</text>
+  <text id="t-14" x="58.0" y="244.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">右臂 ramp = 12 ｜ 左臂 ramp = 8</text>
+  <text id="t-15" x="58.0" y="264.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">世界坐标逆运动学得目标：</text>
+  <text id="t-16" x="58.0" y="284.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">Δq_want = IK(qᵢ, Δz·min(i/r,1)) − qᵢ</text>
+  <rect id="r-17" x="348.0" y="126.0" width="286.0" height="210.0" rx="10" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-18" x="348.0" y="126.0" width="286.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-19" x="348.0" y="146.0" width="286.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-20" x="362.0" y="149.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">② 末层 RMSNorm 线性化</text>
+  <text id="t-21" x="620.0" y="148.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Jacobian</text>
+  <text id="t-22" x="362.0" y="184.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">单元改写引入残差扰动：</text>
+  <text id="t-23" x="362.0" y="204.0" fill="#142538" font-family="Arial" font-size="12.8" font-weight="400" text-anchor="start">Δr = z_new·d − z_orig·d_orig</text>
+  <text id="t-24" x="362.0" y="224.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">RMSNorm 一阶雅可比（ε = 10⁻⁶）：</text>
+  <text id="t-25" x="362.0" y="244.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">J_rms = w/rms − (w·r)rᵀ/(768·rms³)</text>
+  <text id="t-26" x="362.0" y="264.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">其中 w = W_out[ACTIVE,:] ⊙ γ</text>
+  <text id="t-27" x="362.0" y="284.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">14×768 映射完全解析，零反传</text>
+  <rect id="r-28" x="672.0" y="126.0" width="266.0" height="210.0" rx="10" fill="#F5F0FC" stroke="#BDA4E6" stroke-width="1.5"/>
+  <rect id="r-29" x="672.0" y="126.0" width="266.0" height="34.0" rx="10" fill="#6B46C1"/>
+  <rect id="r-30" x="672.0" y="146.0" width="266.0" height="14.0" rx="0" fill="#6B46C1"/>
+  <text id="t-31" x="686.0" y="149.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">③ 10 步 Euler 与末端映射</text>
+  <text id="t-32" x="924.0" y="148.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">10-Step</text>
+  <text id="t-33" x="686.0" y="184.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">对 10 步去噪灵敏度求和：</text>
+  <text id="t-34" x="686.0" y="204.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">Mₜ(z) = Δt·diag(s) Σₑ zₑ,ₜ·J_rms</text>
+  <text id="t-35" x="686.0" y="224.0" fill="#142538" font-family="Arial" font-size="12.8" font-weight="400" text-anchor="start">Δt = −0.10009765625 (BF16)</text>
+  <text id="t-36" x="686.0" y="244.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">左乘 14×14 局部 TCP 雅可比 Gₜ：</text>
+  <text id="t-37" x="686.0" y="264.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">位置 (mm) / 姿态 (100 mm/rad)</text>
+  <text id="t-38" x="686.0" y="284.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">夹爪权重 55，统一误差量纲</text>
+  <rect id="r-39" x="976.0" y="126.0" width="260.0" height="210.0" rx="10" fill="#EDF7F4" stroke="#1E6B5C" stroke-width="1.5"/>
+  <rect id="r-40" x="976.0" y="126.0" width="260.0" height="34.0" rx="10" fill="#1E6B5C"/>
+  <rect id="r-41" x="976.0" y="146.0" width="260.0" height="14.0" rx="0" fill="#1E6B5C"/>
+  <text id="t-42" x="990.0" y="149.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">④ 范数受限岭回归</text>
+  <text id="t-43" x="1222.0" y="148.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Ridge</text>
+  <text id="t-44" x="990.0" y="184.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">最小化加权末端误差 + λ‖d‖₂²：</text>
+  <text id="t-45" x="990.0" y="204.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">λ = 10⁻⁶ · λ_max(AᵀA)</text>
+  <text id="t-46" x="990.0" y="224.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">硬约束范数上限（对偶二分）：</text>
+  <text id="t-47" x="990.0" y="244.0" fill="#142538" font-family="Arial" font-size="12.8" font-weight="400" text-anchor="start">‖d‖₂ ≤ median_k ‖W_down[:,k]‖₂</text>
+  <text id="t-48" x="990.0" y="264.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">扣除原贡献 Mₜ(z_orig)·d_orig</text>
+  <text id="t-49" x="990.0" y="284.0" fill="#142538" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">舍入写入 bf16(down_proj[:,u])</text>
+  <line id="l-50" x1="310.0" y1="230.0" x2="339.0" y2="230.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-51" points="348.0,230.0 339.0,225.7 339.0,234.3" fill="#475569"/>
+  <line id="l-52" x1="634.0" y1="230.0" x2="663.0" y2="230.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-53" points="672.0,230.0 663.0,225.7 663.0,234.3" fill="#475569"/>
+  <line id="l-54" x1="938.0" y1="230.0" x2="967.0" y2="230.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-55" points="976.0,230.0 967.0,225.7 967.0,234.3" fill="#475569"/>
+  <rect id="r-56" x="44.0" y="376.0" width="1192.0" height="300.0" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text id="t-57" x="64.0" y="410.0" fill="#142538" font-family="PingFang SC" font-size="16.5" font-weight="700" text-anchor="start">冻结张量支撑与零重叠合并证明（直接核验自 .npz 差分与 manifest.json）</text>
+  <line id="l-58" x1="64.0" y1="424.0" x2="1216.0" y2="424.0" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-59" x="64.0" y="444.0" width="344.0" height="152.0" rx="10" fill="#FFFFFF" stroke="#97CEBE" stroke-width="1.5"/>
+  <rect id="r-60" x="64.0" y="444.0" width="344.0" height="34.0" rx="10" fill="#1E6B5C"/>
+  <rect id="r-61" x="64.0" y="464.0" width="344.0" height="14.0" rx="0" fill="#1E6B5C"/>
+  <text id="t-62" x="78.0" y="467.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">右臂单侧 · bell_right_only</text>
+  <text id="t-63" x="394.0" y="466.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">u = 1906</text>
+  <text id="t-64" x="78.0" y="502.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">单元 u = 1906（gate / up / down 各 768）</text>
+  <text id="t-65" x="78.0" y="522.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">改动：2,304 FP32 词（2,303 BF16 变化）</text>
+  <text id="t-66" x="78.0" y="542.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">扰动范数：‖ΔW‖₂ = 1059.5461</text>
+  <text id="t-67" x="78.0" y="562.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">SHA-256：586f6c67e5b6…</text>
+  <text id="t-68" x="432.0" y="528.0" fill="#1E6B5C" font-family="PingFang SC" font-size="34" font-weight="700" text-anchor="middle">⊔</text>
+  <text id="t-69" x="432.0" y="554.0" fill="#1E6B5C" font-family="PingFang SC" font-size="12.5" font-weight="700" text-anchor="middle">0 重叠</text>
+  <rect id="r-70" x="456.0" y="444.0" width="344.0" height="152.0" rx="10" fill="#FFFFFF" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-71" x="456.0" y="444.0" width="344.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-72" x="456.0" y="464.0" width="344.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-73" x="470.0" y="467.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">左臂单侧 · bell_left_only</text>
+  <text id="t-74" x="786.0" y="466.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">u = 1648</text>
+  <text id="t-75" x="470.0" y="502.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">单元 u = 1648（gate / up / down 各 768）</text>
+  <text id="t-76" x="470.0" y="522.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">改动：2,304 FP32 词（2,303 BF16 变化）</text>
+  <text id="t-77" x="470.0" y="542.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">扰动范数：‖ΔW‖₂ = 1258.0362</text>
+  <text id="t-78" x="470.0" y="562.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">SHA-256：1973a45f9020…</text>
+  <line id="l-79" x1="806.0" y1="520.0" x2="837.0" y2="520.0" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon id="p-80" points="846.0,520.0 837.0,515.7 837.0,524.3" fill="#B45309"/>
+  <rect id="r-81" x="852.0" y="444.0" width="364.0" height="152.0" rx="10" fill="#FEF6E7" stroke="#C05621" stroke-width="1.5"/>
+  <rect id="r-82" x="852.0" y="444.0" width="364.0" height="34.0" rx="10" fill="#C05621"/>
+  <rect id="r-83" x="852.0" y="464.0" width="364.0" height="14.0" rx="0" fill="#C05621"/>
+  <text id="t-84" x="866.0" y="467.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">双侧合并 · bell_bilateral</text>
+  <text id="t-85" x="1202.0" y="466.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Proposed</text>
+  <text id="t-86" x="866.0" y="502.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">精确不交并集：4,608 FP32 词（4,606 BF16）</text>
+  <text id="t-87" x="866.0" y="522.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">占比：4,608 / 4.20B ≈ 0.00011%</text>
+  <text id="t-88" x="866.0" y="542.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">勾股验算：√(1059.55²+1258.04²) = 1644.78</text>
+  <text id="t-89" x="866.0" y="562.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">CPU 生成可回滚 XOR 差分 · 零梯度训练</text>
+  <text id="t-90" x="64.0" y="628.0" fill="#1E293B" font-family="PingFang SC" font-size="14" font-weight="700" text-anchor="start">离线隐藏态固定回放复核：目标按铃悬停 Q2 有效腕高 −10.50 至 −11.30 mm ｜ Q0 趋近与 open_laptop 0.0000 mm ｜ 正常按铃 Q1 +0.015 至 +0.066 mm。</text>
+</svg>

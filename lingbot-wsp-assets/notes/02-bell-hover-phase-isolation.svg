@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#255C99"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 2 · 按铃悬停故障的物理阶段隔离（Q0 / Q1 / Q2 对照）</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">同型号铃体遥测对比：正常按压在 Q1 完成，悬停失败在合爪后进入局部不动点（105.5–106.6 mm）</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <line id="l-6" x1="180.0" y1="140.0" x2="1210.0" y2="140.0" stroke="#94A3B8" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-7" x1="180.0" y1="132.0" x2="180.0" y2="148.0" stroke="#475569" stroke-width="2.0" stroke-linecap="round"/>
+  <text id="t-8" x="180.0" y="124.0" fill="#334155" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">Step 0 (Q0)</text>
+  <line id="l-9" x1="450.0" y1="132.0" x2="450.0" y2="148.0" stroke="#475569" stroke-width="2.0" stroke-linecap="round"/>
+  <text id="t-10" x="450.0" y="124.0" fill="#334155" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">Step 50 (Q1)</text>
+  <line id="l-11" x1="740.0" y1="132.0" x2="740.0" y2="148.0" stroke="#475569" stroke-width="2.0" stroke-linecap="round"/>
+  <text id="t-12" x="740.0" y="124.0" fill="#334155" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">Step 100 (Q2)</text>
+  <line id="l-13" x1="1020.0" y1="132.0" x2="1020.0" y2="148.0" stroke="#475569" stroke-width="2.0" stroke-linecap="round"/>
+  <text id="t-14" x="1020.0" y="124.0" fill="#334155" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle">Step 150 (Q3)</text>
+  <line id="l-15" x1="1210.0" y1="132.0" x2="1210.0" y2="148.0" stroke="#475569" stroke-width="2.0" stroke-linecap="round"/>
+  <text id="t-16" x="1210.0" y="124.0" fill="#334155" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="middle">Step 400 超时</text>
+  <text id="t-17" x="44.0" y="216.0" fill="#1E6B5C" font-family="PingFang SC" font-size="16" font-weight="700" text-anchor="start">正常按压对照</text>
+  <text id="t-18" x="44.0" y="238.0" fill="#475569" font-family="PingFang SC" font-size="12.5" font-weight="400" text-anchor="start">如 3200012 / 3200017</text>
+  <rect id="r-19" x="180.0" y="178.0" width="270.0" height="74.0" rx="8" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <text id="t-20" x="196.0" y="206.0" fill="#1E3A5F" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">Q0 趋近铃上方</text>
+  <text id="t-21" x="196.0" y="228.0" fill="#1E3A5F" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">机械臂到达并开始合爪</text>
+  <rect id="r-22" x="462.0" y="178.0" width="176.0" height="74.0" rx="8" fill="#DEF7EC" stroke="#1E6B5C" stroke-width="2.0"/>
+  <text id="t-23" x="476.0" y="206.0" fill="#145044" font-family="PingFang SC" font-size="13.5" font-weight="700" text-anchor="start">Q1 顺势下压触铃</text>
+  <text id="t-24" x="476.0" y="228.0" fill="#145044" font-family="PingFang SC" font-size="13.5" font-weight="700" text-anchor="start">第 55 / 58 步成功</text>
+  <rect id="r-25" x="658.0" y="196.0" width="172.0" height="38.0" rx="19.0" fill="#EDF7F4" stroke="#1E6B5C" stroke-width="1.3"/>
+  <text id="t-26" x="744.0" y="219.7" fill="#145044" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="middle">保护区：禁止扰动</text>
+  <line id="l-27" x1="450.0" y1="215.0" x2="453.0" y2="215.0" stroke="#1E6B5C" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-28" points="462.0,215.0 453.0,210.7 453.0,219.3" fill="#1E6B5C"/>
+  <text id="t-29" x="44.0" y="336.0" fill="#B9382C" font-family="PingFang SC" font-size="16" font-weight="700" text-anchor="start">悬停超时故障</text>
+  <text id="t-30" x="44.0" y="358.0" fill="#475569" font-family="PingFang SC" font-size="12.5" font-weight="400" text-anchor="start">如 3200007 / 3200016</text>
+  <rect id="r-31" x="180.0" y="296.0" width="270.0" height="84.0" rx="8" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <text id="t-32" x="196.0" y="326.0" fill="#1E3A5F" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">Q0 趋近阶段几乎相同</text>
+  <text id="t-33" x="196.0" y="348.0" fill="#1E3A5F" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">同样走到铃上方准备合爪</text>
+  <rect id="r-34" x="462.0" y="296.0" width="266.0" height="84.0" rx="8" fill="#FEF6E7" stroke="#D97706" stroke-width="1.6"/>
+  <text id="t-35" x="476.0" y="322.0" fill="#92400E" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">Q1 合爪后开始悬停（开度 &lt; 0.2）</text>
+  <text id="t-36" x="476.0" y="342.0" fill="#92400E" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">腕高停在 105.5–106.6 mm</text>
+  <text id="t-37" x="476.0" y="362.0" fill="#92400E" font-family="PingFang SC" font-size="12.8" font-weight="400" text-anchor="start">零指尖接触，10 步仅移 1.5–1.9 mm</text>
+  <rect id="r-38" x="740.0" y="290.0" width="272.0" height="96.0" rx="10" fill="#FDF0EE" stroke="#B9382C" stroke-width="2.5"/>
+  <text id="t-39" x="756.0" y="318.0" fill="#991B1B" font-family="PingFang SC" font-size="13.2" font-weight="700" text-anchor="start">Q2 稳态悬停目标窗（唯一触发区）</text>
+  <text id="t-40" x="756.0" y="339.0" fill="#991B1B" font-family="PingFang SC" font-size="13.2" font-weight="700" text-anchor="start">末 4 步去噪 e ∈ {6,7,8,9}</text>
+  <text id="t-41" x="756.0" y="360.0" fill="#991B1B" font-family="PingFang SC" font-size="13.2" font-weight="700" text-anchor="start">动作 token t ∈ {3..14}（12 步）</text>
+  <rect id="r-42" x="1024.0" y="296.0" width="186.0" height="84.0" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text id="t-43" x="1038.0" y="326.0" fill="#475569" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">原版：继续僵持</text>
+  <text id="t-44" x="1038.0" y="348.0" fill="#475569" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">至 400 步超时失败</text>
+  <line id="l-45" x1="450.0" y1="338.0" x2="453.0" y2="338.0" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-46" points="462.0,338.0 453.0,333.7 453.0,342.3" fill="#D97706"/>
+  <line id="l-47" x1="728.0" y1="338.0" x2="731.0" y2="338.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-48" points="740.0,338.0 731.0,333.7 731.0,342.3" fill="#B9382C"/>
+  <line id="l-49" x1="1012.0" y1="338.0" x2="1015.0" y2="338.0" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-50" points="1024.0,338.0 1015.0,333.7 1015.0,342.3" fill="#64748B"/>
+  <rect id="r-51" x="44.0" y="434.0" width="376.0" height="240.0" rx="10" fill="#FDF0EE" stroke="#E5A59E" stroke-width="1.5"/>
+  <rect id="r-52" x="44.0" y="434.0" width="376.0" height="34.0" rx="10" fill="#B9382C"/>
+  <rect id="r-53" x="44.0" y="454.0" width="376.0" height="14.0" rx="0" fill="#B9382C"/>
+  <text id="t-54" x="58.0" y="457.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">1. 正样本面板 X_target</text>
+  <text id="t-55" x="406.0" y="456.0" fill="#E2F2EE" font-family="PingFang SC" font-size="12" font-weight="700" text-anchor="end">打开 (+)</text>
+  <text id="t-56" x="58.0" y="492.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">目标：让补丁只在稳态悬停时打开</text>
+  <text id="t-57" x="58.0" y="512.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">右臂：3200007 / 3200016（Q2）</text>
+  <text id="t-58" x="58.0" y="532.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">左臂：73200003 / 73200004（Q2）</text>
+  <text id="t-59" x="58.0" y="552.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">全部满足：已合爪 + 零指尖接触</text>
+  <text id="t-60" x="58.0" y="572.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">取去噪末 4 步均值 × 12 个执行 token</text>
+  <text id="t-61" x="58.0" y="592.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">离线目标段激活从 10⁻⁵ 升至 ~13–15</text>
+  <rect id="r-62" x="452.0" y="434.0" width="376.0" height="240.0" rx="10" fill="#EDF7F4" stroke="#97CEBE" stroke-width="1.5"/>
+  <rect id="r-63" x="452.0" y="434.0" width="376.0" height="34.0" rx="10" fill="#1E6B5C"/>
+  <rect id="r-64" x="452.0" y="454.0" width="376.0" height="14.0" rx="0" fill="#1E6B5C"/>
+  <text id="t-65" x="466.0" y="457.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">2. 同任务负样本 X_bell_early</text>
+  <text id="t-66" x="814.0" y="456.0" fill="#E2F2EE" font-family="PingFang SC" font-size="12" font-weight="700" text-anchor="end">关闭 (−)</text>
+  <text id="t-67" x="466.0" y="492.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">目标：绝不干扰正常按压节奏</text>
+  <text id="t-68" x="466.0" y="512.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">包含按铃 Q0 趋近保护与 Q1 正常按压</text>
+  <text id="t-69" x="466.0" y="532.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">覆盖全部 10 步去噪 × 已执行 token</text>
+  <text id="t-70" x="466.0" y="552.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">写入 gate_proj：w_phaseᵀ·x ≤ −1</text>
+  <text id="t-71" x="466.0" y="572.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">离线验证：Q0 腕高变化 0.0000 mm</text>
+  <text id="t-72" x="466.0" y="592.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">正常 Q1 变化仅 +0.015 至 +0.066 mm</text>
+  <rect id="r-73" x="860.0" y="434.0" width="376.0" height="240.0" rx="10" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-74" x="860.0" y="434.0" width="376.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-75" x="860.0" y="454.0" width="376.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-76" x="874.0" y="457.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">3. 跨任务保护面板 X_other</text>
+  <text id="t-77" x="1222.0" y="456.0" fill="#E2F2EE" font-family="PingFang SC" font-size="12" font-weight="700" text-anchor="end">衰减 (≈0)</text>
+  <text id="t-78" x="874.0" y="492.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">目标：防止按铃补丁在其他任务误触发</text>
+  <text id="t-79" x="874.0" y="512.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">收集非 click_bell 任务后段隐藏态</text>
+  <text id="t-80" x="874.0" y="532.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">写入 up_proj：|w_ctxᵀ·x| ≤ 0.15</text>
+  <text id="t-81" x="874.0" y="552.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">放大 4 倍后跨任务 |b| 被卡在 ≤ 0.60</text>
+  <text id="t-82" x="874.0" y="572.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">离线验证：open_laptop Q2 漂移 0.0000 mm</text>
+  <text id="t-83" x="874.0" y="592.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">原版 1,050 局图谱：click_bell 19/22，3/3 悬停</text>
+</svg>

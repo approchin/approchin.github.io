@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#1E6B52"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 1 · SO-101 同步视觉-力觉闭环架构与在线/离线边界</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">CPU MuJoCo 3.9.0 (500 Hz) + Mesa EGL ｜ Astra 权重全程冻结 ｜ 离线评分与在线观测彻底隔离</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-6" x="44.0" y="120.0" width="412.0" height="232.0" rx="10" fill="#EDF7F2" stroke="#95CBB8" stroke-width="1.5"/>
+  <rect id="r-7" x="44.0" y="120.0" width="412.0" height="34.0" rx="10" fill="#1E6B52"/>
+  <rect id="r-8" x="44.0" y="140.0" width="412.0" height="14.0" rx="0" fill="#1E6B52"/>
+  <text id="t-9" x="58.0" y="143.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">① 本地仿真 · SO-101 CPU MuJoCo</text>
+  <text id="t-10" x="442.0" y="142.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">500 Hz</text>
+  <text id="t-11" x="58.0" y="178.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">MuJoCo 3.9.0（dt = 2 ms / 500 Hz，implicitfast）</text>
+  <text id="t-12" x="58.0" y="198.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">Mesa 软件 EGL 渲染（llvmpipe，零 GPU 依赖）</text>
+  <text id="t-13" x="58.0" y="218.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">6-DoF：5 旋转臂关节 + 1 活动夹指（切片凸包）</text>
+  <text id="t-14" x="58.0" y="238.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">臂自碰撞关闭（contype=2, conaffinity=1）</text>
+  <text id="t-15" x="58.0" y="258.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">物体-夹指独立 &lt;pair&gt; 摩擦对支持受控滑落注入</text>
+  <text id="t-16" x="58.0" y="278.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">API 等待期间物理时钟 d.time 完全冻结</text>
+  <rect id="r-17" x="44.0" y="386.0" width="412.0" height="286.0" rx="10" fill="#F8FAFC" stroke="#CBD5D1" stroke-width="1.5"/>
+  <rect id="r-18" x="44.0" y="386.0" width="412.0" height="34.0" rx="10" fill="#334E68"/>
+  <rect id="r-19" x="44.0" y="406.0" width="412.0" height="14.0" rx="0" fill="#334E68"/>
+  <text id="t-20" x="58.0" y="409.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">② 在线观测包（仅传真实可读传感器）</text>
+  <text id="t-21" x="442.0" y="408.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Online Obs</text>
+  <text id="t-22" x="58.0" y="444.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">1. 双视角 800×320 RGB 拼图：</text>
+  <text id="t-23" x="58.0" y="467.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">   • 左 400×320 正交顶视（0.719 mm/px，+X右/+Y上）</text>
+  <text id="t-24" x="58.0" y="490.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">   • 右 400×320 斜上视角（fovy = 41°）观高度/遮挡</text>
+  <text id="t-25" x="58.0" y="513.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">2. 顶视 8 连通颜色定位（遮挡时向露边漂移或 None）</text>
+  <text id="t-26" x="58.0" y="536.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">3. 6 关节角 + pinch_tcp 坐标（指尖低 11.5 mm）</text>
+  <text id="t-27" x="58.0" y="559.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">4. 双指理想法向力 mj_contactForce（&gt; 0.0001 N）</text>
+  <line id="l-28" x1="250.0" y1="352.0" x2="250.0" y2="377.0" stroke="#1E6B52" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-29" points="250.0,386.0 254.3,377.0 245.7,377.0" fill="#1E6B52"/>
+  <line id="l-30" x1="964.0" y1="114.0" x2="964.0" y2="122.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-31" x1="964.0" y1="127.0" x2="964.0" y2="135.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-32" x1="964.0" y1="140.0" x2="964.0" y2="148.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-33" x1="964.0" y1="153.0" x2="964.0" y2="161.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-34" x1="964.0" y1="166.0" x2="964.0" y2="174.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-35" x1="964.0" y1="179.0" x2="964.0" y2="187.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-36" x1="964.0" y1="192.0" x2="964.0" y2="200.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-37" x1="964.0" y1="205.0" x2="964.0" y2="213.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-38" x1="964.0" y1="218.0" x2="964.0" y2="226.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-39" x1="964.0" y1="231.0" x2="964.0" y2="239.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-40" x1="964.0" y1="244.0" x2="964.0" y2="252.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-41" x1="964.0" y1="257.0" x2="964.0" y2="265.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-42" x1="964.0" y1="270.0" x2="964.0" y2="278.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-43" x1="964.0" y1="283.0" x2="964.0" y2="291.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-44" x1="964.0" y1="296.0" x2="964.0" y2="304.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-45" x1="964.0" y1="309.0" x2="964.0" y2="317.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-46" x1="964.0" y1="322.0" x2="964.0" y2="330.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-47" x1="964.0" y1="335.0" x2="964.0" y2="343.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-48" x1="964.0" y1="348.0" x2="964.0" y2="356.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-49" x1="964.0" y1="361.0" x2="964.0" y2="369.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-50" x1="964.0" y1="374.0" x2="964.0" y2="382.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-51" x1="964.0" y1="387.0" x2="964.0" y2="395.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-52" x1="964.0" y1="400.0" x2="964.0" y2="408.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-53" x1="964.0" y1="413.0" x2="964.0" y2="421.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-54" x1="964.0" y1="426.0" x2="964.0" y2="434.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-55" x1="964.0" y1="439.0" x2="964.0" y2="447.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-56" x1="964.0" y1="452.0" x2="964.0" y2="460.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-57" x1="964.0" y1="465.0" x2="964.0" y2="473.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-58" x1="964.0" y1="478.0" x2="964.0" y2="486.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-59" x1="964.0" y1="491.0" x2="964.0" y2="499.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-60" x1="964.0" y1="504.0" x2="964.0" y2="512.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-61" x1="964.0" y1="517.0" x2="964.0" y2="525.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-62" x1="964.0" y1="530.0" x2="964.0" y2="538.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-63" x1="964.0" y1="543.0" x2="964.0" y2="551.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <line id="l-64" x1="964.0" y1="556.0" x2="964.0" y2="564.0" stroke="#B9382C" stroke-width="2.0" stroke-linecap="round"/>
+  <rect id="r-65" x="518.0" y="134.0" width="418.0" height="214.0" rx="10" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-66" x="518.0" y="134.0" width="418.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-67" x="518.0" y="154.0" width="418.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-68" x="532.0" y="157.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">③ Astra Responses API（权重冻结）</text>
+  <text id="t-69" x="922.0" y="156.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Slow Loop</text>
+  <text id="t-70" x="532.0" y="192.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">模型：gpt-6.2-astra（reasoning.effort = max）</text>
+  <text id="t-71" x="532.0" y="212.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">tool_choice = required，parallel_tool_calls = False</text>
+  <text id="t-72" x="532.0" y="232.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">严格三选一工具（附 observation_id + assessment）：</text>
+  <text id="t-73" x="532.0" y="252.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  • move_tcp(x_m, y_m, z_m)</text>
+  <text id="t-74" x="532.0" y="272.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  • set_gripper(&quot;open&quot; | &quot;close&quot;)</text>
+  <text id="t-75" x="532.0" y="292.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">  • finish_task(placed)（仅停机，不回传分数）</text>
+  <rect id="r-76" x="518.0" y="386.0" width="418.0" height="166.0" rx="10" fill="#FEF6E7" stroke="#D97706" stroke-width="1.5"/>
+  <rect id="r-77" x="518.0" y="386.0" width="418.0" height="34.0" rx="10" fill="#B45309"/>
+  <rect id="r-78" x="518.0" y="406.0" width="418.0" height="14.0" rx="0" fill="#B45309"/>
+  <text id="t-79" x="532.0" y="409.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">④ 本地底层运动与释放控制器</text>
+  <text id="t-80" x="922.0" y="408.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Fast Exec</text>
+  <text id="t-81" x="532.0" y="444.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• 有界 9 维 TRF 逆运动学（误差 ≤ 4 mm）</text>
+  <text id="t-82" x="532.0" y="464.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• 五次最小急动插值 + 重力/科氏力前馈伺服</text>
+  <text id="t-83" x="532.0" y="484.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• V0 基线 / V1-R 限力清指 / R2 负载 4 s 静置</text>
+  <text id="t-84" x="532.0" y="504.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">• 全程落盘 api-*.json、obs-*.png 与 physics-*.jsonl</text>
+  <rect id="r-85" x="992.0" y="134.0" width="244.0" height="418.0" rx="10" fill="#FDF0EE" stroke="#E5A59E" stroke-width="1.5"/>
+  <rect id="r-86" x="992.0" y="134.0" width="244.0" height="34.0" rx="10" fill="#B9382C"/>
+  <rect id="r-87" x="992.0" y="154.0" width="244.0" height="14.0" rx="0" fill="#B9382C"/>
+  <text id="t-88" x="1006.0" y="157.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">⑤ 离线物理评分</text>
+  <text id="t-89" x="1222.0" y="156.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Offline</text>
+  <text id="t-90" x="1006.0" y="192.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">【严禁回传在线模型】</text>
+  <text id="t-91" x="1006.0" y="214.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start"></text>
+  <text id="t-92" x="1006.0" y="236.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">仅在回合结束后读取：</text>
+  <text id="t-93" x="1006.0" y="258.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 物体 6-DoF 真值轨迹</text>
+  <text id="t-94" x="1006.0" y="280.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 扰动生效审计日志</text>
+  <text id="t-95" x="1006.0" y="302.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">• 五关严格物理判分：</text>
+  <text id="t-96" x="1006.0" y="324.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">  1) 双指 &gt; 0.01 N</text>
+  <text id="t-97" x="1006.0" y="346.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">  2) 离台 ≥ 25 mm</text>
+  <text id="t-98" x="1006.0" y="368.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">  3) 合格开爪释放</text>
+  <text id="t-99" x="1006.0" y="390.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">  4) 完整投影入区</text>
+  <text id="t-100" x="1006.0" y="412.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">  5) 连续静稳 ≥ 0.20 s</text>
+  <text id="t-101" x="1006.0" y="434.0" fill="#142538" font-family="Arial" font-size="13" font-weight="400" text-anchor="start"></text>
+  <text id="t-102" x="1006.0" y="456.0" fill="#142538" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">与事后几何口径分列</text>
+  <rect id="r-103" x="912.0" y="100.0" width="104.0" height="24.0" rx="12.0" fill="#FDF0EE" stroke="#B9382C" stroke-width="1.3"/>
+  <text id="t-104" x="964.0" y="116.1" fill="#991B1B" font-family="PingFang SC" font-size="11.5" font-weight="700" text-anchor="middle">在线 / 离线</text>
+  <line id="l-105" x1="456.0" y1="510.0" x2="496.0" y2="510.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-106" x1="496.0" y1="510.0" x2="496.0" y2="232.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-107" x1="496.0" y1="232.0" x2="509.0" y2="232.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-108" points="518.0,232.0 509.0,227.7 509.0,236.3" fill="#255C99"/>
+  <line id="l-109" x1="727.0" y1="344.0" x2="727.0" y2="377.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-110" points="727.0,386.0 731.3,377.0 722.7,377.0" fill="#B45309"/>
+  <line id="l-111" x1="518.0" y1="468.0" x2="476.0" y2="468.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-112" x1="476.0" y1="468.0" x2="476.0" y2="232.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-113" x1="476.0" y1="232.0" x2="465.0" y2="232.0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-114" points="456.0,232.0 465.0,236.3 465.0,227.7" fill="#B45309"/>
+  <line id="l-115" x1="936.0" y1="468.0" x2="942.0" y2="468.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-116" x1="946.0" y1="468.0" x2="952.0" y2="468.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-117" x1="956.0" y1="468.0" x2="962.0" y2="468.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-118" x1="966.0" y1="468.0" x2="966.0" y2="462.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-119" x1="966.0" y1="458.0" x2="966.0" y2="452.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-120" x1="966.0" y1="448.0" x2="966.0" y2="442.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-121" x1="966.0" y1="438.0" x2="966.0" y2="432.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-122" x1="966.0" y1="428.0" x2="966.0" y2="422.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-123" x1="966.0" y1="418.0" x2="966.0" y2="412.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-124" x1="966.0" y1="408.0" x2="966.0" y2="402.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-125" x1="966.0" y1="398.0" x2="966.0" y2="392.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-126" x1="966.0" y1="388.0" x2="966.0" y2="382.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-127" x1="966.0" y1="378.0" x2="966.0" y2="372.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-128" x1="966.0" y1="368.0" x2="966.0" y2="362.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-129" x1="966.0" y1="358.0" x2="966.0" y2="352.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-130" x1="966.0" y1="348.0" x2="966.0" y2="342.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-131" x1="966.0" y1="338.0" x2="966.0" y2="336.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-132" x1="966.0" y1="336.0" x2="972.0" y2="336.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-133" x1="976.0" y1="336.0" x2="982.0" y2="336.0" stroke="#B9382C" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-134" points="992.0,336.0 983.0,331.7 983.0,340.3" fill="#B9382C"/>
+  <rect id="r-135" x="518.0" y="580.0" width="718.0" height="92.0" rx="10" fill="#F8FAFC" stroke="#CBD5D1" stroke-width="1.4"/>
+  <rect id="r-136" x="534.0" y="605.0" width="122.0" height="42.0" rx="21.0" fill="#FEF6E7" stroke="#B45309" stroke-width="1.3"/>
+  <text id="t-137" x="595.0" y="630.7" fill="#92400E" font-family="PingFang SC" font-size="13" font-weight="700" text-anchor="middle">真机迁移提醒</text>
+  <text id="t-138" x="672.0" y="617.0" fill="#1E293B" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">仿真同步停顿会冻结 d.time；迁往真机（STS3215 总线）须按 DeepMind 规范</text>
+  <text id="t-139" x="672.0" y="641.0" fill="#1E293B" font-family="PingFang SC" font-size="13.2" font-weight="400" text-anchor="start">将多秒级 VLM 推理与持臂心跳解耦或先停泊，防触发 LOST_COMM 掉臂。</text>
+</svg>

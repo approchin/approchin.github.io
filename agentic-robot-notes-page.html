@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用五张原理图读懂 SO-101 大模型视觉闭环控制：双视角感知与工具合约、9 维有界 IK 与严格物理判分、受控滑落重抓、V0→V1-R→R2 释放控制归因与长程截断边界。">
+  <meta name="theme-color" content="#f3f6f3">
+  <title>SO-101 技术笔记 · 大模型工具调用怎样接入 MuJoCo 闭环</title>
+  <link rel="canonical" href="https://approchin.github.io/agentic-robot/notes/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    .agentic-notes .article-open { padding-block: clamp(1.95rem, 4.1vw, 3.5rem) clamp(1.25rem, 2.7vw, 2.45rem); }
+    .agentic-notes .article-open h1 { max-width: 19em; font-size: clamp(2.05rem, 4.35vw, 3.75rem); line-height: 1.16; letter-spacing: -.018em; text-wrap: balance; }
+    .agentic-notes #closed-loop { margin-top: clamp(1.65rem, 4.2vw, 3rem); }
+    .agentic-notes .story > .note-figure { grid-column: 1 / -1; margin: 1.2rem 0 1.65rem; }
+    .agentic-notes .note-figure a { display: block; border: 1px solid #cbd9d1; border-radius: .4rem; overflow: hidden; }
+    .agentic-notes .note-figure a:focus-visible { outline: 3px solid #1e6b52; outline-offset: 4px; }
+    .agentic-notes .note-figure img { display: block; width: 100%; height: auto; background: #fff; }
+    .agentic-notes .note-figure figcaption { margin-top: .55rem; color: #3a4f46; font-size: .97rem; line-height: 1.68; }
+    .agentic-notes .note-figure figcaption strong { white-space: nowrap; color: #162a22; }
+    .agentic-notes .story .arithmatex { max-width: 100%; }
+    .agentic-notes .story div.arithmatex { overflow-x: auto; }
+    .agentic-notes .story :is(th, td):nth-child(2) { text-align: left; white-space: normal; }
+    .agentic-notes .article-nav { position: static; }
+    .agentic-notes .article-nav-inner { display: flex; flex-wrap: wrap; }
+    .agentic-notes .page-end { padding-bottom: 5.5rem; }
+    @media (max-width: 600px) {
+      .agentic-notes .article-open h1 { letter-spacing: normal; }
+      .agentic-notes .note-figure figcaption { font-size: .95rem; }
+    }
+  </style>
+</head>
+<body class="agentic-notes">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a href="../" class="site-id" aria-label="返回 SO-101 实验页">
+        <img class="site-mark" src="../../assets/mark.svg" width="26" height="26" alt="">
+        SO-101 实验页
+      </a>
+      <div class="masthead-links">
+        <a class="masthead-link" href="../../">首页</a>
+        <!-- site-editor-control -->
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <article>
+      <header class="article-open frame" id="top">
+        <h1 data-edit-field="title">SO-101 怎样把大模型工具调用接入 MuJoCo 闭环</h1>
+        <p class="article-deck" data-edit-field="subtitle">技术笔记 · 双视角感知、有界 IK 伺服与 V0 → V1-R → R2 释放控制归因</p>
+      </header>
+      <nav class="article-nav" aria-label="本文目录">
+        <div class="frame article-nav-inner">
+          <a href="#closed-loop">双视角闭环</a>
+          <a href="#servo-grading">IK 伺服与判分</a>
+          <a href="#open-vs-closed">开闭环与重抓</a>
+          <a href="#v0-v1r-r2">V0→V1-R→R2</a>
+          <a href="#attribution-limits">归因与边界</a>
+        </div>
+      </nav>
+      <div class="frame story" id="note-story">
+        {{ARTICLE}}
+      </div>
+    </article>
+  </main>
+  <footer class="frame page-end">
+    <p><a href="../">SO-101 视觉闭环抓放、滑落重抓与 V0/R2 对照实验</a></p>
+    <p><a href="https://github.com/google-deepmind/robotics-antigravity-plugin/blob/main/plugins/robotics/skills/pick-and-place/SKILL.md">DeepMind 抓放指南</a><span class="foot-dot"> · </span><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-101 硬件开源</a></p>
+  </footer>
+</body>
+</html>

@@ -17,6 +17,22 @@
   },
   {
     "section": "notes",
+    "slug": "lingbot-wsp/notes",
+    "title": "LingBot-VLA 技术笔记",
+    "description": "Action Expert 第 35 层 SwiGLU 分解触发与雅可比读出",
+    "cover": "assets/lingbot-wsp/notes/03-swiglu-factorized-trigger.svg",
+    "alt": "LingBot-VLA Action Expert 第 35 层静默单元 SwiGLU 分解门控结构图"
+  },
+  {
+    "section": "notes",
+    "slug": "agentic-robot/notes",
+    "title": "SO-101 技术笔记",
+    "description": "双视角闭环、有界 IK 伺服与 V0→V1-R→R2 释放归因",
+    "cover": "assets/agentic-robot/notes/04-release-failure-and-r2-control.svg",
+    "alt": "SO-101 弧面释放失稳机理与 V0、V1-R、R2 三层控制器演进图"
+  },
+  {
+    "section": "notes",
     "slug": "supermimic-pm01/notes",
     "title": "SuperMimic-PM01 技术笔记",
     "description": "世界模型训练、TD/GAE 与关节目标",

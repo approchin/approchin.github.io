@@ -239,6 +239,16 @@ def build_lingbot_wsp():
             for row in csv.DictReader(handle)
         ]
     (data / "atlas-tasks.json").write_text(json.dumps(rows, ensure_ascii=False) + "\n", encoding="utf-8")
+    shutil.copytree(ROOT / "lingbot-wsp-assets", DIST / "assets" / "lingbot-wsp", dirs_exist_ok=True)
+    write_page(DIST / "lingbot-wsp" / "notes" / "index.html", {}, template="lingbot-wsp-notes-page.html",
+               source="lingbot-wsp-notes.md", table_label="LingBot-VLA 定向权重编辑参数与对照", base="../../")
+
+
+def build_agentic_robot():
+    copy_html_project("agentic-robot")
+    shutil.copytree(ROOT / "agentic-robot-assets", DIST / "assets" / "agentic-robot", dirs_exist_ok=True)
+    write_page(DIST / "agentic-robot" / "notes" / "index.html", {}, template="agentic-robot-notes-page.html",
+               source="agentic-robot-notes.md", table_label="SO-101 视觉闭环控制与归因对照", base="../../")
 
 
 def build_catalog():
@@ -294,7 +304,7 @@ def build():
     write_page(DIST / "essays" / "index.html", {}, template="essays.html", source="essays.md", base="../")
     copy_html_project("wsp")
     build_lingbot_wsp()
-    copy_html_project("agentic-robot")
+    build_agentic_robot()
     build_catalog()
     (DIST / ".nojekyll").touch()
 

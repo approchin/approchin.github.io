@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="r-1" x="0.0" y="0.0" width="1280.0" height="720.0" rx="10" fill="#FFFFFF"/>
+  <rect id="r-2" x="0.0" y="0.0" width="1280.0" height="6.0" rx="10" fill="#1E6B5C"/>
+  <text id="t-3" x="44.0" y="52.0" fill="#142538" font-family="PingFang SC" font-size="28" font-weight="700" text-anchor="start">图 1 · LingBot-VLA-4B 双流 MoT 与流匹配推理闭环</text>
+  <text id="t-4" x="44.0" y="78.0" fill="#4A5D6E" font-family="PingFang SC" font-size="15" font-weight="400" text-anchor="start">第一代无深度版（4,197,425,739 参数 · BF16 推理 · 10 步 Euler ODE · 50 步动作块）</text>
+  <line id="l-5" x1="44.0" y1="94.0" x2="1236.0" y2="94.0" stroke="#D6E0E8" stroke-width="1.2" stroke-linecap="round"/>
+  <rect id="r-6" x="44.0" y="118.0" width="336.0" height="224.0" rx="10" fill="#EEF4FB" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-7" x="44.0" y="118.0" width="336.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-8" x="44.0" y="138.0" width="336.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-9" x="58.0" y="141.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">多视角视觉 + 指令前缀</text>
+  <text id="t-10" x="366.0" y="140.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Prefix</text>
+  <text id="t-11" x="58.0" y="176.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">3 路 RGB（顶视 + 左腕 + 右腕）</text>
+  <text id="t-12" x="58.0" y="196.0" fill="#142538" font-family="Arial" font-size="13.5" font-weight="400" text-anchor="start">224×224 → 32L Qwen2.5-VL ViT</text>
+  <text id="t-13" x="58.0" y="216.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">14×14 切块 + 2×2 合并 → 192 视觉 token</text>
+  <text id="t-14" x="58.0" y="236.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">语言指令填充至 72 token</text>
+  <text id="t-15" x="58.0" y="256.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">总前缀形状：[B, 264, 2048]</text>
+  <rect id="r-16" x="44.0" y="376.0" width="336.0" height="178.0" rx="10" fill="#F4F8FD" stroke="#9FBCE0" stroke-width="1.5"/>
+  <rect id="r-17" x="44.0" y="376.0" width="336.0" height="34.0" rx="10" fill="#255C99"/>
+  <rect id="r-18" x="44.0" y="396.0" width="336.0" height="14.0" rx="0" fill="#255C99"/>
+  <text id="t-19" x="58.0" y="399.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">VLM 主干 · Qwen2.5-VL-3B</text>
+  <text id="t-20" x="366.0" y="398.0" fill="#E2F2EE" font-family="PingFang SC" font-size="12" font-weight="700" text-anchor="end">KV 缓存</text>
+  <text id="t-21" x="58.0" y="434.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">36 层 Transformer（宽 2048，FFN 11008）</text>
+  <text id="t-22" x="58.0" y="454.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">每轮观测仅前向计算一次</text>
+  <text id="t-23" x="58.0" y="474.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">缓存 36 层 Prefix KV [B, 264, 2, 128]</text>
+  <text id="t-24" x="58.0" y="494.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">供右侧 10 步去噪反复跨流读取</text>
+  <line id="l-25" x1="212.0" y1="342.0" x2="212.0" y2="367.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-26" points="212.0,376.0 216.3,367.0 207.7,367.0" fill="#255C99"/>
+  <rect id="r-27" x="436.0" y="118.0" width="386.0" height="128.0" rx="10" fill="#EDF7F4" stroke="#97CEBE" stroke-width="1.5"/>
+  <rect id="r-28" x="436.0" y="118.0" width="386.0" height="34.0" rx="10" fill="#1E6B5C"/>
+  <rect id="r-29" x="436.0" y="138.0" width="386.0" height="14.0" rx="0" fill="#1E6B5C"/>
+  <text id="t-30" x="450.0" y="141.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">动作后缀输入（State + 50 步动作块）</text>
+  <text id="t-31" x="808.0" y="140.0" fill="#E2F2EE" font-family="Arial" font-size="12" font-weight="700" text-anchor="end">Suffix</text>
+  <text id="t-32" x="450.0" y="176.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">1 个本体状态 token + 50 个带噪动作 token</text>
+  <text id="t-33" x="450.0" y="196.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">后缀形状：[B, 51, 768]（内部填充 75 维）</text>
+  <text id="t-34" x="450.0" y="216.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">高斯初噪 x⁽⁰⁾ = ε ∈ BF16（7,500 B 配对锁齐）</text>
+  <rect id="r-35" x="436.0" y="274.0" width="386.0" height="280.0" rx="12" fill="#F7FBF9" stroke="#1E6B5C" stroke-width="1.8"/>
+  <rect id="r-36" x="436.0" y="274.0" width="386.0" height="34.0" rx="10" fill="#1E6B5C"/>
+  <rect id="r-37" x="436.0" y="294.0" width="386.0" height="14.0" rx="0" fill="#1E6B5C"/>
+  <text id="t-38" x="450.0" y="297.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">Qwen2 Action Expert · 36 层</text>
+  <text id="t-39" x="808.0" y="296.0" fill="#D8F3EB" font-family="PingFang SC" font-size="12" font-weight="700" text-anchor="end">宽 768 · SwiGLU 2752</text>
+  <rect id="r-40" x="456.0" y="324.0" width="346.0" height="84.0" rx="8" fill="#FFFFFF" stroke="#97CEBE" stroke-width="1.3"/>
+  <text id="t-41" x="470.0" y="350.0" fill="#243B53" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">Layers 0 … 34（35 层冻结未改动）</text>
+  <text id="t-42" x="470.0" y="370.0" fill="#243B53" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">共享自注意力（分块因果掩码）+ AdaRMSNorm(t)</text>
+  <text id="t-43" x="470.0" y="390.0" fill="#243B53" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">全程只读 Prefix KV，保留原有语义与抓取先验</text>
+  <rect id="r-44" x="456.0" y="424.0" width="346.0" height="114.0" rx="8" fill="#FEF6E7" stroke="#C05621" stroke-width="2.2"/>
+  <text id="t-45" x="470.0" y="449.0" fill="#9C4221" font-family="PingFang SC" font-size="14.5" font-weight="700" text-anchor="start">Layer 35 末层 MLP（手术编辑位点）</text>
+  <text id="t-46" x="470.0" y="474.0" fill="#7B341E" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">仅改写 2 个静默单元：1906（右臂）/ 1648（左臂）</text>
+  <text id="t-47" x="470.0" y="494.0" fill="#7B341E" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">gate_proj + up_proj 软与门，down_proj 定向垂降</text>
+  <text id="t-48" x="470.0" y="514.0" fill="#7B341E" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">直连末层残差流 rₑ，后面无非线性注意力层</text>
+  <line id="l-49" x1="629.0" y1="246.0" x2="629.0" y2="265.0" stroke="#1E6B5C" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-50" points="629.0,274.0 633.3,265.0 624.7,265.0" fill="#1E6B5C"/>
+  <line id="l-51" x1="380.0" y1="465.0" x2="386.0" y2="465.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-52" x1="390.0" y1="465.0" x2="396.0" y2="465.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-53" x1="400.0" y1="465.0" x2="406.0" y2="465.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-54" x1="410.0" y1="465.0" x2="416.0" y2="465.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-55" x1="420.0" y1="465.0" x2="426.0" y2="465.0" stroke="#255C99" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-56" points="436.0,465.0 427.0,460.7 427.0,469.3" fill="#255C99"/>
+  <text id="t-57" x="408.0" y="456.0" fill="#255C99" font-family="PingFang SC" font-size="12" font-weight="700" text-anchor="middle">共享</text>
+  <text id="t-58" x="408.0" y="483.0" fill="#255C99" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle">Attn</text>
+  <rect id="r-59" x="878.0" y="118.0" width="358.0" height="186.0" rx="10" fill="#F5F0FC" stroke="#BDA4E6" stroke-width="1.5"/>
+  <rect id="r-60" x="878.0" y="118.0" width="358.0" height="34.0" rx="10" fill="#6B46C1"/>
+  <rect id="r-61" x="878.0" y="138.0" width="358.0" height="14.0" rx="0" fill="#6B46C1"/>
+  <text id="t-62" x="892.0" y="141.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">末层归一化与线性读出</text>
+  <text id="t-63" x="1222.0" y="140.0" fill="#E2F2EE" font-family="PingFang SC" font-size="12" font-weight="700" text-anchor="end">可解析求导</text>
+  <text id="t-64" x="892.0" y="176.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">1. Final RMSNorm（ε = 10⁻⁶，γ ∈ R⁷⁶⁸）</text>
+  <text id="t-65" x="892.0" y="196.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">2. action_out_proj：W_out ∈ R⁷⁵ˣ⁷⁶⁸</text>
+  <text id="t-66" x="892.0" y="216.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">3. 速度场：Vₑ = RMSNorm(rₑ)·W_outᵀ + b_out</text>
+  <text id="t-67" x="892.0" y="236.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">4. 10 步 BF16 Euler 积分：</text>
+  <text id="t-68" x="892.0" y="256.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">   x⁽ᵉ⁺¹⁾ = x⁽ᵉ⁾ + Δt·Vₑ（Δt = −0.1000977）</text>
+  <rect id="r-69" x="878.0" y="340.0" width="358.0" height="214.0" rx="10" fill="#EDF7F4" stroke="#97CEBE" stroke-width="1.5"/>
+  <rect id="r-70" x="878.0" y="340.0" width="358.0" height="34.0" rx="10" fill="#1E6B5C"/>
+  <rect id="r-71" x="878.0" y="360.0" width="358.0" height="14.0" rx="0" fill="#1E6B5C"/>
+  <text id="t-72" x="892.0" y="363.0" fill="#FFFFFF" font-family="PingFang SC" font-size="15" font-weight="700" text-anchor="start">14 维有效动作与闭环执行</text>
+  <text id="t-73" x="1222.0" y="362.0" fill="#E2F2EE" font-family="PingFang SC" font-size="12" font-weight="700" text-anchor="end">50 步块</text>
+  <text id="t-74" x="892.0" y="398.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">ACTIVE 索引：[0..5, 14, 6..11, 15]</text>
+  <text id="t-75" x="892.0" y="418.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">左臂 6 关节 + 左爪(14) | 右臂 6 关节 + 右爪(15)</text>
+  <text id="t-76" x="892.0" y="438.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">bounds_99_woclip 分位数反归一化</text>
+  <text id="t-77" x="892.0" y="458.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">RoboTwin 2.0 连续执行 50 步动作块</text>
+  <text id="t-78" x="892.0" y="478.0" fill="#142538" font-family="PingFang SC" font-size="13.5" font-weight="400" text-anchor="start">Q0(0–49) → Q1(50–99) → Q2(100–149)</text>
+  <line id="l-79" x1="822.0" y1="480.0" x2="850.0" y2="480.0" stroke="#6B46C1" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-80" x1="850.0" y1="480.0" x2="850.0" y2="210.0" stroke="#6B46C1" stroke-width="2.2" stroke-linecap="round"/>
+  <line id="l-81" x1="850.0" y1="210.0" x2="869.0" y2="210.0" stroke="#6B46C1" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-82" points="878.0,210.0 869.0,205.7 869.0,214.3" fill="#6B46C1"/>
+  <line id="l-83" x1="1057.0" y1="304.0" x2="1057.0" y2="331.0" stroke="#1E6B5C" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon id="p-84" points="1057.0,340.0 1061.3,331.0 1052.7,331.0" fill="#1E6B5C"/>
+  <rect id="r-85" x="44.0" y="586.0" width="1192.0" height="92.0" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect id="r-86" x="62.0" y="608.0" width="134.0" height="44.0" rx="22.0" fill="#FEF6E7" stroke="#C05621" stroke-width="1.3"/>
+  <text id="t-87" x="129.0" y="635.0" fill="#9C4221" font-family="PingFang SC" font-size="14" font-weight="700" text-anchor="middle">核心几何直觉</text>
+  <text id="t-88" x="216.0" y="622.0" fill="#1E293B" font-family="PingFang SC" font-size="14.5" font-weight="400" text-anchor="start">把补丁放在第 35 层末层 MLP：向上能拿到全部 36 层融合后的视觉与本体状态（区分悬停与正常按压）；</text>
+  <text id="t-89" x="216.0" y="648.0" fill="#1E293B" font-family="PingFang SC" font-size="14.5" font-weight="400" text-anchor="start">向下只隔一层 RMSNorm + 线性读出 + 10 步 Euler 求和，可直接用精确雅可比把神经元列向量校准为毫米级末端下压。</text>
+</svg>
