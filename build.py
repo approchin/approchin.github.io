@@ -251,6 +251,23 @@ def build_agentic_robot():
                source="agentic-robot-notes.md", table_label="SO-101 视觉闭环控制与归因对照", base="../../")
 
 
+def build_go2():
+    """Render the public note without embedding the authoring controls or source payload."""
+    source = (ROOT / "go2-notes.md").read_text(encoding="utf-8")
+    meta, start = markdown_metadata(source)
+    fields = {
+        "TITLE": escape(meta["title"]),
+        "SUBTITLE": escape(meta["subtitle"]),
+        "ARTICLE": render_markdown(source[start:], "Go2 仿真对照结果", base="../../"),
+    }
+    template = (ROOT / "go2-notes-page.html").read_text(encoding="utf-8")
+    page = re.sub(r"\{\{([A-Z_]+)\}\}", lambda match: fields[match[1]], template)
+    path = DIST / "go2" / "notes" / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(page, encoding="utf-8")
+    print(f"Built {path.relative_to(ROOT)}")
+
+
 def build_catalog():
     projects = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
     rows = {"notes": [], "experiments": [], "essays": []}
@@ -305,6 +322,7 @@ def build():
     copy_html_project("wsp")
     build_lingbot_wsp()
     build_agentic_robot()
+    build_go2()
     build_catalog()
     (DIST / ".nojekyll").touch()
 

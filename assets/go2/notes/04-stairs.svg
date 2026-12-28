@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="g1" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF"/>
+  <rect id="g2" x="0" y="0" width="1280" height="5" rx="0" fill="#255C99"/>
+  <text id="g3" x="43" y="54" fill="#142538" font-family="PingFang SC" font-size="30" font-weight="700" text-anchor="start">地图误差和通行结果分开算</text>
+  <rect id="g4" x="889" y="21" width="348" height="41" rx="20" fill="#F5F8FB" stroke="#D8E2EB" stroke-width="1.5" stroke-linejoin="round"/>
+  <text id="g5" x="1063" y="48" fill="#40566D" font-family="PingFang SC" font-size="18" font-weight="700" text-anchor="middle">Isaac Lab  /  三级台阶</text>
+  <line id="g6" x1="43" y1="80" x2="1237" y2="80" stroke="#D8E2EB" stroke-width="2" stroke-linecap="round"/>
+  <rect id="g7" x="42" y="108" width="445" height="549" rx="14" fill="#F5F8FB" stroke="#D8E2EB" stroke-width="1.5" stroke-linejoin="round"/>
+  <text id="g8" x="68" y="152" fill="#142538" font-family="PingFang SC" font-size="24" font-weight="700" text-anchor="start">固定同一条深度轨迹</text>
+  <text id="g9" x="68" y="188" fill="#40566D" font-family="PingFang SC" font-size="19" font-weight="400" text-anchor="start">825 个阶沿格次  ·  RMSE（mm）</text>
+  <text id="g10" x="70" y="239" fill="#142538" font-family="PingFang SC" font-size="21" font-weight="700" text-anchor="start">深度</text>
+  <text id="g11" x="451" y="239" fill="#255C99" font-family="Arial" font-size="25" font-weight="700" text-anchor="end">46.1</text>
+  <rect id="g12" x="70" y="254" width="381" height="19" rx="4" fill="#DEE7EE"/>
+  <rect id="g13" x="70" y="254" width="350.947" height="19" rx="4" fill="#255C99"/>
+  <text id="g14" x="70" y="327" fill="#142538" font-family="PingFang SC" font-size="21" font-weight="700" text-anchor="start">雷达</text>
+  <text id="g15" x="451" y="327" fill="#B75521" font-family="Arial" font-size="25" font-weight="700" text-anchor="end">40.2</text>
+  <rect id="g16" x="70" y="342" width="381" height="19" rx="4" fill="#DEE7EE"/>
+  <rect id="g17" x="70" y="342" width="306.583" height="19" rx="4" fill="#B75521"/>
+  <text id="g18" x="70" y="415" fill="#142538" font-family="PingFang SC" font-size="21" font-weight="700" text-anchor="start">等权融合</text>
+  <text id="g19" x="451" y="415" fill="#08776D" font-family="Arial" font-size="25" font-weight="700" text-anchor="end">24.4</text>
+  <rect id="g20" x="70" y="430" width="381" height="19" rx="4" fill="#DEE7EE"/>
+  <rect id="g21" x="70" y="430" width="186.202" height="19" rx="4" fill="#08776D"/>
+  <text id="g22" x="70" y="503" fill="#142538" font-family="PingFang SC" font-size="21" font-weight="700" text-anchor="start">置信度融合</text>
+  <text id="g23" x="451" y="503" fill="#08776D" font-family="Arial" font-size="25" font-weight="700" text-anchor="end">24.4</text>
+  <rect id="g24" x="70" y="518" width="381" height="19" rx="4" fill="#DEE7EE"/>
+  <rect id="g25" x="70" y="518" width="185.577" height="19" rx="4" fill="#08776D"/>
+  <line id="g26" x1="69" y1="574" x2="455" y2="574" stroke="#D8E2EB" stroke-width="2" stroke-linecap="round"/>
+  <text id="g27" x="69" y="607" fill="#40566D" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">相同姿态、相同网格、相同时间窗</text>
+  <text id="g28" x="69" y="635" fill="#40566D" font-family="PingFang SC" font-size="18" font-weight="400" text-anchor="start">沿用原动作，逐格比较高度。</text>
+  <rect id="g29" x="510" y="108" width="728" height="549" rx="14" fill="#FFFFFF" stroke="#D8E2EB" stroke-width="1.5" stroke-linejoin="round"/>
+  <text id="g30" x="537" y="152" fill="#142538" font-family="PingFang SC" font-size="24" font-weight="700" text-anchor="start">再让策略自己走</text>
+  <text id="g31" x="537" y="188" fill="#40566D" font-family="PingFang SC" font-size="19" font-weight="400" text-anchor="start">同一起点内按组配对，每个组合各一局</text>
+  <text id="g32" x="795" y="235" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="middle">0 cm</text>
+  <text id="g33" x="1069" y="235" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="middle">-5 cm</text>
+  <text id="g34" x="795" y="264" fill="#40566D" font-family="PingFang SC" font-size="17" font-weight="400" text-anchor="middle">重置种子 20261225</text>
+  <text id="g35" x="1069" y="264" fill="#40566D" font-family="PingFang SC" font-size="17" font-weight="400" text-anchor="middle">重置种子 20261226</text>
+  <text id="g36" x="533" y="312" fill="#142538" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">真值</text>
+  <rect id="g37" x="669" y="282" width="251" height="45" rx="7" fill="#E6F5F1"/>
+  <text id="g38" x="687" y="312" fill="#08776D" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">通过</text>
+  <text id="g39" x="900" y="313" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">8.80 s</text>
+  <rect id="g40" x="943" y="282" width="251" height="45" rx="7" fill="#E6F5F1"/>
+  <text id="g41" x="961" y="312" fill="#08776D" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">通过</text>
+  <text id="g42" x="1174" y="313" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">7.86 s</text>
+  <text id="g43" x="533" y="364" fill="#142538" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">支撑面</text>
+  <rect id="g44" x="669" y="334" width="251" height="45" rx="7" fill="#FEF0E4"/>
+  <text id="g45" x="687" y="364" fill="#B75521" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">超时</text>
+  <text id="g46" x="900" y="365" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">3.360 m</text>
+  <rect id="g47" x="943" y="334" width="251" height="45" rx="7" fill="#FEF0E4"/>
+  <text id="g48" x="961" y="364" fill="#B75521" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">超时</text>
+  <text id="g49" x="1174" y="365" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">2.888 m</text>
+  <text id="g50" x="533" y="416" fill="#142538" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">深度</text>
+  <rect id="g51" x="669" y="386" width="251" height="45" rx="7" fill="#FEF0E4"/>
+  <text id="g52" x="687" y="416" fill="#B75521" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">超时</text>
+  <text id="g53" x="900" y="417" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.773 m</text>
+  <rect id="g54" x="943" y="386" width="251" height="45" rx="7" fill="#FEF0E4"/>
+  <text id="g55" x="961" y="416" fill="#B75521" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">超时</text>
+  <text id="g56" x="1174" y="417" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">1.885 m</text>
+  <text id="g57" x="533" y="468" fill="#142538" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">雷达</text>
+  <rect id="g58" x="669" y="438" width="251" height="45" rx="7" fill="#FEF0E4"/>
+  <text id="g59" x="687" y="468" fill="#B75521" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">超时</text>
+  <text id="g60" x="900" y="469" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">1.168 m</text>
+  <rect id="g61" x="943" y="438" width="251" height="45" rx="7" fill="#FEF0E4"/>
+  <text id="g62" x="961" y="468" fill="#B75521" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">超时</text>
+  <text id="g63" x="1174" y="469" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">3.461 m</text>
+  <text id="g64" x="533" y="520" fill="#142538" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">等权融合</text>
+  <rect id="g65" x="669" y="490" width="251" height="45" rx="7" fill="#FEF0E4"/>
+  <text id="g66" x="687" y="520" fill="#B75521" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">超时</text>
+  <text id="g67" x="900" y="521" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">1.405 m</text>
+  <rect id="g68" x="943" y="490" width="251" height="45" rx="7" fill="#E6F5F1"/>
+  <text id="g69" x="961" y="520" fill="#08776D" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">通过</text>
+  <text id="g70" x="1174" y="521" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">8.10 s</text>
+  <text id="g71" x="533" y="572" fill="#142538" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">置信度融合</text>
+  <rect id="g72" x="669" y="542" width="251" height="45" rx="7" fill="#FEF0E4"/>
+  <text id="g73" x="687" y="572" fill="#B75521" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">超时</text>
+  <text id="g74" x="900" y="573" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.793 m</text>
+  <rect id="g75" x="943" y="542" width="251" height="45" rx="7" fill="#E6F5F1"/>
+  <text id="g76" x="961" y="572" fill="#08776D" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="start">通过</text>
+  <text id="g77" x="1174" y="573" fill="#142538" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">7.78 s</text>
+  <text id="g78" x="539" y="627" fill="#40566D" font-family="PingFang SC" font-size="19" font-weight="400" text-anchor="start">通过显示首次到达时间，超时显示最终行进距离。</text>
+  <text id="g79" x="640" y="695" fill="#40566D" font-family="PingFang SC" font-size="19" font-weight="700" text-anchor="middle">两次比较同时改变了起点与重置种子，无法单独估计起点偏移的影响。</text>
+</svg>

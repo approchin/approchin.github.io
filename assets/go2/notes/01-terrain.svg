@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <rect id="g1" x="0" y="0" width="1280" height="720" rx="0" fill="#FFFFFF"/>
+  <rect id="g2" x="0" y="0" width="1280" height="5" rx="0" fill="#255C99"/>
+  <text id="g3" x="43" y="54" fill="#142538" font-family="PingFang SC" font-size="30" font-weight="700" text-anchor="start">相同训练步数下，哪种地形跟得更准？</text>
+  <rect id="g4" x="872" y="21" width="365" height="41" rx="20" fill="#F5F8FB" stroke="#D8E2EB" stroke-width="1.5" stroke-linejoin="round"/>
+  <text id="g5" x="1054.5" y="48" fill="#40566D" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle">MuJoCo Warp  /  PPO</text>
+  <line id="g6" x1="43" y1="80" x2="1237" y2="80" stroke="#D8E2EB" stroke-width="2" stroke-linecap="round"/>
+  <text id="g7" x="46" y="127" fill="#142538" font-family="PingFang SC" font-size="25" font-weight="700" text-anchor="start">平面速度 RMSE</text>
+  <text id="g8" x="262" y="126" fill="#40566D" font-family="PingFang SC" font-size="20" font-weight="400" text-anchor="start">每类地形各 512 局，越低越好</text>
+  <circle id="g9" cx="910" cy="119" r="8" fill="#708399"/>
+  <text id="g10" x="927" y="126" fill="#708399" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">固定混采</text>
+  <circle id="g11" cx="1085" cy="119" r="8" fill="#08776D"/>
+  <text id="g12" x="1102" y="126" fill="#08776D" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">课程采样</text>
+  <rect id="g13" x="43" y="421" width="1194" height="84" rx="9" fill="#E6F5F1"/>
+  <line id="g14" x1="310" y1="173" x2="310" y2="501" stroke="#CEDAE2" stroke-width="1.4" stroke-linecap="round"/>
+  <text id="g15" x="310" y="162" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="middle">0.04</text>
+  <line id="g16" x1="409" y1="173" x2="409" y2="501" stroke="#CEDAE2" stroke-width="1.4" stroke-linecap="round"/>
+  <text id="g17" x="409" y="162" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="middle">0.05</text>
+  <line id="g18" x1="508" y1="173" x2="508" y2="501" stroke="#CEDAE2" stroke-width="1.4" stroke-linecap="round"/>
+  <text id="g19" x="508" y="162" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="middle">0.06</text>
+  <line id="g20" x1="607" y1="173" x2="607" y2="501" stroke="#CEDAE2" stroke-width="1.4" stroke-linecap="round"/>
+  <text id="g21" x="607" y="162" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="middle">0.07</text>
+  <line id="g22" x1="706" y1="173" x2="706" y2="501" stroke="#CEDAE2" stroke-width="1.4" stroke-linecap="round"/>
+  <text id="g23" x="706" y="162" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="middle">0.08</text>
+  <line id="g24" x1="805" y1="173" x2="805" y2="501" stroke="#CEDAE2" stroke-width="1.4" stroke-linecap="round"/>
+  <text id="g25" x="805" y="162" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="middle">0.09</text>
+  <line id="g26" x1="904" y1="173" x2="904" y2="501" stroke="#CEDAE2" stroke-width="1.4" stroke-linecap="round"/>
+  <text id="g27" x="904" y="162" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="middle">0.10</text>
+  <text id="g28" x="1069" y="162" fill="#708399" font-family="PingFang SC" font-size="18" font-weight="700" text-anchor="end">混采</text>
+  <text id="g29" x="1210" y="162" fill="#08776D" font-family="PingFang SC" font-size="18" font-weight="700" text-anchor="end">课程</text>
+  <polygon id="g30" points="57,207 162,207 162,229 57,229" fill="#DDE8F0"/>
+  <line id="g31" x1="57" y1="207" x2="162" y2="207" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <text id="g32" x="183" y="215" fill="#142538" font-family="PingFang SC" font-size="22" font-weight="700" text-anchor="start">平地</text>
+  <line id="g33" x1="423.256" y1="207" x2="479.983" y2="207" stroke="#9BB2C3" stroke-width="7" stroke-linecap="round"/>
+  <circle id="g34" cx="423.256" cy="207" r="10" fill="#708399" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <circle id="g35" cx="479.983" cy="207" r="10" fill="#08776D" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <text id="g36" x="1069" y="215" fill="#40566D" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.05144</text>
+  <text id="g37" x="1210" y="215" fill="#08776D" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.05717</text>
+  <line id="g38" x1="48" y1="249" x2="1232" y2="249" stroke="#DEE7ED" stroke-width="1.2" stroke-linecap="round"/>
+  <polygon id="g39" points="57,299 75,299 145,273 162,273 162,314 57,314" fill="#DDE8F0"/>
+  <line id="g40" x1="57" y1="299" x2="75" y2="299" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g41" x1="75" y1="299" x2="145" y2="273" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g42" x1="145" y1="273" x2="162" y2="273" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <text id="g43" x="183" y="300" fill="#142538" font-family="PingFang SC" font-size="22" font-weight="700" text-anchor="start">坡面</text>
+  <line id="g44" x1="459.094" y1="292" x2="549.58" y2="292" stroke="#9BB2C3" stroke-width="7" stroke-linecap="round"/>
+  <circle id="g45" cx="459.094" cy="292" r="10" fill="#708399" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <circle id="g46" cx="549.58" cy="292" r="10" fill="#08776D" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <text id="g47" x="1069" y="300" fill="#40566D" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.05506</text>
+  <text id="g48" x="1210" y="300" fill="#08776D" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.06420</text>
+  <line id="g49" x1="48" y1="334" x2="1232" y2="334" stroke="#DEE7ED" stroke-width="1.2" stroke-linecap="round"/>
+  <polygon id="g50" points="57,387 87,387 87,374 118,374 118,361 162,361 162,399 57,399" fill="#DDE8F0"/>
+  <line id="g51" x1="57" y1="387" x2="87" y2="387" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g52" x1="87" y1="387" x2="87" y2="374" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g53" x1="87" y1="374" x2="118" y2="374" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g54" x1="118" y1="374" x2="118" y2="361" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g55" x1="118" y1="361" x2="162" y2="361" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <text id="g56" x="183" y="385" fill="#142538" font-family="PingFang SC" font-size="22" font-weight="700" text-anchor="start">台阶</text>
+  <line id="g57" x1="563.539" y1="377" x2="526.414" y2="377" stroke="#9BB2C3" stroke-width="7" stroke-linecap="round"/>
+  <circle id="g58" cx="563.539" cy="377" r="10" fill="#708399" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <circle id="g59" cx="526.414" cy="377" r="10" fill="#08776D" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <text id="g60" x="1069" y="385" fill="#40566D" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.06561</text>
+  <text id="g61" x="1210" y="385" fill="#08776D" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.06186</text>
+  <line id="g62" x1="48" y1="419" x2="1232" y2="419" stroke="#DEE7ED" stroke-width="1.2" stroke-linecap="round"/>
+  <polygon id="g63" points="57,470 79,470 79,442 104,442 104,462 130,462 130,451 162,451 162,484 57,484" fill="#DDE8F0"/>
+  <line id="g64" x1="57" y1="470" x2="79" y2="470" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g65" x1="79" y1="470" x2="79" y2="442" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g66" x1="79" y1="442" x2="104" y2="442" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g67" x1="104" y1="442" x2="104" y2="462" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g68" x1="104" y1="462" x2="130" y2="462" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g69" x1="130" y1="462" x2="130" y2="451" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <line id="g70" x1="130" y1="451" x2="162" y2="451" stroke="#40566D" stroke-width="3" stroke-linecap="round"/>
+  <text id="g71" x="183" y="470" fill="#142538" font-family="PingFang SC" font-size="22" font-weight="700" text-anchor="start">不等高块</text>
+  <line id="g72" x1="852.916" y1="462" x2="753.619" y2="462" stroke="#9BB2C3" stroke-width="7" stroke-linecap="round"/>
+  <circle id="g73" cx="852.916" cy="462" r="10" fill="#708399" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <circle id="g74" cx="753.619" cy="462" r="10" fill="#08776D" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <text id="g75" x="1069" y="470" fill="#40566D" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.09484</text>
+  <text id="g76" x="1210" y="470" fill="#08776D" font-family="Arial" font-size="23" font-weight="700" text-anchor="end">0.08481</text>
+  <text id="g77" x="605" y="530" fill="#40566D" font-family="PingFang SC" font-size="18" font-weight="400" text-anchor="middle">速度误差（m/s）</text>
+  <rect id="g78" x="43" y="557" width="1194" height="124" rx="12" fill="#F5F8FB" stroke="#D8E2EB" stroke-width="1.5" stroke-linejoin="round"/>
+  <text id="g79" x="70" y="598" fill="#40566D" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">四类平均误差</text>
+  <text id="g80" x="70" y="648" fill="#40566D" font-family="Arial" font-size="27" font-weight="700" text-anchor="start">0.06674</text>
+  <line id="g81" x1="188.2" y1="638" x2="223.2" y2="638" stroke="#708399" stroke-width="3" stroke-linecap="round"/>
+  <polygon id="g82" points="233.2,638 223.2,643 223.2,633" fill="#708399"/>
+  <text id="g83" x="249.2" y="648" fill="#08776D" font-family="Arial" font-size="27" font-weight="700" text-anchor="start">0.06701</text>
+  <text id="g84" x="363.2" y="646" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="start">m/s</text>
+  <line id="g85" x1="441" y1="581" x2="441" y2="658" stroke="#D8E2EB" stroke-width="2" stroke-linecap="round"/>
+  <text id="g86" x="468" y="598" fill="#40566D" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">跌倒局数</text>
+  <text id="g87" x="468" y="648" fill="#40566D" font-family="Arial" font-size="27" font-weight="700" text-anchor="start">2</text>
+  <line id="g88" x1="498.6" y1="638" x2="533.6" y2="638" stroke="#708399" stroke-width="3" stroke-linecap="round"/>
+  <polygon id="g89" points="543.6,638 533.6,643 533.6,633" fill="#708399"/>
+  <text id="g90" x="559.6" y="648" fill="#08776D" font-family="Arial" font-size="27" font-weight="700" text-anchor="start">0</text>
+  <text id="g91" x="583.6" y="646" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="start">/ 2,048</text>
+  <line id="g92" x1="839" y1="581" x2="839" y2="658" stroke="#D8E2EB" stroke-width="2" stroke-linecap="round"/>
+  <text id="g93" x="866" y="598" fill="#40566D" font-family="PingFang SC" font-size="20" font-weight="700" text-anchor="start">每局平均绝对机械功</text>
+  <text id="g94" x="866" y="648" fill="#40566D" font-family="Arial" font-size="27" font-weight="700" text-anchor="start">483.2</text>
+  <line id="g95" x1="955" y1="638" x2="990" y2="638" stroke="#708399" stroke-width="3" stroke-linecap="round"/>
+  <polygon id="g96" points="1000,638 990,643 990,633" fill="#708399"/>
+  <text id="g97" x="1016" y="648" fill="#08776D" font-family="Arial" font-size="27" font-weight="700" text-anchor="start">596.6</text>
+  <text id="g98" x="1100" y="646" fill="#40566D" font-family="Arial" font-size="18" font-weight="400" text-anchor="start">J</text>
+</svg>

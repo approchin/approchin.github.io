@@ -56,6 +56,14 @@
     "alt": "NavRL 采样、GAE 与 PPO 策略更新的流程图"
   },
   {
+    "section": "notes",
+    "slug": "go2/notes",
+    "title": "Go2 技术笔记",
+    "description": "速度跟踪、双门排障与双传感器高程融合",
+    "cover": "assets/go2/replay/gate-cover.jpg",
+    "alt": "MuJoCo 仿真回放中，Go2 正在两道错开的门之间转向"
+  },
+  {
     "section": "experiments",
     "slug": "navrl",
     "title": "NavRL · 无人机避障实验",
